@@ -101,7 +101,10 @@ export function startSync({ id, localKey, defaults, read, write, busy = () => fa
         if (s === 'login') pill.setAttribute('href', 'login.html'); else pill.removeAttribute('href');
     };
 
-    const combine = (cloud, cloudAt) => copy(merge3(base, copy(read()), cloud, at >= cloudAt));
+    // ما كان في الجهاز لحظة كل إرسال: نسخة السحابة التي كتبناها نحن تُقارن به لا بالاتفاق القديم،
+    // وإلا بدا ما تراجع عنه المستخدم أثناء الإرسال إضافةً من جهاز آخر فعاد
+    const sent = new Map();
+    const combine = (cloud, cloudAt) => copy(merge3(sent.has(cloudAt) ? sent.get(cloudAt) : base, copy(read()), cloud, at >= cloudAt));
     // يُدخل نسخة السحابة في الصفحة، ويعيد true إن بقي ما يُرسل
     const absorb = (cloud, cloudAt) => {
         const merged = combine(cloud, cloudAt), changed = !same(merged, copy(read()));
@@ -111,7 +114,7 @@ export function startSync({ id, localKey, defaults, read, write, busy = () => fa
         }
         waiting = null;
         if (changed) write(merged);
-        base = copy(cloud); remember();
+        base = copy(cloud); sent.clear(); remember();
         return !same(merged, cloud);
     };
     const settle = (left) => { tries = 0; if (left) later(300); else show('ok'); };
@@ -138,7 +141,7 @@ export function startSync({ id, localKey, defaults, read, write, busy = () => fa
                 if (f && !now) throw new Error('unreadable cloud copy');
                 const merged = f ? combine(now, f.savedAt || 0) : copy(read());
                 if (f && same(merged, now)) return [now, f.savedAt || 0];
-                const stamp = Date.now();
+                const stamp = Date.now(); sent.set(stamp, copy(read()));
                 t.set(ref, { ...encode(merged), savedAt: stamp });
                 return [merged, stamp];
             });
