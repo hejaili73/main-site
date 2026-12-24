@@ -103,8 +103,10 @@ export function startSync({ id, localKey, defaults, read, write, busy = () => fa
 
     // ما كان في الجهاز لحظة كل إرسال: نسخة السحابة التي كتبناها نحن تُقارن به لا بالاتفاق القديم،
     // وإلا بدا ما تراجع عنه المستخدم أثناء الإرسال إضافةً من جهاز آخر فعاد
+    // (نعرف أنها نسختنا بمحتواها أيضًا، لا بوقتها وحده: قد يرسل جهازان في اللحظة نفسها)
     const sent = new Map();
-    const combine = (cloud, cloudAt) => copy(merge3(sent.has(cloudAt) ? sent.get(cloudAt) : base, copy(read()), cloud, at >= cloudAt));
+    const agreed = (cloud, cloudAt) => { const s = sent.get(cloudAt); return s && same(s.wrote, cloud) ? s.local : base; };
+    const combine = (cloud, cloudAt) => copy(merge3(agreed(cloud, cloudAt), copy(read()), cloud, at >= cloudAt));
     // يُدخل نسخة السحابة في الصفحة، ويعيد true إن بقي ما يُرسل
     const absorb = (cloud, cloudAt) => {
         const merged = combine(cloud, cloudAt), changed = !same(merged, copy(read()));
@@ -141,8 +143,8 @@ export function startSync({ id, localKey, defaults, read, write, busy = () => fa
                 if (f && !now) throw new Error('unreadable cloud copy');
                 const merged = f ? combine(now, f.savedAt || 0) : copy(read());
                 if (f && same(merged, now)) return [now, f.savedAt || 0];
-                const stamp = Date.now(); sent.set(stamp, copy(read()));
-                t.set(ref, { ...encode(merged), savedAt: stamp });
+                const stamp = Date.now(), out = encode(merged); sent.set(stamp, { local: copy(read()), wrote: copy(decode(out)) });
+                t.set(ref, { ...out, savedAt: stamp });
                 return [merged, stamp];
             });
             settle(absorb(cloud, cloudAt));
