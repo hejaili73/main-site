@@ -80,12 +80,13 @@ const makePill = () => {
 
 /* id: اسم المستند · localKey: مفتاح الحفظ المحلي في الصفحة · defaults: محتوى الصفحة قبل أي تعديل
    read(): البيانات الحالية · write(data): يضعها في الصفحة ويحفظها ويعيد العرض
-   busy(): هل المستخدم يحرّر الآن؟ · encode/decode: شكل المستند في السحابة · savedAt: وقت آخر حفظ قديم */
-export function startSync({ id, localKey, defaults, read, write, busy = () => false, encode, decode, savedAt = 0, lang = 'ar', status }) {
+   busy(): هل المستخدم يحرّر الآن؟ · encode/decode: شكل المستند في السحابة · savedAt: وقت آخر حفظ قديم
+   metaKey: لصفحة ثانية تعمل على المستند نفسه بحفظ محلي مستقل */
+export function startSync({ id, localKey, defaults, read, write, busy = () => false, encode, decode, savedAt = 0, lang = 'ar', status, metaKey = 'sync_' + id }) {
     encode = encode || (d => ({ data: JSON.stringify(d) }));
     decode = decode || (f => typeof f.data === 'string' ? JSON.parse(f.data) : null);
     const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const auth = getAuth(app), db = getFirestore(app), ref = doc(db, 'family_data', id), META = 'sync_' + id;
+    const auth = getAuth(app), db = getFirestore(app), ref = doc(db, 'family_data', id), META = metaKey;
     defaults = copy(defaults);
 
     let meta = {};

@@ -1,0 +1,36 @@
+{
+ "name": "السفر",
+ "short_name": "السفر",
+ "description": "المعالم والمطاعم ومواقعها على خرائط جوجل",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "safar.html",
+ "start_url": "safar.html",
+ "scope": "safar.html",
+ "display": "standalone",
+ "background_color": "#123b48",
+ "theme_color": "#123b48",
+ "icons": [
+  {
+   "src": "safar-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "safar-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "share_target": {
+  "action": "safar.html",
+  "method": "GET",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url"
+  }
+ }
+}
