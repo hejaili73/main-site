@@ -128,7 +128,8 @@ h1 small{font:400 14px var(--ui);opacity:.85}
 .ix{grid-column:1/-1;text-align:center;color:var(--soft);font-size:14px;padding-bottom:4px}
 .own{display:grid;gap:12px;text-align:start}
 .own h3{font-size:22px;text-align:center}
-textarea,input[type=search]{width:100%;border:1.500px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 14px;font-size:17px}
+#syf label{display:block;margin-top:14px;font-weight:600}#syf label input{margin-top:6px;font-weight:400}#syf h3{font-size:20px}#syx{min-height:1.6em;margin:10px 0;color:var(--ink);font-weight:600}
+textarea,input[type=email],input[type=password],input[type=search]{width:100%;border:1.500px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 14px;font-size:17px}
 textarea{min-height:150px;font:400 22px/1.9 "Amiri",serif;resize:vertical}
 
 /* السور والأسماء */
@@ -1228,7 +1229,7 @@ function drawOptions() {
   const sw = (k, t, d) => `<label class="sw"><span>${t}${d ? `<small>${d}</small>` : ''}</span><input type="checkbox" id="o-${k}" data-sw="${k}" ${p[k] ? 'checked' : ''}></label>`;
   const seg = (k, v, o) => `<div class="seg">${o.map(([a, t]) => `<button data-set="${k}" data-v="${a}" aria-pressed="${String(a) === String(v)}">${t}</button>`).join('')}</div>`;
   const ios = /iPhone|iPad/.test(navigator.userAgent), app = matchMedia('(display-mode: standalone)').matches || navigator.standalone, web = location.protocol === 'https:' && !inClaude();
-  box.innerHTML = `
+  box.innerHTML = `${window.saahSync ? saahSync.html() : ''}
     <div class="opt"><h3>مدة الساعة</h3>${seg('preset', Object.keys(PRESETS).find(k => String(PRESETS[k]) === String(p.mins)), [[60, '٦٠ دقيقة'], [30, '٣٠ دقيقة'], [15, '١٥ دقيقة']])}
       <div style="margin-top:12px">${STATIONS.map((s, i) => `<div class="stp"><span>${esc(s.short)}</span><span><button data-i="${i}" data-by="1" aria-label="زد ${esc(s.short)}">+</button><b>${p.mins[i] ? ar(p.mins[i]) + ' د' : 'لا'}</b><button data-i="${i}" data-by="-1" aria-label="أنقص ${esc(s.short)}">−</button></span></div>`).join('')}</div>
       <p>المجموع ${T ? duration(T * 60) : 'صفر'}. اجعل المحطة على «لا» لإخراجها من الساعة.</p></div>
@@ -1236,7 +1237,7 @@ function drawOptions() {
     <div class="opt"><h3>حجم الخط</h3>${seg('size', p.size, [1, 2, 3, 4, 5].map(n => [n, `<span style="font-size:${13 + n * 2.5}px">أ</span>`]))}<p class="dh smp">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p></div>
     <div class="opt"><h3>المظهر</h3>${seg('mode', p.mode, [['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']])}</div>
     ${!web || app ? '' : `<div class="opt"><h3>ثبّته على جوالك</h3>${installEvt ? '<button class="btn" id="inst">ثبّت التطبيق</button>' : `<p>${ios ? 'من زر المشاركة في سفاري اختر «إضافة إلى الشاشة الرئيسية».' : 'من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'}</p>`}</div>`}
-    <div class="opt"><h3>بياناتك</h3>${inClaude() ? `<p>${window.saahSynced ? 'سجلك محفوظ في حسابك، ولا يراه غيرك.' : 'سجلك محفوظ في هذا الجهاز.'}</p>` : `<p style="margin-bottom:12px">سجلك في هذا الجهاز وحده. احفظ نسخة قبل تغيير الجوال أو مسح المتصفح.</p><div class="acts" style="justify-content:start"><button class="btn alt" id="exp">احفظ نسخة</button><button class="btn alt" id="imp">استعد نسخة</button><input type="file" id="impf" accept=".json,application/json" hidden></div>`}</div>
+    <div class="opt"><h3>بياناتك</h3>${inClaude() ? `<p>${window.saahSynced ? 'سجلك محفوظ في حسابك، ولا يراه غيرك.' : 'سجلك محفوظ في هذا الجهاز.'}</p>` : `<p style="margin-bottom:12px">${window.saahSync?.on() ? 'سجلك محفوظ في هذا الجهاز وفي حسابك. ويمكنك حفظ نسخة منه في ملف.' : 'سجلك في هذا الجهاز وحده. احفظ نسخة قبل تغيير الجوال أو مسح المتصفح.'}</p><div class="acts" style="justify-content:start"><button class="btn alt" id="exp">احفظ نسخة</button><button class="btn alt" id="imp">استعد نسخة</button><input type="file" id="impf" accept=".json,application/json" hidden></div>`}</div>
     <div class="opt" style="border:0"><h3>المصادر</h3><p>نص المصحف برواية حفص، بترميز خالد حسني، ومقابَل على نص مجمع الملك فهد. وقوبلت الأحاديث على الكتب الستة، وما ليس فيها نُسب إلى مصدره. وإن وجدت خطأً فراجع أهل العلم.</p></div>`;
   box.scrollTop = y;
 }
@@ -1296,6 +1297,163 @@ theme();
 view.kind = 'home'; drawHome();
 if (location.hash.length > 1) show(location.hash.slice(1)); else paint(true);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !inClaude()) navigator.serviceWorker.register('saah-sw.js', { scope: 'saah.html' }).catch(() => {});
+</script>
+<script>
+'use strict';
+/* مزامنة السجل بين أجهزة صاحبه بحساب Firebase الخاص بالموقع. تُضاف إلى نسخة hejaili.com وحدها.
+   المستند: saah/{uid} وفيه الحقل data (نص JSON). السجل المحلي هو الأصل، والشبكة تلحق به. */
+(() => {
+  const CONFIG = { apiKey: 'AIzaSyDF3GHcEs-By2HQBpF0905LLdV6lV2wzO4', authDomain: 'hejaili-ec4b9.firebaseapp.com', projectId: 'hejaili-ec4b9', storageBucket: 'hejaili-ec4b9.firebasestorage.app', messagingSenderId: '656532128742', appId: '1:656532128742:web:b6828996ab261bea6c8c27' };
+  const CDN = 'https://www.gstatic.com/firebasejs/10.8.1/firebase-';
+  const SKEY = 'saah.sync'; // { on, uid, email, t, base } وbase آخر نسخة اتفق عليها هذا الجهاز والسحابة
+  let me = store.read(SKEY) || {}, state = me.on ? 'wait' : 'off';
+
+  // ---------- الدمج الثلاثي: ما تغيّر هنا + ما تغيّر هناك منذ آخر اتفاق ----------
+  const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const canon = x => JSON.stringify(x, (k, v) => obj(v) ? Object.fromEntries(Object.keys(v).sort().map(q => [q, v[q]])) : v);
+  const same = (a, b) => canon(a) === canon(b);
+  const clone = o => o === undefined ? undefined : JSON.parse(JSON.stringify(o));
+  function mergeList(b = [], l, r) {
+    const id = x => obj(x) ? x.i : x, B = new Map(b.map(x => [id(x), x])), L = new Map(l.map(x => [id(x), x])), R = new Map(r.map(x => [id(x), x])), out = [];
+    for (const [k, x] of R) { if (L.has(k)) out.push(same(L.get(k), B.get(k)) ? x : L.get(k)); else if (!B.has(k) || !same(x, B.get(k))) out.push(x); }
+    for (const [k, x] of L) if (!R.has(k) && (!B.has(k) || !same(x, B.get(k)))) out.push(x);
+    return out;
+  }
+  function merge(b, l, r, key, mine, up) { // mine: هل نسخة هذا الجهاز أحدث؟ up: اسم الأب
+    if (same(l, r)) return l;
+    if (key === 'now' && l && r && (!l.at || !r.at)) return l.at || !r.at && l.date > r.date ? l : r; // صفحة يوم لم تُلمس لا تغلب
+    if (key && same(r, b)) return l; // في الأعلى لا اختصار، كي تُطبَّق قواعد كل قسم
+    if (key && same(l, b)) return r;
+    if (key === 'now' && l && r && l.date !== r.date) return l.date > r.date ? l : r;
+    if (key === 'now' && b && b.date !== l.date) b = undefined;
+    if (key === 'at' || key === 'mt') return Math.max(l || 0, r || 0);
+    if (key !== 'pos' && obj(l) && obj(r)) {
+      const t = o => o.at ?? o.mt; if (t(l) !== undefined || t(r) !== undefined) mine = (t(l) || 0) >= (t(r) || 0);
+      const o = {}; for (const k of new Set([...Object.keys(r), ...Object.keys(l)])) { const v = merge(obj(b) ? b[k] : undefined, l[k], r[k], k, mine, key); if (v !== undefined) o[k] = v; }
+      return o;
+    }
+    if (key !== 'mins' && Array.isArray(l) && Array.isArray(r)) return mergeList(Array.isArray(b) ? b : [], l, r);
+    if (b === undefined && (l === undefined || r === undefined)) return l === undefined ? r : l;
+    if (['el', 's', 'cnt'].includes(up) && typeof l === 'number' && typeof r === 'number') return Math.max(l, r);
+    return mine ? l : r;
+  }
+  // حجم الخط والعدّاد العامل يخصّان الجهاز
+  const outgoing = () => { const o = clone(db); delete o.prefs.size; o.now.run = null; return o; };
+  function assign(t, s) { // تعديل في المكان كي تبقى الشاشات المفتوحة مرتبطة بالبيانات
+    if (Array.isArray(t)) { t.length = 0; t.push(...s); return; }
+    for (const k in t) if (!(k in s)) delete t[k];
+    for (const k in s) if (t[k] && s[k] && typeof t[k] === 'object' && Array.isArray(t[k]) === Array.isArray(s[k]) && typeof s[k] === 'object') assign(t[k], s[k]); else t[k] = s[k];
+  }
+  function apply(r) { // أدخل نسخة السحابة في هذا الجهاز، وأخبر هل بقي ما يُرسل
+    if (run) settle();
+    const cur = outgoing(), m = clone(merge(me.base, cur, r)), changed = !same(cur, m);
+    if (changed) {
+      if (run && m.now.date !== db.now.date) m.now = cur.now;
+      m.prefs.size = db.prefs.size; m.now.run = db.now.run; assign(db, m); store.write(KEY, db);
+    }
+    me.base = r; me.t = Date.now(); store.write(SKEY, me);
+    if (changed) { rollover(); redraw(); }
+    return !same(m, r);
+  }
+  function redraw() {
+    theme(); const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName) || !$('#sheet').hidden;
+    if (view.kind === 'log') drawLog();
+    else if (view.kind === 'options' && !typing) drawOptions();
+    else if (view.kind === 'station' && view.arg === 7 && !typing) { const y = $('.scr').scrollTop, q = $('#find').value; drawNames(); $('#find').value = q; $('#find').oninput(); $('.scr').scrollTop = y; }
+    else if (view.kind === 'station' && view.arg === 6 && !typing) $('#find')?.oninput?.();
+    paint(true);
+  }
+
+  // ---------- الاتصال ----------
+  let fb = null, loading = null, ref = null, stop = null, timer = 0, due = 0, busy = false;
+  const load = () => loading = loading || (async () => {
+    const [a, u, f] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(CDN + n + '.js')));
+    const app = a.initializeApp(CONFIG, 'saah'); // جلسة مستقلة عن بقية صفحات الموقع
+    const auth = u.initializeAuth(app, { persistence: [u.indexedDBLocalPersistence, u.browserLocalPersistence] }), fs = f.getFirestore(app);
+    await auth.authStateReady();
+    return fb = { u, auth, f, fs };
+  })().catch(e => { loading = null; throw e; });
+
+  const parse = s => { try { const o = JSON.parse(s.data().data); return obj(o) && o.now && o.prefs ? o : null; } catch { return null; } };
+  function failed(e) { set(e?.code === 'permission-denied' ? 'denied' : navigator.onLine === false || /unavailable|network|fetch|import|module/i.test(e?.code + ' ' + e?.message) ? 'offline' : 'error'); if (state === 'error') console.error('saah sync', e); later(state === 'denied' ? 120000 : 30000); }
+  function set(s) { if (state === s && s !== 'ok') return; state = s; const x = $('#syst'); if (x) x.textContent = label(); }
+
+  async function connect() {
+    if (!me.on) return;
+    try {
+      const { u, auth, f, fs } = await load();
+      if (!auth.currentUser) return set('login');
+      if (!ref) ref = f.doc(fs, 'saah', auth.currentUser.uid);
+      if (!stop) stop = f.onSnapshot(ref, s => {
+        if (s.metadata.fromCache) return;
+        if (!s.exists()) { me.base = undefined; return later(200); }
+        const r = parse(s); if (!r) return;
+        if (apply(r)) later(run ? 60000 : 800); set('ok');
+      }, e => { stop = null; failed(e); });
+      await push();
+    } catch (e) { failed(e); }
+  }
+  async function push() {
+    if (!me.on || !ref || busy) return; busy = true; clearTimeout(timer); timer = 0;
+    try {
+      const { f, fs } = fb;
+      const got = await f.runTransaction(fs, async t => {
+        const s = await t.get(ref), r = s.exists() ? parse(s) : null;
+        if (s.exists() && !r) throw new Error('unreadable cloud copy');
+        const m = r ? merge(me.base, outgoing(), r) : outgoing();
+        if (!r || !same(m, r)) t.set(ref, { v: 1, data: JSON.stringify(m), at: f.serverTimestamp() });
+        return clone(m);
+      });
+      if (me.on && ref) { apply(got); set('ok'); }
+    } catch (e) { failed(e); } finally { busy = false; }
+  }
+  function later(ms) { const t = Date.now() + ms; if (timer && due <= t) return; clearTimeout(timer); due = t; timer = setTimeout(() => { timer = 0; stop ? push() : connect(); }, ms); }
+  onSave = () => { if (me.on) later(run ? 60000 : 1500); }; // أثناء العدّ مرة كل دقيقة
+  addEventListener('online', () => me.on && later(500));
+  addEventListener('offline', () => me.on && set('offline'));
+  document.addEventListener('visibilitychange', () => { if (me.on) document.hidden ? push() : later(200); });
+  addEventListener('storage', e => { // نافذة أخرى في المتصفح نفسه
+    if (!e.newValue || run) return;
+    if (e.key === KEY) { try { assign(db, JSON.parse(e.newValue)); redraw(); } catch { /* تجاهل */ } }
+    if (e.key === SKEY) { const o = JSON.parse(e.newValue), was = me.on; me = o; if (o.on !== was) location.reload(); }
+  });
+
+  async function signIn(email, pass) {
+    const { u, auth } = await load(), c = await u.signInWithEmailAndPassword(auth, email, pass), uid = c.user.uid;
+    if (me.uid && me.uid !== uid) { store.write('saah.prev', db); assign(db, fresh()); store.write(KEY, db); me = {}; } // حساب آخر: لا يُخلط سجلان
+    me = { on: true, uid, email: c.user.email || email, base: me.base }; store.write(SKEY, me); state = 'wait'; ref = null;
+    connect();
+  }
+  async function signOut() {
+    await Promise.race([push(), new Promise(r => setTimeout(r, 4000))]);
+    stop?.(); stop = null; ref = null; clearTimeout(timer); timer = 0; me.on = false; store.write(SKEY, me); state = 'off';
+    try { const { u, auth } = await load(); await u.signOut(auth); } catch { /* يكفي إيقافها هنا */ }
+    drawOptions(); toast('أُوقفت المزامنة، وبقي سجلك في هذا الجهاز');
+  }
+
+  // ---------- الواجهة ----------
+  const label = () => ({ wait: 'يتصل بحسابك…', ok: 'سجلك محدّث على كل أجهزتك', offline: 'لا يوجد اتصال. سجلك محفوظ هنا، ويُرسل عند عودة الاتصال', denied: 'دخلت بحسابك، لكن قاعدة البيانات لم تسمح بالحفظ بعد. سجلك محفوظ في هذا الجهاز', login: 'انتهت جلسة الدخول. أوقف المزامنة ثم سجّل الدخول من جديد', error: 'تعذّرت المزامنة، وستُعاد المحاولة. سجلك محفوظ في هذا الجهاز' })[state] || '';
+  window.saahSync = {
+    on: () => !!me.on,
+    html: () => `<div class="opt"><h3>المزامنة بين أجهزتك</h3>${me.on ? `<p id="syst" role="status">${label()}</p><p dir="ltr" style="text-align:right;margin:4px 0 12px">${esc(me.email || '')}</p><button class="btn alt" data-sy="out">أوقف المزامنة في هذا الجهاز</button>` : '<p style="margin-bottom:12px">سجّل الدخول بالحساب نفسه في كل جهاز، ليتبعك سجلك وموضعك في المصحف.</p><button class="btn" data-sy="in">سجّل الدخول</button>'}</div>`,
+  };
+  const ERR = { 'auth/too-many-requests': 'محاولات كثيرة. انتظر قليلًا ثم حاول', 'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت', 'auth/user-disabled': 'هذا الحساب موقوف' };
+  function form() {
+    sheet('تسجيل الدخول', `<form id="syf"><h3>تسجيل الدخول</h3><p>بالحساب الذي تدخل به موقعك.</p>
+      <label>البريد الإلكتروني<input type="email" id="sye" dir="ltr" autocomplete="username" required value="${esc(me.email || '')}"></label>
+      <label>كلمة المرور<input type="password" id="syp" dir="ltr" autocomplete="current-password" required></label>
+      <p id="syx" role="alert"></p><div class="acts"><button class="btn" type="submit">دخول</button><button class="btn alt" type="button" data-close>إلغاء</button></div></form>`);
+    $(me.email ? '#syp' : '#sye').focus();
+    $('#syf').onsubmit = async e => {
+      e.preventDefault(); const b = $('#syf [type=submit]'), x = $('#syx'); b.disabled = true; b.textContent = 'يتحقق…'; x.textContent = '';
+      try { await signIn($('#sye').value.trim(), $('#syp').value); closeSheet(); drawOptions(); $('#optbody').scrollTop = 0; }
+      catch (r) { x.textContent = ERR[r.code] || (/^auth\//.test(r.code || '') ? 'البريد أو كلمة المرور غير صحيحة' : 'تعذّر الاتصال. تحقّق من الإنترنت ثم حاول'); b.disabled = false; b.textContent = 'دخول'; }
+    };
+  }
+  $('#optbody').addEventListener('click', e => { const b = e.target.closest('[data-sy]'); if (!b) return; if (b.dataset.sy === 'in') form(); else { b.disabled = true; signOut(); } });
+  if (view.kind === 'options') drawOptions();
+  connect();
+})();
 </script>
 </body>
 </html>
