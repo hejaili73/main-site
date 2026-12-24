@@ -1,0 +1,36 @@
+{
+ "name": "القرآن الكريم",
+ "short_name": "القرآن",
+ "description": "فوائد السور وجواهرها",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "quran-app.html",
+ "start_url": "quran-app.html",
+ "scope": "quran-app.html",
+ "display": "standalone",
+ "background_color": "#0f414a",
+ "theme_color": "#0f414a",
+ "icons": [
+  {
+   "src": "quran-app-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "quran-app-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "share_target": {
+  "action": "quran-app.html",
+  "method": "GET",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url"
+  }
+ }
+}
