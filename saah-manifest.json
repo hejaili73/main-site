@@ -1,0 +1,28 @@
+{
+ "name": "ساعة مع الرحمن",
+ "short_name": "ساعة مع الرحمن",
+ "description": "ساعة يومية من الذكر والدعاء والقرآن",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "saah.html",
+ "start_url": "saah.html",
+ "scope": "saah.html",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#06181d",
+ "theme_color": "#06181d",
+ "icons": [
+  {
+   "src": "saah-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "saah-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
