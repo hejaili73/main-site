@@ -1,7 +1,7 @@
 // يجعل التطبيق يعمل دون إنترنت. بعد أي تعديل غيّر رقم النسخة ليصل التحديث إلى الأجهزة.
-const VERSION = 'saah-1';
+const VERSION = 'saah-2';
 const FILES = ['saah.html', 'saah-manifest.json', 'saah-icon.png'];
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('saah-') && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;

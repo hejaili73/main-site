@@ -643,7 +643,8 @@ const SURAHS = [
  ["الناس", "https://t.me/+Ob04eV7lhRMwMGNk"],
 ];
 
-// الأسماء الحسنى: [الاسم، رابط تيليجرام]
+// الأسماء الحسنى: [الاسم، رابط تيليجرام، يُعرض بعد (اختياري)]
+// أضف الجديد في آخر القائمة دائمًا، فعلامات الإتمام محفوظة برقم الموضع
 const NAMES = [
  ["الله", "https://t.me/+BQlG0KOwBp81MWI0"],
  ["الرحمن", "https://t.me/+Uu7AIAz4awgwNDk0"],
@@ -769,6 +770,9 @@ const NAMES = [
  ["المسعر", "https://t.me/+PYSLbqXBMDk2ODZk"],
  ["الحيي", "https://t.me/+lnYKgfYIH505Y2E0"],
  ["المحصي (٢)", "https://t.me/+UGD125WkiJ41ZTc0"],
+ ["المعز", "https://t.me/+jEyPxQ_IoSY4MzFk", "الخافض الرافع"],
+ ["المذل", "https://t.me/+ktIbHLWv9xwwZmM0", "المعز"],
+ ["الجليل", "https://t.me/+KuwNm5k3LolhOTZk", "الحسيب"],
 ];
 
 // ختام الساعة
@@ -1137,11 +1141,15 @@ addEventListener('keydown', e => {
 // قائمة علامات (السور والأسماء)
 function toggleDone(part, i) { const a = db[part].done, k = a.indexOf(i); if (k < 0) a.push(i); else a.splice(k, 1); save(part); return k < 0; }
 
+// ترتيب العرض: من له «يُعرض بعد» يُدرج في موضعه، ويبقى رقمه المحفوظ ثابتًا
+const ORDER = [];
+NAMES.forEach((x, i) => x[2] ? ORDER.splice(ORDER.findIndex(j => NAMES[j][0] === x[2]) + 1, 0, i) : ORDER.push(i));
+
 function drawNames() {
-  const D = db.names.done, nx = NAMES.findIndex((_, i) => !D.includes(i));
+  const D = db.names.done, nx = ORDER.find(i => !D.includes(i)) ?? -1;
   $('#body').innerHTML = `<div class="scr"><div class="lead">${nx < 0 ? '<p class="big k">أتممت الأسماء كلها</p>' : `<p>الاسم التالي</p><p class="big">${esc(NAMES[nx][0])}</p><div class="acts"><a class="btn" href="${esc(NAMES[nx][1])}" target="_blank" rel="noopener">${icon('tg')}افتح الشرح</a><button class="btn alt" data-n="${nx}" data-ok>${icon('ok')}أتممته</button></div>`}</div>
     <input type="search" id="find" placeholder="ابحث عن اسم" aria-label="ابحث عن اسم"><div class="grid"></div></div>`;
-  const list = () => { const q = plain($('#find').value); const h = NAMES.map((x, i) => plain(x[0]).includes(q) ? `<button data-n="${i}" class="${D.includes(i) ? 'y' : ''}" aria-label="${esc(x[0])}${D.includes(i) ? '، أتممته' : ''}">${esc(x[0])}</button>` : '').join(''); $('.grid').innerHTML = h || '<p class="none">لا يوجد اسم بهذا اللفظ</p>'; };
+  const list = () => { const q = plain($('#find').value); const h = ORDER.map(i => [NAMES[i], i]).map(([x, i]) => plain(x[0]).includes(q) ? `<button data-n="${i}" class="${D.includes(i) ? 'y' : ''}" aria-label="${esc(x[0])}${D.includes(i) ? '، أتممته' : ''}">${esc(x[0])}</button>` : '').join(''); $('.grid').innerHTML = h || '<p class="none">لا يوجد اسم بهذا اللفظ</p>'; };
   $('#find').oninput = list; list();
   $('#body').onclick = e => {
     const b = e.target.closest('[data-n]'); if (!b) return; const i = +b.dataset.n;
