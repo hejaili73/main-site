@@ -7339,7 +7339,7 @@ function normalize(){
 /* ---------- الحفظ التلقائي (يعمل على موقعك؛ وفي معاينة الدردشة يتجاهَل بهدوء) ---------- */
 const STORE_KEY='hejaili_names_of_god_v1';
 const DATA_VERSION=3; // يُرفَع كلما حُدِّث المحتوى المضمَّن، فيتقدّم الجديد على المحفوظ القديم
-function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({v:DATA_VERSION, data:NAMES})); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({v:DATA_VERSION, data:NAMES})); }catch(e){} window.siteSync?.changed(); }
 function load(){
   try{
     const s=localStorage.getItem(STORE_KEY);
@@ -7415,9 +7415,31 @@ $('#resetBtn').onclick=()=>{
   }
 };
 
+normalize();
+const DEFAULT_NAMES=JSON.parse(JSON.stringify(NAMES)); // المحتوى المضمَّن قبل أي تعديل
 load();
 normalize();
 renderGrid(); route();
+</script>
+<!-- المزامنة بين الأجهزة: رقم الاسم يُحسب من موضعه فلا يُرسل -->
+<script type="module">
+import { startSync, same } from "./site-sync.js";
+const strip=list=>list.map(({n,...x})=>x);
+// إلى السحابة: ترتيب الأسماء، وما غيّره المستخدم فقط عن المحتوى المضمَّن
+const keyed=list=>{ const seen={}; return list.map(x=>{ const c=seen[x.name]=(seen[x.name]||0)+1; return [c>1?x.name+'#'+c:x.name, x]; }); };
+const original=new Map(keyed(strip(DEFAULT_NAMES)));
+window.siteSync=startSync({
+  id:'names_v'+DATA_VERSION, localKey:STORE_KEY, defaults:strip(DEFAULT_NAMES),
+  read:()=>strip(NAMES),
+  write:data=>{
+    NAMES.length=0; data.forEach(x=>NAMES.push({n:0,...x})); normalize(); renumber();
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify({v:DATA_VERSION, data:NAMES})); }catch(e){}
+    const y=window.scrollY; route(); window.scrollTo({top:y,behavior:'instant'});
+  },
+  encode:list=>{ const k=keyed(list); return { data:JSON.stringify({ order:k.map(x=>x[0]), edited:Object.fromEntries(k.filter(([i,x])=>!original.has(i)||!same(x,original.get(i)))) }) }; },
+  decode:f=>{ if(typeof f.data!=='string') return null; const d=JSON.parse(f.data); return d.order.map(i=>d.edited[i]||original.get(i)).filter(Boolean); },
+  busy:()=>addingTo!==null || !modal.classList.contains('hidden')
+});
 </script>
 </body>
 </html>

@@ -705,6 +705,7 @@
         function persist() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(localQuranData));
+                window.siteSync?.changed();
                 return true;
             } catch (e) {
                 alert('تعذّر الحفظ في المتصفح. قد تكون مساحة التخزين ممتلئة أو معطّلة. ننصح بأخذ نسخة احتياطية.');
@@ -862,6 +863,23 @@
         // Initialize App
         renderSurahs();
 
+    </script>
+    <!-- المزامنة بين الأجهزة -->
+    <script type="module">
+        import { startSync } from "./site-sync.js";
+        window.siteSync = startSync({
+            id: 'quran', localKey: STORAGE_KEY, defaults: {},
+            read: () => localQuranData,
+            write: (data) => {
+                localQuranData = data;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(localQuranData));
+                renderSurahs();
+                if (currentEditingSurahId && !document.getElementById('detailView').classList.contains('hidden')) {
+                    const y = window.scrollY; showDetail(currentEditingSurahId); window.scrollTo({ top: y, behavior: 'instant' });
+                }
+            },
+            busy: () => !document.getElementById('editModal').classList.contains('hidden')
+        });
     </script>
 </body>
 </html>

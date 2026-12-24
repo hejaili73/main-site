@@ -295,7 +295,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { startSync } from "./site-sync.js";
 
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
@@ -503,8 +503,8 @@
         }
 
         let state = { view: 'continents', continent: null, country: null, city: null, tripId: null };
+        let sync = null, localSavedAt = 0, defaults = null;
         let tripsData = []; 
-        let dbFirestore = null;
         let currentUserId = null;
 
         const bgEl = document.getElementById('dynamic-bg');
@@ -524,14 +524,12 @@
         const setupFirebase = () => {
             const app = initializeApp(firebaseConfig);
             const auth = getAuth(app);
-            dbFirestore = getFirestore(app);
 
             // جدار الحماية (Auth Guard)
             onAuthStateChanged(auth, (user) => {
                 if (user) {
                     currentUserId = user.uid;
                     document.getElementById('cloud-status').classList.remove('hidden');
-                    document.getElementById('cloud-status').innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> <span class="hidden sm:inline">Firebase Sync On</span>';
                     loadCloudData();
                 } else {
                     // طرد أي شخص غير مسجل دخول
@@ -545,29 +543,32 @@
             signOut(auth).then(() => { window.location.href = "login.html"; });
         };
 
+        const content = () => { const { cities, countries, trips } = buildSnapshot(); return { cities, countries, trips }; };
+        const renderCurrentView = () => {
+            if(state.view === 'cities') window.renderCities(state.continent, state.country, dbTemplate[state.continent].countries.find(c=>c.name===state.country).iso);
+            else if(state.view === 'countries') window.renderCountries(state.continent);
+            else if(state.view === 'continents') window.renderContinents();
+            else if(state.view === 'trips') window.renderTrips();
+            else if(state.view === 'tripDetails') window.renderTripPlanner(state.tripId);
+            else if(state.view === 'details') window.renderCityDetails(state.continent, state.country, state.city);
+        };
+        // المزامنة في site-sync.js: تدمج تغييرات هذا الجهاز مع السحابة بدل أن تستبدلها
         const loadCloudData = () => {
-            if (!currentUserId || !dbFirestore) return;
-            
-            const docRef = doc(dbFirestore, 'family_data', 'travel');
-            onSnapshot(docRef, (snapshot) => {
-                if (snapshot.exists()) {
-                    applySnapshot(snapshot.data());
-                    if(state.view === 'cities') window.renderCities(state.continent, state.country, dbTemplate[state.continent].countries.find(c=>c.name===state.country).iso);
-                    else if(state.view === 'countries') window.renderCountries(state.continent);
-                    else if(state.view === 'continents') window.renderContinents();
-                    else if(state.view === 'trips') window.renderTrips();
-                    else if(state.view === 'tripDetails') window.renderTripPlanner(state.tripId);
-                    else if(state.view === 'details') window.renderCityDetails(state.continent, state.country, state.city);
-                }
+            if (sync) return;
+            sync = startSync({
+                id: 'travel', localKey: LOCAL_KEY, lang: 'en', savedAt: localSavedAt, defaults,
+                status: document.getElementById('cloud-status'),
+                read: content,
+                write: (data) => { applySnapshot(data); saveLocal(); renderCurrentView(); },
+                busy: () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName),
+                encode: (d) => d,
+                decode: (f) => ({ cities: f.cities || {}, countries: f.countries || {}, trips: Array.isArray(f.trips) ? f.trips : [] })
             });
         };
 
         const syncToCloud = async () => {
             saveLocal();
-            if (!currentUserId || !dbFirestore) return;
-            try {
-                await setDoc(doc(dbFirestore, 'family_data', 'travel'), buildSnapshot());
-            } catch (e) { console.error("Error saving", e); }
+            await sync?.changed();
         };
 
         const syncCountryToCloud = async () => { await syncToCloud(); };
@@ -598,6 +599,7 @@
             cData.notes = Array.isArray(data.notes) ? data.notes : [];
             cData.visited = !!data.visited;
             if (Array.isArray(data.citiesList)) {
+                cData.cities = cData.cities.filter(c => data.citiesList.includes(c.name)); // مدينة حُذفت
                 data.citiesList.forEach(cityName => {
                     if (!cData.cities.find(c => c.name === cityName)) cData.cities.push({ ...initCityObj(cityName) });
                 });
@@ -646,7 +648,9 @@
             try {
                 const raw = localStorage.getItem(LOCAL_KEY);
                 if (!raw) return false;
-                applySnapshot(JSON.parse(raw));
+                const saved = JSON.parse(raw);
+                applySnapshot(saved);
+                localSavedAt = saved.savedAt || 0;
                 return true;
             } catch (e) { return false; }
         };
@@ -1063,6 +1067,7 @@
         });
 
         window.onload = () => {
+            defaults = JSON.parse(JSON.stringify(content()));
             loadLocal();
             window.renderContinents();
             setupFirebase(); // تهيئة المزامنة السحابية والحماية

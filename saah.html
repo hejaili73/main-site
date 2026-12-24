@@ -1368,7 +1368,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !inClaude(
   let fb = null, loading = null, ref = null, stop = null, timer = 0, due = 0, busy = false;
   const load = () => loading = loading || (async () => {
     const [a, u, f] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(CDN + n + '.js')));
-    const app = a.initializeApp(CONFIG, 'saah'); // جلسة مستقلة عن بقية صفحات الموقع
+    const app = a.initializeApp(CONFIG); // جلسة الموقع نفسها: من دخل في الموقع بهذا المتصفح لا يدخل مرة أخرى
     const auth = u.initializeAuth(app, { persistence: [u.indexedDBLocalPersistence, u.browserLocalPersistence] }), fs = f.getFirestore(app);
     await auth.authStateReady();
     return fb = { u, auth, f, fs };
@@ -1382,7 +1382,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !inClaude(
     if (!me.on) return;
     try {
       const { u, auth, f, fs } = await load();
-      if (!auth.currentUser) return set('login');
+      if (!auth.currentUser) { set('login'); if (view.kind === 'options') drawOptions(); return; }
       if (!ref) ref = f.doc(fs, 'saah', auth.currentUser.uid);
       if (!stop) stop = f.onSnapshot(ref, s => {
         if (s.metadata.fromCache) return;
@@ -1418,26 +1418,31 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !inClaude(
     if (e.key === SKEY) { const o = JSON.parse(e.newValue), was = me.on; me = o; if (o.on !== was) location.reload(); }
   });
 
-  async function signIn(email, pass) {
-    const { u, auth } = await load(), c = await u.signInWithEmailAndPassword(auth, email, pass), uid = c.user.uid;
+  async function signIn(email, pass) { const { u, auth } = await load(); use((await u.signInWithEmailAndPassword(auth, email, pass)).user); }
+  function use(user) {
+    const uid = user.uid;
     if (me.uid && me.uid !== uid) { store.write('saah.prev', db); assign(db, fresh()); store.write(KEY, db); me = {}; } // حساب آخر: لا يُخلط سجلان
-    me = { on: true, uid, email: c.user.email || email, base: me.base }; store.write(SKEY, me); state = 'wait'; ref = null;
+    me = { on: true, uid, email: user.email || '', base: me.base }; store.write(SKEY, me); state = 'wait'; ref = null;
     connect();
   }
   async function signOut() {
     await Promise.race([push(), new Promise(r => setTimeout(r, 4000))]);
-    stop?.(); stop = null; ref = null; clearTimeout(timer); timer = 0; me.on = false; store.write(SKEY, me); state = 'off';
-    try { const { u, auth } = await load(); await u.signOut(auth); } catch { /* يكفي إيقافها هنا */ }
+    stop?.(); stop = null; ref = null; clearTimeout(timer); timer = 0; me.on = false; store.write(SKEY, me); state = 'off'; // ويبقى الدخول في بقية الموقع
     drawOptions(); toast('أُوقفت المزامنة، وبقي سجلك في هذا الجهاز');
   }
 
   // ---------- الواجهة ----------
-  const label = () => ({ wait: 'يتصل بحسابك…', ok: 'سجلك محدّث على كل أجهزتك', offline: 'لا يوجد اتصال. سجلك محفوظ هنا، ويُرسل عند عودة الاتصال', denied: 'دخلت بحسابك، لكن قاعدة البيانات لم تسمح بالحفظ بعد. سجلك محفوظ في هذا الجهاز', login: 'انتهت جلسة الدخول. أوقف المزامنة ثم سجّل الدخول من جديد', error: 'تعذّرت المزامنة، وستُعاد المحاولة. سجلك محفوظ في هذا الجهاز' })[state] || '';
+  const label = () => ({ wait: 'يتصل بحسابك…', ok: 'سجلك محدّث على كل أجهزتك', offline: 'لا يوجد اتصال. سجلك محفوظ هنا، ويُرسل عند عودة الاتصال', denied: 'دخلت بحسابك، لكن قاعدة البيانات لم تسمح بالحفظ بعد. سجلك محفوظ في هذا الجهاز', login: 'انتهت جلسة الدخول. سجّل الدخول من جديد لتكمل المزامنة', error: 'تعذّرت المزامنة، وستُعاد المحاولة. سجلك محفوظ في هذا الجهاز' })[state] || '';
   window.saahSync = {
     on: () => !!me.on,
-    html: () => `<div class="opt"><h3>المزامنة بين أجهزتك</h3>${me.on ? `<p id="syst" role="status">${label()}</p><p dir="ltr" style="text-align:right;margin:4px 0 12px">${esc(me.email || '')}</p><button class="btn alt" data-sy="out">أوقف المزامنة في هذا الجهاز</button>` : '<p style="margin-bottom:12px">سجّل الدخول بالحساب نفسه في كل جهاز، ليتبعك سجلك وموضعك في المصحف.</p><button class="btn" data-sy="in">سجّل الدخول</button>'}</div>`,
+    html: () => `<div class="opt"><h3>المزامنة بين أجهزتك</h3>${me.on ? `<p id="syst" role="status">${label()}</p><p dir="ltr" style="text-align:right;margin:4px 0 12px">${esc(me.email || '')}</p>${state === 'login' ? '<button class="btn" data-sy="in">سجّل الدخول</button>' : '<button class="btn alt" data-sy="out">أوقف المزامنة في هذا الجهاز</button>'}` : '<p style="margin-bottom:12px">سجّل الدخول بالحساب نفسه في كل جهاز، ليتبعك سجلك وموضعك في المصحف.</p><div class="acts" style="justify-content:start"><button class="btn" data-sy="in">' + (me.uid ? 'شغّل المزامنة' : 'سجّل الدخول') + '</button>' + (me.uid ? '<button class="btn alt" data-sy="other">حساب آخر</button>' : '') + '</div>'}</div>`,
   };
   const ERR = { 'auth/too-many-requests': 'محاولات كثيرة. انتظر قليلًا ثم حاول', 'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت', 'auth/user-disabled': 'هذا الحساب موقوف' };
+  async function begin(b) { // من دخل في الموقع بهذا المتصفح يكفيه الضغط
+    b.disabled = true;
+    try { const { auth } = await Promise.race([load(), new Promise((_, no) => setTimeout(no, 6000))]); if (auth.currentUser) { use(auth.currentUser); drawOptions(); $('#optbody').scrollTop = 0; return; } } catch { /* النموذج يوضح السبب */ }
+    b.disabled = false; form();
+  }
   function form() {
     sheet('تسجيل الدخول', `<form id="syf"><h3>تسجيل الدخول</h3><p>بالحساب الذي تدخل به موقعك.</p>
       <label>البريد الإلكتروني<input type="email" id="sye" dir="ltr" autocomplete="username" required value="${esc(me.email || '')}"></label>
@@ -1450,9 +1455,13 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !inClaude(
       catch (r) { x.textContent = ERR[r.code] || (/^auth\//.test(r.code || '') ? 'البريد أو كلمة المرور غير صحيحة' : 'تعذّر الاتصال. تحقّق من الإنترنت ثم حاول'); b.disabled = false; b.textContent = 'دخول'; }
     };
   }
-  $('#optbody').addEventListener('click', e => { const b = e.target.closest('[data-sy]'); if (!b) return; if (b.dataset.sy === 'in') form(); else { b.disabled = true; signOut(); } });
+  $('#optbody').addEventListener('click', e => { const b = e.target.closest('[data-sy]'); if (!b) return; if (b.dataset.sy === 'in') begin(b); else if (b.dataset.sy === 'other') form(); else { b.disabled = true; signOut(); } });
   if (view.kind === 'options') drawOptions();
-  connect();
+  if (me.on) connect();
+  else if (me.on === undefined) load().then(({ auth }) => { // أول مرة في متصفح مسجَّل في الموقع: تعمل المزامنة وحدها
+    if (me.on !== undefined || !auth.currentUser) return;
+    use(auth.currentUser); toast('المزامنة تعمل بحسابك في الموقع'); if (view.kind === 'options') drawOptions();
+  }).catch(() => {});
 })();
 </script>
 </body>
