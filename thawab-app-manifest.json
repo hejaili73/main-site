@@ -1,0 +1,27 @@
+{
+ "name": "الثواب",
+ "short_name": "الثواب",
+ "description": "أحاديث وآيات في ثواب الأعمال",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "thawab-app.html",
+ "start_url": "thawab-app.html",
+ "scope": "thawab-app.html",
+ "display": "standalone",
+ "background_color": "#0f414a",
+ "theme_color": "#0f414a",
+ "icons": [
+  {
+   "src": "thawab-app-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "thawab-app-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

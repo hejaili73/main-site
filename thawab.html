@@ -843,6 +843,7 @@
             hadithsContainerEl.innerHTML = '';
             const chapter = database[currentChapterIndex];
             const section = chapter.sections[currentSectionIndex];
+            if (!section) { hadithsContainerEl.innerHTML = '<p class="py-6 text-center text-sm text-stone-500">لا توجد أقسام في هذا الباب. اضغط Add لإضافة قسم.</p>'; return; }
 
             const headerHtml = `
                 <div class="mb-6 flex items-center gap-3 animate-fadeUp">
