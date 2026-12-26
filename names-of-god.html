@@ -7297,9 +7297,9 @@ $('#detailBody').addEventListener('click', e=>{
            const ed=$('#ed_val'); if(ed) ed.focus(); return; }
   const cancel=e.target.closest('[data-cancel]');
   if(cancel){ addingTo=null; renderDetail(currentN); return; }
-  const save=e.target.closest('[data-save]');
-  if(save){
-    const key=save.dataset.save;
+  const saveBtn=e.target.closest('[data-save]'); // اسم مختلف عن الدالة save() كي لا يحجبها
+  if(saveBtn){
+    const key=saveBtn.dataset.save;
     const val=$('#ed_val')?.value.trim();
     if(!val){ $('#ed_val')?.focus(); return; }
     if(key==='links'){ const label=$('#ed_label')?.value.trim(); x.links.push({label:label||'رابط مفيد', url:val}); }

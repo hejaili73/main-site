@@ -1,0 +1,27 @@
+{
+ "name": "أسماء الله الحسنى",
+ "short_name": "الأسماء الحسنى",
+ "description": "معاني أسماء الله الحسنى وأدلتها والدعاء بها",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "asma.html",
+ "start_url": "asma.html",
+ "scope": "asma.html",
+ "display": "standalone",
+ "background_color": "#0f414a",
+ "theme_color": "#0f414a",
+ "icons": [
+  {
+   "src": "asma-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "asma-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
