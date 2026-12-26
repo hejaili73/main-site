@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#154734">
+<title>الاستعداد لاختبار القدرات العامة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23154734'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{
+  --green:#154734; --green-2:#1f6148; --tint:#eef4f1; --line:#d5e0da;
+  --gold:#C9A227; --gold-tint:#fbf5e1; --ink:#17241e; --ink-2:#4d5f56;
+  --bad:#a3261c; --bad-tint:#fbeeec; --r:12px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1rem/1.75 "IBM Plex Sans Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;min-height:100dvh}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.6rem;line-height:1.4;font-weight:700;color:var(--green)}
+h2{font-size:1.25rem;line-height:1.5;font-weight:700;color:var(--green)}
+h3{font-size:1.05rem;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.muted{color:var(--ink-2)}
+.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+
+/* الترويسة والتنقل */
+.top{background:var(--green);color:#fff;border-bottom:4px solid var(--gold);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:1120px;margin:auto;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.1rem;margin-inline-end:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:#8fd6b3}
+.pill[data-s=wait]::before{background:var(--gold)}
+.pill[data-s=off]::before{background:none;border:2px solid var(--gold)}
+.top button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:8px;min-height:44px;padding:0 14px}
+nav{background:var(--tint);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav-in{max-width:1120px;margin:auto;display:flex;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
+nav a{flex:0 1 auto;text-align:center;padding:12px 18px;min-height:52px;text-decoration:none;color:var(--ink);border-bottom:4px solid transparent;font-weight:600;white-space:nowrap}
+nav a[aria-current]{color:var(--green);border-color:var(--gold)}
+main{max-width:1120px;margin:auto;padding:24px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left));display:grid;gap:24px}
+main>*{min-width:0}
+
+/* عناصر عامة */
+.btn{min-height:48px;padding:8px 20px;border-radius:10px;border:2px solid var(--green);background:#fff;color:var(--green);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.main{background:var(--green);color:#fff}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger.main{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.stack{display:grid;gap:12px;min-width:0}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;min-width:0}
+.note{background:var(--gold-tint);border:1px solid var(--gold);border-radius:var(--r);padding:14px 16px}
+.err{background:var(--bad-tint);border:1px solid var(--bad);border-radius:var(--r);padding:14px 16px;color:var(--bad)}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:40px 20px;text-align:center;display:grid;gap:8px;justify-items:center}
+label.f{display:grid;gap:4px;font-weight:600;min-width:0}
+input[type=text],input[type=email],input[type=password],input[type=search],select,textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid #9fb3a9;border-radius:10px;background:#fff;font-weight:400}
+textarea{min-height:96px;resize:vertical;line-height:1.75}
+input[type=file]{width:100%;min-height:48px;padding:10px;border:2px dashed #9fb3a9;border-radius:10px;font-weight:400}
+.filters{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink-2);font-weight:600}
+details{border:1px solid var(--line);border-radius:var(--r)}
+summary{padding:12px 16px;min-height:48px;cursor:pointer;font-weight:600}
+details>div{padding:0 16px 16px}
+
+/* الأرقام */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--tint);border-radius:var(--r);padding:14px 16px}
+.tile b{display:block;font-size:1.7rem;line-height:1.3;color:var(--green)}
+.bar{display:grid;grid-template-columns:minmax(0,15rem) minmax(60px,1fr) 9.5rem;gap:4px 14px;align-items:center;padding:7px 0}
+.bar .t{height:10px;background:#dde8e2;border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--green);border-radius:4px 0 0 4px}
+.bar.dom{font-weight:700;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.bar.br>:first-child{padding-inline-start:16px}
+
+/* السؤال: دوائر الإجابة كورقة التظليل */
+.q{display:grid;gap:18px;min-width:0}
+.q.with-p{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:28px}
+.passage{background:var(--tint);border-radius:var(--r);padding:18px;white-space:pre-line;line-height:2;font-size:1.1rem;overflow-wrap:anywhere}
+.with-p .passage{max-height:70vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.qt{font-size:1.25rem;line-height:1.9;font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
+.qt+.cls{margin-top:2px}
+.cls{color:var(--ink-2);font-size:1rem}
+.qimg{max-width:100%;max-height:60vh;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:start;width:100%;min-height:56px;padding:9px 14px;border:1.5px solid #b9c9c0;border-radius:var(--r);background:#fff;font-size:1.1rem;line-height:1.7}
+.opt span:nth-child(2){flex:1;min-width:0;white-space:pre-line;overflow-wrap:anywhere}
+.bub{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--green);display:grid;place-items:center;font-weight:700;color:var(--green);line-height:1}
+.opt[aria-checked=true]{border-color:var(--green);background:var(--tint)}
+.opt[aria-checked=true] .bub{background:var(--green);color:#fff}
+.opt.ok{border-color:var(--green);background:var(--tint);border-width:2.5px}
+.opt.ok .bub{background:var(--green);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--bad-tint)}
+.opt.no .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt .mark{font-weight:700;font-size:1rem}
+.opt.ok .mark{color:var(--green)} .opt.no .mark{color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.exp{border-inline-start:4px solid var(--gold);padding:4px 16px;white-space:pre-line;overflow-wrap:anywhere}
+bdi.m{direction:ltr;unicode-bidi:isolate}
+sup{line-height:0}
+
+/* المحاكاة */
+.sbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.clock{font-size:1.5rem;font-weight:700;color:var(--green);margin-right:auto;direction:ltr}
+.clock.low{background:var(--gold);color:var(--ink);border-radius:8px;padding:0 10px}
+.sheet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.sheet button{height:44px;border-radius:22px;border:2px solid var(--green);background:#fff;color:var(--green);font-weight:700;padding:0;min-width:0}
+.sheet button.a{background:var(--green);color:#fff}
+.sheet button[aria-current]{outline:3px solid var(--gold);outline-offset:2px}
+
+/* الإدارة */
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs a{min-height:48px;padding:9px 18px;border-radius:24px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.tabs a[aria-current]{background:var(--green);border-color:var(--green);color:#fff}
+.item{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:6px;min-width:0}
+.item p{overflow-wrap:anywhere;white-space:pre-line}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);color:var(--ink)}
+dialog::backdrop{background:#0b241acc}
+dialog>form{padding:20px;display:grid;gap:16px}
+.optrow{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center}
+.optrow input[type=radio]{width:28px;height:28px;margin:auto;accent-color:var(--green)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;z-index:20}
+.login{max-width:420px;margin:8vh auto 0;width:100%}
+
+@media (max-width:860px){
+  .q.with-p{grid-template-columns:minmax(0,1fr)}
+  .with-p .passage{max-height:42vh}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  nav{position:fixed;top:auto;bottom:0;inset-inline:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .nav-in{padding:0}
+  nav a{flex:1 1 0;padding:10px 2px;border-bottom:0;border-top:4px solid transparent}
+  body.has-nav main{padding-bottom:110px}
+  body.has-nav #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .sheet{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .bar{grid-template-columns:minmax(0,1fr) auto}
+  .bar .t{grid-column:1/-1;grid-row:2}
+  .qt{font-size:1.15rem}
+  h1{font-size:1.4rem}
+}
+@media (max-width:420px){.top-in{gap:6px 10px}.brand{flex-basis:100%}.pill{margin-inline-end:auto}}
+@media (max-height:480px){nav,.sbar{position:static!important}body.has-nav main{padding-bottom:32px}}
+@media (prefers-reduced-motion:no-preference){.opt,.bub{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><div class="brand">الاستعداد لاختبار القدرات</div><span class="pill" id="pill" role="status" hidden></span><button id="out" hidden>خروج</button></div></header>
+<nav id="nav" aria-label="صفحات التطبيق" hidden><div class="nav-in"></div></nav>
+<main id="main"><p class="muted">جارٍ التحميل…</p></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="alert" hidden></div>
+<script type="module">
+/* =====================================================================
+   تطبيق الاستعداد لاختبار القدرات العامة  ·  hejaili.com/qudrat
+   ---------------------------------------------------------------------
+   الأسئلة والنتائج في Firestore وليست في هذا الملف، فاستبداله لا يمسّها.
+   المجموعات: qudrat_questions الأسئلة · qudrat_results/{uid} نتائج كل حساب
+              qudrat_admin لا يقرؤها إلا المدير، وبها يتعرّف التطبيق على حسابه
+   ===================================================================== */
+const SDK = 'https://www.gstatic.com/firebasejs/10.8.1/firebase-';
+const firebaseConfig = {
+  apiKey: 'AIzaSyDF3GHcEs-By2HQBpF0905LLdV6lV2wzO4',
+  authDomain: 'hejaili-ec4b9.firebaseapp.com',
+  projectId: 'hejaili-ec4b9',
+  storageBucket: 'hejaili-ec4b9.firebasestorage.app',
+  messagingSenderId: '656532128742',
+  appId: '1:656532128742:web:b6828996ab261bea6c8c27'
+};
+
+// ---------- التقسيمات المعتمدة (الدليل الرسمي، التخصصات العلمية) ----------
+// p: النسبة من الاختبار · b: الفروع [الاسم المعتمد، الاسم الشائع، الشرح]
+const TREE = [
+  { n: 'كمي', p: 45, x: 'مسائل تعتمد على معلومات رياضية أساسية، وتركز على القياس والاستنتاج وحل المسائل، بلا آلة حاسبة.', d: [
+    { n: 'الحساب', p: 23, x: 'التعامل مع الأعداد والعمليات والنسب والقياسات.', b: [
+      ['العمليات الحسابية', '', 'الجمع والطرح والضرب والقسمة وترتيب تنفيذها، على الأعداد الصحيحة والكسور والأعداد العشرية.'],
+      ['الأنماط العددية', 'سلاسل الأرقام', 'اكتشاف القاعدة التي تربط الأعداد المتتابعة، ثم إيجاد الحد المطلوب.'],
+      ['القوى والجذور', '', 'قوانين الأسس، وتبسيط الجذور وتقدير قيمها.'],
+      ['الحركة والزمن', '', 'العلاقة بين السرعة والمسافة والزمن.'],
+      ['الأعداد', '', 'خصائص الأعداد: الفردي والزوجي، والأولي، والعوامل والمضاعفات، وقابلية القسمة.'],
+      ['تمثيل الكسور', '', 'التعبير عن الجزء من الكل بكسر، وربط الكسر بالرسم أو بالكمية.'],
+      ['التقدير', '', 'إيجاد قيمة قريبة بالتقريب بدل الحساب الكامل.'],
+      ['القيمة المنزلية', '', 'قيمة الرقم بحسب منزلته: الآحاد والعشرات والمئات وأجزاء العشرة وما بعدها.'],
+      ['مقارنة الأعداد', '', 'ترتيب الأعداد والكسور، وتحديد الأكبر والأصغر.'],
+      ['النسبة والتناسب والنسبة المئوية', '', 'التناسب الطردي والعكسي، والتقسيم بنسبة، والزيادة والخصم، ومسائل العمل المشترك.'],
+      ['مقياس الرسم', '', 'تحويل المسافة على الرسم أو الخريطة إلى المسافة الحقيقية والعكس.'],
+      ['التحويل بين العملات ووحدات القياس', '', 'الانتقال من وحدة إلى أخرى في الطول والكتلة والزمن والعملات.'],
+      ['مقاييس النزعة المركزية', '', 'المتوسط الحسابي والوسيط والمنوال.'],
+      ['الاحتمالات', '', 'نسبة عدد النواتج المطلوبة إلى عدد جميع النواتج الممكنة.']] },
+    { n: 'الهندسة', p: 10, x: 'خصائص الأشكال وقياساتها، وكثير من أسئلتها مصحوب برسم.', b: [
+      ['الأشكال', '', 'تمييز الأشكال وخصائصها، وتركيبها وتجزئتها.'],
+      ['الزوايا', '', 'الزوايا المتقابلة والمتتامة والمتكاملة، ومجموع زوايا الشكل.'],
+      ['المساحات', '', 'مساحة الأشكال المستوية والأجزاء المظللة.'],
+      ['الأحجام', '', 'مقدار ما يشغله المجسم من الفراغ.'],
+      ['المحيطات', '', 'مجموع أطوال أضلاع الشكل، ومحيط الدائرة.'],
+      ['المستقيمات', '', 'التوازي والتعامد والتقاطع، والزوايا الناتجة عنها.'],
+      ['المثلث والأشكال الرباعية', '', 'أنواع المثلثات، وخصائص المربع والمستطيل والمعين ومتوازي الأضلاع وشبه المنحرف.'],
+      ['نظرية فيثاغورس', '', 'العلاقة بين أضلاع المثلث القائم الزاوية.'],
+      ['المضلعات', '', 'عدد أضلاع المضلع وزواياه، والمضلع المنتظم.'],
+      ['تشابه المثلثات', '', 'تساوي الزوايا المتناظرة وتناسب الأضلاع المتناظرة.'],
+      ['الدائرة', '', 'نصف القطر والقطر والوتر والقطاع والزوايا المركزية والمحيطية.'],
+      ['المجسمات', '', 'المكعب ومتوازي المستطيلات والأسطوانة وغيرها، وأوجهها وأحرفها.'],
+      ['النظام الإحداثي', '', 'تحديد النقاط على المستوى، والمسافة بينها ونقطة المنتصف.']] },
+    { n: 'تفسير البيانات', p: 8, x: 'قراءة البيانات الممثلة بالرسوم والجداول وتحليلها والمقارنة بينها.', b: [
+      ['الأعمدة', '', 'مقارنة القيم من أطوال الأعمدة.'],
+      ['القطاعات', '', 'قراءة نصيب كل جزء من الكل في الدائرة.'],
+      ['المنحنيات', '', 'تتبع تغير القيم من خط الرسم.'],
+      ['الجداول البيانية', '', 'استخراج القيم من الصفوف والأعمدة والربط بينها.'],
+      ['أشكال فن', '', 'العناصر المشتركة بين المجموعات وغير المشتركة.']] },
+    { n: 'الجبر', p: 4, x: 'التعبير عن المجهول بالرموز وإيجاد قيمته.', b: [
+      ['تطبيقات على المعادلات والمتباينات', '', 'تحويل المسألة إلى معادلة أو متباينة وحلها، ومنها مسائل الأعمار.'],
+      ['تبسيط المقادير الجبرية والمتطابقات الأساسية', '', 'جمع الحدود المتشابهة والتحليل، والفرق بين مربعين، ومربع المجموع والفرق.']] }
+  ] },
+  { n: 'لفظي', p: 55, x: 'فهم النصوص والجمل، وإدراك العلاقات بين الكلمات والمعاني.', d: [
+    { n: 'استيعاب المقروء', p: 21, b: [], x: 'قراءة نص والإجابة عن أسئلة تتصل بمضمونه: المعاني العامة والمتشابهة والمتضادة، والأفكار الخاصة، ومعاني الكلمات في سياق النص، والمقصود بالضمائر وأسماء الإشارة.' },
+    { n: 'التناظر اللفظي', p: 17, x: 'إدراك العلاقة بين كلمتين في مطلع السؤال، ثم اختيار الزوج الذي تربطه علاقة مماثلة.', b: [
+      ['الترادف', 'المترادفات', 'الكلمتان بمعنى واحد أو متقارب.'],
+      ['الاختلاف', '', 'الكلمتان متضادتان أو مختلفتان، أو كلمة تختلف عن بقية الكلمات.'],
+      ['السبب والمسبب', '', 'إحدى الكلمتين تؤدي إلى الأخرى أو تنتج عنها.'],
+      ['الجزء والكل', '', 'إحدى الكلمتين جزء من الأخرى.'],
+      ['الفئوية', '', 'إحدى الكلمتين نوع من الأخرى، أو تنتمي الكلمتان إلى فئة واحدة.'],
+      ['الارتباط', '', 'بين الكلمتين صلة أخرى، كالأداة ووظيفتها أو الشيء ومكانه.']] },
+    { n: 'الخطأ السياقي', p: 10, b: [], x: 'تحديد الكلمة التي لا يتفق معناها مع المعنى العام للجملة. الخطأ في المعنى، وليس إملائيًا ولا نحويًا.' },
+    { n: 'إكمال الجمل', p: 7, b: [], x: 'اختيار ما يكمل الفراغ أو الفراغات في الجملة إكمالًا صحيحًا، بحسب المعنى والعلاقات داخل الجملة.' }
+  ] }
+];
+const DOMS = TREE.flatMap(s => s.d.map(d => ({ ...d, s: s.n })));
+const domOf = (s, d) => DOMS.find(x => x.s === s && x.n === d);
+const LET = ['أ', 'ب', 'ج', 'د'];
+const PER = 24, SECS = 5, MINS = 25;
+
+// ---------- أدوات ----------
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const plural = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`;
+const nq = n => n === 0 ? 'لا أسئلة' : plural(n, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا');
+const day = t => new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
+const when = t => day(t) + '، ' + new Date(t).toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
+const rid = () => Math.random().toString(36).slice(2, 8);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem('qudrat_' + k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('qudrat_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const DEV = store.get('dev') || rid(); store.set('dev', DEV);
+
+// نص السؤال: الأسس ترتفع، والسالب والجذر يبقيان ملاصقين لعددهما داخل النص العربي
+const RX = /\^\(([^()]+)\)|\^([-−]?\d+|[^\s\d])|(√\(?[\d.,٠-٩]+\)?)|([-−][\d٠-٩]+(?:[./][\d٠-٩]+)?)/g;
+function rich(str) {
+  const s = String(str ?? ''); let out = '', at = 0;
+  for (const m of s.matchAll(RX)) {
+    let h;
+    if (m[1] || m[2]) h = `<sup>${esc(m[1] || m[2])}</sup>`;
+    else if (m[3]) h = `<bdi class="m">${esc(m[3])}</bdi>`;
+    else { // سالب أم طرح؟ ما سبقه عدد أو رمز أو قوس فهو طرح
+      const pre = s.slice(0, m.index), t = pre.trimEnd(), gap = t.length < pre.length;
+      if (/[\d٠-٩%)\]]$/.test(t) || (/\p{L}$/u.test(t) && (!gap || /(^|[^\p{L}])\p{L}$/u.test(t)))) continue;
+      h = `<bdi class="m">${esc(m[4])}</bdi>`;
+    }
+    out += esc(s.slice(at, m.index)) + h; at = m.index + m[0].length;
+  }
+  return out + esc(s.slice(at));
+}
+const brName = (q, long) => {
+  const d = domOf(q.section, q.domain), b = d && d.b.find(x => x[0] === q.branch);
+  return !b ? q.domain : b[1] ? (long ? `${b[0]} (${b[1]})` : b[1]) : b[0];
+};
+const label = q => `(${q.section} - ${brName(q)})`;
+const srcOf = q => q.source || q.batch || 'بلا مصدر';
+
+let toastT;
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => e.hidden = true, 4500); }
+function ask(title, text, yes, danger) { // نافذة تأكيد
+  return new Promise(done => {
+    const d = $('#dlg');
+    d.innerHTML = `<form method="dialog"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button class="btn main ${danger ? 'danger' : ''}" value="y">${esc(yes)}</button><button class="btn" value="n" autofocus>رجوع</button></div></form>`;
+    d.returnValue = 'n'; d.onclose = () => done(d.returnValue === 'y'); d.showModal();
+  });
+}
+
+// ---------- فحص السؤال وتوحيده ----------
+const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+const inParens = b => b[1] ? [b[0], b[1], `${b[0]} (${b[1]})`] : [b[0]];
+const IMG = /^data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,]/i;
+const FIELDS = ['section', 'domain', 'branch', 'type', 'question', 'explanation', 'passage', 'image', 'source', 'page'];
+function check(raw) { // يعيد { q, bad: [أسباب الرفض] }
+  const bad = [];
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { q: null, bad: ['العنصر ليس سؤالًا'] };
+  const q = {};
+  for (const k of FIELDS) {
+    if (raw[k] != null && typeof raw[k] !== 'string' && typeof raw[k] !== 'number') bad.push(`الحقل ${k} ليس نصًا`);
+    q[k] = typeof raw[k] === 'object' ? '' : String(raw[k] ?? '').trim();
+  }
+  for (const k of ['section', 'domain', 'branch', 'type']) q[k] = clean(q[k]);
+  const sec = TREE.find(s => s.n === q.section), dom = sec && sec.d.find(d => d.n === q.domain);
+  if (!sec) bad.push(`القسم «${q.section || 'فارغ'}» غير معتمد`);
+  else if (!dom) bad.push(`المجال «${q.domain || 'فارغ'}» غير معتمد في قسم ${sec.n}`);
+  else if (!dom.b.length) { if (q.branch) bad.push(`مجال ${dom.n} ليس له فروع، والفرع المكتوب «${q.branch}»`); }
+  else {
+    const b = dom.b.find(x => inParens(x).includes(q.branch));
+    if (b) q.branch = b[0]; else bad.push(`الفرع «${q.branch || 'فارغ'}» غير معتمد في مجال ${dom.n}`);
+  }
+  if (!['اختيار', 'مقارنة'].includes(q.type)) bad.push('النوع يجب أن يكون «اختيار» أو «مقارنة»');
+  if (!q.question) bad.push('نص السؤال فارغ');
+  const o = raw.options;
+  if (!Array.isArray(o) || o.length !== 4) { bad.push('الخيارات ليست أربعة'); q.options = []; }
+  else {
+    q.options = o.map(x => typeof x === 'object' ? '' : String(x ?? '').trim());
+    if (q.options.some(x => !x)) bad.push('أحد الخيارات فارغ');
+    else if (new Set(q.options.map(clean)).size < 4) bad.push('خياران متطابقان');
+  }
+  q.answer = raw.answer;
+  if (!Number.isInteger(raw.answer) || raw.answer < 0 || raw.answer > 3) bad.push('رقم الإجابة يجب أن يكون من 0 إلى 3');
+  if (q.domain === 'استيعاب المقروء' && !q.passage && !q.image) bad.push('سؤال استيعاب المقروء بلا نص للقطعة');
+  if (q.image && !IMG.test(q.image)) bad.push('الصورة ليست مضمّنة في الملف بصيغة صحيحة');
+  return { q, bad };
+}
+const plain = s => clean(s).normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640\u200c-\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[\s؟?:.،]+$/, '');
+const keyOf = q => [plain(q.question), ...q.options.map(plain).sort(), plain(q.passage), q.image].join('\u0001');
+async function idOf(key) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+  return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+// تصغير الصورة إلى حجم مناسب للحفظ والعرض
+async function shrink(src, limit) {
+  if (/^data:image\/svg/i.test(src) || src.length <= limit) return src;
+  const im = new Image(); im.src = src; await im.decode();
+  let best = src;
+  for (const [side, ql] of [[1200, .82], [1000, .72], [800, .62]]) {
+    const k = Math.min(1, side / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    const j = c.toDataURL('image/jpeg', ql); if (j.length < best.length) best = j;
+    if (best.length <= limit) break;
+  }
+  return best;
+}
+const IMG_LIMIT = 250000, DOC_LIMIT = 900000;
+const sizeOf = q => new Blob([JSON.stringify(q)]).size;
+
+// ---------- الاتصال بالسحابة ----------
+let A, F, auth, db;
+const S = {
+  user: null, role: null, uid: null,
+  all: new Map(), order: [], qs: 'load',           // الأسئلة وحالتها: load · ready · off
+  log: new Map(), last: new Map(), sims: new Map(), // إجابات صاحب الحساب ومحاكاته
+  pend: 0, view: 'info', sub: '', stops: []
+};
+const Q = id => { const q = S.all.get(id); return q && !q.deleted ? q : null; };
+const live = () => S.order;
+
+function pill() {
+  const s = !navigator.onLine ? 'off' : S.pend || S.qs === 'load' ? 'wait' : 'ok', e = $('#pill');
+  e.hidden = !S.role || S.role === 'none'; e.dataset.s = s;
+  e.textContent = { ok: 'متزامن', wait: 'جارٍ المزامنة…', off: S.pend ? 'دون اتصال، محفوظ على الجهاز' : 'دون اتصال' }[s];
+}
+// كل كتابة تُحفظ على الجهاز فورًا، ثم ترسلها المكتبة عند توفر الاتصال ولو أُغلقت الصفحة
+function write(p) {
+  S.pend++; pill();
+  return p.then(() => true, e => { console.error(e); toast(e.code === 'permission-denied' ? 'رفضت قواعد الحماية هذا الحفظ. راجع إعداد القواعد.' : 'تعذر الحفظ في السحابة: ' + (e.code || e.message)); return false; })
+    .finally(() => { S.pend--; pill(); });
+}
+const mine = (...p) => F.doc(db, 'qudrat_results', S.uid, ...p);
+
+/* الأسئلة: ينزل البنك كاملًا أول مرة، ثم ما تغيّر بعد آخر مزامنة فقط (توفيرًا لحد القراءة المجاني).
+   لذلك يُترك مكان السؤال المحذوف علامة حذف، كي تعرف بقية الأجهزة أنه حُذف. */
+async function syncQuestions() {
+  const col = F.collection(db, 'qudrat_questions'); let seen = store.get('sync');
+  if (seen) {
+    try { (await F.getDocsFromCache(col)).forEach(d => S.all.set(d.id, d.data())); } catch (e) { }
+    if (S.all.size < seen.count) { seen = null; if (!navigator.onLine && S.all.size) S.qs = 'ready'; } else S.qs = 'ready';
+    arrange();
+  }
+  const src = seen ? F.query(col, F.where('updatedAt', '>', new F.Timestamp(seen.s, seen.n))) : col;
+  S.stops.push(F.onSnapshot(src, { includeMetadataChanges: true }, snap => {
+    let n = 0;
+    for (const c of snap.docChanges({ includeMetadataChanges: true })) {
+      if (c.type === 'removed') { if (!seen) { S.all.delete(c.doc.id); n++; } }
+      else { S.all.set(c.doc.id, c.doc.data()); n++; }
+    }
+    const was = S.qs;
+    if (!snap.metadata.fromCache) {
+      S.qs = 'ready';
+      if (!snap.metadata.hasPendingWrites) {
+        let top = seen;
+        snap.forEach(d => { const t = d.data().updatedAt; if (t && (!top || t.seconds > top.s || (t.seconds === top.s && t.nanoseconds > top.n))) top = { s: t.seconds, n: t.nanoseconds }; });
+        if (top) store.set('sync', { s: top.s, n: top.n, count: S.all.size });
+      }
+    } else if (S.qs === 'load') S.qs = S.all.size ? 'ready' : navigator.onLine ? 'load' : 'off';
+    if (n || was !== S.qs) { arrange(); refresh(); }
+    pill();
+  }, e => { console.error(e); if (S.qs !== 'ready') S.qs = 'off'; refresh(); }));
+}
+function arrange() {
+  S.order = [...S.all].filter(([, q]) => !q.deleted).sort((a, b) => (a[1].n || 0) - (b[1].n || 0) || (a[0] < b[0] ? -1 : 1)).map(x => x[0]);
+}
+
+/* الإجابات: مستند لكل أسبوع من كل جهاز، فلا يكتب جهازان في المستند نفسه.
+   كل إجابة سطر: رقم السؤال | الخيار | الوقت | b بنك أو s محاكاة */
+const parseLog = (snap, into) => snap.forEach(d => { for (const [k, v] of Object.entries(d.data().a || {})) { const [q, c, t, m] = v.split('|'); into.set(k, { q, c: +c, t: +t, m }); } });
+const latest = log => { const r = new Map(); for (const e of log.values()) { const p = r.get(e.q); if (!p || e.t >= p.t) r.set(e.q, e); } return r; };
+function record(list) { // [{ id, q, c, t, m }]
+  if (!list.length) return;
+  const a = {};
+  for (const e of list) { a[e.id] = [e.q, e.c, e.t, e.m].join('|'); S.log.set(e.id, { q: e.q, c: e.c, t: e.t, m: e.m }); }
+  S.last = latest(S.log);
+  write(F.setDoc(mine('log', Math.floor(Date.now() / 6048e5) + '_' + DEV), { a }, { merge: true }));
+}
+function syncMine() {
+  S.stops.push(F.onSnapshot(F.collection(db, 'qudrat_results', S.uid, 'log'), s => { S.log = new Map(); parseLog(s, S.log); S.last = latest(S.log); refresh(); }, console.error));
+  S.stops.push(F.onSnapshot(F.collection(db, 'qudrat_results', S.uid, 'sims'), s => {
+    S.sims = new Map(s.docs.map(d => [d.id, { id: d.id, ...d.data() }]));
+    simChanged(); refresh();
+  }, console.error));
+}
+
+// ---------- الدخول ----------
+const waitText = '<p class="muted">جارٍ التحميل…</p>';
+async function findRole(uid) {
+  const can = async (...p) => { try { await F.getDocFromServer(F.doc(db, ...p)); return true; } catch (e) { if (e.code === 'permission-denied') return false; throw e; } };
+  return await can('qudrat_admin', 'check') ? 'admin' : await can('qudrat_results', uid) ? 'student' : 'none';
+}
+function enter(role) {
+  S.role = role; store.set('role_' + S.uid, role);
+  $('#out').hidden = false;
+  if (role === 'none') { chrome(); $('#main').innerHTML = noAccess(); return; }
+  write(F.setDoc(mine(), { email: S.user.email || '', role, seen: F.serverTimestamp() }, { merge: true }));
+  F.waitForPendingWrites(db).catch(() => { });
+  syncQuestions().then(refresh); syncMine(); route();
+}
+const noAccess = () => `<div class="box login"><h1>هذا الحساب غير مضاف إلى التطبيق</h1>
+  <p>يحتاج المدير إلى إضافة معرّف هذا الحساب إلى قواعد الحماية ونشرها، ثم تحديث الصفحة.</p>
+  <p>البريد: <bdi>${esc(S.user.email)}</bdi><br>المعرّف (UID): <bdi style="overflow-wrap:anywhere">${esc(S.uid)}</bdi></p></div>`;
+async function onUser(u) {
+  S.stops.forEach(f => f()); Object.assign(S, { user: u, uid: u && u.uid, role: null, stops: [], qs: 'load', order: [] });
+  S.all.clear(); S.log.clear(); S.last.clear(); S.sims.clear(); run = null; prac = null; up = null; seenStudent = null;
+  chrome();
+  if (!u) { $('#out').hidden = true; $('#main').innerHTML = loginForm(); return; }
+  $('#main').innerHTML = waitText;
+  const known = store.get('role_' + u.uid);
+  if (known && known !== 'none') enter(known);
+  try { const r = await findRole(u.uid); if (S.uid !== u.uid) return; if (r !== S.role) { if (S.role) { store.set('role_' + u.uid, r); location.reload(); } else enter(r); } }
+  catch (e) { if (!S.role) $('#main').innerHTML = `<div class="box login"><h1>تعذر الاتصال</h1><p>يحتاج أول دخول من هذا الجهاز إلى الإنترنت.</p><button class="btn main" data-act="reload">أعد المحاولة</button></div>`; }
+}
+const loginForm = () => `<form class="box login" id="login"><h1>تسجيل الدخول</h1><p class="muted">بحسابك نفسه في موقع hejaili.com</p>
+  <label class="f">البريد الإلكتروني<input type="email" name="email" autocomplete="username" dir="ltr" required></label>
+  <label class="f">كلمة المرور<input type="password" name="pw" autocomplete="current-password" dir="ltr" required></label>
+  <div class="err" id="lerr" hidden></div><button class="btn main">دخول</button></form>`;
+async function doLogin(f) {
+  const b = $('button', f), er = $('#lerr'); b.disabled = true; er.hidden = true;
+  try { await A.signInWithEmailAndPassword(auth, f.email.value.trim(), f.pw.value); }
+  catch (e) {
+    er.textContent = ['auth/invalid-credential', 'auth/user-not-found', 'auth/wrong-password', 'auth/invalid-login-credentials'].includes(e.code) ? 'البريد أو كلمة المرور غير صحيحة.'
+      : e.code === 'auth/too-many-requests' ? 'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.' : 'تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.';
+    er.hidden = false; b.disabled = false;
+  }
+}
+
+// ---------- التنقل ----------
+const PAGES = [['info', 'الاختبار'], ['bank', 'البنك'], ['sim', 'المحاكاة'], ['level', 'مستواي'], ['admin', 'الإدارة']];
+function chrome() {
+  const on = S.role && S.role !== 'none' && !run;
+  $('#nav').hidden = !on; document.body.classList.toggle('has-nav', !!on);
+  if (on) $('#nav div').innerHTML = PAGES.filter(p => p[0] !== 'admin' || S.role === 'admin').map(p => `<a href="#${p[0]}" ${p[0] === S.view ? 'aria-current="page"' : ''}>${p[1]}</a>`).join('');
+  pill();
+}
+function route() {
+  if (!S.role || S.role === 'none') return;
+  let [v, sub = ''] = location.hash.slice(1).split('/');
+  if (!PAGES.some(p => p[0] === v) || (v === 'admin' && S.role !== 'admin')) v = 'info';
+  if (run && v !== 'sim') leaveRun();
+  if (v !== S.view || sub !== S.sub) { prac = null; simOpen = null; }
+  S.view = v; S.sub = sub; render(); scrollTo(0, 0);
+}
+let stale = false;
+function refresh() { // وصول بيانات جديدة لا يقاطع من يكتب أو يختار من قائمة
+  if (!S.role || S.role === 'none' || run) return;
+  const a = document.activeElement;
+  if (a && a.closest('#main') && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) { stale = true; return; }
+  render();
+}
+document.addEventListener('focusout', () => setTimeout(() => { if (stale) { stale = false; refresh(); } }, 150));
+function render() {
+  chrome();
+  const open = $$('#main details[open][id]').map(d => d.id);
+  $('#main').innerHTML = { info: vInfo, bank: vBank, sim: vSim, level: vLevel, admin: vAdmin }[S.view]();
+  open.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
+}
+
+// ---------- 1) معلومات الاختبار ----------
+function vInfo() {
+  return `<h1>معلومات الاختبار</h1>
+  <div class="tiles"><div class="tile"><b class="num">120</b>سؤال اختيار من متعدد</div><div class="tile"><b class="num">5</b>أقسام، في كل قسم 24 سؤالًا</div><div class="tile"><b class="num">125</b>دقيقة، أي 25 لكل قسم</div><div class="tile"><b>بلا آلة</b>لا يسمح بالآلة الحاسبة</div></div>
+  <p class="note">يمكنك مراجعة أسئلة القسم ما دمت فيه. وإذا انتقلت إلى القسم التالي فلا رجوع إلى ما قبله.</p>
+  ${TREE.map(s => `<section class="stack"><h2>القسم ال${s.n} <span class="num">${s.p}%</span></h2><p>${s.x}</p>
+    ${s.d.map(d => `<details id="i-${esc(d.n)}"><summary>${d.n} <span class="muted num">${d.p}%</span></summary><div class="stack"><p>${d.x}</p>
+      ${d.b.length ? `<div>${d.b.map(b => `<div class="item"><h3>${b[0]}${b[1] ? ` (${b[1]})` : ''}</h3><p>${b[2]}</p></div>`).join('')}</div>` : ''}</div></details>`).join('')}</section>`).join('')}
+  <p class="muted">النسب للتخصصات العلمية، من الدليل الإرشادي لاختبار القدرات العامة.</p>`;
+}
+
+// ---------- عرض السؤال ----------
+/* mode: pick يختار فقط · done تظهر الإجابة */
+function qHtml(id, { chosen = -1, done = false, act = 'pick' } = {}) {
+  const q = Q(id);
+  if (!q) return '<div class="empty"><p>حُذف هذا السؤال من البنك.</p></div>';
+  const body = `<div class="q"><div><div class="qt">${rich(q.question)}</div><div class="cls">${esc(label(q))}</div></div>
+    ${q.image ? `<img class="qimg" src="${esc(q.image)}" alt="شكل السؤال">` : ''}
+    <div class="opts" role="radiogroup" aria-label="الخيارات">${q.options.map((o, i) => {
+      const ok = done && i === q.answer, no = done && i === chosen && !ok;
+      return `<button class="opt ${ok ? 'ok' : no ? 'no' : ''}" role="radio" aria-checked="${!done && i === chosen}" ${done ? 'disabled' : ''} data-act="${act}" data-i="${i}"><span class="bub">${LET[i]}</span><span>${rich(o)}</span>${ok ? '<span class="mark">✓ الصحيحة</span>' : no ? '<span class="mark">✗ إجابتك</span>' : ''}</button>`;
+    }).join('')}</div>
+    ${done && q.explanation ? `<div class="exp"><h3>الشرح</h3>${rich(q.explanation)}</div>` : ''}</div>`;
+  return q.passage ? `<div class="q with-p"><div class="passage" tabindex="0" aria-label="نص القطعة">${rich(q.passage)}</div>${body}</div>` : body;
+}
+
+// ---------- الحل واحدًا واحدًا (للبنك ومراجعة الأخطاء) ----------
+let prac = null; // { ids, i, pick, fresh, title }
+function practice() {
+  const p = prac; p.i = Math.max(0, Math.min(p.i, p.ids.length - 1));
+  const id = p.ids[p.i], last = S.last.get(id), done = !!last && !p.fresh, q = Q(id);
+  const verdict = done && q ? `<p role="status"><b>${last.c === q.answer ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'}</b></p>` : '';
+  return `<div class="row between"><h2 class="num">السؤال ${p.i + 1} من ${p.ids.length}</h2>${p.back ? `<button class="btn" data-act="p-close">${p.back}</button>` : ''}</div>
+    ${qHtml(id, { chosen: done ? last.c : p.pick, done })}
+    ${verdict}
+    <div class="row">${done ? '<button class="btn" data-act="p-again">أعد المحاولة</button>' : `<button class="btn main" data-act="p-check" ${p.pick < 0 || !q ? 'disabled' : ''}>تحقق من الإجابة</button>`}
+      <button class="btn" data-act="p-go" data-n="-1" ${p.i ? '' : 'disabled'}>السابق</button>
+      <button class="btn ${done ? 'main' : ''}" data-act="p-go" data-n="1" ${p.i < p.ids.length - 1 ? '' : 'disabled'}>التالي</button>
+      ${p.ids.some((x, k) => k > p.i && !S.last.has(x)) ? '<button class="btn" data-act="p-new">أول سؤال لم يُحل بعده</button>' : ''}</div>`;
+}
+const pMove = i => { prac.i = i; prac.pick = -1; prac.fresh = false; if (S.view === 'bank') store.set('at', prac.ids[i]); render(); scrollTo(0, 0); };
+
+// ---------- 2) بنك الأسئلة ----------
+const noBank = () => S.qs === 'load' ? waitText
+  : S.qs === 'off' ? `<div class="empty"><h2>لم تُحمّل الأسئلة بعد</h2><p>اتصل بالإنترنت ثم أعد المحاولة.</p><button class="btn main" data-act="reload">أعد المحاولة</button></div>`
+  : `<div class="empty"><h2>البنك فارغ</h2><p>لم تُرفع أي أسئلة حتى الآن.</p>${S.role === 'admin' ? '<a class="btn main" href="#admin/upload">رفع ملف أسئلة</a>' : '<p class="muted">ستظهر الأسئلة هنا بعد أن يرفعها المدير.</p>'}</div>`;
+const F0 = { s: '', d: '', b: '', src: '' };
+let bf = { ...F0, ...store.get('filter') }, af = { ...F0, text: '', max: 30 };
+const passes = (q, f) => (!f.s || q.section === f.s) && (!f.d || q.domain === f.d) && (!f.b || q.branch === f.b) && (!f.src || srcOf(q) === f.src);
+function filters(f, name) {
+  const doms = DOMS.filter(d => !f.s || d.s === f.s), dom = doms.find(d => d.n === f.d);
+  const srcs = [...new Set(live().map(id => srcOf(Q(id))))].sort((a, b) => a.localeCompare(b, 'ar'));
+  const sel = (k, t, opts, off) => `<label class="f">${t}<select data-filter="${name}" data-k="${k}" ${off ? 'disabled' : ''}><option value="">الكل</option>${opts.map(([v, l]) => `<option value="${esc(v)}" ${v === f[k] ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+  return `<div class="filters">${sel('s', 'القسم', TREE.map(s => [s.n, s.n]))}${sel('d', 'المجال', doms.map(d => [d.n, d.n]))}${sel('b', 'الفرع', dom ? dom.b.map(b => [b[0], b[1] ? `${b[0]} (${b[1]})` : b[0]]) : [], !dom || !dom.b.length)}${sel('src', 'المصدر', srcs.map(s => [s, s]))}</div>`;
+}
+function setFilter(f, k, v) {
+  f[k] = v;
+  if (k === 's' && f.d && !DOMS.some(d => d.n === f.d && (!v || d.s === v))) f.d = f.b = '';
+  if (k === 'd') { f.b = ''; const d = DOMS.find(x => x.n === v); if (d) f.s = d.s; }
+}
+function vBank() {
+  const h = '<h1>بنك الأسئلة</h1>';
+  if (!live().length) return h + noBank();
+  if (bf.src && !live().some(id => srcOf(Q(id)) === bf.src)) bf.src = '';
+  const ids = live().filter(id => passes(Q(id), bf));
+  if (!ids.length) { prac = null; return h + filters(bf, 'bank') + '<div class="empty"><h2>لا أسئلة بهذه التصفية</h2><p>غيّر التصفية أو أزلها.</p><button class="btn" data-act="f-clear">إزالة التصفية</button></div>'; }
+  const cur = prac ? prac.ids[prac.i] : store.get('at'), i = ids.indexOf(cur);
+  if (!prac) prac = { ids, i: Math.max(0, i), pick: -1, fresh: false };
+  else { if (i < 0) { prac.pick = -1; prac.fresh = false; } prac.ids = ids; prac.i = i < 0 ? Math.min(prac.i, ids.length - 1) : i; }
+  return h + filters(bf, 'bank') + practice();
+}
+
+// ---------- 3) المحاكاة ----------
+const TAB = DEV + '-' + rid(); // النافذة التي تعمل فيها المحاكاة الآن
+let run = null;                // { id, sim, qi, end, saved, seen, lost }
+let simOpen = null;            // { id, k } نتيجة محاكاة مفتوحة للمراجعة
+const secOf = sim => Object.keys(sim.sec).length;
+
+function quota(total) { // توزيع الأسئلة على المجالات حسب النسب، والباقي لأكبر الكسور
+  const r = DOMS.map(d => ({ d, v: d.p * total / 100 })).map(x => ({ ...x, n: Math.floor(x.v), f: x.v % 1 }));
+  let left = total - r.reduce((a, x) => a + x.n, 0);
+  for (const x of [...r].sort((a, b) => b.f - a.f || b.d.p - a.d.p)) if (left-- > 0) x.n++;
+  return r.map(x => ({ d: x.d, n: x.n }));
+}
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const have = d => live().filter(id => { const q = Q(id); return q.section === d.s && q.domain === d.n; });
+const lacks = total => quota(total).map(x => ({ ...x, h: have(x.d).length })).filter(x => x.h < x.n);
+const freshFirst = ids => mix(ids).sort((a, b) => S.last.has(a) - S.last.has(b)); // ما لم يُحل من قبل أولًا
+
+function buildSim(secs) {
+  const plan = Array.from({ length: secs }, () => new Map()); let k = 0;
+  for (const { d, n } of quota(secs * PER)) for (let i = 0; i < n; i++, k++) { const m = plan[k % secs]; m.set(d, (m.get(d) || 0) + 1); }
+  const out = plan.map(() => []);
+  for (const d of DOMS) {
+    const need = plan.map(m => m.get(d) || 0), ids = freshFirst(have(d));
+    if (d.n === 'استيعاب المقروء') { // أسئلة القطعة الواحدة تبقى معًا
+      const g = new Map(); for (const id of ids) { const q = Q(id), p = q.passage || q.image; g.set(p, [...(g.get(p) || []), id]); }
+      const groups = [...g.values()].map(x => x.sort((a, b) => S.order.indexOf(a) - S.order.indexOf(b)));
+      need.forEach((n, s) => {
+        while (n > 0 && groups.length) {
+          let i = groups.findIndex(x => x.length <= n); if (i < 0) i = 0;
+          const got = groups[i].splice(0, n); out[s].push(...got); n -= got.length;
+          const rest = groups.splice(i, 1)[0]; if (rest.length) groups.push(rest);
+        }
+      });
+    } else { // تنويع الفروع بالتناوب بينها
+      const g = new Map(); for (const id of ids) { const b = Q(id).branch; g.set(b, [...(g.get(b) || []), id]); }
+      const lines = mix([...g.values()]), pool = [];
+      while (lines.some(l => l.length)) for (const l of lines) if (l.length) pool.push(l.shift());
+      need.forEach((n, s) => out[s].push(...pool.splice(0, n)));
+    }
+  }
+  return Object.fromEntries(out.map((x, i) => [i, x]));
+}
+const saveSim = (id, data) => write(F.setDoc(mine('sims', id), data, { merge: true }));
+function newSim(secs) {
+  if (lacks(secs * PER).length) return render();
+  const id = Date.now().toString(36) + rid();
+  const sim = { kind: secs === 1 ? 'one' : 'full', st: 'active', at: Date.now(), sec: buildSim(secs), cur: 0, started: false, left: MINS * 60, a: {}, dev: TAB };
+  S.sims.set(id, { id, ...sim }); saveSim(id, sim); openRun(id);
+}
+function openRun(id) {
+  const s = S.sims.get(id); if (!s || s.st !== 'active') return render();
+  run = { id, sim: structuredClone(s), qi: 0, end: 0, saved: Date.now(), seen: false, lost: false };
+  run.sim.dev = TAB; saveSim(id, { dev: TAB });
+  const left = run.sim.sec[run.sim.cur].findIndex((x, i) => run.sim.a[run.sim.cur + '_' + i] == null);
+  run.qi = Math.max(0, left);
+  if (run.sim.started) run.end = Date.now() + run.sim.left * 1000;
+  render(); scrollTo(0, 0);
+}
+const leftNow = () => run.sim.started ? Math.max(0, Math.round((run.end - Date.now()) / 1000)) : run.sim.left;
+function keepTime() { if (run && !run.lost && run.sim.started) { run.sim.left = leftNow(); run.saved = Date.now(); Object.assign(S.sims.get(run.id) || {}, { left: run.sim.left }); saveSim(run.id, { left: run.sim.left }); } }
+function leaveRun() { if (!run) return; keepTime(); if (!run.lost) { const { id, sim } = run; S.sims.set(id, { ...sim, id }); } run = null; }
+function simChanged() { // فُتحت المحاكاة نفسها على جهاز آخر؟
+  if (!run || run.lost) return;
+  const s = S.sims.get(run.id); if (!s) return;
+  if (s.dev === TAB) run.seen = true;
+  else if (run.seen) { run.lost = true; render(); }
+}
+const clockText = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+setInterval(() => {
+  if (!run || run.lost || !run.sim.started) return;
+  const l = leftNow(), c = $('#clock');
+  if (c) { c.textContent = clockText(l); c.classList.toggle('low', l <= 300); }
+  if (l <= 0) { if ($('#dlg').open) $('#dlg').close('n'); endSection(true); }
+  else if (Date.now() - run.saved > 20000) keepTime();
+}, 500);
+addEventListener('pagehide', keepTime);
+document.addEventListener('visibilitychange', () => { if (document.hidden) keepTime(); });
+
+function pickRun(i) {
+  const k = run.sim.cur + '_' + run.qi; run.sim.a[k] = i; run.sim.left = leftNow(); run.saved = Date.now();
+  saveSim(run.id, { a: { [k]: i }, left: run.sim.left }); redraw();
+}
+async function askEnd() {
+  const me = run, c = me.sim.cur, ids = me.sim.sec[c], empty = ids.filter((x, i) => me.sim.a[c + '_' + i] == null).length, end = c === secOf(me.sim) - 1;
+  const yes = await ask(end ? 'إنهاء المحاكاة' : 'إنهاء القسم', `${empty ? `لم تجب عن ${nq(empty)}. ` : 'أجبت عن جميع الأسئلة. '}${end ? 'ستظهر النتيجة بعد الإنهاء.' : 'لا يمكنك الرجوع إلى هذا القسم بعد إنهائه.'}`, end ? 'أنهِ واعرض النتيجة' : 'أنهِ القسم');
+  if (yes && run === me && me.sim.cur === c && !me.lost) endSection(false);
+}
+function endSection(auto) {
+  const { id, sim } = run, c = sim.cur, now = Date.now();
+  record(sim.sec[c].map((q, i) => ({ id: `${id}_${c}_${i}`, q, c: sim.a[c + '_' + i], t: now + i, m: 's' })).filter(e => e.c != null));
+  if (c < secOf(sim) - 1) {
+    Object.assign(sim, { cur: c + 1, started: false, left: MINS * 60 }); run.qi = 0;
+    saveSim(id, { cur: sim.cur, started: false, left: sim.left });
+    if (auto) toast('انتهى وقت القسم.');
+  } else {
+    const r = score(sim); Object.assign(sim, { st: 'done', doneAt: now, res: { ok: r.ok, total: r.total } });
+    saveSim(id, { st: 'done', doneAt: now, res: sim.res, left: 0 });
+    S.sims.set(id, { ...sim, id }); run = null; simOpen = { id, k: null };
+    if (auto) toast('انتهى الوقت. هذه نتيجتك.');
+  }
+  render(); scrollTo(0, 0);
+}
+function score(sim) {
+  const by = new Map(); let ok = 0, total = 0, gone = 0;
+  for (const [s, ids] of Object.entries(sim.sec)) ids.forEach((id, i) => {
+    const q = Q(id); if (!q) { gone++; return; }
+    const g = by.get(q.domain) || { ok: 0, n: 0 }, y = sim.a?.[s + '_' + i] === q.answer;
+    g.n++; total++; if (y) { g.ok++; ok++; } by.set(q.domain, g);
+  });
+  return { by, ok, total, gone };
+}
+function vRun() {
+  const { sim } = run, c = sim.cur, n = secOf(sim), ids = sim.sec[c];
+  if (run.lost) return `<div class="empty"><h2>انتقلت المحاكاة إلى جهاز آخر</h2><p>إجاباتك محفوظة. تابع هناك، أو انقلها إلى هذا الجهاز.</p><div class="row"><button class="btn main" data-act="r-take">تابع هنا</button><button class="btn" data-act="r-out">رجوع</button></div></div>`;
+  if (!sim.started) return `<div class="box login"><h1>${n > 1 ? `القسم ${c + 1} من ${n}` : 'محاكاة قسم واحد'}</h1><p>${nq(ids.length)} في ${MINS} دقيقة، بلا آلة حاسبة.</p>
+    <p>${n > 1 ? 'تستطيع مراجعة أسئلة القسم قبل إنهائه، ولا رجوع إليه بعد ذلك.' : 'تستطيع مراجعة إجاباتك قبل الإنهاء.'}</p><button class="btn main" data-act="r-start">ابدأ القسم</button><button class="btn" data-act="r-out">خروج والمتابعة لاحقًا</button></div>`;
+  const l = leftNow(), done = ids.filter((x, i) => sim.a[c + '_' + i] != null).length;
+  return `<div class="sbar"><b class="num">${n > 1 ? `القسم ${c + 1} من ${n}، ` : ''}السؤال ${run.qi + 1} من ${ids.length}</b><span id="clock" class="clock num ${l <= 300 ? 'low' : ''}" role="timer" aria-label="الوقت المتبقي">${clockText(l)}</span></div>
+    ${qHtml(ids[run.qi], { chosen: sim.a[c + '_' + run.qi] ?? -1, act: 'r-pick' })}
+    <div class="row"><button class="btn main" data-act="r-go" data-n="${run.qi + 1}" ${run.qi < ids.length - 1 ? '' : 'disabled'}>التالي</button><button class="btn" data-act="r-go" data-n="${run.qi - 1}" ${run.qi ? '' : 'disabled'}>السابق</button></div>
+    <div class="box"><h3 class="num">أجبت عن ${done} من ${ids.length}</h3><div class="sheet">${ids.map((x, i) => `<button class="num ${sim.a[c + '_' + i] != null ? 'a' : ''}" ${i === run.qi ? 'aria-current="true"' : ''} aria-label="السؤال ${i + 1}، ${sim.a[c + '_' + i] != null ? 'مجاب' : 'غير مجاب'}" data-act="r-go" data-n="${i}">${i + 1}</button>`).join('')}</div>
+      <div class="row"><button class="btn" data-act="r-end">${c < n - 1 ? 'إنهاء القسم' : 'إنهاء المحاكاة'}</button><button class="btn" data-act="r-out">خروج والمتابعة لاحقًا</button></div></div>`;
+}
+const simName = s => s.kind === 'one' ? 'قسم واحد' : 'محاكاة كاملة';
+function simRow(s) {
+  const r = score(s), t = r.gone && s.res ? s.res : r;
+  return `<div class="item"><div class="row between"><div><b>${simName(s)}</b><br><span class="muted">${when(s.doneAt || s.at)}</span></div><div class="row"><b class="num">${pct(t.ok, t.total)}% (${t.ok} من ${t.total})</b><button class="btn" data-act="s-open" data-id="${esc(s.id)}">التفاصيل</button></div></div></div>`;
+}
+const doneSims = m => [...m.values()].filter(s => s.st === 'done').sort((a, b) => b.doneAt - a.doneAt);
+function vResult(s) {
+  const r = score(s), t = r.gone && s.res ? s.res : r, n = secOf(s);
+  const [cs, ci] = (simOpen.k || '').split('_').map(Number), cur = simOpen.k && s.sec[cs]?.[ci];
+  return `<div class="row between"><h1>نتيجة ${s.kind === 'one' ? 'القسم' : 'المحاكاة'}</h1><button class="btn" data-act="s-close">رجوع</button></div>
+    <p class="muted">${when(s.doneAt)}</p>
+    <div class="tiles"><div class="tile"><b class="num">${pct(t.ok, t.total)}%</b>${t.ok} صحيحة من ${t.total}</div></div>
+    ${r.gone ? `<p class="note">حُذف من البنك بعض أسئلة هذه المحاكاة (${r.gone})، فلا تظهر في التفصيل.</p>` : ''}
+    <div>${DOMS.filter(d => r.by.has(d.n)).map(d => barRow(`${d.s} - ${d.n}`, r.by.get(d.n), '')).join('')}</div>
+    <h2>مراجعة الأسئلة</h2><p class="muted">اختر رقم السؤال لعرضه مع إجابته.</p>
+    ${Array.from({ length: n }, (_, c) => `<div class="stack">${n > 1 ? `<h3>القسم ${c + 1}</h3>` : ''}<div class="sheet">${s.sec[c].map((id, i) => {
+      const k = c + '_' + i, a = s.a?.[k], q = Q(id), m = !q ? '' : a === q.answer ? '✓' : a == null ? '−' : '✗';
+      return `<button class="num ${m === '✓' ? 'a' : ''}" ${m === '✗' ? 'style="border-color:var(--bad);color:var(--bad)"' : ''} ${simOpen.k === k ? 'aria-current="true"' : ''} aria-label="السؤال ${i + 1}، ${{ '✓': 'صحيح', '✗': 'خطأ', '−': 'بلا إجابة' }[m] || 'محذوف'}" data-act="s-q" data-k="${k}">${i + 1} ${m}</button>`;
+    }).join('')}</div>${cur && cs === c ? `<div class="box">${s.a?.[simOpen.k] == null ? '<p><b>بلا إجابة</b></p>' : ''}${qHtml(cur, { chosen: s.a?.[simOpen.k] ?? -1, done: true })}</div>` : ''}</div>`).join('')}`;
+}
+function vSim() {
+  if (run) return vRun();
+  if (simOpen && S.sims.has(simOpen.id)) return vResult(S.sims.get(simOpen.id));
+  const act = [...S.sims.values()].filter(s => s.st === 'active').sort((a, b) => b.at - a.at), old = doneSims(S.sims);
+  const h = `<h1>المحاكاة</h1>`;
+  const resume = act.map(s => { const c = s.cur, n = Object.keys(s.a || {}).filter(k => k.startsWith(c + '_')).length; return `<div class="note stack"><h2>${simName(s)} لم تكتمل</h2><p class="num">القسم ${c + 1} من ${secOf(s)}، أجبت فيه عن ${n} من ${s.sec[c].length}، والمتبقي ${clockText(s.left)} دقيقة. الوقت متوقف حتى تعود.</p><div class="row"><button class="btn main" data-act="s-resume" data-id="${esc(s.id)}">تابع المحاكاة</button><button class="btn danger" data-act="s-cancel" data-id="${esc(s.id)}">إلغاء المحاكاة</button></div></div>`; }).join('');
+  let start = '';
+  if (!live().length) start = noBank();
+  else if (!act.length) start = [[SECS, 'محاكاة كاملة', `${SECS} أقسام، في كل قسم ${PER} سؤالًا و${MINS} دقيقة.`], [1, 'قسم واحد', `${PER} سؤالًا في ${MINS} دقيقة، بالنسب نفسها.`]].map(([n, t, x]) => {
+    const no = lacks(n * PER);
+    return `<div class="box"><h2>${t}</h2><p>${x}</p>${no.length ? `<div class="stack"><p><b>لا تكفي أسئلة البنك بعد. الناقص:</b></p><div class="scroll"><table><thead><tr><th>المجال</th><th>المطلوب</th><th>الموجود</th></tr></thead><tbody>${no.map(m => `<tr><td>${m.d.s} - ${m.d.n}</td><td class="num">${m.n}</td><td class="num">${m.h}</td></tr>`).join('')}</tbody></table></div></div>` : ''}<div><button class="btn main" data-act="s-new" data-n="${n}" ${no.length ? 'disabled' : ''}>ابدأ</button></div></div>`;
+  }).join('');
+  return h + resume + start + (old.length ? `<section><h2>المحاكاة السابقة</h2>${old.map(simRow).join('')}</section>` : '');
+}
+
+// ---------- 4) مستواي ----------
+const barRow = (t, g, cls) => `<div class="bar ${cls}"><span>${t}</span><span class="t" aria-hidden="true"><i style="width:${g ? pct(g.ok, g.n) : 0}%"></i></span><span class="num ${g ? '' : 'muted'}">${g ? `${pct(g.ok, g.n)}% (${g.ok} من ${g.n})` : 'لم يُحل بعد'}</span></div>`;
+function tally(last) {
+  const g = new Map(), wrong = [], add = (k, y) => { const x = g.get(k) || { ok: 0, n: 0 }; x.n++; if (y) x.ok++; g.set(k, x); };
+  let ok = 0, n = 0;
+  for (const id of live()) {
+    const e = last.get(id); if (!e) continue;
+    const q = Q(id), y = e.c === q.answer; n++; if (y) ok++; else wrong.push(id);
+    add(q.section, y); add(q.section + '|' + q.domain, y); if (q.branch) add(q.section + '|' + q.domain + '|' + q.branch, y);
+  }
+  return { g, wrong, ok, n };
+}
+const levelBars = t => TREE.map(s => { const x = t.g.get(s.n); return `<section><h2>القسم ال${s.n}${x ? `: <span class="num">${pct(x.ok, x.n)}%</span>` : ''}</h2>${s.d.map(d => barRow(d.n, t.g.get(s.n + '|' + d.n), 'dom') + d.b.map(b => barRow(b[0], t.g.get(s.n + '|' + d.n + '|' + b[0]), 'br')).join('')).join('')}</section>`; }).join('');
+function vLevel() {
+  if (prac) return practice();
+  const t = tally(S.last), h = '<h1>مستواي</h1>';
+  if (!t.n) return h + (live().length ? '<div class="empty"><h2>لا نتائج بعد</h2><p>حُلّ أسئلة من البنك أو ابدأ محاكاة، وستظهر نسبتك في كل فرع هنا.</p><a class="btn main" href="#bank">إلى البنك</a></div>' : noBank());
+  const doms = DOMS.map(d => [d, t.wrong.filter(id => Q(id).section === d.s && Q(id).domain === d.n).length]).filter(x => x[1]);
+  return h + `<div class="tiles"><div class="tile"><b class="num">${pct(t.ok, t.n)}%</b>نسبة الصواب</div><div class="tile"><b class="num">${t.n}</b>أسئلة محلولة من ${live().length}</div><div class="tile"><b class="num">${t.wrong.length}</b>أخطاء للمراجعة</div></div>
+    <p class="muted">تُحسب آخر إجابة لكل سؤال، فإذا صححت خطأً ارتفعت النسبة وخرج السؤال من الأخطاء.</p>
+    <section class="stack"><h2>مراجعة الأخطاء</h2>${t.wrong.length ? `<div class="row"><button class="btn main" data-act="l-err" data-d="">كل الأخطاء (${t.wrong.length})</button>${doms.length > 1 ? doms.map(([d, n]) => `<button class="btn" data-act="l-err" data-d="${esc(d.n)}">${d.n} (${n})</button>`).join('') : ''}</div>` : '<p>لا أخطاء متبقية.</p>'}</section>
+    ${levelBars(t)}`;
+}
+
+// ---------- 5) الإدارة ----------
+const TABS = [['upload', 'رفع ملف'], ['questions', 'الأسئلة'], ['sources', 'المصادر'], ['results', 'نتائج الطالب']];
+function vAdmin() {
+  const t = TABS.some(x => x[0] === S.sub) ? S.sub : 'upload';
+  return `<h1>الإدارة</h1><div class="tabs">${TABS.map(([k, n]) => `<a href="#admin/${k}" ${k === t ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</div>` + { upload: aUpload, questions: aQuestions, sources: aSources, results: aResults }[t]();
+}
+let up = null; // { name, batch, rows: [{ q, bad, dup, id }], err, busy, saved, max }
+function aUpload() {
+  if (S.qs !== 'ready') return S.qs === 'load' ? waitText : noBank();
+  const pickBox = `<label class="f">ملف الأسئلة (JSON)<input type="file" id="file" accept=".json,application/json"></label>`;
+  if (!up) return `<div class="box">${pickBox}<p class="muted">تظهر معاينة الملف أولًا، ولا يُحفظ شيء قبل موافقتك.</p></div>`;
+  if (up.err) return `<div class="err"><b>لم يُقبل الملف ${esc(up.name)}</b><br>${esc(up.err)}</div><div class="box">${pickBox}</div>`;
+  if (up.busy) return `<div class="box"><h2>${esc(up.busy)}</h2><p>لا تغلق الصفحة حتى يكتمل.</p></div>`;
+  if (up.saved != null) return `<div class="note stack"><h2>${up.saved ? `حُفظ في البنك: ${nq(up.saved)}` : 'لم يُحفظ شيء'}</h2>${up.fail ? `<p>${esc(up.fail)}</p>` : ''}</div><div class="box"><h3>رفع ملف آخر</h3>${pickBox}</div>`;
+  const good = up.rows.filter(r => !r.bad.length && !r.dup), dup = up.rows.filter(r => !r.bad.length && r.dup), bad = up.rows.filter(r => r.bad.length);
+  const per = new Map(); good.forEach(r => { const k = `${r.q.section} - ${r.q.domain}${r.q.branch ? ' - ' + brName(r.q, true) : ''}`; per.set(k, (per.get(k) || 0) + 1); });
+  const list = (id, t, rows, f) => rows.length ? `<details id="${id}"><summary>${t} (${rows.length})</summary><div>${rows.slice(0, up.max).map(f).join('')}${rows.length > up.max ? '<button class="btn" data-act="u-more">عرض المزيد</button>' : ''}</div></details>` : '';
+  const no = r => up.rows.indexOf(r) + 1;
+  return `<h2>معاينة: ${esc(up.batch)}</h2>
+    <div class="tiles"><div class="tile"><b class="num">${good.length}</b>جاهزة للحفظ</div><div class="tile"><b class="num">${dup.length}</b>مكررة، لن تُحفظ</div><div class="tile"><b class="num">${bad.length}</b>مرفوضة</div></div>
+    ${bad.length ? `<div class="err stack"><b>أسباب الرفض</b>${bad.slice(0, up.max).map(r => `<div>السؤال ${no(r)}: ${esc(r.bad.join('، '))}${r.q?.question ? `<br><span class="muted">${esc(r.q.question.slice(0, 90))}</span>` : ''}</div>`).join('')}${bad.length > up.max ? '<div><button class="btn" data-act="u-more">عرض المزيد</button></div>' : ''}</div>` : ''}
+    ${per.size ? `<div class="scroll"><table><thead><tr><th>التصنيف</th><th>العدد</th></tr></thead><tbody>${[...per].map(([k, n]) => `<tr><td>${esc(k)}</td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${list('u-good', 'الأسئلة الجاهزة', good, r => `<div class="item">${qPreview(r.q)}</div>`)}
+    ${list('u-dup', 'الأسئلة المكررة', dup, r => `<div class="item"><p>السؤال ${no(r)}: ${rich(r.q.question)}</p><p class="muted">${esc(r.dup)}</p></div>`)}
+    <div class="row"><button class="btn main" data-act="u-save" ${good.length ? '' : 'disabled'}>${good.length ? `احفظ ${nq(good.length)}` : 'لا جديد للحفظ'}</button><button class="btn" data-act="u-drop">إلغاء</button></div>`;
+}
+const qPreview = q => `${q.passage ? `<details><summary>نص القطعة</summary><div style="white-space:pre-line">${rich(q.passage)}</div></details>` : ''}<p><b>${rich(q.question)}</b></p>${q.image ? `<img class="qimg" style="max-height:220px" src="${esc(q.image)}" alt="شكل السؤال" loading="lazy">` : ''}
+  <div>${q.options.map((o, i) => `<div>${i === q.answer ? `<b>${LET[i]}) ${rich(o)} ✓</b>` : `${LET[i]}) ${rich(o)}`}</div>`).join('')}</div>${q.explanation ? `<p class="muted">الشرح: ${rich(q.explanation)}</p>` : ''}
+  <p class="cls">${esc(label(q))}${q.type === 'مقارنة' ? '، مقارنة' : ''}، المصدر: ${esc(srcOf(q))}${q.page ? `، ص ${esc(q.page)}` : ''}</p>`;
+const bankKeys = skip => new Map(live().filter(id => id !== skip).map(id => [keyOf(Q(id)), id]));
+async function readFile(file) {
+  up = { name: file.name, busy: 'جارٍ فحص الملف…' }; render();
+  const fail = err => { up = { name: file.name, err }; render(); };
+  let j; try { j = JSON.parse((await file.text()).replace(/^\uFEFF/, '')); } catch (e) { return fail('محتواه ليس JSON صالحًا: ' + e.message); }
+  if (!j || typeof j !== 'object' || Array.isArray(j)) return fail('بنية الملف غير صحيحة: المتوقع version وbatch وquestions.');
+  if (j.version !== 1) return fail(`رقم الصيغة version يجب أن يكون 1، والموجود: ${JSON.stringify(j.version) ?? 'لا شيء'}.`);
+  if (typeof j.batch !== 'string' || !j.batch.trim()) return fail('اسم الدفعة batch مفقود.');
+  if (!Array.isArray(j.questions) || !j.questions.length) return fail('لا توجد أسئلة في questions.');
+  const keys = bankKeys(), mineIds = new Map(), rows = [], batch = j.batch.trim();
+  for (const [i, raw] of j.questions.entries()) {
+    const { q, bad } = check(raw), r = { q, bad, dup: '' }; rows.push(r);
+    if (bad.length) continue;
+    q.batch = batch; const key = keyOf(q); r.id = await idOf(key);
+    const old = keys.get(key) || (Q(r.id) && r.id);
+    if (old) r.dup = `موجود في البنك، المصدر: ${srcOf(Q(old))}`;
+    else if (mineIds.has(r.id)) r.dup = `مكرر داخل الملف، مطابق للسؤال ${mineIds.get(r.id)}`;
+    else {
+      mineIds.set(r.id, i + 1);
+      if (q.image) try { q.image = await shrink(q.image, IMG_LIMIT); } catch (e) { bad.push('الصورة تالفة ولا يمكن عرضها'); }
+      if (sizeOf(q) > DOC_LIMIT) bad.push('حجم السؤال كبير، صغّر الصورة');
+    }
+  }
+  up = { name: file.name, batch, rows, max: 50 }; render();
+}
+async function saveUpload() {
+  if (!navigator.onLine) return toast('رفع الملفات يحتاج إلى الإنترنت.');
+  const good = up.rows.filter(r => !r.bad.length && !r.dup), base = Date.now() * 1000; let done = 0, fail = '';
+  const parts = [[]]; let size = 0;
+  for (const r of good) { const z = sizeOf(r.q); if (parts.at(-1).length >= 200 || size + z > 4e6) { parts.push([]); size = 0; } parts.at(-1).push(r); size += z; }
+  let k = 0;
+  for (const part of parts) {
+    up = { ...up, busy: `جارٍ الحفظ: ${done} من ${good.length}` }; render();
+    const b = F.writeBatch(db);
+    part.forEach(r => b.set(F.doc(db, 'qudrat_questions', r.id), { ...r.q, n: base + k++, deleted: false, updatedAt: F.serverTimestamp() }));
+    if (!await write(b.commit())) { fail = `توقف الحفظ، وبقي ${nq(good.length - done)}. أعد رفع الملف نفسه، ولن يتكرر ما حُفظ.`; break; }
+    done += part.length;
+  }
+  up = { saved: done, fail }; render();
+}
+function aQuestions() {
+  const add = '<button class="btn main" data-act="q-add">إضافة سؤال</button>';
+  if (!live().length) return `<div>${add}</div>` + noBank();
+  if (af.src && !live().some(id => srcOf(Q(id)) === af.src)) af.src = '';
+  return `<div class="row between"><h2>أسئلة البنك</h2>${add}</div><label class="f">بحث في نص السؤال<input type="search" id="find" value="${esc(af.text)}"></label>${filters(af, 'admin')}<div id="qlist">${qList()}</div>`;
+}
+function qList() {
+  const t = plain(af.text), ids = live().filter(id => { const q = Q(id); return passes(q, af) && (!t || plain(q.question + ' ' + q.options.join(' ')).includes(t)); });
+  return `<p class="muted num">${nq(ids.length)}</p>${ids.slice(0, af.max).map(id => `<div class="item">${qPreview(Q(id))}<div class="row"><button class="btn" data-act="q-edit" data-id="${id}">تعديل</button><button class="btn danger" data-act="q-del" data-id="${id}">حذف</button></div></div>`).join('')}${ids.length > af.max ? '<p style="padding-top:16px"><button class="btn" data-act="q-more">عرض المزيد</button></p>' : ''}`;
+}
+const tomb = () => ({ deleted: true, updatedAt: F.serverTimestamp() });
+async function delQuestion(id) {
+  if (await ask('حذف السؤال', 'سيُحذف السؤال من كل الأجهزة، ولن تُحسب إجاباته في المستوى.', 'احذف', true)) { write(F.setDoc(F.doc(db, 'qudrat_questions', id), tomb())); toast('حُذف السؤال.'); }
+}
+function editor(id) {
+  const q = id ? Q(id) : { section: af.s || 'كمي', domain: af.d, branch: af.b, type: 'اختيار', question: '', options: ['', '', '', ''], answer: -1, explanation: '', passage: '', image: '', source: af.src, page: '' };
+  const d = $('#dlg'); let image = q.image || '';
+  const op = (l, v) => l.map(([a, t]) => `<option value="${esc(a)}" ${a === v ? 'selected' : ''}>${esc(t)}</option>`).join('');
+  d.onclose = null;
+  d.innerHTML = `<form id="ed" novalidate><h2>${id ? 'تعديل السؤال' : 'إضافة سؤال'}</h2>
+    <div class="two"><label class="f">القسم<select name="section">${op(TREE.map(s => [s.n, s.n]), q.section)}</select></label><label class="f">المجال<select name="domain"></select></label><label class="f">الفرع<select name="branch"></select></label><label class="f">نوع السؤال<select name="type">${op([['اختيار', 'اختيار'], ['مقارنة', 'مقارنة']], q.type)}</select></label></div>
+    <label class="f">نص السؤال<textarea name="question">${esc(q.question)}</textarea></label>
+    <div class="stack"><b>الخيارات (حدد الدائرة بجانب الإجابة الصحيحة)</b>${LET.map((l, i) => `<div class="optrow"><input type="radio" name="answer" value="${i}" aria-label="الإجابة الصحيحة ${l}" ${q.answer === i ? 'checked' : ''}><input type="text" name="o${i}" aria-label="الخيار ${l}" placeholder="${l}" value="${esc(q.options[i])}"></div>`).join('')}</div>
+    <label class="f">الشرح<textarea name="explanation">${esc(q.explanation)}</textarea></label>
+    <label class="f">نص القطعة (لأسئلة استيعاب المقروء)<textarea name="passage">${esc(q.passage)}</textarea></label>
+    <div class="stack"><label class="f">صورة الشكل<input type="file" id="edimg" accept="image/*"></label><div id="edpic"></div></div>
+    <div class="two"><label class="f">المصدر<input type="text" name="source" value="${esc(q.source)}"></label><label class="f">الصفحة<input type="text" name="page" value="${esc(q.page)}"></label></div>
+    <div class="err" id="ederr" role="alert" hidden></div><div class="row"><button class="btn main">حفظ</button><button type="button" class="btn" id="edno">إلغاء</button></div></form>`;
+  const f = $('#ed'), er = $('#ederr');
+  const pic = () => { $('#edpic').innerHTML = image ? `<img class="qimg" style="max-height:220px" src="${esc(image)}" alt="صورة السؤال"><p><button type="button" class="btn danger" id="edrm">إزالة الصورة</button></p>` : ''; const r = $('#edrm'); if (r) r.onclick = () => { image = ''; $('#edimg').value = ''; pic(); }; };
+  const doms = v => { f.domain.innerHTML = '<option value="">اختر</option>' + op(DOMS.filter(x => x.s === f.section.value).map(x => [x.n, x.n]), v); };
+  const brs = v => { const x = domOf(f.section.value, f.domain.value), l = x ? x.b : []; f.branch.disabled = !l.length; f.branch.innerHTML = `<option value="">${x && !l.length ? 'بلا فروع' : 'اختر'}</option>` + op(l.map(b => [b[0], b[1] ? `${b[0]} (${b[1]})` : b[0]]), v); };
+  doms(q.domain); brs(q.branch); pic();
+  f.section.onchange = () => { doms(''); brs(''); }; f.domain.onchange = () => brs('');
+  $('#edno').onclick = () => d.close();
+  $('#edimg').onchange = async e => { const x = e.target.files[0]; if (!x) return; try { const u = await new Promise((y, n) => { const r = new FileReader(); r.onload = () => y(r.result); r.onerror = n; r.readAsDataURL(x); }); image = await shrink(u, IMG_LIMIT); pic(); } catch (_) { toast('تعذر فتح هذه الصورة.'); } };
+  f.onsubmit = async e => {
+    e.preventDefault(); const raw = Object.fromEntries(['section', 'domain', 'branch', 'type', 'question', 'explanation', 'passage', 'source', 'page'].map(k => [k, f[k].value]));
+    raw.image = image; raw.options = LET.map((_, i) => f['o' + i].value); raw.answer = f.answer.value === '' ? null : +f.answer.value;
+    const r = check(raw); if (raw.answer === null) r.bad = r.bad.filter(x => !x.startsWith('رقم الإجابة')).concat('حدد الإجابة الصحيحة');
+    if (!r.bad.length) { const k = bankKeys(id).get(keyOf(r.q)); if (k) r.bad.push('السؤال موجود في البنك، المصدر: ' + srcOf(Q(k))); if (sizeOf(r.q) > DOC_LIMIT) r.bad.push('حجم السؤال كبير، صغّر الصورة'); }
+    if (r.bad.length) { er.textContent = r.bad.join('، '); er.hidden = false; return; }
+    let to = id; if (!to) { to = await idOf(keyOf(r.q)); if (Q(to)) to += rid(); }
+    write(F.setDoc(F.doc(db, 'qudrat_questions', to), { ...r.q, batch: q.batch || '', n: q.n || Date.now() * 1000, deleted: false, updatedAt: F.serverTimestamp() }));
+    d.close(); toast(id ? 'حُفظ التعديل.' : 'أُضيف السؤال.');
+  };
+  d.showModal(); d.scrollTop = 0;
+}
+function sources() { const m = new Map(); live().forEach(id => { const s = srcOf(Q(id)); m.set(s, [...(m.get(s) || []), id]); }); return m; }
+function aSources() {
+  const m = [...sources()]; if (!m.length) return noBank();
+  return `<div>${m.map(([s, ids]) => `<div class="item"><div class="row between"><div><b>${esc(s)}</b><br><span class="muted">${nq(ids.length)}</span></div><button class="btn danger" data-act="src-del" data-s="${esc(s)}">حذف المصدر</button></div></div>`).join('')}</div>`;
+}
+async function delSource(s) {
+  const ids = sources().get(s) || [];
+  if (!ids.length || !await ask('حذف المصدر', `سيُحذف «${s}» وفيه ${nq(ids.length)}، ولن تُحسب إجاباتها في المستوى.`, 'احذف المصدر', true)) return;
+  for (let i = 0; i < ids.length; i += 400) { const b = F.writeBatch(db); ids.slice(i, i + 400).forEach(id => b.set(F.doc(db, 'qudrat_questions', id), tomb())); write(b.commit()); }
+  toast('حُذف المصدر.');
+}
+let seenStudent = null; // نتائج الطالب كما يراها المدير
+function watchStudent() {
+  seenStudent = { state: 'load', log: new Map(), last: new Map(), sims: new Map(), max: 20 }; const me = seenStudent;
+  F.getDocs(F.collection(db, 'qudrat_results')).then(s => {
+    const d = s.docs.find(x => x.id !== S.uid && x.data().role === 'student');
+    if (!d) { me.state = s.metadata.fromCache ? 'off' : 'none'; return refresh(); }
+    me.state = 'ok';
+    S.stops.push(F.onSnapshot(F.collection(db, 'qudrat_results', d.id, 'log'), x => { me.log = new Map(); parseLog(x, me.log); me.last = latest(me.log); refresh(); }, console.error));
+    S.stops.push(F.onSnapshot(F.collection(db, 'qudrat_results', d.id, 'sims'), x => { me.sims = new Map(x.docs.map(y => [y.id, { id: y.id, ...y.data() }])); refresh(); }, console.error));
+  }).catch(e => { console.error(e); me.state = 'off'; refresh(); });
+}
+function aResults() {
+  if (!seenStudent) watchStudent();
+  const u = seenStudent;
+  if (u.state === 'load') return waitText;
+  if (u.state === 'off') return '<div class="empty"><h2>تعذر تحميل النتائج</h2><p>اتصل بالإنترنت ثم أعد المحاولة.</p><button class="btn main" data-act="st-again">أعد المحاولة</button></div>';
+  if (u.state === 'none') return '<div class="empty"><h2>لم يدخل الطالب بعد</h2><p>ستظهر نتائجه هنا بعد أول دخول له إلى التطبيق.</p><button class="btn" data-act="st-again">تحديث</button></div>';
+  if (simOpen && u.sims.has(simOpen.id)) return vResult(u.sims.get(simOpen.id));
+  const t = tally(u.last), old = doneSims(u.sims), act = [...u.sims.values()].filter(s => s.st === 'active');
+  let lastT = 0, week = 0; for (const e of u.log.values()) { if (e.t > lastT) lastT = e.t; if (e.t > Date.now() - 6048e5) week++; }
+  if (!u.log.size && !u.sims.size) return '<div class="empty"><h2>لا نتائج بعد</h2><p>دخل الطالب إلى التطبيق ولم يحل أي سؤال.</p></div>';
+  return `<div class="tiles"><div class="tile"><b class="num">${pct(t.ok, t.n)}%</b>نسبة الصواب</div><div class="tile"><b class="num">${t.n}</b>أسئلة محلولة من ${live().length}</div><div class="tile"><b class="num">${week}</b>إجابات آخر 7 أيام</div></div>
+    ${lastT ? `<p class="muted">آخر إجابة: ${when(lastT)}. تُحسب آخر إجابة لكل سؤال.</p>` : ''}
+    ${act.length ? `<p class="note">لديه محاكاة لم تكتمل، بدأت ${when(act[0].at)}.</p>` : ''}
+    <section><h2>المحاكاة</h2>${old.length ? old.map(simRow).join('') : '<p class="muted">لم يكمل أي محاكاة بعد.</p>'}</section>
+    ${levelBars(t)}
+    <section class="stack"><h2>الأخطاء الحالية (${t.wrong.length})</h2>${t.wrong.slice(0, u.max).map(id => `<details id="w-${id}"><summary>${rich(Q(id).question.slice(0, 80))}${Q(id).question.length > 80 ? '…' : ''}</summary><div>${qHtml(id, { chosen: u.last.get(id).c, done: true })}</div></details>`).join('')}${t.wrong.length > u.max ? '<div><button class="btn" data-act="st-more">عرض المزيد</button></div>' : ''}</section>`;
+}
+
+// ---------- الأزرار ----------
+const redraw = () => { // إعادة العرض مع بقاء موضع القراءة في القطعة وموضع التركيز
+  const p = $('.passage'), y = p && p.scrollTop, f = document.activeElement?.dataset, sel = f?.act && `[data-act="${f.act}"]` + (f.i ? `[data-i="${f.i}"]` : '') + (f.k ? `[data-k="${f.k}"]` : '');
+  render(); const n = $('.passage'); if (n && y) n.scrollTop = y; if (sel) $(sel)?.focus({ preventScroll: true });
+};
+const ACT = {
+  reload: () => location.reload(),
+  pick: d => { prac.pick = +d.i; redraw(); },
+  'p-check': () => { const p = prac; if (p.pick < 0) return; p.fresh = false; record([{ id: Date.now().toString(36) + rid(), q: p.ids[p.i], c: p.pick, t: Date.now(), m: 'b' }]); redraw(); },
+  'p-again': () => { prac.fresh = true; prac.pick = -1; redraw(); },
+  'p-go': d => pMove(prac.i + +d.n),
+  'p-new': () => pMove(prac.ids.findIndex((x, k) => k > prac.i && !S.last.has(x))),
+  'p-close': () => { prac = null; render(); scrollTo(0, 0); },
+  'f-clear': () => { bf = { ...F0 }; store.set('filter', bf); render(); },
+  's-new': d => newSim(+d.n),
+  's-resume': d => openRun(d.id),
+  's-cancel': async d => { if (await ask('إلغاء المحاكاة', 'لن تستطيع متابعتها. تبقى إجابات الأقسام التي أنهيتها محسوبة في مستواك.', 'ألغِ المحاكاة', true)) { const s = S.sims.get(d.id); if (s) s.st = 'cancelled'; saveSim(d.id, { st: 'cancelled' }); render(); } },
+  's-open': d => { simOpen = { id: d.id, k: null }; render(); scrollTo(0, 0); },
+  's-close': () => { simOpen = null; render(); scrollTo(0, 0); },
+  's-q': d => { simOpen.k = simOpen.k === d.k ? null : d.k; redraw(); },
+  'r-start': () => { run.sim.started = true; run.end = Date.now() + run.sim.left * 1000; run.saved = Date.now(); saveSim(run.id, { started: true, left: run.sim.left }); render(); scrollTo(0, 0); },
+  'r-pick': d => { pickRun(+d.i); },
+  'r-go': d => { const n = +d.n; if (n >= 0 && n < run.sim.sec[run.sim.cur].length) { run.qi = n; render(); scrollTo(0, 0); } },
+  'r-end': askEnd,
+  'r-out': () => { leaveRun(); render(); scrollTo(0, 0); },
+  'r-take': () => { const id = run.id; run = null; openRun(id); },
+  'l-err': d => { const ids = tally(S.last).wrong.filter(id => !d.d || Q(id).domain === d.d); prac = { ids, i: 0, pick: -1, fresh: false, back: 'رجوع إلى مستواي' }; render(); scrollTo(0, 0); },
+  'u-more': () => { up.max += 100; render(); },
+  'u-drop': () => { up = null; render(); },
+  'u-save': saveUpload,
+  'q-add': () => editor(), 'q-edit': d => editor(d.id), 'q-del': d => delQuestion(d.id),
+  'q-more': () => { af.max += 30; $('#qlist').innerHTML = qList(); },
+  'src-del': d => delSource(d.s),
+  'st-more': () => { seenStudent.max += 30; render(); },
+  'st-again': () => { watchStudent(); render(); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) ACT[b.dataset.act](b.dataset); });
+document.addEventListener('submit', e => { if (e.target.id === 'login') { e.preventDefault(); doLogin(e.target); } });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'file' && t.files[0]) readFile(t.files[0]);
+  if (t.dataset.filter === 'bank') { setFilter(bf, t.dataset.k, t.value); store.set('filter', bf); prac = null; stale = false; render(); }
+  if (t.dataset.filter === 'admin') { setFilter(af, t.dataset.k, t.value); af.max = 30; stale = false; render(); }
+});
+let findT; document.addEventListener('input', e => { if (e.target.id === 'find') { af.text = e.target.value; af.max = 30; clearTimeout(findT); findT = setTimeout(() => { const l = $('#qlist'); if (l) l.innerHTML = qList(); }, 200); } });
+$('#out').onclick = async () => {
+  if (!await ask('تسجيل الخروج', `ستخرج من التطبيق على هذا الجهاز، ولا يتأثر دخولك إلى بقية الموقع.${S.pend ? ' لديك إجابات لم تُزامن بعد، وستُرسل عند دخولك التالي من هذا الجهاز.' : ''}`, 'خروج')) return;
+  leaveRun(); await A.signOut(auth); location.hash = '';
+};
+addEventListener('hashchange', route);
+addEventListener('online', pill); addEventListener('offline', pill);
+
+// ---------- التشغيل ----------
+try {
+  const [app, a, f] = await Promise.all(['app', 'auth', 'firestore'].map(x => import(`${SDK}${x}.js`)));
+  A = a; F = f;
+  const fb = app.initializeApp(firebaseConfig, 'qudrat'); // دخول مستقل عن بقية صفحات الموقع، فلا يبدّل حسابها
+  auth = A.getAuth(fb);
+  db = F.initializeFirestore(fb, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager(), cacheSizeBytes: F.CACHE_SIZE_UNLIMITED }) });
+  A.onAuthStateChanged(auth, onUser);
+} catch (e) {
+  console.error(e);
+  $('#main').innerHTML = '<div class="box login"><h1>تعذر تشغيل التطبيق</h1><p>تحقق من الاتصال بالإنترنت ثم أعد المحاولة.</p><button class="btn main" data-act="reload">أعد المحاولة</button></div>';
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+</script>
+</body>
+</html>
