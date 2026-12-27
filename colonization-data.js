@@ -52,7 +52,12 @@
         usa:         { en: "United States", ar: "الولايات المتحدة", iso: "us", country: "United States" },
         germany:     { en: "Germany",     ar: "ألمانيا",  iso: "de", country: "Germany" },
         italy:       { en: "Italy",       ar: "إيطاليا",  iso: "it", country: "Italy" },
-        greece:      { en: "Greece",      ar: "اليونان",  iso: "gr", country: "Greece" }
+        greece:      { en: "Greece",      ar: "اليونان",  iso: "gr", country: "Greece" },
+        belgium:     { en: "Belgium",     ar: "بلجيكا",   iso: "be", country: "Belgium" },
+        sweden:      { en: "Sweden",      ar: "السويد",   iso: "se", country: "Sweden" },
+        austria:     { en: "Austria-Hungary", ar: "النمسا (هابسبورغ)", iso: "at", country: "Austria" },
+        ottoman:     { en: "Ottoman Empire", ar: "الدولة العثمانية", iso: "tr", country: "Turkey" },
+        southafrica: { en: "South Africa", ar: "جنوب أفريقيا", iso: "za", country: "South Africa" }
     };
 
     // مصادر تتكرر في أكثر من بطاقة
@@ -118,9 +123,40 @@
         iranPBS:     src("PBS — History of Iran", "https://www.pbs.org/newshour/classroom/classroom-voices/educator-voices/2026/04/backgrounder-history-of-iran-late-19th-century-to-present"),
         iranRFERL:   src("RFE/RL — الغزو البريطاني السوفيتي 1941", "https://www.rferl.org/amp/1058759.html"),
         iranica:     src("Encyclopaedia Iranica — Great Britain", "https://www.iranicaonline.org/articles/great-britain/great-britain-i/"),
+        africa:      src("Wikipedia — Decolonisation of Africa", W + "Decolonisation_of_Africa"),
+        scramble:    src("Wikipedia — Scramble for Africa", W + "Scramble_for_Africa"),
+        frenchWA:    src("Wikipedia — French West Africa", W + "French_West_Africa"),
+        frenchEA:    src("Wikipedia — French Equatorial Africa", W + "French_Equatorial_Africa"),
+        frenchList:  src("Wikipedia — List of French possessions and colonies", W + "List_of_French_possessions_and_colonies"),
+        britEvo:     src("Wikipedia — Territorial evolution of the British Empire", W + "Territorial_evolution_of_the_British_Empire"),
+        portEvo:     src("Wikipedia — Evolution of the Portuguese Empire", W + "Evolution_of_the_Portuguese_Empire"),
+        germanEmp:   src("Wikipedia — German colonial empire", W + "German_colonial_empire"),
+        italianEmp:  src("Wikipedia — Italian colonial empire", W + "Italian_colonial_empire"),
+        belgianEmp:  src("Wikipedia — Belgian colonial empire", W + "Belgian_colonial_empire"),
+        dutchEmp:    src("Wikipedia — Dutch colonial empire", W + "Dutch_colonial_empire"),
+        indiesW:     src("Wikipedia — Dutch East Indies", W + "Dutch_East_Indies"),
+        danish:      src("Wikipedia — Danish overseas colonies", W + "Danish_overseas_colonies"),
+        swedish:     src("Wikipedia — Swedish overseas colonies", W + "Swedish_overseas_colonies"),
+        swedishTC:   src("TheCollector — Swedish Colonialism", "https://www.thecollector.com/what-is-the-history-of-swedish-colonialism"),
+        russiaEvo:   src("Wikipedia — Territorial evolution of Russia", W + "Territorial_evolution_of_Russia"),
+        berlin:      src("Wikipedia — Treaty of Berlin (1878)", W + "Treaty_of_Berlin_(1878)"),
+        baltic:      src("Wikipedia — Occupation of the Baltic states", W + "Occupation_of_the_Baltic_states"),
+        balticBg:    src("Wikipedia — Background of the occupation of the Baltic states", W + "Background_of_the_occupation_of_the_Baltic_states"),
+        enclaves:    src("Wikipedia — European enclaves in North Africa before 1830", W + "European_enclaves_in_North_Africa_before_1830"),
+        spanishAm:   src("Wikipedia — Spanish colonization of the Americas", W + "Spanish_colonization_of_the_Americas"),
+        americas:    src("Wikipedia — Decolonization of the Americas", W + "Decolonization_of_the_Americas"),
+        europeAm:    src("Wikipedia — European colonization of the Americas", W + "European_colonization_of_the_Americas"),
+        brooklyn:    src("Brooklyn Museum — Africa timeline of independence", "https://brooklynmuseum.org/features/africa_timeline"),
+        wheCuba:     src("World History Encyclopedia — Spanish Empire timeline", "https://www.worldhistory.org/timeline/Spanish_Empire/"),
+        wheConq:     src("World History Encyclopedia — Conquistador timeline", "https://www.worldhistory.org/timeline/Conquistador"),
+        wheMain:     src("World History Encyclopedia — Spanish Main timeline", "https://www.worldhistory.org/timeline/Spanish_Main"),
+        honduras:    src("Wikipedia — Spanish conquest of Honduras", W + "Spanish_conquest_of_Honduras"),
         aden:        src("Wikipedia — Aden Protectorate", W + "Aden_Protectorate")
     };
     const SOVIET = "العهد السوفيتي: يعده كثير من المؤرخين امتدادًا للسيطرة الروسية، ويرى آخرون أنه نظام اتحادي مختلف عن الاستعمار التقليدي.";
+
+    const EMPIRE = "التصنيف: يفرّق هذا القسم بين الاستعمار وراء البحار والحكم الإمبراطوري داخل القارة. ويرى بعض الباحثين أن الثاني حمل سمات استعمارية أيضًا.";
+    const BALTIC = "ضم 1940: تعدّه إستونيا ولاتفيا وليتوانيا ومعظم الدول الغربية احتلالًا غير قانوني، وتقول الرواية الرسمية الروسية إن الانضمام كان طوعيًا.";
 
     const COUNTRIES = [
 
@@ -977,6 +1013,460 @@
                 { title: "House of Commons Library — Chagos Archipelago", url: "https://commonslibrary.parliament.uk/research-briefings/cbp-10512/" },
                 { title: "National Museums Liverpool — History of slavery", url: "https://www.liverpoolmuseums.org.uk/history-of-slavery" }
             ]
+        },
+
+        {
+            name: "Spain", ar: "إسبانيا", iso: "es", continent: "Europe",
+            never: "لم تخضع إسبانيا في العصر الحديث لحكم استعماري، بل أسست واحدة من أوسع الإمبراطوريات وأقدمها.",
+            period: "1493 – 1976 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق",
+            summary: "بدأ الاستيطان الإسباني في جزيرة هيسبانيولا عام 1493 بعد رحلة كولومبوس الأولى. وأسقط الإسبان إمبراطورية الأزتك بين 1519 و1521، ثم إمبراطورية الإنكا منذ 1532. وأداروا القارة عبر نيابات ملكية أولاها إسبانيا الجديدة عام 1535. استقلت معظم المستعمرات الأمريكية مطلع القرن التاسع عشر، وانتهى الحكم في البر بمعركة أياكوتشو في 9 ديسمبر 1824. وخسرت إسبانيا كوبا والفلبين عام 1898، ثم خرجت من الصحراء الغربية عام 1976.",
+            legacy: ["الإسبانية لغة رسمية في معظم أمريكا اللاتينية.", "سبتة ومليلية تحت الإدارة الإسبانية، ويطالب بهما المغرب.", "نقاش مستمر حول إرث الفتح وتماثيل كولومبوس."],
+            places: [{ name: "Archivo General de Indias", city: "إشبيلية", note: "أرشيف الإمبراطورية الإسبانية" }, { name: "Museo de América", city: "مدريد", note: "مقتنيات من الأمريكتين" }],
+            coloniesNote: "التاريخ هو نهاية الحكم الإسباني.",
+            colonies: [
+                { region: "الأمريكتان", items: [
+                    { ar: "باراغواي", end: "1811", note: "", name: "Paraguay" }, { ar: "الأرجنتين", end: "9 يوليو 1816", note: "", name: "Argentina" }, { ar: "تشيلي", end: "12 فبراير 1818", note: "", name: "Chile" },
+                    { ar: "كولومبيا", end: "7 أغسطس 1819", note: "", name: "Colombia" }, { ar: "المكسيك", end: "27 سبتمبر 1821", note: "", name: "Mexico" }, { ar: "غواتيمالا", end: "15 سبتمبر 1821", note: "", name: "Guatemala" },
+                    { ar: "هندوراس", end: "15 سبتمبر 1821", note: "", name: "Honduras" }, { ar: "السلفادور", end: "15 سبتمبر 1821", note: "", name: "El Salvador" }, { ar: "نيكاراغوا", end: "15 سبتمبر 1821", note: "", name: "Nicaragua" },
+                    { ar: "كوستاريكا", end: "15 سبتمبر 1821", note: "", name: "Costa Rica" }, { ar: "بنما", end: "28 نوفمبر 1821", note: "", name: "Panama" }, { ar: "فنزويلا", end: "24 يونيو 1821", note: "", name: "Venezuela" },
+                    { ar: "الإكوادور", end: "24 مايو 1822", note: "", name: "Ecuador" }, { ar: "بيرو", end: "9 ديسمبر 1824", note: "", name: "Peru" }, { ar: "بوليفيا", end: "6 أغسطس 1825", note: "", name: "Bolivia" },
+                    { ar: "الدومينيكان", end: "1865", note: "بعد عودة قصيرة للحكم الإسباني", name: "Dominican Republic" }, { ar: "كوبا", end: "10 ديسمبر 1898", note: "", name: "Cuba" }, { ar: "بورتوريكو", end: "1898", note: "انتقلت إلى الولايات المتحدة" },
+                    { ar: "جامايكا", end: "1655", note: "أخذتها إنجلترا", name: "Jamaica" }, { ar: "فلوريدا", end: "1819", note: "انتقلت إلى الولايات المتحدة", name: "United States" }] },
+                { region: "أفريقيا وآسيا", items: [
+                    { ar: "الفلبين", end: "1898", note: "", name: "Philippines" }, { ar: "شمال المغرب", end: "1956", note: "محمية", name: "Morocco" }, { ar: "غينيا الاستوائية", end: "12 أكتوبر 1968", note: "" },
+                    { ar: "الصحراء الغربية", end: "1976", note: "وضعها النهائي متنازع عليه" }, { ar: "وهران", end: "1792", note: "", name: "Algeria" }] }
+            ],
+            sources: [SRC.spanishAm, SRC.americas, SRC.africa, SRC.enclaves]
+        },
+        {
+            name: "Ireland", ar: "أيرلندا", iso: "ie", continent: "Europe",
+            colonizers: [{ power: "britain", period: "1541 – 1922", type: "مملكة تابعة ثم اتحاد", note: "سيادة إنجليزية منذ 1172، ومملكة تحت التاج منذ 1541، ثم ضُمت إلى المملكة المتحدة عام 1801" }],
+            period: "1541 – 1922", control: "تبعية ثم ضم", independence: "6 ديسمبر 1922",
+            summary: "بدأت السيادة الإنجليزية على أجزاء من أيرلندا عام 1172، وأُعلنت مملكة تحت التاج الإنجليزي عام 1541. ووُطّن فيها مستوطنون بروتستانت من بريطانيا وصودرت أراضٍ واسعة من الكاثوليك. وضُمت إلى المملكة المتحدة عام 1801، ثم عانت مجاعة كبرى في منتصف القرن التاسع عشر. وبعد حرب الاستقلال وُقعت معاهدة في 6 ديسمبر 1921، وقامت الدولة الأيرلندية الحرة بعد عام، ثم صارت جمهورية عام 1949.",
+            legacy: ["بقاء أيرلندا الشمالية ضمن المملكة المتحدة.", "غلبة الإنجليزية على الأيرلندية في الحياة اليومية.", "شتات أيرلندي واسع منذ المجاعة."],
+            places: [{ name: "Kilmainham Gaol", city: "دبلن", note: "سجن قادة الثورات الأيرلندية، وهو متحف" }, { name: "Dublin Castle", city: "دبلن", note: "مقر الحكم البريطاني قرونًا" }, { name: "EPIC The Irish Emigration Museum", city: "دبلن", note: "عن الهجرة الأيرلندية" }],
+            disputes: ["وصف أيرلندا بالمستعمرة موضع نقاش: يستدل مؤيدوه بالاستيطان ومصادرة الأراضي، ويستدل معارضوه بتمثيلها في البرلمان بعد 1801."],
+            sources: [SRC.britEvo, SRC.timeline, SRC.hansard]
+        },
+        {
+            name: "France", ar: "فرنسا", iso: "fr", continent: "Europe",
+            never: "لم تخضع فرنسا لاستعمار، وكانت ثاني أكبر قوة استعمارية في القرنين التاسع عشر والعشرين بعد بريطانيا.",
+            pressures: [{ power: "germany", period: "الحرب العالمية الثانية", type: "احتلال", note: "احتلال عسكري لا حكم استعماري" }],
+            period: "1534 – 1977 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق",
+            summary: "بدأت الإمبراطورية الفرنسية الأولى في أمريكا الشمالية عام 1534 وفي جزر الكاريبي، وخسرت معظمها بحلول 1763، ثم خسرت هايتي عام 1804. وبدأت الإمبراطورية الثانية باحتلال الجزائر عام 1830، وامتدت إلى غرب أفريقيا ووسطها والهند الصينية ومدغشقر. خاضت فرنسا حربين طويلتين في فيتنام والجزائر قبل خروجها، واستقلت معظم مستعمراتها الأفريقية عام 1960، وكانت جيبوتي آخرها عام 1977.",
+            legacy: ["أقاليم ما وراء البحار ما زالت فرنسية، مثل غويانا وريونيون وكاليدونيا الجديدة.", "منظمة الفرنكوفونية.", "ملف الذاكرة مع الجزائر، وإعادة المقتنيات الأفريقية."],
+            places: [{ name: "Musée du quai Branly", city: "باريس", note: "مقتنيات من أفريقيا وآسيا وأوقيانوسيا" }, { name: "Palais de la Porte Dorée", city: "باريس", note: "بُني للمعرض الاستعماري، وفيه متحف تاريخ الهجرة" }, { name: "Mémorial de l'abolition de l'esclavage", city: "نانت", note: "نصب إلغاء الرق في ميناء تجارته" }],
+            coloniesNote: "التواريخ هي فترة الحكم الفرنسي كما وردت في المصدر، وتختلف مصادر أخرى في بعض البدايات.",
+            colonies: [
+                { region: "أفريقيا والمحيط الهندي", items: [
+                    { ar: "الجزائر", end: "1830 – 1962", note: "", name: "Algeria" }, { ar: "تونس", end: "1881 – 1956", note: "محمية", name: "Tunisia" }, { ar: "المغرب", end: "1912 – 1956", note: "محمية", name: "Morocco" },
+                    { ar: "موريتانيا", end: "1902 – 1960", note: "", name: "Mauritania" }, { ar: "السنغال", end: "1677 – 1960", note: "", name: "Senegal" }, { ar: "غينيا", end: "1847 – 1958", note: "", name: "Guinea" },
+                    { ar: "ساحل العاج", end: "1843 – 1960", note: "", name: "Cote d'Ivoire" }, { ar: "بنين", end: "1883 – 1960", note: "داهومي", name: "Benin" }, { ar: "بوركينا فاسو", end: "1896 – 1960", note: "فولتا العليا", name: "Burkina Faso" },
+                    { ar: "النيجر", end: "1890 – 1960", note: "", name: "Niger" }, { ar: "الغابون", end: "1839 – 1960", note: "", name: "Gabon" }, { ar: "الكونغو", end: "1875 – 1960", note: "", name: "Congo" },
+                    { ar: "أفريقيا الوسطى", end: "1905 – 1960", note: "أوبانغي شاري", name: "Central Africa" }, { ar: "تشاد", end: "1900 – 1960", note: "", name: "Chad" }, { ar: "الكاميرون", end: "1918 – 1960", note: "انتداب", name: "Cameroon" },
+                    { ar: "مدغشقر", end: "1896 – 1960", note: "", name: "Madagascar" }, { ar: "جزر القمر", end: "1866 – 1975", note: "", name: "Comoros" }, { ar: "جيبوتي", end: "1862 – 1977", note: "", name: "Djibouti" },
+                    { ar: "موريشيوس", end: "1715 – 1810", note: "", name: "Mauritius" }, { ar: "سيشل", end: "1756 – 1810", note: "", name: "Seychelles" }] },
+                { region: "آسيا", items: [
+                    { ar: "فيتنام", end: "1859 – 1954", note: "", name: "Vietnam" }, { ar: "كمبوديا", end: "1863 – 1953", note: "", name: "Cambodia" }, { ar: "لاوس", end: "1893 – 1953", note: "", name: "Laos" },
+                    { ar: "بونديشيري", end: "1674 – 1954", note: "", name: "India" }, { ar: "سوريا", end: "1920 – 1946", note: "انتداب", name: "Syria" }, { ar: "لبنان", end: "1920 – 1943", note: "انتداب", name: "Lebanon" }] },
+                { region: "الأمريكتان", items: [
+                    { ar: "كندا", end: "1534 – 1763", note: "فرنسا الجديدة", name: "Canada" }, { ar: "لويزيانا", end: "1672 – 1764", note: "ثم 1801 – 1803", name: "United States" }, { ar: "هايتي", end: "1659 – 1804", note: "سان دومينغ", name: "Haiti" }] },
+                { region: "أقاليم ما زالت فرنسية", items: [
+                    { ar: "غوادلوب ومارتينيك", end: "", note: "" }, { ar: "غويانا الفرنسية", end: "", note: "" }, { ar: "ريونيون", end: "", note: "" }, { ar: "مايوت", end: "", note: "تطالب بها جزر القمر" },
+                    { ar: "كاليدونيا الجديدة", end: "", note: "فيها حركة استقلال" }, { ar: "بولينيزيا الفرنسية", end: "", note: "" }, { ar: "واليس وفوتونا", end: "", note: "" }, { ar: "سان مارتان وسان بارتيلمي", end: "", note: "" }, { ar: "سان بيير وميكلون", end: "", note: "" }] }
+            ],
+            sources: [SRC.frenchList, SRC.africa, SRC.frenchWA, SRC.indochina]
+        },
+        {
+            name: "Germany", ar: "ألمانيا", iso: "de", continent: "Europe",
+            never: "لم تخضع ألمانيا لاستعمار. واحتلها الحلفاء بعد الحرب العالمية الثانية وقُسمت، وكان ذلك احتلالًا عسكريًا مؤقتًا.",
+            period: "1884 – 1920 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق",
+            summary: "دخلت ألمانيا السباق الاستعماري متأخرة عام 1884، واستضافت في برلين مؤتمرًا بين 1884 و1885 نظّم تقاسم أفريقيا. وسيطرت على أراضٍ في أفريقيا والمحيط الهادئ والصين. وقمعت ثورة الهيريرو والناما في ناميبيا منذ 1904 بما يُعد أول إبادة جماعية في القرن العشرين، كما قمعت ثورة ماجي ماجي في تنزانيا بين 1905 و1907. وخسرت مستعمراتها كلها بمعاهدة فرساي عام 1919.",
+            legacy: ["الاعتراف بإبادة الهيريرو والناما والتفاوض مع ناميبيا.", "إعادة منحوتات بنين البرونزية إلى نيجيريا.", "أسماء شوارع استعمارية تُراجع في برلين."],
+            places: [{ name: "Humboldt Forum", city: "برلين", note: "مجموعات من المستعمرات السابقة ونقاش حول إعادتها" }, { name: "Deutsches Historisches Museum", city: "برلين", note: "التاريخ الألماني. تحقق من أقسامه المفتوحة" }],
+            coloniesNote: "انتهت كلها بالحرب العالمية الأولى، ووُزعت انتدابات على الحلفاء.",
+            colonies: [{ region: "المستعمرات", items: [
+                { ar: "ناميبيا", end: "منذ 1884", note: "جنوب غرب أفريقيا الألمانية", name: "Namibia" }, { ar: "الكاميرون", end: "1884 – 1916", note: "", name: "Cameroon" }, { ar: "توغو", end: "1884 – 1914", note: "" },
+                { ar: "تنزانيا", end: "منذ 1885", note: "شرق أفريقيا الألمانية", name: "Tanzania" }, { ar: "رواندا", end: "منذ 1899", note: "", name: "Rwanda" }, { ar: "بوروندي", end: "منذ 1899", note: "" },
+                { ar: "غينيا الجديدة الألمانية", end: "منذ 1884", note: "" }, { ar: "ساموا", end: "1899 – 1914", note: "" }, { ar: "ناورو", end: "1888 – 1914", note: "" }, { ar: "جزر المحيط الهادئ", end: "منذ 1885", note: "مارشال وكارولين وماريانا" },
+                { ar: "تشينغداو", end: "1897 – 1914", note: "", name: "China" }] }],
+            sources: [SRC.germanEmp, SRC.scramble]
+        },
+        {
+            name: "Italy", ar: "إيطاليا", iso: "it", continent: "Europe",
+            never: "لم تخضع إيطاليا بعد وحدتها لاستعمار. وقبل الوحدة حكمت قوى أوروبية كإسبانيا والنمسا أجزاء منها، وكان ذلك ضمن صراعات القارة.",
+            period: "1882 – 1960 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق",
+            summary: "توسعت إيطاليا في القرن الأفريقي منذ 1882، وهُزمت في إثيوبيا في الحرب التي بدأت عام 1895. ثم غزت ليبيا عام 1911 وواجهت فيها مقاومة طويلة. واحتلت إثيوبيا عام 1936 في عهد موسوليني، ثم ألبانيا عام 1939. وخسرت مستعمراتها أثناء الحرب العالمية الثانية، وتنازلت عنها رسميًا عام 1947. وبقيت لها وصاية أممية على الصومال حتى استقلاله في 1 يوليو 1960.",
+            legacy: ["عمارة إيطالية في أسمرة وطرابلس.", "ذكرى عمر المختار ومعسكرات الاعتقال في برقة.", "إعادة مسلة أكسوم إلى إثيوبيا."],
+            places: [{ name: "Museo delle Civiltà", city: "روما", note: "يضم مقتنيات المتحف الاستعماري السابق" }, { name: "EUR District", city: "روما", note: "حي من عهد موسوليني" }],
+            colonies: [{ region: "المستعمرات والاحتلالات", items: [
+                { ar: "إريتريا", end: "1882 – 1941", note: "" }, { ar: "الصومال", end: "1889 – 1941", note: "ثم وصاية 1950 – 1960" }, { ar: "ليبيا", end: "1911 – 1943", note: "" }, { ar: "إثيوبيا", end: "1936 – 1941", note: "احتلال", name: "Ethiopia" },
+                { ar: "جزر الدوديكانيز", end: "1912 – 1945", note: "", name: "Greece" }, { ar: "ألبانيا", end: "1939 – 1943", note: "احتلال", name: "Albania" }, { ar: "امتياز تيانجين", end: "1901 – 1947", note: "", name: "China" }] }],
+            sources: [SRC.italianEmp, SRC.scramble]
+        },
+        {
+            name: "Greece", ar: "اليونان", iso: "gr", continent: "Europe",
+            never: "لم تخضع اليونان لاستعمار وراء البحار. حكمتها الدولة العثمانية قرونًا حتى ثورة الاستقلال، وخضعت بعض جزرها لبريطانيا وإيطاليا.",
+            pressures: [{ power: "ottoman", period: "حتى 1830", type: "حكم إمبراطوري", note: "وبقيت أقاليم الشمال والجزر بعد ذلك مدة" }, { power: "britain", period: "حتى 28 مايو 1864", type: "حماية", note: "الجزر الأيونية" }, { power: "italy", period: "1912 – 1945", type: "احتلال", note: "جزر الدوديكانيز ومنها رودس" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "4 يناير 1822 (إعلان)، و1830 (اعتراف دولي)",
+            summary: "دخلت معظم أراضي اليونان تحت الحكم العثماني بعد سقوط الدولة البيزنطية. واندلعت ثورة الاستقلال في عشرينيات القرن التاسع عشر، وأُعلن الاستقلال مطلع 1822، ثم اعترفت به القوى الكبرى عام 1830. وتوسعت الدولة تدريجيًا، فتسلمت الجزر الأيونية من بريطانيا عام 1864. وحكمت إيطاليا جزر الدوديكانيز منذ 1912 حتى الحرب العالمية الثانية، ثم انضمت إلى اليونان.",
+            legacy: ["مبانٍ عثمانية وإيطالية في رودس.", "أثر بريطاني في كورفو.", "حساسية تاريخية في العلاقة مع تركيا."],
+            places: [{ name: "Old Fortress & Spianada", city: "كورفو", note: "معالم العهدين البندقي والبريطاني" }, { name: "Mandraki Harbour", city: "رودس", note: "مبانٍ من العهد الإيطالي" }],
+            disputes: [EMPIRE], sources: [SRC.timeline, SRC.italianEmp, SRC.ukList]
+        },
+        {
+            name: "Netherlands", ar: "هولندا", iso: "nl", continent: "Europe",
+            never: "لم تخضع هولندا لاستعمار. ثارت على حكم إسبانيا واستقلت عنه، ثم ضمّتها فرنسا مدة قصيرة في عهد نابليون.",
+            pressures: [{ power: "spain", period: "حتى 1579", type: "حكم سلالي", note: "انتهى بثورة الأقاليم الشمالية" }, { power: "france", period: "حتى 1813", type: "ضم", note: "في العهد النابليوني" }],
+            period: "1602 – 1975 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق، واستعادت سيادتها في 20 نوفمبر 1813",
+            summary: "أسست هولندا شركة الهند الشرقية عام 1602، فأصبحت من أكبر القوى التجارية في العالم. وسيطرت على جزر إندونيسيا وسيلان والكاب، وعلى سورينام وجزر في الكاريبي، وشاركت في تجارة الرقيق. ثم خسرت سيلان والكاب لصالح بريطانيا. وانتهى حكمها في إندونيسيا عام 1949 بعد حرب، وفي غرب غينيا الجديدة عام 1962، واستقلت سورينام في 25 نوفمبر 1975.",
+            legacy: ["ست جزر كاريبية ما زالت ضمن المملكة، ومنها أروبا وكوراساو.", "اعتذارات رسمية عن الرق وعن عنف حرب إندونيسيا.", "جاليات سورينامية وإندونيسية كبيرة."],
+            places: [{ name: "Wereldmuseum (Tropenmuseum)", city: "أمستردام", note: "المتحف الاستعماري السابق" }, { name: "Het Scheepvaartmuseum", city: "أمستردام", note: "المتحف البحري، وفيه نسخة من سفن الشركة" }, { name: "Rijksmuseum", city: "أمستردام", note: "أقسام عن التجارة والاستعمار" }],
+            coloniesNote: "التواريخ هي فترة الحكم الهولندي.",
+            colonies: [{ region: "المستعمرات", items: [
+                { ar: "إندونيسيا", end: "1602 – 1949", note: "", name: "Indonesia" }, { ar: "غرب غينيا الجديدة", end: "حتى 1962", note: "" }, { ar: "ملقا", end: "1641 – 1825", note: "", name: "Malaysia" }, { ar: "سيلان", end: "1656 – 1796", note: "", name: "Sri Lanka" },
+                { ar: "تايوان", end: "1624 – 1662", note: "" }, { ar: "الكاب", end: "1652 – 1806", note: "", name: "South Africa" }, { ar: "سورينام", end: "1667 – 1975", note: "", name: "Suriname" }, { ar: "غيانا", end: "1616 – 1814", note: "", name: "Guyana" },
+                { ar: "نيو أمستردام", end: "منذ 1624", note: "نيويورك اليوم", name: "United States" }] },
+                { region: "ضمن المملكة إلى اليوم", items: [{ ar: "أروبا", end: "", note: "", name: "Aruba" }, { ar: "كوراساو وسينت مارتن", end: "", note: "" }, { ar: "بونير وسابا وسينت أوستاتيوس", end: "", note: "" }] }],
+            sources: [SRC.dutchEmp, SRC.indiesW, SRC.europeAm, SRC.americas, SRC.timeline]
+        },
+        {
+            name: "Belgium", ar: "بلجيكا", iso: "be", continent: "Europe",
+            never: "لم تخضع بلجيكا لاستعمار وراء البحار. تعاقب على أراضيها حكام أوروبيون، آخرهم هولندا قبل الاستقلال.",
+            pressures: [{ power: "netherlands", period: "حتى ثلاثينيات القرن التاسع عشر", type: "اتحاد سياسي", note: "انتهى بالثورة البلجيكية، واعترفت هولندا بالاستقلال عام 1839" }],
+            period: "1908 – 1962 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق، والاعتراف الهولندي عام 1839",
+            summary: "بدأ الاستعمار البلجيكي بملكية شخصية: حكم الملك ليوبولد الثاني دولة الكونغو الحرة منذ 1885، وارتُكبت فيها فظائع واسعة في جمع المطاط بالإكراه. وتحت الضغط الدولي انتقلت إلى الدولة عام 1908 باسم الكونغو البلجيكي. ثم أخذت بلجيكا رواندا وبوروندي من ألمانيا في الحرب العالمية الأولى. واستقل الكونغو في 30 يونيو 1960، ورواندا وبوروندي في 1 يوليو 1962.",
+            legacy: ["نقاش حول تماثيل ليوبولد الثاني.", "أثر السياسات البلجيكية في التقسيم بين الهوتو والتوتسي.", "إعادة مقتنيات ورفات إلى الكونغو."],
+            places: [{ name: "AfricaMuseum", city: "تيرفورن، قرب بروكسل", note: "المتحف الاستعماري السابق بعد إعادة صياغة عرضه" }, { name: "Parc du Cinquantenaire", city: "بروكسل", note: "معالم من عهد ليوبولد الثاني" }],
+            colonies: [{ region: "المستعمرات", items: [{ ar: "جمهورية الكونغو الديمقراطية", end: "1908 – 1960", note: "ملكية شخصية لليوبولد 1885 – 1908" }, { ar: "رواندا", end: "1916 – 1962", note: "انتداب ثم وصاية", name: "Rwanda" }, { ar: "بوروندي", end: "1916 – 1962", note: "انتداب ثم وصاية" }] }],
+            sources: [SRC.belgianEmp, SRC.africa, SRC.timeline]
+        },
+        {
+            name: "Denmark", ar: "الدنمارك", iso: "dk", continent: "Europe",
+            never: "لم تخضع الدنمارك لاستعمار، وكانت لها مع النرويج مستعمرات في آسيا وأفريقيا والكاريبي وشمال الأطلسي.",
+            period: "1620 – 1953 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق",
+            summary: "أقامت الدنمارك والنرويج أولى مستعمراتهما في ترانكبار بالهند عام 1620، ثم حصونًا في ساحل الذهب منذ 1657، وجزر العذراء في الكاريبي منذ 1671 حيث قامت مزارع السكر على الرق. وباعت مواقعها الهندية لبريطانيا عام 1845، وحصونها الأفريقية عام 1850، وجزرها الكاريبية للولايات المتحدة عام 1917. ونالت آيسلندا سيادتها عام 1918، وتغيّر وضع غرينلاند من مستعمرة إلى جزء من المملكة عام 1953.",
+            legacy: ["غرينلاند وجزر فارو إقليمان يتمتعان بحكم ذاتي.", "حق غرينلاند في تقرير المصير معترف به منذ 2009.", "نقاش حول دور الدنمارك في تجارة الرقيق."],
+            places: [{ name: "National Museum of Denmark", city: "كوبنهاغن", note: "أقسام عن غرينلاند والمستعمرات" }, { name: "I Am Queen Mary", city: "كوبنهاغن", note: "تمثال عن مقاومة الرق. تحقق من موقعه الحالي" }],
+            colonies: [{ region: "المستعمرات والأقاليم", items: [
+                { ar: "ترانكبار", end: "1620 – 1845", note: "", name: "India" }, { ar: "سيرامبور", end: "1755 – 1845", note: "", name: "India" }, { ar: "ساحل الذهب الدنماركي", end: "1657 – 1850", note: "", name: "Ghana" }, { ar: "جزر العذراء", end: "1671 – 1917", note: "بيعت للولايات المتحدة" },
+                { ar: "آيسلندا", end: "حتى 1918", note: "ثم جمهورية 1944", name: "Iceland" }, { ar: "النرويج", end: "حتى 1814", note: "اتحاد", name: "Norway" }, { ar: "غرينلاند", end: "", note: "حكم ذاتي منذ 1979" }, { ar: "جزر فارو", end: "", note: "حكم ذاتي منذ 1948" }] }],
+            sources: [SRC.danish]
+        },
+        {
+            name: "Norway", ar: "النرويج", iso: "no", continent: "Europe",
+            never: "لم تكن النرويج مستعمرة، بل دخلت في اتحاد مع الدنمارك ثم مع السويد. وشاركت ضمن مملكة الدنمارك والنرويج في مشاريع استعمارية.",
+            pressures: [{ power: "denmark", period: "حتى 1814", type: "اتحاد غير متكافئ", note: "" }, { power: "sweden", period: "1814 – 1905", type: "اتحاد تحت ملك واحد", note: "" }],
+            period: "لا ينطبق", control: "اتحادات سياسية", independence: "7 يونيو 1905",
+            summary: "كانت النرويج مملكة قائمة منذ العصور الوسطى، ثم دخلت في اتحاد مع الدنمارك غلب عليه حكم كوبنهاغن. وفي معاهدة كيل عام 1814 انتقلت إلى اتحاد مع السويد، مع بقاء الجزر النرويجية القديمة للدنمارك. وأعلن البرلمان النرويجي حل الاتحاد مع السويد في 7 يونيو 1905، فاستعادت البلاد استقلالها الكامل سلميًا.",
+            legacy: ["الكتابة النرويجية «بوكمول» متأثرة بالدنماركية.", "سياسات إدماج شعب السامي موضع مراجعة واعتذار.", "17 مايو العيد الوطني، ويخلد دستور 1814."],
+            places: [{ name: "Eidsvollsbygningen", city: "إيدسفول", note: "المبنى الذي كُتب فيه دستور 1814" }, { name: "Akershus Fortress", city: "أوسلو", note: "قلعة العهد الدنماركي، وفيها متحف المقاومة" }],
+            sources: [SRC.timeline, SRC.danish]
+        },
+        {
+            name: "Finland", ar: "فنلندا", iso: "fi", continent: "Europe",
+            never: "لم تكن فنلندا مستعمرة وراء البحار. كانت جزءًا من مملكة السويد، ثم دوقية كبرى ذات حكم ذاتي ضمن الإمبراطورية الروسية.",
+            pressures: [{ power: "sweden", period: "حتى 1809", type: "جزء من المملكة", note: "" }, { power: "russia", period: "1809 – 1917", type: "دوقية كبرى ذات حكم ذاتي", note: "" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "6 ديسمبر 1917",
+            summary: "بقيت فنلندا جزءًا من السويد قرونًا، حتى انتزعتها روسيا عام 1809 في الحرب الفنلندية. وصارت دوقية كبرى لها قوانينها ومؤسساتها، ثم ضيّقت سياسة الترويس على حكمها الذاتي أواخر القرن. وأعلنت استقلالها في 6 ديسمبر 1917 بعد الثورة الروسية. وحافظت عليه في حربين مع الاتحاد السوفيتي أثناء الحرب العالمية الثانية، مقابل خسارة أراضٍ.",
+            legacy: ["السويدية لغة رسمية ثانية.", "وسط هلسنكي من العهد الروسي.", "سياسة أمنية شكلها الجوار الروسي."],
+            places: [{ name: "Suomenlinna", city: "هلسنكي", note: "حصن سويدي ثم روسي، من التراث العالمي" }, { name: "Senate Square", city: "هلسنكي", note: "ساحة من عهد الدوقية الكبرى" }],
+            disputes: [EMPIRE], sources: [SRC.russiaEvo, SRC.timeline]
+        },
+        {
+            name: "Sweden", ar: "السويد", iso: "se", continent: "Europe",
+            never: "لم تخضع السويد لاستعمار. خرجت من اتحاد كالمار الذي قادته الدنمارك في 6 يونيو 1523، ثم أصبحت هي قوة إقليمية لها مستعمرات قليلة.",
+            period: "1638 – 1878 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق، والخروج من اتحاد كالمار في 6 يونيو 1523",
+            summary: "أسست السويد «السويد الجديدة» على نهر ديلاوير عام 1638، ثم خسرتها لصالح الهولنديين عام 1655. وأقامت مركزًا لتجارة الرقيق في ساحل الذهب بين 1649 و1663. وحصلت من فرنسا على جزيرة سان بارتيلمي عام 1784 وجعلتها ميناءً حرًا، ثم أعادتها إليها عام 1878. أما توسعها الأهم فكان حول بحر البلطيق في القرن السابع عشر، ومنه إستونيا وليفونيا.",
+            legacy: ["اسم غوستافيا، عاصمة سان بارتيلمي.", "نقاش حول معاملة شعب السامي في الشمال.", "كنائس سويدية قديمة في ديلاوير."],
+            places: [{ name: "Vasa Museum", city: "ستوكهولم", note: "سفينة من عهد القوة السويدية" }, { name: "Etnografiska museet", city: "ستوكهولم", note: "مقتنيات من خارج أوروبا" }],
+            colonies: [{ region: "المستعمرات والأقاليم", items: [{ ar: "السويد الجديدة", end: "1638 – 1655", note: "ديلاوير", name: "United States" }, { ar: "ساحل الذهب السويدي", end: "1649 – 1663", note: "", name: "Ghana" }, { ar: "سان بارتيلمي", end: "1784 – 1878", note: "" }, { ar: "إستونيا وليفونيا", end: "حتى 1721", note: "أقاليم بلطيقية", name: "Estonia" }, { ar: "فنلندا", end: "حتى 1809", note: "", name: "Finland" }] }],
+            sources: [SRC.swedish, SRC.swedishTC, SRC.russiaEvo, SRC.timeline]
+        },
+        {
+            name: "Portugal", ar: "البرتغال", iso: "pt", continent: "Europe",
+            never: "لم تخضع البرتغال لاستعمار. اتحدت مع التاج الإسباني مدة، واستعادت استقلالها في 1 ديسمبر 1640.",
+            pressures: [{ power: "spain", period: "حتى 1640", type: "اتحاد سلالي", note: "الاتحاد الأيبيري" }],
+            period: "1415 – 1999 (بوصفها قوة استعمارية)", control: "دولة مستعمِرة", independence: "لا ينطبق، واستعادة الاستقلال في 1 ديسمبر 1640",
+            summary: "تُعد إمبراطورية البرتغال أول الإمبراطوريات الاستعمارية الأوروبية الحديثة وأطولها عمرًا. بدأت باحتلال سبتة عام 1415، ثم أقامت سلسلة حصون على سواحل أفريقيا والهند والخليج حتى ماكاو، واستعمرت البرازيل منذ 1500. وكانت من أكبر ناقلي الرقيق عبر الأطلسي. وتمسكت بمستعمراتها الأفريقية في حروب طويلة حتى ثورة القرنفل عام 1974، ثم سلّمت ماكاو إلى الصين عام 1999.",
+            legacy: ["البرتغالية لغة رسمية في البرازيل ودول أفريقية.", "مجموعة الدول الناطقة بالبرتغالية.", "جاليات من المستعمرات السابقة في لشبونة."],
+            places: [{ name: "Torre de Belém & Padrão dos Descobrimentos", city: "لشبونة", note: "معالم عصر الرحلات البحرية" }, { name: "Mosteiro dos Jerónimos", city: "لشبونة", note: "دير من عصر التوسع" }, { name: "Mercado de Escravos", city: "لاغوش", note: "متحف في موقع سوق رقيق قديم" }],
+            coloniesNote: "التواريخ هي فترة الوجود أو الحكم البرتغالي.",
+            colonies: [{ region: "أفريقيا", items: [{ ar: "سبتة", end: "1415 – 1640", note: "" }, { ar: "أنغولا", end: "1575 – 1975", note: "", name: "Angola" }, { ar: "موزمبيق", end: "1505 – 1975", note: "", name: "Mozambique" }, { ar: "غينيا بيساو", end: "1879 – 1974", note: "ووجود أقدم على الساحل", name: "Guinea-Bissau" }, { ar: "الرأس الأخضر", end: "1462 – 1975", note: "" }, { ar: "ساو تومي وبرينسيب", end: "حتى 1975", note: "" }, { ar: "ممباسا", end: "1593 – 1698", note: "ثم 1728 – 1729", name: "Kenya" }] },
+                { region: "آسيا والخليج", items: [{ ar: "غوا", end: "1510 – 1961", note: "", name: "India" }, { ar: "ملقا", end: "1511 – 1641", note: "", name: "Malaysia" }, { ar: "سيلان", end: "1505 – 1658", note: "", name: "Sri Lanka" }, { ar: "مسقط", end: "1507 – 1650", note: "", name: "Oman" }, { ar: "البحرين", end: "1521 – 1602", note: "", name: "Bahrain" }, { ar: "هرمز", end: "1515 – 1622", note: "", name: "Iran" }, { ar: "تيمور الشرقية", end: "حتى 1975", note: "" }, { ar: "ماكاو", end: "1557 – 1999", note: "", name: "Macau" }] },
+                { region: "الأمريكتان", items: [{ ar: "البرازيل", end: "1500 – 1822", note: "", name: "Brazil" }] }],
+            sources: [SRC.portEvo, SRC.africa, SRC.timeline]
+        },
+        {
+            name: "Austria", ar: "النمسا", iso: "at", continent: "Europe",
+            never: "كانت النمسا مركز إمبراطورية هابسبورغ لا مستعمرة. واحتلها الحلفاء بعد الحرب العالمية الثانية حتى 1955.",
+            period: "لا ينطبق", control: "مركز إمبراطورية قارية", independence: "27 يوليو 1955 (انتهاء احتلال الحلفاء)",
+            summary: "حكمت أسرة هابسبورغ من فيينا إمبراطورية واسعة في وسط أوروبا والبلقان. ولم تنجح محاولاتها المحدودة لإقامة مستعمرات بعيدة. واحتلت البوسنة عام 1878 ثم ضمتها عام 1908، ويصف بعض الباحثين إدارتها هناك بأنها ذات طابع استعماري. وتفككت الإمبراطورية عام 1918. وبعد الحرب العالمية الثانية تقاسم الحلفاء الأربعة احتلال البلاد حتى استعادت سيادتها عام 1955.",
+            legacy: ["دول وسط أوروبا التي نشأت عن تفكك الإمبراطورية.", "مقتنيات من رحلات بحرية نمساوية في المتاحف.", "الحياد الدستوري منذ 1955."],
+            places: [{ name: "Weltmuseum Wien", city: "فيينا", note: "مقتنيات من خارج أوروبا ونقاش حول أصولها" }, { name: "Hofburg", city: "فيينا", note: "مقر إمبراطورية هابسبورغ" }],
+            disputes: [EMPIRE], sources: [SRC.timeline, SRC.berlin]
+        },
+        {
+            name: "Slovakia", ar: "سلوفاكيا", iso: "sk", continent: "Europe",
+            never: "لم تكن سلوفاكيا مستعمرة، بل جزءًا من مملكة المجر ضمن إمبراطورية هابسبورغ.",
+            pressures: [{ power: "austria", period: "حتى 1918", type: "حكم إمبراطوري", note: "ضمن الشطر المجري من الإمبراطورية" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "1 يناير 1993",
+            summary: "بقيت أراضي سلوفاكيا جزءًا من مملكة المجر قرونًا، وكانت براتيسلافا مدينة تتويج ملوكها مدة طويلة. وضيّقت سياسة التمجير على اللغة السلوفاكية في القرن التاسع عشر. ومع سقوط النمسا والمجر عام 1918 اتحد السلوفاك والتشيك في تشيكوسلوفاكيا. وبعد انتهاء الحكم الشيوعي انفصل البلدان سلميًا، فقامت سلوفاكيا المستقلة في 1 يناير 1993.",
+            legacy: ["أقلية مجرية في الجنوب.", "علاقات وثيقة مع التشيك."],
+            places: [{ name: "Bratislava Castle", city: "براتيسلافا", note: "قلعة العهد المجري، وفيها متحف التاريخ" }, { name: "St. Martin's Cathedral", city: "براتيسلافا", note: "كنيسة تتويج ملوك المجر" }],
+            disputes: [EMPIRE], sources: [SRC.timeline]
+        },
+        {
+            name: "Slovenia", ar: "سلوفينيا", iso: "si", continent: "Europe",
+            never: "لم تكن سلوفينيا مستعمرة، بل أقاليم ضمن إمبراطورية هابسبورغ، ثم جزءًا من يوغوسلافيا.",
+            pressures: [{ power: "austria", period: "حتى 1918", type: "حكم إمبراطوري", note: "" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "25 يونيو 1991",
+            summary: "خضعت الأراضي السلوفينية لأسرة هابسبورغ قرونًا، مع مدة فرنسية قصيرة في عهد نابليون كانت ليوبليانا فيها عاصمة الأقاليم الإيليرية. ونمت الهوية القومية في القرن التاسع عشر عبر اللغة والأدب. وانضمت بعد 1918 إلى الدولة التي صارت يوغوسلافيا. وأعلنت استقلالها في 25 يونيو 1991، وثبّتته بعد حرب استمرت عشرة أيام.",
+            legacy: ["طابع معماري نمساوي في ليوبليانا.", "أقلية سلوفينية في النمسا وإيطاليا."],
+            places: [{ name: "Ljubljana Castle", city: "ليوبليانا", note: "فيه معرض عن التاريخ السلوفيني" }, { name: "French Revolution Square", city: "ليوبليانا", note: "فيها نصب الأقاليم الإيليرية" }],
+            disputes: [EMPIRE], sources: [SRC.timeline]
+        },
+        {
+            name: "Czech Republic", ar: "التشيك", iso: "cz", continent: "Europe",
+            never: "لم تكن التشيك مستعمرة، بل مملكة بوهيميا التي حكمتها أسرة هابسبورغ من فيينا.",
+            pressures: [{ power: "austria", period: "حتى 1918", type: "حكم إمبراطوري", note: "" }, { power: "germany", period: "الحرب العالمية الثانية", type: "احتلال", note: "محمية بوهيميا ومورافيا" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "1 يناير 1993",
+            summary: "كانت بوهيميا مملكة قوية في العصور الوسطى، ثم صارت تحت حكم هابسبورغ وفقدت كثيرًا من استقلالها في القرن السابع عشر. وشهد القرن التاسع عشر نهضة لغوية وقومية. وقامت تشيكوسلوفاكيا عام 1918 بعد سقوط الإمبراطورية، ثم احتلتها ألمانيا النازية، وخضعت بعد الحرب للنفوذ السوفيتي. وانفصلت عنها سلوفاكيا سلميًا، فقامت جمهورية التشيك في 1 يناير 1993.",
+            legacy: ["عمارة الباروك من عهد هابسبورغ في براغ.", "ذكرى الاجتياح السوفيتي لبراغ."],
+            places: [{ name: "Prague Castle", city: "براغ", note: "مقر ملوك بوهيميا وأباطرة هابسبورغ" }, { name: "National Museum", city: "براغ", note: "من رموز النهضة القومية" }],
+            disputes: [EMPIRE], sources: [SRC.timeline]
+        },
+        {
+            name: "Hungary", ar: "المجر", iso: "hu", continent: "Europe",
+            never: "لم تكن المجر مستعمرة. حكم العثمانيون وسطها مدة، ثم خضعت لهابسبورغ، ثم صارت شريكًا في إمبراطورية النمسا والمجر.",
+            pressures: [{ power: "ottoman", period: "القرنان 16 و17", type: "حكم إمبراطوري", note: "وسط البلاد ومنه بودا" }, { power: "austria", period: "حتى 1918", type: "حكم إمبراطوري ثم شراكة", note: "" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "31 أكتوبر 1918",
+            summary: "انقسمت المجر في القرن السادس عشر بين العثمانيين وأسرة هابسبورغ وإمارة ترانسيلفانيا، وبقيت بودا بيد العثمانيين أكثر من قرن. ثم سيطرت فيينا على البلاد كلها، وقمعت ثورة 1848. وأنشأت تسوية لاحقة ملكية مزدوجة حكم فيها المجريون شعوبًا أخرى. واستقلت المجر في 31 أكتوبر 1918، وخسرت بعدها معظم أراضيها، ثم دخلت في النفوذ السوفيتي بعد الحرب العالمية الثانية.",
+            legacy: ["حمامات عثمانية ما زالت تعمل في بودابست.", "أقليات مجرية في الدول المجاورة.", "ذكرى ثورة 1956 على السوفييت."],
+            places: [{ name: "Rudas Baths", city: "بودابست", note: "حمام من العهد العثماني" }, { name: "Tomb of Gül Baba", city: "بودابست", note: "ضريح عثماني" }, { name: "House of Terror", city: "بودابست", note: "عن الاحتلالين النازي والسوفيتي" }],
+            disputes: [EMPIRE], sources: [SRC.timeline]
+        },
+        {
+            name: "Serbia", ar: "صربيا", iso: "rs", continent: "Europe",
+            never: "لم تكن صربيا مستعمرة وراء البحار، بل خضعت للحكم العثماني قرونًا ثم نالت الحكم الذاتي فالاستقلال.",
+            pressures: [{ power: "ottoman", period: "حتى 1878", type: "حكم إمبراطوري", note: "مع حكم ذاتي في القرن التاسع عشر" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "13 يوليو 1878 (معاهدة برلين)",
+            summary: "دخلت صربيا تحت الحكم العثماني في القرن الخامس عشر. واندلعت فيها ثورتان مطلع القرن التاسع عشر أفضتا إلى حكم ذاتي. واعترفت معاهدة برلين باستقلالها في 13 يوليو 1878، وصارت مملكة عام 1882. ثم كانت نواة الدولة التي عُرفت بيوغوسلافيا بعد الحرب العالمية الأولى. وبعد تفككها بقيت في اتحاد مع الجبل الأسود حتى 2006.",
+            legacy: ["آثار عثمانية في بلغراد ونوفي بازار.", "كلمات تركية كثيرة في اللغة.", "قضية كوسوفو، التي أعلنت استقلالها ولا تعترف به صربيا."],
+            places: [{ name: "Belgrade Fortress (Kalemegdan)", city: "بلغراد", note: "قلعة تعاقب عليها العثمانيون والنمساويون" }, { name: "Bajrakli Mosque", city: "بلغراد", note: "مسجد باقٍ من العهد العثماني" }],
+            disputes: [EMPIRE], sources: [SRC.berlin, SRC.timeline]
+        },
+        {
+            name: "Croatia", ar: "كرواتيا", iso: "hr", continent: "Europe",
+            never: "لم تكن كرواتيا مستعمرة، بل توزعت بين هابسبورغ والبندقية، مع مناطق تحت الحكم العثماني.",
+            pressures: [{ power: "austria", period: "حتى 1918", type: "حكم إمبراطوري", note: "" }, { power: "italy", period: "1941 – 1943", type: "احتلال", note: "أجزاء من الساحل" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "25 يونيو 1991",
+            summary: "ارتبطت كرواتيا بمملكة المجر ثم بأسرة هابسبورغ، وحكمت البندقية معظم ساحل دالماسيا قرونًا، وبقيت دوبروفنيك جمهورية مستقلة حتى العهد النابليوني. وكانت مناطقها الداخلية خط حدود مع العثمانيين. وانضمت إلى يوغوسلافيا بعد 1918، ثم أعلنت استقلالها في 25 يونيو 1991، وخاضت بعده حربًا انتهت باستعادة أراضيها.",
+            legacy: ["طابع بندقي في مدن الساحل.", "طابع نمساوي مجري في زغرب."],
+            places: [{ name: "Dubrovnik Old Town", city: "دوبروفنيك", note: "عاصمة جمهورية راغوزا السابقة" }, { name: "Croatian History Museum", city: "زغرب", note: "تاريخ البلاد. تحقق من افتتاحه" }],
+            disputes: [EMPIRE], sources: [SRC.timeline, SRC.italianEmp]
+        },
+        {
+            name: "Albania", ar: "ألبانيا", iso: "al", continent: "Europe",
+            never: "لم تكن ألبانيا مستعمرة تقليدية. حكمها العثمانيون قرونًا، ثم احتلتها إيطاليا الفاشية وضمتها إلى تاجها.",
+            pressures: [{ power: "ottoman", period: "حتى 1912", type: "حكم إمبراطوري", note: "" }, { power: "italy", period: "1939 – 1943", type: "احتلال وضم", note: "سبقه احتلال ميناء فلوره عام 1914" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري، ثم احتلال", independence: "28 نوفمبر 1912",
+            summary: "قاوم إسكندر بك العثمانيين في القرن الخامس عشر، ثم دخلت ألبانيا تحت حكمهم أكثر من أربعة قرون، واعتنق معظم أهلها الإسلام، وتولى ألبان مناصب عليا في الدولة. وأعلن إسماعيل كمالي الاستقلال في فلوره في 28 نوفمبر 1912. ثم غزتها إيطاليا عام 1939 وضمتها إلى تاجها حتى 1943، وتلا ذلك احتلال ألماني ثم حكم شيوعي منعزل.",
+            legacy: ["الإسلام ديانة الأغلبية.", "عمارة إيطالية في وسط تيرانا.", "عمارة عثمانية في بيرات وجيروكاسترا."],
+            places: [{ name: "Gjirokastër & Berat", city: "جنوب ووسط ألبانيا", note: "مدينتان عثمانيتان من التراث العالمي" }, { name: "Skanderbeg Square", city: "تيرانا", note: "محاطة بمبانٍ من العهد الإيطالي" }, { name: "Independence Museum", city: "فلوره", note: "مقر أول حكومة مستقلة" }],
+            disputes: [EMPIRE], sources: [SRC.italianEmp, SRC.timeline]
+        },
+        {
+            name: "Bosnia", ar: "البوسنة والهرسك", iso: "ba", continent: "Europe",
+            never: "لم تُصنف البوسنة مستعمرة رسميًا. حكمها العثمانيون ثم النمسا والمجر، ويصف بعض الباحثين الإدارة النمساوية المجرية بأنها شبه استعمارية.",
+            pressures: [{ power: "ottoman", period: "حتى 1878", type: "حكم إمبراطوري", note: "" }, { power: "austria", period: "1878 – 1918", type: "احتلال ثم ضم", note: "الضم عام 1908" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "مارس 1992",
+            summary: "حكم العثمانيون البوسنة منذ القرن الخامس عشر، وانتشر الإسلام بين كثير من أهلها. ووضعها مؤتمر برلين عام 1878 تحت احتلال النمسا والمجر، التي ضمتها عام 1908 فأثارت أزمة دولية. واغتيل ولي العهد النمساوي في سراييفو عام 1914 فاندلعت الحرب العالمية الأولى. وبعد عهد يوغوسلافيا أعلنت استقلالها في مارس 1992، وتلته حرب شهدت إبادة سربرنيتسا.",
+            legacy: ["تجاور العمارة العثمانية والنمساوية في سراييفو.", "البوشناق المسلمون من أكبر مكونات البلاد.", "نظام سياسي قائم على ثلاثة شعوب مؤسسة."],
+            places: [{ name: "Baščaršija", city: "سراييفو", note: "السوق العثماني القديم" }, { name: "Vijećnica", city: "سراييفو", note: "دار البلدية من العهد النمساوي المجري" }, { name: "Museum of Sarajevo 1878–1918", city: "سراييفو", note: "عند موقع اغتيال ولي العهد" }],
+            disputes: ["يوم الاستقلال: 6 مارس 1992 في مصدر، و1 مارس (الاستفتاء) في مصادر أخرى.", EMPIRE], sources: [SRC.berlin, SRC.timeline]
+        },
+        {
+            name: "Bulgaria", ar: "بلغاريا", iso: "bg", continent: "Europe",
+            never: "لم تكن بلغاريا مستعمرة وراء البحار، بل جزءًا من الدولة العثمانية قرونًا، ثم إمارة تابعة لها فدولة مستقلة.",
+            pressures: [{ power: "ottoman", period: "حتى 1908", type: "حكم إمبراطوري", note: "حكم ذاتي منذ 1878" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "1878 (حكم ذاتي)، و1908 (استقلال كامل)",
+            summary: "أنهى العثمانيون الدولة البلغارية في أواخر القرن الرابع عشر وحكموها قرابة خمسة قرون. وأدت انتفاضة قُمعت بعنف وحرب روسية عثمانية إلى قيام إمارة ذات حكم ذاتي بموجب معاهدة برلين عام 1878. واتحدت مع الروملي الشرقية عام 1885، ثم أعلنت استقلالها الكامل عام 1908. وبعد الحرب العالمية الثانية دخلت في الكتلة السوفيتية.",
+            legacy: ["أقلية تركية ومسلمة كبيرة.", "3 مارس العيد الوطني، ويخلد التحرر من الحكم العثماني.", "نصب شكر للجنود الروس في صوفيا."],
+            places: [{ name: "Banya Bashi Mosque", city: "صوفيا", note: "مسجد عثماني من القرن السادس عشر" }, { name: "Shipka Memorial", city: "ممر شيبكا", note: "نصب الحرب الروسية العثمانية" }, { name: "Plovdiv Old Town", city: "بلوفديف", note: "بيوت من عهد النهضة القومية" }],
+            disputes: [EMPIRE], sources: [SRC.berlin, SRC.timeline]
+        },
+        {
+            name: "North Macedonia", ar: "مقدونيا الشمالية", iso: "mk", continent: "Europe",
+            never: "لم تكن مستعمرة، بل ولاية عثمانية أُعيدت إلى الدولة العثمانية في مؤتمر برلين، ثم ضُمت إلى صربيا فيوغوسلافيا.",
+            pressures: [{ power: "ottoman", period: "حتى حروب البلقان 1912 – 1913", type: "حكم إمبراطوري", note: "" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "سبتمبر 1991",
+            summary: "بقيت مقدونيا من آخر الأراضي العثمانية في البلقان. أعادها مؤتمر برلين عام 1878 إلى الإدارة العثمانية بعد أن كادت تُضم إلى بلغاريا، فتنازعتها صربيا وبلغاريا واليونان. وتقاسمتها هذه الدول بعد حروب البلقان. وصار الجزء الحالي جمهورية ضمن يوغوسلافيا، ثم استقل في سبتمبر 1991. وغيّرت الدولة اسمها إلى مقدونيا الشمالية عام 2019 بعد تسوية مع اليونان.",
+            legacy: ["السوق العثماني في سكوبيه من أكبر أسواق البلقان القديمة.", "أقلية ألبانية كبيرة.", "خلافات تاريخية مع بلغاريا."],
+            places: [{ name: "Old Bazaar & Stone Bridge", city: "سكوبيه", note: "معالم عثمانية" }, { name: "Officers' Hall", city: "بيتولا", note: "المدينة التي درس فيها أتاتورك العلوم العسكرية" }],
+            disputes: ["يوم الاستقلال: 17 سبتمبر 1991 في مصدر، و8 سبتمبر (الاستفتاء) في مصادر أخرى.", EMPIRE], sources: [SRC.berlin, SRC.timeline]
+        },
+        {
+            name: "Poland", ar: "بولندا", iso: "pl", continent: "Europe",
+            never: "لم تكن بولندا مستعمرة وراء البحار، بل دولة قُسمت بين ثلاث إمبراطوريات مجاورة ومُحيت من الخريطة أكثر من قرن.",
+            pressures: [{ power: "russia", period: "1772 – 1918", type: "تقسيم وضم", note: "ومملكة بولندا التابعة منذ 1815" }, { power: "germany", period: "1772 – 1918", type: "تقسيم وضم", note: "بروسيا ثم ألمانيا، ثم احتلال نازي في الحرب العالمية الثانية" }, { power: "austria", period: "1772 – 1918", type: "تقسيم وضم", note: "غاليسيا" }],
+            period: "لا ينطبق", control: "تقسيم وضم إمبراطوري", independence: "11 نوفمبر 1918",
+            summary: "كانت بولندا وليتوانيا من أكبر دول أوروبا، حتى اقتسمتها روسيا وبروسيا والنمسا في ثلاث مراحل: 1772 و1793 و1795. وقمعت روسيا انتفاضات متكررة وفرضت سياسة الترويس، واتبعت بروسيا سياسة الألمنة. واستعادت بولندا استقلالها في خريف 1918 مع انهيار الإمبراطوريات الثلاث. ثم غزتها ألمانيا والاتحاد السوفيتي عام 1939، ودخلت بعد الحرب في النفوذ السوفيتي.",
+            legacy: ["11 نوفمبر عيد الاستقلال.", "حدود أُزيحت غربًا بعد 1945.", "اختلاف عمراني بين مناطق التقسيم الثلاث."],
+            places: [{ name: "Warsaw Citadel & Museum of Polish History", city: "وارسو", note: "قلعة روسية فيها متاحف وطنية" }, { name: "Warsaw Rising Museum", city: "وارسو", note: "عن الانتفاضة على الاحتلال النازي" }],
+            disputes: ["يوم الاستقلال: 11 نوفمبر هو المعتمد، ويرد 7 أكتوبر 1918 تاريخًا لإعلانه.", EMPIRE], sources: [SRC.russiaEvo, SRC.timeline]
+        },
+        {
+            name: "Moldova", ar: "مولدوفا", iso: "md", continent: "Europe",
+            never: "لم تُحكم مولدوفا بوصفها مستعمرة وراء البحار، بل ضمّتها روسيا ثم الاتحاد السوفيتي، وكانت قبل ذلك وبين العهدين ضمن محيطها الروماني.",
+            pressures: [{ power: "ottoman", period: "حتى 1812", type: "تبعية", note: "ضمن إمارة مولدافيا" }, { power: "russia", period: "1812 – 1991", type: "ضم إمبراطوري ثم حكم سوفيتي", note: "انقطع بين الحربين حين كانت مع رومانيا، وعاد عام 1940" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "27 أغسطس 1991",
+            summary: "كانت البلاد الشطر الشرقي من إمارة مولدافيا التابعة للعثمانيين، ثم أخذته روسيا عام 1812 وسُمي بيسارابيا. واتحدت مع رومانيا بعد الثورة الروسية، ثم انتزعها الاتحاد السوفيتي عام 1940 وأعادها بعد الحرب جمهورية سوفيتية. وأعلنت استقلالها في 27 أغسطس 1991. ولا يزال إقليم ترانسنيستريا خارج سيطرتها، وفيه قوات روسية.",
+            legacy: ["نزاع ترانسنيستريا.", "الروسية واسعة الانتشار إلى جانب الرومانية.", "نقاش حول الهوية بين رومانيا وروسيا."],
+            places: [{ name: "National Museum of History of Moldova", city: "كيشيناو", note: "العهود الروسية والرومانية والسوفيتية" }, { name: "Soroca Fortress", city: "سوروكا", note: "قلعة إمارة مولدافيا" }],
+            disputes: [SOVIET, EMPIRE], sources: [SRC.russiaEvo, SRC.timeline]
+        },
+        {
+            name: "Luxembourg", ar: "لوكسمبورغ", iso: "lu", continent: "Europe",
+            never: "لم تُستعمر لوكسمبورغ، بل تعاقبت عليها أسر حاكمة أوروبية، ثم أقرت معاهدة لندن استقلالها.",
+            pressures: [{ power: "netherlands", period: "حتى 1890", type: "اتحاد تحت ملك واحد", note: "" }],
+            period: "لا ينطبق", control: "اتحاد سلالي", independence: "1839 (معاهدة لندن)",
+            summary: "كانت لوكسمبورغ حصنًا تنازعته إسبانيا وفرنسا والنمسا وبروسيا لموقعه. وصارت دوقية كبرى يحكمها ملك هولندا في القرن التاسع عشر، ثم خسرت قسمها الغربي لبلجيكا في معاهدة لندن عام 1839 التي تُعد أساس استقلالها. وانتهى الاتحاد مع التاج الهولندي عام 1890. واحتلتها ألمانيا في الحربين العالميتين.",
+            legacy: ["تحصينات المدينة من التراث العالمي.", "ثلاث لغات رسمية: اللوكسمبورغية والفرنسية والألمانية."],
+            places: [{ name: "Casemates du Bock", city: "لوكسمبورغ", note: "أنفاق الحصن الذي تعاقبت عليه القوى" }],
+            sources: [SRC.timeline]
+        },
+        {
+            name: "Lithuania", ar: "ليتوانيا", iso: "lt", continent: "Europe",
+            never: "لم تكن ليتوانيا مستعمرة وراء البحار. ضمّتها الإمبراطورية الروسية في التقسيم الثالث لبولندا، ثم احتلها الاتحاد السوفيتي وضمّها.",
+            pressures: [{ power: "russia", period: "1795 – 1918", type: "ضم إمبراطوري", note: "" }, { power: "russia", period: "1940 – 1991", type: "احتلال وضم سوفيتي", note: "قطعه احتلال ألماني بين 1941 و1944" }],
+            period: "لا ينطبق", control: "ضم إمبراطوري، ثم احتلال سوفيتي", independence: "1918، واستُعيد في 11 مارس 1990",
+            summary: "كانت دوقية ليتوانيا الكبرى دولة واسعة اتحدت مع بولندا، ثم صار معظمها لروسيا عام 1795. ومنعت روسيا الطباعة بالحرف اللاتيني مدة. واستقلت عام 1918، ثم احتلها الاتحاد السوفيتي في يونيو 1940 وضمّها في 3 أغسطس. ورُحّل عشرات الآلاف من أهلها. وكانت أول جمهورية سوفيتية تعلن استعادة استقلالها، في 11 مارس 1990.",
+            legacy: ["مبدأ استمرار الدولة وعدم الاعتراف بالضم.", "سياسة خارجية حذرة من روسيا."],
+            places: [{ name: "Museum of Occupations and Freedom Fights", city: "فيلنيوس", note: "في مبنى جهاز الأمن السوفيتي السابق" }, { name: "Trakai Castle", city: "تراكاي", note: "قلعة الدوقية الكبرى" }],
+            disputes: [BALTIC], sources: [SRC.baltic, SRC.balticBg, SRC.russiaEvo, SRC.timeline]
+        },
+        {
+            name: "Liechtenstein", ar: "ليختنشتاين", iso: "li", continent: "Europe",
+            never: "إمارة أوروبية صغيرة ذات سيادة، لم تخضع لاستعمار ولم تكن لها مستعمرات.",
+            period: "لا ينطبق", control: "لم تخضع لاستعمار رسمي", independence: "لا ينطبق، والسيادة منذ 1813",
+            summary: "نشأت الإمارة من ضم مقاطعتين اشترتهما أسرة ليختنشتاين ضمن الإمبراطورية الرومانية المقدسة. ودخلت اتحاد الراين الذي أقامه نابليون، ثم صارت دولة ذات سيادة بعد حله في 4 نوفمبر 1813. وارتبطت اقتصاديًا بالنمسا، ثم بسويسرا بعد الحرب العالمية الأولى. وحافظت على حيادها في الحربين العالميتين دون احتلال.",
+            legacy: ["اتحاد جمركي ونقدي مع سويسرا.", "أسرة حاكمة ما زالت لها صلاحيات واسعة."],
+            places: [{ name: "Liechtenstein National Museum", city: "فادوز", note: "تاريخ الإمارة" }, { name: "Gutenberg Castle", city: "بالزرس", note: "قلعة من العصور الوسطى" }],
+            sources: [SRC.timeline]
+        },
+        {
+            name: "Latvia", ar: "لاتفيا", iso: "lv", continent: "Europe",
+            never: "لم تكن لاتفيا مستعمرة وراء البحار. تعاقب عليها الألمان والبولنديون والسويديون والروس، ثم احتلها الاتحاد السوفيتي وضمّها.",
+            pressures: [{ power: "sweden", period: "حتى 1721", type: "حكم إقليمي", note: "ليفونيا" }, { power: "russia", period: "1721 – 1918", type: "ضم إمبراطوري", note: "وضُمت كورلاند عام 1795" }, { power: "russia", period: "1940 – 1991", type: "احتلال وضم سوفيتي", note: "قطعه احتلال ألماني بين 1941 و1944" }],
+            period: "لا ينطبق", control: "ضم إمبراطوري، ثم احتلال سوفيتي", independence: "1918، واستُعيد إعلانًا في 4 مايو 1990",
+            summary: "حكمت نخبة ألمانية البلاد منذ العصور الوسطى. وكانت دوقية كورلاند الصغيرة، في غرب لاتفيا الحالية، صاحبة محاولات استعمارية في توباغو وغامبيا في القرن السابع عشر. وأخذت روسيا ليفونيا من السويد عام 1721 وكورلاند عام 1795. واستقلت لاتفيا عام 1918، ثم احتلها السوفييت في يونيو 1940 وضمّوها في 5 أغسطس، وأعلنت استعادة استقلالها في 4 مايو 1990.",
+            legacy: ["أقلية روسية كبيرة، وقضية من لا جنسية لهم.", "سياسات تعزيز اللغة اللاتفية."],
+            places: [{ name: "Museum of the Occupation of Latvia", city: "ريغا", note: "عن الاحتلالين السوفيتي والنازي" }, { name: "Corner House", city: "ريغا", note: "مقر جهاز الأمن السوفيتي السابق" }],
+            disputes: [BALTIC], sources: [SRC.baltic, SRC.balticBg, SRC.russiaEvo, SRC.timeline]
+        },
+        {
+            name: "Iceland", ar: "آيسلندا", iso: "is", continent: "Europe",
+            colonizers: [{ power: "denmark", period: "حتى 1918", type: "إقليم تابع", note: "حكم ذاتي منذ 1874 وتوسع عام 1904، ثم مملكة ذات سيادة تحت التاج الدنماركي" }],
+            period: "حتى 1918", control: "إقليم تابع", independence: "1 ديسمبر 1918 (سيادة)، و17 يونيو 1944 (جمهورية)",
+            summary: "استوطن النورديون آيسلندا وأسسوا فيها برلمانًا من أقدم برلمانات العالم. ثم خضعت لملك النرويج، وانتقلت معه إلى التاج الدنماركي، وبقيت للدنمارك بعد معاهدة كيل عام 1814. وعانت من احتكار تجاري فرضته كوبنهاغن. ونالت حكمًا ذاتيًا عام 1874، ثم صارت مملكة ذات سيادة عام 1918، وأُعلنت الجمهورية بعد استفتاء في 17 يونيو 1944 أثناء احتلال ألمانيا للدنمارك.",
+            legacy: ["17 يونيو العيد الوطني.", "الدنماركية مادة تُدرس في المدارس.", "استعادة المخطوطات القديمة من كوبنهاغن."],
+            places: [{ name: "Þingvellir", city: "جنوب غرب آيسلندا", note: "موقع البرلمان القديم وإعلان الجمهورية" }, { name: "National Museum of Iceland", city: "ريكيافيك", note: "تاريخ البلاد ومنه العهد الدنماركي" }],
+            disputes: ["وصف آيسلندا بالمستعمرة موضع خلاف: تدرجها بعض القوائم ضمن المستعمرات الدنماركية، وتعدها أخرى إقليمًا تابعًا داخل المملكة."],
+            sources: [SRC.danish, SRC.timeline]
+        },
+        {
+            name: "Montenegro", ar: "الجبل الأسود", iso: "me", continent: "Europe",
+            never: "لم يكن مستعمرة. احتفظت مناطقه الجبلية باستقلال فعلي أمام العثمانيين، وحكمت البندقية أجزاء من ساحله.",
+            pressures: [{ power: "ottoman", period: "حتى 1878", type: "سيادة اسمية وحكم جزئي", note: "" }, { power: "italy", period: "1941 – 1943", type: "احتلال", note: "" }],
+            period: "لا ينطبق", control: "سيادة إمبراطورية جزئية", independence: "13 يوليو 1878 (معاهدة برلين)، و3 يونيو 2006",
+            summary: "قاوم الجبل الأسود الحكم العثماني من معاقله الجبلية حول تسيتينيه بقيادة أساقفته الأمراء. واعترفت معاهدة برلين باستقلاله في 13 يوليو 1878، وصار مملكة عام 1910. وانضم بعد الحرب العالمية الأولى إلى الدولة التي صارت يوغوسلافيا. واحتلته إيطاليا بين 1941 و1943. وبقي في اتحاد مع صربيا حتى استعاد استقلاله في 3 يونيو 2006.",
+            legacy: ["13 يوليو العيد الوطني.", "طابع بندقي في كوتور وساحلها.", "أقلية مسلمة في الشمال."],
+            places: [{ name: "Cetinje", city: "تسيتينيه", note: "العاصمة الملكية القديمة ومتاحفها" }, { name: "Kotor Old Town", city: "كوتور", note: "مدينة من العهد البندقي" }],
+            disputes: [EMPIRE], sources: [SRC.berlin, SRC.italianEmp, SRC.timeline]
+        },
+        {
+            name: "Malta", ar: "مالطا", iso: "mt", continent: "Europe",
+            colonizers: [{ power: "france", period: "1798 – 1800", type: "احتلال", note: "استولى عليها نابليون من فرسان القديس يوحنا" }, { power: "britain", period: "1800 – 1964", type: "محمية ثم مستعمرة", note: "مستعمرة تابعة للتاج منذ 1813" }],
+            period: "1798 – 1964", control: "مستعمرة", independence: "21 سبتمبر 1964",
+            summary: "حكم فرسان القديس يوحنا مالطا منذ القرن السادس عشر وصدّوا الحصار العثماني الكبير. ثم أخذها نابليون عام 1798، فثار المالطيون واستعانوا ببريطانيا التي سيطرت على الجزيرة عام 1800 وجعلتها قاعدة بحرية رئيسة في المتوسط. وتعرضت لقصف شديد في الحرب العالمية الثانية. ونالت استقلالها في 21 سبتمبر 1964، ثم صارت جمهورية عام 1974.",
+            legacy: ["الإنجليزية لغة رسمية إلى جانب المالطية، ذات الأصل العربي.", "القيادة على اليسار.", "أحواض وحصون بريطانية في الميناء الكبير."],
+            places: [{ name: "Fort St Elmo & National War Museum", city: "فاليتا", note: "من عهد الفرسان إلى الحرب العالمية الثانية" }, { name: "Lascaris War Rooms", city: "فاليتا", note: "غرف القيادة البريطانية تحت الأرض" }],
+            sources: [SRC.britEvo, SRC.frenchList, SRC.ukList, SRC.timeline]
+        },
+        {
+            name: "Andorra", ar: "أندورا", iso: "ad", continent: "Europe",
+            never: "إمارة صغيرة لها أميران مشتركان منذ العصور الوسطى: أسقف أورخيل في إسبانيا، والحاكم الفرنسي. ولم تخضع لاستعمار.",
+            pressures: [{ power: "france", period: "حتى 1814", type: "ضم مؤقت", note: "في العهد النابليوني" }],
+            period: "لا ينطبق", control: "لم تخضع لاستعمار رسمي", independence: "لا ينطبق، واستعادة وضعها في 1814",
+            summary: "نظّمت اتفاقية من العصور الوسطى حكم أندورا بالاشتراك بين أسقف أورخيل وكونت فوا الفرنسي، ثم انتقل حق الكونت إلى ملوك فرنسا فرؤسائها. وضمّتها فرنسا مدة قصيرة في عهد نابليون انتهت عام 1814. وبقيت على حيادها في الحربين العالميتين. وفي أواخر القرن العشرين أقرت دستورًا جعلها إمارة برلمانية ذات سيادة.",
+            legacy: ["رئيس فرنسا ما زال أميرًا مشتركًا.", "الكاتالانية هي اللغة الرسمية."],
+            places: [{ name: "Casa de la Vall", city: "أندورا لا فيلا", note: "مقر البرلمان التاريخي" }],
+            sources: [SRC.timeline]
+        },
+        {
+            name: "Belarus", ar: "بيلاروسيا", iso: "by", continent: "Europe",
+            never: "لم تكن بيلاروسيا مستعمرة وراء البحار، بل ضمّتها الإمبراطورية الروسية مع تقسيم بولندا، ثم صارت جمهورية سوفيتية.",
+            pressures: [{ power: "russia", period: "1772 – 1991", type: "ضم إمبراطوري ثم حكم سوفيتي", note: "اكتمل الضم عام 1795" }, { power: "germany", period: "الحرب العالمية الثانية", type: "احتلال", note: "" }],
+            period: "لا ينطبق", control: "حكم إمبراطوري قاري", independence: "25 أغسطس 1991",
+            summary: "كانت أراضي بيلاروسيا جزءًا من دوقية ليتوانيا الكبرى ثم من الاتحاد البولندي الليتواني. وأخذتها روسيا على ثلاث مراحل بين 1772 و1795. وقامت جمهورية سوفيتية بعد الثورة، وضُم إليها الغرب من بولندا عام 1939. وخسرت نسبة كبيرة من سكانها تحت الاحتلال النازي. وأعلنت استقلالها في 25 أغسطس 1991، وبقيت وثيقة الصلة بروسيا.",
+            legacy: ["الروسية لغة رسمية وأكثر استعمالًا من البيلاروسية.", "اتحاد سياسي وأمني مع روسيا."],
+            places: [{ name: "Great Patriotic War Museum", city: "مينسك", note: "عن الاحتلال النازي" }, { name: "Mir Castle & Nesvizh", city: "غرب البلاد", note: "قصور عهد الاتحاد البولندي الليتواني" }],
+            disputes: [SOVIET, EMPIRE], sources: [SRC.russiaEvo, SRC.timeline]
+        },
+        {
+            name: "Russia", ar: "روسيا", iso: "ru", continent: "Europe",
+            never: "لم تخضع روسيا في العصر الحديث لاستعمار، بل توسعت برًا في سيبيريا وآسيا الوسطى والقوقاز حتى صارت من أكبر الإمبراطوريات.",
+            period: "1582 – 1991 (بوصفها قوة توسعية)", control: "دولة مستعمِرة (توسع بري)", independence: "لا ينطبق، والاتحاد الروسي منذ ديسمبر 1991",
+            summary: "بدأ التوسع الروسي في سيبيريا عام 1582 وبلغ المحيط الهادئ خلال عقود، ووصل إلى ألاسكا التي بيعت للولايات المتحدة عام 1867. وضمّت روسيا في القرنين الثامن عشر والتاسع عشر أراضي البلطيق وبولندا وفنلندا والقوقاز وآسيا الوسطى. وأعاد الاتحاد السوفيتي معظم هذه الأراضي بعد الثورة، ثم تفكك في ديسمبر 1991 إلى خمس عشرة دولة.",
+            legacy: ["الروسية لغة تواصل في الجمهوريات السابقة.", "شعوب أصلية وقوميات كثيرة داخل الاتحاد الروسي.", "نزاعات مع دول الجوار مرتبطة بإرث الإمبراطورية."],
+            places: [{ name: "Russian Ethnographic Museum", city: "سانت بطرسبرغ", note: "شعوب الإمبراطورية" }, { name: "Kunstkamera", city: "سانت بطرسبرغ", note: "مقتنيات من البعثات الروسية" }],
+            coloniesNote: "التواريخ هي فترة الضم أو الحماية. وانقطعت في بعضها باستقلال قصير بعد 1918.",
+            colonies: [{ region: "آسيا الوسطى والقوقاز", items: [{ ar: "كازاخستان", end: "1731 – 1991", note: "", name: "Kazakhstan" }, { ar: "أوزبكستان", end: "1865 – 1991", note: "", name: "Uzbekistan" }, { ar: "قيرغيزستان", end: "1862 – 1991", note: "", name: "Kyrgyzstan" }, { ar: "طاجيكستان", end: "1866 – 1991", note: "", name: "Tajikistan" }, { ar: "تركمانستان", end: "حتى 1991", note: "" }, { ar: "جورجيا", end: "1801 – 1991", note: "", name: "Georgia" }, { ar: "أذربيجان", end: "1806 – 1991", note: "", name: "Azerbaijan" }, { ar: "أرمينيا", end: "1828 – 1991", note: "", name: "Armenia" }] },
+                { region: "أوروبا", items: [{ ar: "إستونيا", end: "1721 – 1918", note: "ثم 1940 – 1991", name: "Estonia" }, { ar: "لاتفيا", end: "1721 – 1918", note: "ثم 1940 – 1991", name: "Latvia" }, { ar: "ليتوانيا", end: "1795 – 1918", note: "ثم 1940 – 1991", name: "Lithuania" }, { ar: "بيلاروسيا", end: "1772 – 1991", note: "", name: "Belarus" }, { ar: "مولدوفا", end: "1812 – 1991", note: "", name: "Moldova" }, { ar: "فنلندا", end: "1809 – 1917", note: "", name: "Finland" }, { ar: "بولندا", end: "1772 – 1918", note: "", name: "Poland" }, { ar: "أوكرانيا", end: "حتى 1991", note: "" }] },
+                { region: "أمريكا الشمالية", items: [{ ar: "ألاسكا", end: "1799 – 1867", note: "", name: "United States" }] }],
+            disputes: [EMPIRE, SOVIET, "القرم والأقاليم الأوكرانية: ضمّت روسيا القرم عام 2014 وأعلنت ضم أربع مقاطعات عام 2022. وتعدّ روسيا ذلك قانونيًا، ولا تعترف به أوكرانيا ومعظم الدول."],
+            sources: [SRC.russiaEvo, SRC.centralAsia, SRC.caucasus, SRC.timeline]
+        },
+        {
+            name: "Romania", ar: "رومانيا", iso: "ro", continent: "Europe",
+            never: "لم تكن رومانيا مستعمرة. كانت إمارتا الأفلاق ومولدافيا تابعتين للعثمانيين مع حكم محلي، وكانت ترانسيلفانيا ضمن هابسبورغ.",
+            pressures: [{ power: "ottoman", period: "حتى 1877", type: "تبعية", note: "الأفلاق ومولدافيا" }, { power: "austria", period: "حتى 1918", type: "حكم إمبراطوري", note: "ترانسيلفانيا" }],
+            period: "لا ينطبق", control: "تبعية إمبراطورية", independence: "1877 (إعلان)، و13 يوليو 1878 (اعتراف)",
+            summary: "دفعت إمارتا الأفلاق ومولدافيا الجزية للعثمانيين قرونًا مع بقاء أمراء مسيحيين على حكمهما، وتدخلت روسيا في شؤونهما كثيرًا. واتحدت الإمارتان في 24 يناير 1859. وانتهت التبعية عام 1877، ثم اعترفت معاهدة برلين بالاستقلال عام 1878، وقامت المملكة عام 1881. وانضمت ترانسيلفانيا بعد الحرب العالمية الأولى، ثم دخلت البلاد في النفوذ السوفيتي بعد الثانية.",
+            legacy: ["أقلية مجرية في ترانسيلفانيا.", "كلمات تركية ويونانية في اللغة.", "علاقة خاصة مع مولدوفا."],
+            places: [{ name: "National Museum of Romanian History", city: "بوخارست", note: "من الإمارات إلى الدولة الحديثة" }, { name: "Bran Castle", city: "براشوف", note: "قلعة حدودية بين ترانسيلفانيا والأفلاق" }],
+            disputes: [EMPIRE], sources: [SRC.berlin, SRC.timeline]
+        },
+        {
+            name: "Estonia", ar: "إستونيا", iso: "ee", continent: "Europe",
+            never: "لم تكن إستونيا مستعمرة وراء البحار. تعاقب عليها الدنماركيون والألمان والسويديون ثم الروس، ثم احتلها الاتحاد السوفيتي وضمّها.",
+            pressures: [{ power: "sweden", period: "حتى 1721", type: "حكم إقليمي", note: "" }, { power: "russia", period: "1721 – 1918", type: "ضم إمبراطوري", note: "بمعاهدة نيستاد" }, { power: "russia", period: "1940 – 1991", type: "احتلال وضم سوفيتي", note: "قطعه احتلال ألماني بين 1941 و1944" }],
+            period: "لا ينطبق", control: "ضم إمبراطوري، ثم احتلال سوفيتي", independence: "1918، واستُعيد عام 1991",
+            summary: "سيطرت طبقة ملاك ألمانية على البلاد منذ العصور الوسطى، تحت سيادة قوى متعاقبة. وأخذتها روسيا من السويد عام 1721 بعد حرب الشمال الكبرى. واستقلت عام 1918 وثبّتت استقلالها بحرب. ثم احتلها السوفييت في يونيو 1940 وضمّوها في 6 أغسطس، ورحّلوا آلافًا من أهلها. وساهمت «الثورة الغنائية» السلمية في استعادة الاستقلال عام 1991.",
+            legacy: ["أقلية روسية كبيرة، خاصة في الشمال الشرقي.", "مبدأ استمرار الدولة قانونيًا منذ 1918."],
+            places: [{ name: "Vabamu Museum of Occupations and Freedom", city: "تالين", note: "عن الاحتلالات واستعادة الحرية" }, { name: "Seaplane Harbour", city: "تالين", note: "ميناء من العهد القيصري، وهو متحف بحري" }],
+            disputes: [BALTIC], sources: [SRC.baltic, SRC.balticBg, SRC.russiaEvo, SRC.timeline]
+        },
+        {
+            name: "Cyprus", ar: "قبرص", iso: "cy", continent: "Europe",
+            colonizers: [{ power: "britain", period: "1878 – 1960", type: "إدارة ثم مستعمرة", note: "ضم عام 1914، ومستعمرة تابعة للتاج منذ 1925" }],
+            period: "1878 – 1960", control: "مستعمرة", independence: "16 أغسطس 1960",
+            summary: "تولت بريطانيا إدارة قبرص عام 1878 مع بقاء السيادة الاسمية للعثمانيين، ثم ضمتها عام 1914 عند دخولهم الحرب ضدها، وجعلتها مستعمرة عام 1925. وقاد القبارصة اليونانيون كفاحًا مسلحًا في الخمسينيات مطالبين بالاتحاد مع اليونان. واستقلت في 16 أغسطس 1960 بضمانة بريطانيا واليونان وتركيا، مع احتفاظ بريطانيا بقاعدتين ذواتي سيادة.",
+            legacy: ["قاعدتا أكروتيري وديكيليا البريطانيتان.", "القيادة على اليسار وانتشار الإنجليزية.", "انقسام الجزيرة منذ 1974."],
+            places: [{ name: "Imprisoned Graves", city: "نيقوسيا", note: "قبور من أعدمهم البريطانيون في الخمسينيات" }, { name: "National Struggle Museum", city: "نيقوسيا", note: "عن الكفاح ضد الحكم البريطاني" }, { name: "Büyük Han", city: "شمال نيقوسيا", note: "خان عثماني من القرن السادس عشر" }],
+            disputes: ["العهد العثماني السابق (حتى 1878) لم يُدرج ضمن الاستعمار الأوروبي الحديث.", "أحداث 1974: تصفها جمهورية قبرص بالغزو، وتصفها تركيا بعملية سلام. ولا يعترف بجمهورية شمال قبرص سوى تركيا."],
+            sources: [SRC.britEvo, SRC.ukList, SRC.timeline]
+        },
+        {
+            name: "Switzerland", ar: "سويسرا", iso: "ch", continent: "Europe",
+            never: "اتحاد مستقل منذ قرون، لم يُستعمر ولم تكن له مستعمرات رسمية، وإن شارك سويسريون في تجارة الرقيق والاستعمار أفرادًا وشركات.",
+            pressures: [{ power: "france", period: "مطلع القرن التاسع عشر", type: "نفوذ واحتلال", note: "في العهد النابليوني" }],
+            period: "لا ينطبق", control: "لم تخضع لاستعمار رسمي", independence: "لا ينطبق، والاعتراف بسيادتها في صلح وستفاليا",
+            summary: "نشأ الاتحاد السويسري من تحالف كانتونات في العصور الوسطى، وأُقر خروجه من الإمبراطورية الرومانية المقدسة في صلح وستفاليا منتصف القرن السابع عشر. واحتلته فرنسا مدة في عهد نابليون، ثم اعترفت القوى الأوروبية بحياده الدائم. ولم تملك سويسرا مستعمرات، لكن أبحاثًا حديثة كشفت دور تجار وعلماء ومرتزقة سويسريين في الاقتصاد الاستعماري.",
+            legacy: ["الحياد الدائم.", "مراجعة المتاحف السويسرية أصول مقتنياتها."],
+            places: [{ name: "Landesmuseum", city: "زيورخ", note: "المتحف الوطني، وقد عرض دور سويسرا في الاستعمار" }, { name: "Museum Rietberg", city: "زيورخ", note: "فنون من آسيا وأفريقيا وبحث في مصادرها" }],
+            sources: [SRC.timeline]
         },
 
         /* ------------------------------ Africa ----------------------------- */
