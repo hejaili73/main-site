@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Cities | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== Cities ===== */
+        :root { --cty-bg: #E6F2E4; --cty-bd: #CBE2C7; --cty-tx: #3B6B35; }
+        .c-holy     { --f: #f9eccf; --b: #d8b055; --t: #7c4a0c; }
+        .c-islamic  { --f: #d9efe2; --b: #74bf97; --t: #065f46; }
+        .c-ancient  { --f: #e9e5fa; --b: #a795dd; --t: #5b21b6; }
+        .c-europe   { --f: #ddeefb; --b: #82b9e0; --t: #075985; }
+        .c-world    { --f: #fbe1e1; --b: #dd9399; --t: #9f1239; }
+        .c-vanished { --f: #e6e7e4; --b: #9ba19c; --t: #3d4742; }
+        .ar { font-family: 'Inter', 'Tajawal', sans-serif; direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .cty-chip { background: var(--cty-bg); border: 1px solid var(--cty-bd); color: var(--cty-tx); }
+        .cty-tab { color: var(--ink-soft); }
+        .cty-tab[aria-selected="true"] { background: var(--cty-bg); border-color: var(--cty-bd); color: var(--cty-tx); }
+        .cty-link { color: var(--cty-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--cty-bd); }
+        .cty-link:hover { text-decoration-color: var(--cty-tx); }
+        .cty-btn { background: var(--surface); border: 1px solid var(--border); color: var(--ink); min-height: 40px; }
+        .cty-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+        .cty-btn.cty-chip { background: var(--cty-bg); border-color: var(--cty-bd); color: var(--cty-tx); }
+        .cat-chip { background: var(--f); border: 1px solid var(--b); color: var(--t); }
+        .cat-toggle { min-height: 40px; }
+        .cat-toggle[aria-pressed="false"] { background: transparent; border-color: var(--border-strong); color: var(--ink-soft); }
+        .cat-card { border-top: 4px solid var(--b) !important; }
+        .cty-section { scroll-margin-top: 72px; }
+
+        /* الخريطة */
+        #map-box { position: relative; height: min(64vh, 620px); min-height: 380px; background: #e3ecef; overflow: hidden; }
+        #map { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+        #map.is-dragging { cursor: grabbing; }
+        .map-land { fill: #f6f0e2; stroke: #cfc4ac; stroke-width: .8; vector-effect: non-scaling-stroke; }
+        .pin { cursor: pointer; outline: none; }
+        .pin .dot { fill: var(--b); stroke: var(--surface); stroke-width: 2; }
+        .pin .ring { fill: none; stroke: transparent; stroke-width: 2; }
+        .pin text { font: 700 13px 'Tajawal', 'Inter', sans-serif; fill: var(--ink-strong); stroke: #fdfbf6; stroke-width: 3.5; paint-order: stroke; stroke-linejoin: round; display: none; pointer-events: none; }
+        .pin.is-named text, .pin:hover text, .pin.is-near text, .pin:focus-visible text, .pin.is-focus text { display: block; }
+        .pin:hover .ring, .pin.is-near .ring, .pin:focus-visible .ring, .pin.is-focus .ring { stroke: var(--t); }
+        .pin:hover .dot, .pin.is-near .dot, .pin.is-focus .dot { fill: var(--t); }
+
+        /* الخط الزمني: الأقدم يمينًا، والسحب يسارًا يتقدم في الزمن */
+        .tl-scroll { overflow-x: auto; overflow-y: hidden; direction: rtl; cursor: grab; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+        .tl-scroll.is-dragging { cursor: grabbing; user-select: none; }
+        .tl-scroll::-webkit-scrollbar { height: 12px; }
+        .tl-scroll::-webkit-scrollbar-thumb { border: 3px solid var(--surface); }
+        .tl-track { position: relative; }
+        .tl-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--border); }
+        .tl-axis { position: relative; height: 26px; border-bottom: 1px solid var(--border-strong); background: var(--surface-alt); }
+        .tl-tick { position: absolute; top: 4px; transform: translateX(50%); font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+        .tl-cat { position: sticky; right: 0; display: inline-flex; align-items: center; gap: 8px; padding: 12px 12px 6px; font-weight: 700; color: var(--t); }
+        .tl-lanes { position: relative; }
+        .tl-bar { position: absolute; height: 30px; border-radius: 8px; background: var(--f); border: 1px solid var(--b); color: var(--t); display: block; transition: opacity .2s, box-shadow .2s; }
+        .tl-bar:hover, .tl-bar.is-focus { box-shadow: 0 0 0 2px var(--t); z-index: 3; }
+        /* الاسم يلازم طرف الشاشة ما دام الشريط ظاهرًا */
+        .tl-name { position: sticky; right: 0; display: inline-block; padding: 0 9px; line-height: 28px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+        .tl-bar.is-short .tl-name { position: absolute; right: 100%; padding: 0 6px; }
+        /* عصر بدأ قبل المدة المعروضة أو استمر بعدها */
+        .tl-bar.cut-f { border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+        .tl-bar.cut-t { border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+        .has-year .tl-bar:not(.is-on) { opacity: .28; }
+        .tl-cursor { position: absolute; top: 0; bottom: 0; width: 2px; margin-right: -1px; background: var(--cty-tx); z-index: 4; pointer-events: none; }
+
+        .stage { position: relative; padding: 0 22px 16px 0; }
+        .stage::before { content: ""; position: absolute; right: 4px; top: 12px; bottom: -8px; width: 2px; background: var(--border-strong); }
+        .stage::after { content: ""; position: absolute; right: 0; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--cty-tx); }
+        .stage:last-child { padding-bottom: 0; }
+        .stage:last-child::before { display: none; }
+        .cty-row + .cty-row { border-top: 1px solid var(--border); }
+        .gold-panel, .tip-panel { background: var(--cty-bg) !important; border-color: var(--cty-bd) !important; }
+        .cty-quote { border-right: 3px solid var(--cty-bd); padding-right: 16px; }
+        a:focus-visible, button:focus-visible, input:focus-visible, .tl-scroll:focus-visible { outline: 2px solid var(--cty-tx); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover, .tl-bar { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="app-content"></main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | History · Cities</p>
+        </div>
+    </footer>
+
+    <!-- بيانات المدن: أضف المدن الجديدة في هذا الملف فقط -->
+    <script src="cities-data.js"></script>
+    <!-- لأسماء الدول والمعارك والثورات المرتبطة. إن حُذف أحد الملفات اختفت روابطه وحدها -->
+    <script src="empires-data.js"></script>
+    <script src="battles-data.js"></script>
+    <script src="revolutions-data.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const DATA = window.CITIES;
+        const EMP = window.EMPIRES, BTL = window.BATTLES, REV = window.REVOLUTIONS;
+        const contentEl = document.getElementById('app-content');
+        const breadcrumbEl = document.getElementById('breadcrumb');
+        const PAGE = 'cities.html';
+
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+        // توحيد النص ليعمل البحث بالعربية والإنجليزية مهما اختلفت الهمزات والتشكيل
+        const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0653-\u0655]/g, '')
+            .replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').replace(/(^|\s)ابن\s/g, '$1بن ').trim();
+
+        const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ------------------------------ التواريخ ------------------------------ */
+
+        const yearText = (y) => y < 0 ? `${-y} ق.م` : `${y}م`;
+        // «756 – 1009م»، و«27 ق.م – 180م»
+        const rangeText = (a, b) => (a < 0) === (b < 0) ? `${Math.abs(a)} – ${yearText(b)}` : `${yearText(a)} – ${yearText(b)}`;
+        const goldSpan = (c) => c.gold.map(g => rangeText(...g)).join('، ');
+
+        /* ------------------------------ الحالة ------------------------------ */
+
+        const TABS = [['map', 'Map', 'fa-map-location-dot'], ['timeline', 'Timeline', 'fa-chart-gantt'], ['cat', 'Types', 'fa-layer-group'], ['cont', 'Continents', 'fa-earth-asia'], ['country', 'Countries', 'fa-flag']];
+        const cats = Object.entries(DATA.cats).map(([key, c]) => ({ key, ...c }));
+        const conts = Object.entries(DATA.continents).map(([key, c]) => ({ key, ...c }));
+        const all = DATA.cities;
+        const landName = (c) => DATA.countries[c.country] || c.country;
+
+        const state = { tab: 'map', query: '', hidden: [], year: null, era: 'medieval', zoom: innerWidth < 640 ? 0.75 : 1, at: null, view: null, focus: null };
+        try { Object.assign(state, JSON.parse(sessionStorage.getItem('cities') || '{}'), { query: '', focus: null }); } catch (e) { }
+        if (!TABS.some(t => t[0] === state.tab)) state.tab = 'map';
+        if (!Array.isArray(state.hidden)) state.hidden = [];
+        const save = () => { try { const { tab, hidden, year, era, zoom, at, view } = state; sessionStorage.setItem('cities', JSON.stringify({ tab, hidden, year, era, zoom, at, view })); } catch (e) { } };
+
+        const crumbSep = `<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>`;
+        const setBreadcrumb = (name) => {
+            breadcrumbEl.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>`
+                + `${crumbSep} <a href="history.html" class="hover:text-slate-900 transition font-medium">History</a>`
+                + `${crumbSep} <a href="${PAGE}#" class="hover:text-slate-900 transition">Cities</a>`
+                + (name ? `${crumbSep} <span class="text-slate-800">${esc(name)}</span>` : '');
+            breadcrumbEl.scrollLeft = breadcrumbEl.scrollWidth;   // في الجوال: أظهر آخر المسار
+        };
+
+        /* ------------------------------ البطاقات المختصرة ------------------------------ */
+
+        const card = (c, extra) => `
+            <a href="${DATA.link(c.id)}" class="cat-card c-${c.cat} bg-white border border-slate-200 rounded-2xl p-4 card-hover shadow-sm ar flex flex-col" lang="ar">
+                <h3 class="ar-name font-bold text-slate-800 text-lg leading-snug">${esc(c.ar)}</h3>
+                <p class="text-xs font-semibold text-slate-500 mt-0.5" dir="ltr" lang="en" style="text-align:right">${esc(c.en)}</p>
+                <p class="text-sm font-bold mt-2" style="color:var(--t)">${goldSpan(c)}</p>
+                <p class="text-sm text-slate-600 mt-1 leading-relaxed">${extra || esc(landName(c))}</p>
+            </a>`;
+        const grid = (cards) => `<div dir="rtl" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${cards}</div>`;
+        const head = (icon, chip, title, note, n) => `
+            <div class="ar flex items-center gap-3 mb-4" lang="ar">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 ${chip}"><i class="fa-solid ${icon}"></i></div>
+                <div class="min-w-0"><h2 class="ar-name text-xl font-bold text-slate-800">${esc(title)}${n ? ` <span class="text-base font-medium text-slate-500">(${n})</span>` : ''}</h2>${note ? `<p class="text-sm text-slate-500 leading-relaxed">${note}</p>` : ''}</div>
+            </div>`;
+        const byAge = (a, b) => a.fy - b.fy;
+        const group = (header, list, extra) => list.length ? `<section class="mb-10">${header}${grid(list.map(c => card(c, extra && extra(c))).join(''))}</section>` : '';
+        const catToggles = () => `<div class="flex flex-wrap items-center gap-2" role="group" aria-label="التصنيفات الظاهرة">${cats.map(c => `<button type="button" data-cat="${c.key}" aria-pressed="${!state.hidden.includes(c.key)}" class="cat-toggle cat-chip c-${c.key} ar-name text-sm font-bold px-3 rounded-xl transition">${c.ar}</button>`).join('')}</div>`;
+
+        /* ------------------------------ الخريطة ------------------------------ */
+
+        // إسقاط ميلر على لوحة عرضها 1000، وحدود اليابسة مرسومة بالإسقاط نفسه (وحدتها عُشر وحدة اللوحة)
+        const MAP_W = 1000, MAP_H = 474;
+        const miller = (lat) => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180));
+        const project = ([lat, lng]) => [(lng + 180) / 360 * MAP_W, (miller(80) - miller(lat)) / (2 * Math.PI) * MAP_W];
+        const LAND = 'M10000 3369l-12 14 0 3 10-7 0 7-14 2-6-3-6 5-3 0-5 2-3-5-3 0 3-5 6 1 4-5 16-6zM8977 3250l-2 10 8 9 5 23-1 8 6 18 6 3 14-7 5 8 18 12-1 16 5 16 0 10 9 14 4 1 6 20-3 19 9 8-1 8 5 7 14 5 4 4 8-1 9 12 28 15 4 5-5 0-1 3 15 16 3 10 3 3 7 25 4-1 4 4-1-7 4-4 13 12 0-6 3 1 3 5 2 26 9 9 19 10 8 14 9 6 5 12 8 7 0 8 7 8-3 10 1 27 13 31 1 18-7 14-2 18-7 20-3 27-10 19-3 12-9 7 1 3-10 4-11 19-3 2-1 11-4 3 3 0-10 15-2 16-7 6-10 20-6 32-1 22-13 8-34 2-10 3-29 24-17 2 3 5 3-2 1 8-2 2-7-9-6 1-4-7-11-5 4-4-2-5-5 0-9 8-7-5 5 0 6-8-6-6-14 8 7 2-31 20-30-14-7 0-13-4-4 4-5-1-11-9-11-2-6-4-17-21-1-6 3-13-4-9-7-11-13-13 5-3 3 3 0-7-3-1-18 9-10-1 9-18 0-9-11-18-11 30-23 3 4-10 10 0 3-24 12-18-2-12 4-3-6-16 0 8-9 11-6 14-22 12-15 20 2 10-5-4-4 3-9-9-6-2 3-3 6 3-6-20-9-10-5-12-11-3-6-13 3 0 1-6-16-10-13-1-12-7-15 2-14-10-16-6-10 3-18-1-33 4-25 11-20 7-39 1-33 18-14 4-16 25-13 5-7-3-22 3-2-4-19-1-43 5-6 4-5 8-15 3-21 16-16 4-29-4-15-6-12-11-15-6-1-23 5 4 5 0 5-3 4-11-1-16 3-8-1-22-17-35-7-43-19-32-4-22-19-28-4-7 3 2 2-5 6 15 4 1 3-3 1-5-8-7-5-12 1-3 8 7 0 9 4-4 3 9 3 3 4-3 0-13-23-42 2-17 8-13 1-15-3-8 7-20 5-4 1 19 6-4 9-15 21-10 15-13 20-11 19 2 22-10 16-3 9-8 14 1 23-5 16-7 9-8 14-25 14-10-3-4-2-16 5-10 11-8 7-10 16 31 1-14 7 3 1-6-11-12 4-3-1-5 4-1 3 5 6-3 7 4 13 0-10-3 0-5 4 0 2-7-1-2-3 5-3-6 2-8 3 0 4-6 10 5 0-4-4 0-2-4 5-5 9 3 1-2-4-2-2-7 3-4 8-3 2-6 2 1-1 7 4-2 2 4 4-3 2-11-2-4 4 1 2 4 4-4 5 4 6-6 0-4 3-2 15 9 21 19-4 17 3-3 3 3-1-9 10-6 13 3 4 8 2-9 5 2 5 6 0-8 6-1-7-5 3-2-9-5 9-12 4-11 11-8-3-4 1-6 4-2 2-5 6-2 0-6 7 4 0-5 5-1-1-4 6-1 2-3 4 6 17 0 6-3 4 4 3-5 5 0-2-3 1-11-5-4-11-1-7-4 4-4 5 4 5-3 10 8 7-2 7 8 20 4 14 6 8-2 9 6 5 0 20-11-6 11 6-1 4 7 5 0 2-3-2-5 8-5 2 5 8 3 1 3-11 12 1 7-3 6-5-3-10 5 0 18-1 6-14 17 2 5 20 14 3 4 11 4 3 6 6-1 19 10 15 14 21 5 7 12 22 11 5 0 17-8 16-38 6-29-3-17 2-9-3-10 5-15-1-9 4-5 4 1-1-5-6-4 1-4 5-10 2 2 6-31 8-7 4 1-1 4 4 3 4 9 1 14zM9952 3404l9 8 2 12-14 5-15-2-7-2-3-4 4-10 11-7 11-2zM9561 3486l7 1 21 15 13 14 35 24 2 5-3 3-10-3-45-28-21-24-3-9zM8548 2893l4 0 3-6 5-3 2-7 8-4 5 1 0 12-11 6-1 4 9 5 3 5 6 4-26-7-3 5 3 15 12 18-10-5-10-13 0-15-4-9 2-6-5-8 5-20 12-10-5 10 4 4 0 10-10 9zM6922 4402l11-5 2 5-7 3 7 3 18-8 5 1 2 4-5 9-11-4-7 4 7 5 7-2 2 2-3 2-3 3-26-7-5 6-4 0 0-30 6-7 2 7-2 6zM4294 513l-1 7 3 4-2 2-14 4-8 6-11-5-39 4 1-6 7-6 0-9 3-1 28 2 22-9zM9437 3175l7 4 10 0 8 4 5 8-9 1-20-5-5-10zM8259 2681l-3 2 0-2 4-7 15-15 6-3 31-32 2-6-1-4 6-14 1 7 5 17-9 4-5 8-12 4 0 4-9 15zM8403 2592l9 1 3 2-1 2 7-3-1 8-9 8-1 4-20 9-3 1 5-34-6-3 1-1 3-2zM8420 2664l-4 0-3-7-9-5-4-6 2-7 11-4-1-11 4-10 8-4 7 2 1 4-11 25 0 8 5 9zM8460 2600l10-1 3 5 0 12 4 4 3 9-4 3-4-5 1 7 0 3-7-4-1-20-2-2-6 1-4-16zM8479 2567l2 5 6 4-2 7 1 10 2 10 5 5-9-2-5-1-6-5-3-6 2-6-15-11-4-12zM8353 2540l14 1 9 10-2 4 2 8-4 10-7 2-10-15-3-10-9-8 1-3zM9332 3102l-1 3-6 2-10-4-4-5 0-6-12-10-2-6 1-8 7 2 13 17 10 7zM9249 3049l-2 2-4-6-2-14-11-15-34-21-9-3 3-4 11 8 22 11 27 23 4 7zM8848 3147l-6 3-18 0 10-21 8-6 13-1 5 5 1 4-6 10zM8604 2996l7 3 11 0 5 4 8 13-2 8-26-15-9 0-2 3-14-3-1-3-5 2-3 4-5 0-9-8-6 9-1-7 9-10 22-1 5 3 9-4zM8524 3002l10 9 0 6-15 6-14-7-4-12zM8411 3156l-32 8-6-2-3 3-8 0-25-4-6 2-3-4 2-8 20-5 23 9 15-3 10 5 14-9 2-3-4-1 4-2 3 6zM8334 3178l7 7 6 1 9 10-3 5-8 2-8-2-4-5-11-7-14-2-4-5 10-5 14 1 4-3zM8284 3148l11-1 3 4 5-4 5 12-10 1 3 2-11 1-2-5-5 5-22 5-9 2-8-3 1-13 10-5 11 2 6 8 5 0 7-3-11-7-2-6 10-1zM8240 3156l-4 6 2 2-15-1-5-2 5-1 1-9 9-6 9 3zM8207 3143l7 7-10 6-3 6-4 0 1-3-5-6-11-4-2-7 13 2 6-3zM7946 2963l9 22 12 3-6 9 2 5-19-7-5-15-3-4-11-1-5-4 13-12 3 5 1-5 2-1 5 1zM5628 1068l10 1 10 6-6 1-11 8-10 1-6 10-4 1 0-3 5-6-8-4 3-5-4-5 12 0 1-3zM5600 87l12 1 7 22 20-2 12 6-8 4-1 6 16 7 15-2 19 9-22 6-11 11-10 5-7 0-9 6-7 1-2-4-1-6 7-4 0-3-8-1-9 4-32 2-1-6 9-3 4-9 8-9-17-8-7-12-7-4 1-6-5 0-4-4zM6396 599l-1 7-4-4-13 13-19 5-7 1-6-4-4-6 0-16 9-8 9-4 7 0 27 12zM6679 562l0 10-18 2-6-2-2-7-10-2-5 1-8-8-6-11 9-8 6-1zM6963 400l-17 3-4-3 2-14 5-5 22-4 18 13 1 6zM7575 20l-15 0-29-14-1-5 19-1 23 0 34 6-6 6zM8150 329l-4 7-13 10-19-4-17-10 11-1 5-10zM8917 351l-14 5-9-5-2-10 8-4 18 1 1 4zM5663 1886l8-2-1 3 4 1 1 3 12-1 21 3 7-1 1 7 14-6-1 9-2 0-38 3-3-5-6-2-25-3 0-9 3 1 1-5zM5650 1776l3 5 17 5 4 14 9 3-2 5-8-4-5-9-11-2-1-3-13-10-7 0 10-6zM5957 1884l-14 10-1 3 4 6-10 1-8 7-10 2-1 3-9-2-7-3-4-11 16-3 2-6 19 1zM5530 1100l-7 5-1 9 3 3-12 10-4 7-5 2 2-3 2-3-5-8 1-11 11-11 7 0 3-3zM5349 1181l-1 5-6 3-3 5 5 3 1 4-9 3-1 15-5 1-6-16-10 0-4-5 1-5-3-7-3-3 10-2 4-7 4-1 2 9 3 2 4-8-2-3 9-6 10 2zM5296 1188l5 11-1 7-10 4-13-6-3-12zM5087 1749l9 1 0 2-8 12-10-1-5-6-4 3-3-5 11-8 11-4zM0 481l25-3 21 4 24 15-9 8-7 1-38 7-16-4-10 5-20 4 0-21 17-11zM10000 481l30-2 0 27-7 6-9 0-14-3-10 5-24 4-4-12 7-9zM3365 4481l12 1 1 2-4 2 1 2 6 4 1-6 9-1 3 5-4 2 5 2-2 3-10 4-13 4 1 6-15-3 3 6-7 1-2 4-4-3-3-3 2-8 14-9-1-7zM3969 4585l11 2 3 3-1 3 6 2 3-3 7 12 5 0-1 6 4 2-8 4-12-14-6-1-5-5-20-7-2-3 2-2-11-1 18-1zM2951 4201l-10 1-7-4 5-12 4-36 9 2 6 1 2 10-3 4 2 5-9 4 10 12-9 7zM3325 4488l25-4 4 2-18 20-9 1-3 6-5 2-12-5 20-11-1-2-9 0 10-3-8-6-1-4zM2931 4403l-1 17 2 3-3 11-6 1-3-11 4-11-6 4-3 12-14-2 1-7 5 1 1-5-4-5 4-3 6 0-2-7 6-4 0-6 4-4 7 3zM2973 4250l-7 3-5-3-1-5 5-8 1-2 12 6zM3283 1431l-27-3-22-8-9-9-15-6-1-2 6-2 39 8 29 15 3 6zM3303 1542l6-1-4 4 1 1-2 5 9-2 8-8-8 1 12-12 2 4 11 1-3 5 3 2-10 7-13 6-17 0-5-5-1-8 2-7 15-22 8-7 5-1 2 10-4 16zM237 856l17 2 12-5 8 4 3 5 13 6 23 2-3 6-15 1-5 7-3 2-5-8-9-3-7-6-12-5-6 0-9 5-7 0-5-6 2-10 3-1zM385 996l11 2 1 11 3 6-10 1-6 5-27-10-8-8 17-1 1-3 9-3zM459 1212l3 7 8 5-8-2-6 4-16 1-8 7-8 0-4-2 0-5 11-12 6 0 13-5zM2854 2398l25 9 4 6-9 2-9-3-2 3-6 0-2 4-4-3-11-2-8-8-8-3 3-5 10-2zM3163 2398l14 2 0 4-6 5-8 3-18-1-12 0 1-6-2-4 3-4zM753 1100l0 3 8-4 5 1-2 5 8 4-4 5-16-1-2 2 6 0 3 5-17 4-12 7 2 4-9 7-3-2 8-6-9-2 1-4-8 1 4 1 1 3-4 3-10-16 4-9 10-4 4 1 10 13-4-13 4-1-6-5 2-3 4-1 5 6 3-3 5 1 2-8 8 3zM766 1079l3-2 5 1 5 3-1 2-3 4-5-4-1 5-7 1-1-2-2 4-7 3-13-4 12-9 5 1-2-6 7-1zM1362 1193l-6 11-7-3 0-5-8 7-1 2-1-2-1-8 5-6 1-10 11-4 6 8zM1290 1159l10 1 3 9 14 8 12 16-10-4-3 4 6 0 7 6-1 4 6 0 0 16-4 4-10-9-3-2-1-6-2 1 0 3-2 0-10-11 5-3-4-4 2-3-8-1-10-7 2-2 5 2 5-5-4-5-10 3 6-7zM1295 1133l9 1 3 4-2 10-9-8 5 9 0 5-12 0-2-13-9-8 4-2zM1251 1119l9 24 0 21-5-2-4-10 3-6-8-2 0-4-5 0 3-8-7-9-5 9-5 1 0-11 6-3 5-7zM1259 1087l12 0 5 6 7 16-11-17-3 0 0 3 11 15 0 9-14 12-5-1 3-16-5-6-7-28zM1230 1083l4 4-3 5 2 2 7-6 11 5 0 8-10 2 10 1 3 6-2 4-8-4-10-3-3 10-6-2-5-9-14-12 7-10 5 5 2-4zM1429 1290l1 16-4 8-2-17-5 3-3-3-4-9 4-11 11 7zM1315 1245l3 2 7-1 4 6 0 4-10 7 9-1 2-13 13-4-7 16-3 17-9 3-9-3-2-2 1-2 8 1-12-6-6-11-1-8 1-6zM1340 1280l4 11-10 1 15 7-4 5 4 5 5 1-2 4 5 0 1 3-3 2-6-3-20-20-3-5 3-3-11-5 18-4zM3227 1524l4-3 15 5 27-3 4 3-14 7 0 8-8 0-6-3 4-2-5-3 2-3-8 5-10-3-3-5-10-1-1-6-7-4 11-13-2 10zM2986 1710l-2 2 2 0 6-3 11-1-22 9-14 4-21 2-2-1 1-3 11-7 27-2 9-5zM9220 3036l5-3 8 4-1 13-10 7 4 8-2 3-6 3-9 0-8 10-21 10-23 0-8-6-7 1-22-12 3-6 26 4 13-2 4-2 3-12 2 1-2 7 3 6 15 0 6-3 10-13 10-2-2-19zM8536 3151l-23 14-29 10-28 24-19 6-4-2 2-3 2-3-4-3 3-10 8-7 25-11 8-9 18-4 22-1 10-4zM9029 4116l7-1 28 13 12-2 3 3 0-4 4-2 13 0 5-5 7 1 2-3 7 2 2 3 2 42-2 2-2-10-1 2-7 18 2 20-6 2-2-3-2-4 5-3-7-2-3 6-4-8 1 6-3 8-2 1-5-3 2 4-5 11-9-3-14 1-2-6 6-2-9 0-11-13-8-23 8 9 1-5-5-7-3 2 0-6-13-21-3-14 2-10zM7713 0l10 0-3 0-8 9 1 6 11-9 8 1 4-4-1-3 23 0 15 6 6 8-7 9-3 19-4 3-14-1 13 10 9 3 3 8-14 8-17 1-11 2-24-3-21-10-31-1-4-6-15 3-10-4-12-17-32-6 10-9 12-4 11-8 3-7 10-4zM7858 47l-13 26 5-3 10-11 23-6 8 9 10 3 0 5 20 4 4 9 0 10-16 10-12 0-16 5-20 0-6 4-5-2-39 2-31 13-16 0-6-4 20-18 11-25 6-3 9 0-2-8 4-6 1-6 4-5 10-3 1-6 6-1 5 6 7 1-2-8 7-3 17 6 2 2zM8890 250l10 2 4 7 8 2 3-4 1-15 14-10 33 16 14 3 14-3 44 16 3 3-10 2-8 7 5 5-14 10-10 3-24-4-10-9-3-10 1-5 7-5-1-5-11 0-13 3 5 18 10 12 14 9-10 6-11 2-11-9-48 8-16-7-10 16-6 1-31-9-9-10-12-7-8-8 1-5 9 1-3-12 2-11 2-2 10 2-6-9 4-4 10-2 6-6 20-4zM8950 357l32 17 3 6 0 13-31-2-21-3-23-7-10 1-13 4-4 0-3-4 19-3 20-21zM9078 276l7 0 12-4 26 1 2 2-1 6 3 2 14-1 29 2 11 7 8-3-6 13-28 8-36-2-18-8-14-3-27-11 8-20 2-1 6 4zM9813 3928l5-3 1 3 17 6 1 5 5-1 7 17-5 0 12 16 0 10-3 7 16 5 3 7 4 0-1-17-3-4 2-3 6 9 3 0 9 29 32 11 8-3 13-11 7 0 7 4-7 28-8 6-2 16-4-4-7-1-14 6-2 10 5 4-8 15-21 32-11 10-10 6-4-6-8 0-1-7-3 4-3-1 15-22 2-11-7-11-12-5-22-14 2-8 15-6 6-5 7-25-1-4 3-3-5-12 1-3-5-8 4 4 5-4-4-5-9 0-7-14 5 3 0-11-10-4-3-7 7 14-2 2-19-27 6-7-7 6-7-10 2-6-14-17 10-1-2 3zM9809 4132l23-11-4 11 6-7-1-2 9 1-8 7 10-4-9 10 3 5-2 3 5 3-2 3-18 23-9 15-17 10 3 3-6 3 5 0 3 6 8 2-1 6-15-1 2-2-3-2-5 5-7-6 4 7-26 13 2 1-5 21-4 0 4 2-1 2-11 22 2 7-13 4-18 19-16 3-9-2-11 1-4-7-11-1-8-8-5 4-15-1-3-3 6-6-6 3-2 0 2-6-6 3 0-5 14-4-6-2 6-4-8 0 2-4 4 0-2-4 8 4-1-3 3-1-5-3 0-3 2-3 4 2-2-3 6-6 2 4 0-5 6-6 3-1 3 2-1-5 14-15 19-7 3 2 0-5 19-8 0-4 11-9 4 1-2-3 4-2 4 2-2-3 4-2 2 3 6-11 1 6 1-6 8-8-2-2 6-21 13-8 6-20 9-10 6-5 7 1-6 1-1 4 2 4 6 2zM8500 2657l5 1 3 9-4 10 6 3 3 8-1 10 4 5 0 12-4 6-7 5 0 15-10-29-4 2-8 16 8 13 0 7-6 9-5 1-1-12-8 5-21-10-3-5-3-14 6-13-6-8-9-4-5 1-3 10-5-3-3-5-3 4-4 1-1-6-5-1-13 23-3 1-4-5 1-3 3-5 3-12 5-6 16-4 5-9 10-6 7 2 4 6 1 6-3 4 11-4 7-11 9 1 4-12 7 3 2-4 8 0-1-21 12 7zM8364 2393l21 10 5-1 3-5 3 1 2 4-4 7-1 12 7 14 3 1-10 27-15 7 0 8-6 9 8 16-1 5 3 12 4 4 9 3 2-2-3-4 12-5 9 4 4 12 6-2 1-7 13 7 0 3-7 2 7 11-1 4 10 2 0 7-2 6-5-3 2-6-6 0-12-4-4-11-17-14-2 1 1 7 4 7-1 6-7-9-16-12-8 2-4 6-7-1-7-6-6 2-1-10 9-9 0-4-9-7 0 11-5 1-5-10-4-1-9-40 2-2 9 8 6-2-2-15 3-21-2-8 7-25zM8708 2937l13 0 4 3-1 4 5 10-4 10 3 16 7 15 1-7 4-1 2 11 4-1 1 9 4 3 12 0 21-21 5-9 19-4 2-2-1-6 22-9 52 24 23 2 4 5 12 0 38 16 26 7 14 9 13 2 17 14 7 1 12 12-1 17 36 14 11 1 11 10 0 11-19 0-5 5 9 16 24 18 3 13 6 3 3 10 17 0 2 13 21 5-7 4 3 5 14 5 13 2-6 2-5 0 6 6-9 3-9-2-7-6-55-8-21-19-3-4 1-5-9-3-17-25-29-7-3-5-10-2-2 3-8 2-14-8 8 13-4 3-6-1 1 6-14 3-18 0-3-4-4 0 3 1 5 4 9 0 8 3 8 8-1 6-20 10-11-4-31 1-31-29 3-7-5 5-15 2-4-5-10 7-1-3 7-16-10-9 12-2-9-1-7-6 7-2-12-14-3-11 2-3-5-1 4-4-7 1-1-7-22-14-18-4-18-8-22-2-14-10 1-4 5 0-17 0-4-4-5 0-8-9 1-6 4-6-4 1-1 8-4 1-3 14-5 4-9 0-4-10 3-4-3-7-22-14 7-3 14 3 13-10 14 5 1-5 5-1-1-3-3 0 4-5-27 4-18 0-8-7-2-12-26-5 5-6 2-9 15-4 17-10 12 2zM8469 2889l-13 14-18 5-14-1-7-4-56 1-12-2-7 3-7 10-1 13 6 12 8 5 4 9 13 0 12-15 11 3 9-5 17 0-2-2 9-3 6 2 2 4-2 6-13-3-18 19-11 3-6 6-8-1 11 11 9 14 6 4 3 8-4 12 12 13 4-1 1 9-4-1 0 2-17 4-2 8-11-2-4-5 3-14-19-15 4-15-2-9-10-1-10 8 4 21-2 11 2 15-4 14 4 13-13-1-7 4-7-5-2-6 7-25 0-11-4-13-3-3-11 3-5-11 0-12 8-7 6-15 1-19 10-16 4 5-3-21 3-2-1-7 13-21 4 4 5 0 7-11 6-3 9 3 6 5 23 1 11 5 6-3 22 3 12-5 20-19 5 2 2 4zM7983 3083l8 6 18 2 10 14 48 5 12-15 4 0 5 7 10-1 16 7 12 1 3 8 4 3 0 7 6 2 14 2 16-2 9 4-1 17 6 9-9-3-28-9-16 3-33-2-25-5-21-9-15-3-15-1-8 3-7 0-26-9-23-3-1-3 3-5-16-6-19 0 0-3 3-2 3 3 5-9 3 0 3-10 5-5 21 5 6-5zM7680 2771l30 1 19 22 2 9 39 25 22 27 10 7-1-8 6 0 12 15 8 2 9 8 8 14 16 5 3 5-2 2-12 5 9-1 12-7 4 1 9 12-10 7-1 4 3 3-2 3 8 9 18 5 4 21 9 7-5 10 0 4 9-6 12 0 14 15 4 9-6 11 2 6-2 9 1 24-4 22-11-7-7 5-12-6 1 10-2 1-22-23-36-26-11-16-15-12-18-23-2-11-16-31-17-24-15-8-15-42-25-14-3-14-6-3-11-17-15-7-26-26-8-15 2-8 12 0 11 8zM8245 2730l-1 3 4-2 6-9 2 1 2 8 9 4 2 5-2 11-3 2 14-5 3 5-5 2 1 3 11-3 6 6 19 6-1 5-3 3-13 3-11 0-2 4 10 9 0 4-15 3-9-2-5 5 8 13-5 1-3-2-2 2-10 1 8 5 0 7 7 3-1 4 3 1-1 2 12 14-8 8 33 29-12 5-10-2-8-6 2 6-6 4-7 14-1 15 3 13-18 12-5-5 0 8-13 13 4 0 1 4-4 6 7 4-1 6-6 1 0 10-4 1 2 5-8 13-19 9-17 7-4-22-2 3-3-1 0-6-3 4-4-3-11 5-2-7-8 2-8-9-2 7-6 4-4 2-9-2-10 6-3-1 0-13-3-4-2 2-7-1-13 4-2-2 2-3-6 3-4-3-8 2-5-27-4-4 3-9-2-7-5-8-15-5 3-5-7-7 4-12-9-9-1-15 2-6 4-4-3 1 2-7 8-12 7-3 7 7 13 2 25 9-5-3 0-4 6-14-2-7 7 0 2-10 41-12 26-30 2-9 11-2 16-10 1 3 11-2 5-6-5-6 5-5 4 1 4-2 24-38 2 1zM6882 227l-41 14-73 18-56 20-8 0-17 13-13 4-1 2 8 4-12 8-9 0 0 5-2 3-12-5-6 12-14-1 4 11-2 4-5 5-18 6 3 9-4 5-12-4 6 10-11 8-5 7-9 4-30-3-15-5-20 5-4-7 2-3-13-12 25-11 21-26 20-3-13-3-2-4 9-9 16-9-4-3-10 0-4-5 2-4 7-1 11 5 9-8-1-6 7-2 14 2 5-9 9-5-1-4 23-11 32-7 2-5 4-1 19 1 3-3-1-6 5-3 49 3 42-9 36-11 8-10 21-10 23-5 23 4 11 9 2 4-1 8-21 17zM6537 388l30 6-6 9-2 12-11 2-3 9-6 3-1 7 4 10-6 15 5 3 16 27 11 12 33 19-14 7-13-3-8-4-3 1 8 6-3 2-9-5-9 2-3-4-18 1-11-3-1 3-34-10 6-4 0-5 2-2 13-2-15-9 0-1-5-1-3-3 3-7-45 3-8-9-2-14 6-9 6-3 10 2 11-9 8-20-7 0-3-5 10-7 12-1-5-10 5-6 11-4 13 1 16-6zM8966 1235l6 10-2 13 11 31 0 13-4 10 0 15 4 14 4 4 10 43 13 35 12 18 0 7-3-7-14-14-8-3-16 1-6 6-13 37 0 12 11 14 7 19 8 1 2 14-4 11-4-18-20-5-4 5-9 22-4-3-3-15 5-24-2-16 6-15-1-10-7-16 7-30-2-38 4-22-3-8-10-11 2-2-4-5 0-13 5-19 0-21 8-6 5 4 6-2 2-3-2-2 4-4 1-8-10-15 6 0 4-5zM8995 1605l25 6 18-13-7 16 1 7 5 12 14-3-9 7-16 6-21 1-6 3-15 15-5 14-39-19-12 1-12 7-7-7-7 0-4 9 6 5 5 1 12 10-2 1-12-1-7 9-9 3-2-4 3-12-8-12 0-6 2-6 15-11 1-3-2-8 20 4 7-4 1-12 7-13 3-15 0-8-5-15 2-9 8-4 26 29zM8923 1697l6-1 0 23 10 14 5 16 0 12-2 11-7 4-3 7-2 11-10 3-4 6 1 33-8 12-4 16 8 16-11 7-3 10-12 9-4-2 1-10 8-10-6-2-7 8 3 5-2 3-6-4-8 2-3 12-5 7-4-3 2-8 2-2-5-3-4 1-10 16-18-2-14 2 7-4-1-2-9-2-1 4 0-10-3-1-7 12 9 8-1 3-14 5-12 19-6 2-6-2-9-14-1-9 6-4 3-6-11 0-13-5-10 2-7 6-33 8-13-2-4 15-12-6-14 3-4-2-4 1 1-12 11-2 43-34 30 0 33-8 2 1-1 4 3 2 13 0 8-7-2-7 2-4 17-20 1-15 3-6 13-4 1 3-12 10 3 9 6 2 8-6 22-8 9-9 7-12 14-9 4-12 7-12 8-24-2-8-7-2 4-3 3-8-1-14 9-5 3-13 6 1 4 12 5-3 5 2 3-11-12 2 0-4 4-8zM8732 1926l8 1 3 13-10 7-6 11-6-7-9-1-10 4-8 16-5 3-5 0 2-5-6 0-1-4 2-7-3-5-10 3 16-11 4-9 5-4 7 5 11-2 0-7 10-4zM8644 1947l14 0-4 10 10 1-2 4 5 6-10 14-9 33-7-1 1 5-12 8 3-8-2-10 2-3-4-1-2 5-1 5 3 4-2 3-10-4-2-4 4-1 1-4-4-6 1-5-1-4 6-4 7-13-4-1 1-5-8-11-3 2 1 8 4 0 1 5-8-3-8 7 1-5-4-5 0-5 9 6-3-5-9-7 1-3 7 0-1-3 15-6 4-7 6-2 7 1zM8361 2277l-4 21-3-1-5-12-7-6-7-17 2-15 20-31 5-10 13-7 10 5 2 4-3 5 0 8-12 40zM8080 2354l4 9-6 3-5 8-5 16-12 9-14 6-23-9 0-7-1-15 17-14-2 0 2-3 26-5 11 2 2-5zM7222 2643l7 0 13 12 14 25 4 2 2 8 12 24 0 10-6 14-26 12-12-1-5-4-7-19-4-37 1-4 2 7 3-24 5-8 0-11 9 3-11-5zM6376 3263l11 18 7 28 1 19 7 19-7 16-6-4-3-10-6 2 1 16 3 5-2 16-4 3-4 9 0 19-3 12-40 120-10 41-11 27-3 6-9 5-16 2-18 10-11-1-8-6-13-3-9-7-10-20 1-26-10-19-2-15 6-26 9-6 3-9 12-21 3-17-6-13-8-43 13-25 1-14 12-2 9-6 3 3 8-2 2-5 13-2 7 5-2-6 4-5 13-9 2 7 2-1 0-8 7-11 3-1 1 8 8-10 5 1-4-4-1-5 6-11-3-5 2-4 2-2 6 4 15-13 4-12-3-11 3 0 8-11zM3079 4532l10-3 4 2 11 17-2-2-3 1-1 8 9 1 4 10 14 14 29 20 20 8 13-1 2 2-4 7-33 6-11-4-36-4-24 4-11-2-7-6-8 4-7-3-6 3-26-8-13 0-1-3 4-4 6 3 5-4 6 2 7-4 6 0 0 5 11 2-15-16-1-9 7-2-2-4 5-3 4 13-7 1 11 13 7 1 7-3 10 5 2 6 7-6-26-12-5-9 2-6 21-9-2-4-10-1-12 2-7-7 2-7 7-3-7-7 5-2 7 4 13-12zM2727 2261l16 1 3 3 14-2 8 5 15 1-1 2 16 12 16 2 29 16 4 1-2-3 2 0 10 7-6 1 3 3 4-3 8 6-1 2 32 6 3 4-2 2 2 2-4 1 1 3 21 1 12 8 10 3-3 6-24 5-1-3-3 3-24-2-21 2-23 2 5-7 11-8 1-4-3-4-25-4-10-8-3-11-4-5-17 0-25-8-7-7 0 2-15-1-4-5-3 4-15-2-7-6 10-3 1-3-4-2-25-1-18 14-15 1-3 7-13 5 0-5-11 3 16-7-1-9 8-8 22-9 32-6zM5580 0l174 0 2 6-34 18-10 13-14 4-10-1-23 11-29-3-6-6 5-5-56 1-2-3-24-6-6-3 2-2 20-1 8-7-18-2-14 3-19 0-14-6-5-7 17-4-26 0zM5466 6l5-3 7 1 17 9 4 6-8 10 0 10 20-14 5 2 7 9-1 8-3 2 11 7 19 0 4 6 6-1 1-4 13 2 4 3-8 5 23 11 2 3-8 4-39 4-15 14-5 12 1 6-16 4-2 20-4 10-10 1-6 6-14 21 3 4-7 9 2 9-10 5-7-2-25-16-12-12-21-8-9-10-1-6 2-4 8-1 9 4 6-10 59-7-3-6-24 3-13-1-21 5-21 1-8-5-3-10 7-4 10 5-1-4 30-9 10 0-1-5 6-2 31-2 5-3-10 1-10-6 7-7 2-3-7 1-16 10-15 1-4-7 3-12-10 9-9-5-6 2 1 6-2 6 6 4-15 9-27 2-13-9-12-13-10-5-4-5 3-4-13-7 5-3 20 5 4-3-9-1-3-3-3-8 6-7-3-2-11 1 1 5-3 3-5 3-4-2-13-24 2-7-3-8 5-2 8 5 3-4 12-3 16 7-2-5 2-1 13 2 26-5 7 3-1 4-3 2-21 2-13 7 21 0 2 6 9 3 7 5 2-2 0-13 15-13 13 8 20 31 16 12-13-34-1-12 7-11 0-7 12 0zM5268 1714l4 12-4 8 2 8-4 28-14-3-3 9-9 1-6-9-1-9 4-11-3-3 1-12-8-12 1-9 10 3 18-14 11 8-2 3zM5263 1649l2 22-10 26-10-7 2-4-5-2 1-5-4 0 3-4-4-6 3-2-3-3 4-6 12-6 5 1 1-11 3 2zM5433 1800l-10 14-4 11 6 13-5 7 0 4-16-2-11-11-10-1-17-11-12-3-6-3-3-5 4-7 5-4 4 4 8-5 5 1 12 6 20-2 8-4 9 1 11-5 3 1zM3535 562l19 6 4 10-6 6-45 11-12-7 15-3-5-3-19-2-10-5-2-2 4-12 13 1-12-6-2-5 3-5 10-3 27 5zM1467 1375l47 12 19 29 23 11 14 23 3-4 2 8-8 5-15-4-28-12 8-9 1-7-3 7-16 3-9-6 5-3-5-3-4 1 1-6-7 0-3 1-4-3-2 2-2-5 12-5-11-1-4-6-6-2-6 2-4-9-2 3-4-4-11 1 1-6-3-2 1-4 7-1 5 3 0-7-8-1 1 3-9 1-8-7 3-5 9-1zM3001 2361l6 0 5-5 17 0 21 8 7-1 6 11 14 0-10 2-1 3 26 6 10 8-10 12-7-6-23-1-12 6-8 1-8-4-7 2-2 6-9 12-6-4-2-6-10-7-22 3-18-3-7 2-3 4-16-10 2-7 4-1 40 6 12-3 0-3-13-12 3-10-20-9 3-3 13-3zM3621 2923l15-2 16 2 4 3-5 9 0 6-8 9 1 5-6 3-4-2-2 5-4-1-3-2-2 6-6 2-8-2-12 2-7-15 1-3 4 0-6-4 0-3 4-17 11-4zM4914 1072l-3 8-22 15-1 4 5 2-8 9 20-5 37 0 6 4 3 5-23 37-20 7 12-1 6 3 0 3-19 9-12-3 20 6 13-3 12 4 14 13 12 34 15 8 17 14-4 4 9 16-11-5-10 0 10 2 16 13 2 7-9 9 7 4 8-6 19 2 11 6 3 11-5 13-10 5 1 5-14 4 4 2 0 4-13 4 13 4 14 0 0 6-10 5-2 5-6 0-13 5-30 1-17-5 2 3-5 2-14 1 1 4-2 1-11 0-15-5-12 4-7 14-15-6-14 4-11 9-9-2-5 2-1-3 21-15 9-9 1-7 7-2 3-6 29 0 19-20-23 13-8-1-9-7-10 1 4-3-12-3-10 4-6-3-4-6 31-17 4-8-2-3-1-11-16 4 11-13 13-6 11-1 9 3-2-5 3-1 4 4 5 0-5-1-4-7 4-8-3-1 0-5 3-3 1-8-8 2-12-17 4-8 12-7-15 1-11 6-8-2-7 3-9-3-2 6-7-7-1-5 4 0 10-20-6-8 1-6 1-3 7 0-8-4 2-5-12 11 0-7 4-5-9 8 1 6-5 17-5 3 1-12 5-7-3 0 0-9 12-28-13 9-6-1-3-5-4-2 11-5-4-2 8-8 1-5-8-8 7-5-5-4 4-9 13 0-7-8 2-6 9-1-2-5 2-8 5 0 3 3 6-3 2 3 32-6 6 1zM4801 1209l4-1 2-3 23-2 11 16-4 6 8 0 3 6 0 2-6-4 1 6 3 1-2 4-6 1-5 7-6-1 2 2-5 1 5 16 4 25-6 14-7 7 4 4-15 3-2-3-2 3-14 3-15 10-10-3 2 6-13 6-25 4-3-1 8-7-16 3 14-10-13 4-7-1-1-3 13-9-14-1 5-5 13 1-4-6 7-5 24-5-6-3-5 5-11-1-9 3 11-8 6-12 10-4-16-1-3-4-7 0 2-2-8-1-1-5 11-2-5-2 0-3 9-3 0-2-9 0 1-9-2 1-1-4-3 1 1-4 13-2 7 1 5 3 4-3 13 2-3-4 11-6 3-6-9 2-8-3 10-8 0-5 3-5 15-2-1-2 3 0 3 5-3 6 5-3-1-8 6-2 0-3 10 5-6 4zM0 609l31 11 10 8-6-4 1 6 17 6 1 7 7-3-12-10 20 12-2 3 8 0 54 26 3 11-3 5 6-1 4-3 4 4-2 12 4 14-4 8 12 4 3 9 8-6 1 11 8-9-13-9 5-3 2-4-3-8-13-7 25-2 14 3-5 8 2 3 3-1-1-6 7 2 12 0-14-6 34 7 12 11 24 16-3 4 8-2 3 4-1 2 13 1 1 4-2 3-5-2-11 5-4 3-1 9-3 2-12-3-9-6 11 12-4 3-20 0-15-8-9-1 11 9-1 2 5 0-2 8-10 1 10 2 2 7-10 6-13 3 7 3-3 4 0 3 12 4 3 5-10 1-5-5 0 7-7 4-6-4 1-8-7 8-4 0-23-16-13-4-11 0-12-9 0-10-6-11-27-7-12 5-26 1-3-5 1-6-8-6-4-8 5 1 6-18-10 10-6-2-1-7-6 4 1 6-8 2-2-3-3 13 12 15-10 18-13 7-10 9-9 2-6 8 0-21 0 77 13 8 0 4-4 3 9 10-3 7-8 6-1 6-5-1-1-19 0 3030 0-1869 0-1915 0 491 0-77 1 41 9 1zM10000 609l6 2 5 1 3 0 1 0 3 3 2 1 10 4 0 208 0-75 0-5 0 0 0 1 0-18 0 10-3-1-2-1 0-5-1-2-1 1-1 2-2 1-2 0 1 4 0 2-3 1-5 1-2-3-2 4-1 4 0 5 2 5 2 2 5 3 3 2 0 3 0 3-3 3-2 3-3 6-2 3-8 5-5 2-5 5-5 4-9 2-12 7-5 1-7-3-15-2-4-3-7-7-2-1-2-2-9-3-7 2-6-2-2 1 3 1 6 1 8 0 3 0 2 3 3 4-2 2-2 1-7-3-8 0-3 0-10-5-8 5-11 3-8 0-15 4 4 1 11-3 6 0 10-2 5-2 5-3 4 0 2 2 3 7-2 1-2 1-2 3 10-4 6 2 3 0 6-4 9-3 1 1 2 1-2 7 1 6 7 6 7 4 3 0 2 0 1-4 2-2 4 4 3 6-1 6 2 1 3 1 2 5 1 8-2 0-1 0-5 2 0 2 6 1 1 1-1 4 0 1 2 1 1-2 0-3 0-2 4 6 0 3 3 3 8 4 2 1 0 4-2 0-2 3 2 3 2 2 3 1 2 4 0 4-3 3-5 4-3 2-1 3 0 3-3 0-2-1-26-8-10-2-9 0-1-1 0-2 0-1 2-3-1-2-1 0-1 2-3 0-2-2-2 1-1 3 0 2 1 1 5 2-1 1-7 1-6 1-7 4-3 3-20 7-5 3-4 1-3 3-11 4-2-1-3 4-2 2-7 0-4 1-9 5-5-2-7 7-7 6-2 0-5-2-2 1 1 3 2 3-1 0-2 0-2-1-1 1 0 2-3 3-2 0-3 1-1 2 1 2-5 3-4 3-2 1-3 1-2 2-3-1-6 5-15 9-5 1-5 2 0 2 0 2-3 4-2 9-2 3-6-1-4-3-2-2-1-2 0-3-1-1-1-1-5-7-10-5-1-1-12 1-4 0-6-1-9 1-10 2-4 2-11 3-7 4-14 15-4 3-1 0-3 1-1-3 0-3 1-4 1-4 3-10 1-3-5 1-7 5-10 5-4 1-4 3-2 0-3 1-1 7-1 3-2 1-3 0-2-1-3-5-4-3-2-1-2 1-4 4-3 3 0-4-3-1-3-1-4 0-1 0-1 2-3 3-3 1-2 2-1 3-1 3-2 7 0 9-5 7-2 0-1 0-1 1 2 4-1 1-1 1-3 1-5 6-5 4-9 10-5 15 2 7 2 1 2 2 6 2 0 2 0 1 2-2 1-6 4-2 2 0 12 5 2 2 0 4-1 2-2 3-4 3-5 5-1 5 1 5 1 3-1 6 0 3 2 2 2 1 3 0 3 0 3 2-1 5 2 4 1 9-2 2-2 1-4 4-2 0-4-1-6-6 3-4 5-3 2-2 2-3-3 1-2 1-5-1-5 4 1 5-6 3-5 3-2 1-4 10-4 7-2 6 0 6 2 6 1 2 5 6 2 4 1 5-4 3-7 6-2 0-10 0-4-3-6 1-4 1-7 4-7 6-6 4-1 2-3 5-2 8 1 4 2 5-1 4 0 2 2 4 1 6-2 0-5-4-5 0-13 4-5 3-5 5-2-1-1-3-2-1-3 1-1 2 3 2 2 2-2 6-2 3 1 6 0 3-1 3-4 8-6 10-8 8-5 2-3 2-1 3-8 7-10 8-3 1-1-5-1-4-4-3 0-3-1-3 0-17-3-16-1-6-3-4-2-5-2-4 0-5-4-28-1-7-6-23-2-13-2-13 0-6 2-17 2-11 8-25 1-2 1-1 13-10 6-5 3-5 3-7 0-6-2-3-3-3 3-2 3-1 6 2 7-1 6-9 8 2 7-2 1 1 2-3 3-3 7-5 10-6 4-4 3-3 4-4 4-4 7-13 14-11 6-7 4-2 4-1 10-9 7-8 8-5 3-3 4-8 2-2 5-3 13-5 7-5 11-1 3-2 6-3-4-4 2-4 8-5 3-5-1-3-5-2 1-4 1-3 4-3 1-7 1-8 3-10 2-3 9-5 2 0 6 2 7 0 2 2 1-1-1-2 2-1 4 1-1-2-9-1-7-2-7-5-4-1-4 0-26 6-2 5 1 3-2 3-2 2-1 5 0 4-3 7 0 4 5 2 2 2-2 2-1 2-2 2-2 1-2-3-2-4-3-1-1 1-1 2-2 0-3-1-3 1-6 5-32 24-3 3-4 6-8 1-3 1-3 2-3 1 0-2 1-2 1-4 4-8-3-1-2 0-5 1-4 3-2-1 4-7-1-4-1-3 1-1 7-9 2-5 2-6 0-2 0-2-4-1-12 6-5 2-2-2-2-2-3-4-3-1-3 0-7 4-8 1-6 0-5 2-2 1-8-2-9 0-3 2-8 3-5 5-6 3-1 9-4 3-4 2-8 7-6 9-4 4-8 6-12 7-11 12-4 8-1 1-3 1-1 5 0 3-3 5 2 2 1 0 3 0 6-2 11 3 5 4 0 4 0 3-4 0-5 0-4 2-7-3-2 1-3 3-7 2-3-2-6-4-9 0-2 5-3 0-3 0-5 6-2 1-7-1-5-3-2-1-4 2-2 3-11 2-11 0-5-9 10-3 7 1 7-1 7-2-2-3-2 0-4 0-4-2-9-8-4-1-5-1-4 0-1 0-2 2-1 2-2 1-2-1-3-1-4 0 2-1 3-1-6-2-3-2-4 0-15-5-6 0-4 2-6 4 1 3 2 1 1 2-8 0-4-2-2 3 1 3 4-1 2 2-2 3-5 1-6 0-7-6-10 1-6 4-4 1-14-4-6-1-8-3-2 1-5 9-6 2-3-1-3-6-2-2-6-1-30 1-10-1-7 0-9 3-9-1-17 5-7 3-9 7-7 10-5 4-7 5-10 4-5 5-3 4-5 14-2 2-12 5-4 5-2 2-5 2-3 4-2 1-7 3-6 7-8 5-13 13-1 2-1 3-2 3-10 11-4 1-5 6-5 3-5 4-6 4-9 4-4 3-4 6-12 7-6 2-8 7-1 1 0 3 1 4 2 1 3 0 12 5 10-2 16 0 1 2 0 5-2 3-1 12-1 5 1 4 2 1 2-2 4 0 4 1 3-8-3-1-2-3 1-2 7-4 4 0 4 0-4 5-5 2 4 3 4 2 6 1-2 2-4 1-3 6-6 3-2 2 1 1 2 0 11 0 6-2 8-5 4-7 3-2 1 0 1 1 0 5-4 5-4 3-1 3 6 0 1-2 5-6 1-5 0-7 0-4 0-3-1-2 1-1 11 4 6 1 11-4 2 1 2 2 9 6 2 2 2 7 10 8 9 4 0 2 6 4 4 2 1 4-2 3-4 3-9-3-1 0 1 2 6 6 5 2 0 7-1 4-3 4 1 2 5 4 2 1 2 3-3 4 0 5-3 2-4 5-5 4-3 8-4 7-1 6 0 3-4 6-1 10 2 15 1 1 1 1 0 1-4 5 0 3 1 2 0 6-2 10-2 4 0 2-1 1-1 3 1 2 1 1-4 7-1 9-2 3-3 4-7 5-2 3-4 4-5 3-5 9-5 9-11 12-2 2-1 3-3 5-1 8-4 2-3 8-9 11-2 4-8 6-7 8-10 8-2 3-3 4-4 5-6 5-1 4-2 2-5 2-3 2-9 14-1 3-1 2-6 5-3 5-6 3-7 5-14 9-5 3-8 4-3 0-7 2-5 2-3-1-2-3-3 1-5-3-3 0-3-1-5 1 1-12-1-3-2 3-6 4-2 1-2 0 1-3 3-4-2 0-4 1-2 2-6 7-3 6-3 2-1 2-3 2-3 0-3 0-5-1-1 0 3 5-3 7-2 1-2 0-3-1-4 3-2 1-2 3-3 2-2 2-2 3-1 3-4 3-2 4 0 3 2 4 1 3-2 6 1 6-1 2-10 5-3 2-4 5-4 2-3 3-4 1-3 4-2 2-4 2-2 1-6 0-3 2-3 3-8 4-2 2 1 5 0 3-1 3-2-1-1 1-1 2 1 3 5 2 3 1 3 1 5 6 7 5 3 2 1 2 7 15 6 9 6 7 8 13 2 7 0 4 1 6-1 3 1 5-1 3-1 2 0 4 1 5 0 1 1 0 1-1 2 0 0 3-4 14-3 5-3 5-4 2-2 1-5 0-5-1-3 1-2 1-1 1 1 3 0 2-2 0-3-1-3 0-2-1-1-3-2 0-3 2-4 0-2 1 0 1 0 2 2 2 0 2-3 1-2-3-1-2-1 0-2 0 0 3 2 4-2 2-1 2-1 1-4-3 0-2 2-1 0-2 0-1-6 4-4 6-2-1-1-1-1-1-4 4-1 2-1 0-1-1 0-2-1-2-4-3-2-3 1-1 4 1 3-1-1-1-1 0 2-1 1-2-1 0-2 1-1-1-1-3-2-3-1-4 2-2 3-7 1-2 2-1 1-1-4-1 1-1 1-1 2-2 3-1 1-4-1 0-2-1 0-2 1-1 0-1-2-2-2-2 0-2 0-3 0-5-1-3 0-4-2 1-1 1-5-2-1 0-1-2 2-3 4-3 2 0 1-2 3 0 3 2 3 0 1 3 1 1 0-1 3-1 0-2 0 0-3-1-2-4 0-2-1-1 1-3-3-4-1-1 0-3-2-3 0-2 0-1 1-1 1-1-2 0-6-3-4 2-2 2-1 1-2-4-3 0-4-4-3 1 0 1-3 3-3 3-2 0-1 0 0 0-1-4-6-1-3-1 7-4-1-1-1-1-5 1-2-1-4 0-2-1 5-3 0-4 2-4 3-3 7-3 3-1 2 1 2-1-2-1-2-1-4 0-3-2 0-2 7-13 0-1-1-4-1-3-5-2-2 0-6-4-3-2-1 1 0 3-1 1-2 0-1-3-1-3-4-2-2-1 1-3-1-1-2 3-5 3-9 0-3-2-2 3-3 1-4 0-2 1-1 2-5 0-2 2-4 1-14 7-3 3-3 4-4 3-1 1-2 1-2 0-1 0-2 0-1 2 1 2-1 1-4 1-5 0-3 2-1 1-2-3 0-3 4-2 12-4-1-4 1-2 4-3-1-1-8 1-6 0 0-3 0-2 0-1 3-2 2-1 1 0 0-1-1-2 1-3 8-4 2-3 3-3 6-7 2-5 0-1-2-2-1-3-8-5-1-5 0 1-2 3-1 1-3 0-2-1-10-1-3 2-2 3-2 2-2 1-2 2-8 12-3 1-15 7-7 3-6 5-3 6-1 5-5 6-2 1-2 1-2 0-2 0-4-1-4 2-5 2-4-4-3-1-5 1-2 2-5 9-2 5 0 2 3 7 3 3 7 5 15 2 3-1 4 0 4 3 2 5 1 4 0 1 1 1-3 2-1 5 0 5 1 2 4 2 5 2 4 1 9-1 3-4 0-3 8-4 4-4-2-2 1-1 3 0 10-4 8 3 5 4 5 1 7 4 9 0 1-1 1-1 2 0 2 2 4 2 5-1 3 0 1 1-2 2 0 5-2 1-2 2 1 2 1 0 0 2-1 1-4 3-2 0 0-1-1-2-2-1-3-1-3 1-7 4-7 3-8 2-2 2-2 0-3-1-2 0-1 1 3 2 0 2 0 1-1 1-2-1-2 1-1 3 0 5-1 1-3 1-4 2-1-1-1-1 1-3-1-1-1 0-3 1-1 2-1 1 2 3 3 0 0 1-2 1-4 3-1 2-1 2-2 1-1 2-4 1-4 4-2 4-3 1-2 6-3 4-2 5 1 3 4 0 2 1 5 4 5 3 5 1 7 4 2 2 1 3 3 9 2 5 0 3 3 4 4 8 3 7 1 5-1 3 0 3 4 3 8 3 2 1 1 2 0 5 2 2 1 1 5 2 2 2 2 2 1 3 0 3-3 1-2-1-9-4-3 0-3 0-5-1-5-5-3-1-4-1-10 4-2 0-2 1 5 1 4-1 4-2 6 1 1 2 1 3 4 2 4 1 4 3 4 4 8 5 4 5 1 3 1 5-3 1-6 1-3 1-3 3-9 5-3 5-2 1-5-1-5 0-6 3-1 1 2 0 2 0 4-2 4 5 7 0 8-5 2 0 3 1 2 2 7 7 4 1 3 2 4 0-5 3-6 6-3 2-2 1 5-1 4-2 2-1 1 0 1 4-1 11-2 0-2-3-2-1-2 1-3 0-1 1-1 2 2 0 4 3 0 2-1 1-3 0 3 2 0 3-2 1-2 0-1 3 2 3 2 5 0 2-3-1-4 3-2 0-2-3-2 0-1 1-2 4-2 4-2 1-4 0 1 1 1 1 0 1-4 5 0 1 0 2-2 2 1 3-1 2-2 2-4 5-3 2-4 6-1 3 0 4-4 2-2 0 0-3-1 0-1-1 0-2 0-1-1 0 0 2-2 1-1-1-2-1 0 2 1 2 0 1 3 1 1 1 2 3 0 1 1 2 0 1-2 1-3 2-4 3-3 2-4 0-2-1-3-1 4 4 2 1 2 0 2-2 4 1 1 2-1 3-2 4 0 3 2 4 0 2-1 0-3-1-2-1-2 0-2-1-2 1-1 1 0 2 2 1 1 2-1 1-6 0-1 0-2 3 1 3-1 2-2 1-4 2-2 0 1 1 1 1 1 1-2 4-3 1-4-1-3 1-3-2-3 0-2 2 0 3-5 0 1 1 0 1 4 1 1 1 0 3-4 4-2 2-2 0-2 3-2 3-1-1-3 0-1 2 1 1 0 1-1 3-2 1 0-1-1-3-1 0-2 2-2 2-2 0-1-1-4-1-1 6-4 3-2 0 1 1 1 1-1 1-3 1-1 1 0 5-2 2-3 0-3-1-1 2-1 0-3 1-6 2-6-2-2 1-1 2-1 1-3 0-5-2-3 1-2 2-3 0 0 2-2 0-3 0-1-3-1-1-2 2-1 2 0 3-2 0-2-2-2 0-2 2 1 1 0 1 1 1 0 1-1 0 0 2-1 1-4-2-2-1-3 1-1-1 0-1 3-2 0-1-2 0-3-2-2-4-3-2-1-2 0-3-1-1 0-2 1-2-3 1-2 2 1 1-1 2-3 1 0 1 3 2 0 2 3 4 0 6 1 1-1 4-5 2-1 0-2 2-3 0-2-4-2 3-1 5 0 1-2 1-2-2-5 2-2 3-2-1-2-2 0-2 0 0-1-1-1 0 1 5-2 2-4-1-2-1-2-1-2 0-1 2-1 2-2 0-1 0-2 1-1 2-2 1-6 1-2 1-3 0-3 0-1 0-1 0-1 2-3 1-3 0-6 5-1 0-2 0 0-3-1 0-1 4-1 2-4 2-1 3 1 3 5 0 0 2 0 1-1 1-1 1 6 4 0 2-1 1-1 2-3 2-6 1-5-1-2-2 0-2 2 1 1 0 0-2-1 0-2-1-2-4 0-2-2-4-1-1-1-1 1-4 0-2 2-3 0-3 4-1 1-3-3-1-2-2-1 1-1 0-3-4-1-1-1 0 1 5-3 2-3 0-3 1-2 0-2 0 0-2 1-1 0-2-2-1-8 0-4-4-1-1 1-2-1-1-3 0 1 5 1 2-1 1-2 1-1-2-1-1-1 0-1 2-1 2-3 0-2 1-4 1-3 0-3 3-2 1-3 1-3 1-1 3-1 4-5 3-2 0-1-2-1 1-1 0-2 0-1 1-2 0-1-1-3-1 0 2 2 6-5 6 0 4-1 3-4 2-6 7-3 0-2 1-5 10 0 4-1 2 1 3-2 5-3 2 0 2 6 12 1 2 5 5 2 2 3 1 5 4 2 4-1 2 1 4-4-1 5 3 6 8 11 9 1 5 5 3 5 4 0 1 2 1 3 2 3 3 0 2 2 0 1 0 3 0 1 2 3 3 1 2 1-1 0 1 1 2 3 4 1 3 4 5 3 3 4 3 2 5 1 6 2 5 2 3 0 4 2 5 1 3 1 5 2 7 0 3-1-3 0 8 1 3-1 5 1 2 2 5 2 2-1 7 1 4-2-2-1-3-2 1-1 2 2 7-3 0 1 9 1 3 0 1 0 1-1-1 0-2-1 0 0 1-1 2 0 2 1 2 0 1-2 4-2 0-2 7-4 1-4 3-4 1-3 3-4 3-5 1-3 5-4 1-8 4-3 2-2 1-4 1-1-2-3 0-2-2-1-3 0 1-1 5 0 1-2 1-2-2-2-2-4 2 1 0 2 0 1 0 1 2-1 2-3 1-5-1 4 2 4 1 1 1 0 1-2 2-1 2 0 2-2 2-1-1-3-2-9-8 2 3 9 9 1 3 0 2-2 2-3 0-5-3-8-8-2-1 8 9 1 2 1 3-1 3-18 8-3 4-2 4-4 3-2 2-6 1-4 0 4-4-2-2-1-11 1-11 2-6 2-2 3-1 0-2-2-2-1-1-3-1-2-2-1 0-3 1-1-1-1-2-9-8-9-1-1-1-1-1-1 2-5 2-2-1-1-1 0-2 2-2 2-1 1-3-2-5-3-3-2 2-1 3-2 2-2 0-4 0-1-5 0-3 1-7-4-4 0-3-1-2-1 1 0 1 0 0-1-2-3-3-1-4-3-4-1-1-2 2-3-2-2-2-2-4-1 2-3-3-3-3-2 0-3-3-3-1-8 2-10-2-4 2-1-1-1-2 1-3 0-6 1-4-1-3 1-4-1-1-7-1-2-2-1 2-9 1-3 1-3 2-1 3 2 2 1 4-3 8 0 2 1 9-1 6-1 3-3 3-1 6-2 2-3 6-1 7-2 3-1 6-5 9-1 5-2 2 0 1 0 3 0 6-1 6 1 3 3 6-1 2 0 2 2 1 2 1 9-3 3 1 2 5 2 12 0 2 4 5 1-1 0-2 2 3 2 4 4 23 3 6-3-1-1-5-1-3-2 0 0-1 1-1 0-2-2-2-3 1 0 4 1 3 5 6 2 2 1 1 3 0 6 5 6 3 4 0 4-1 3 0 2 1 4 3 5 8 8 7 5 1 2 1 5 8 7 6 3 3 3 1 3 3 3 4 6 11 1 6 0 7-1 12-2 6 0 2 3 4-1 4 0 4 0 9 2 2 1 2 8 6 0 2 4 7 7 14 2 7 0 2-1 1-2 0-2-1-1-1 1-1-1-1-3-3 1 5-2 0-3-1-4 1-4 3-2 0-2-4-1-2-13-6-4-2-5-5-12-6-7-6-3-3-7-3-3-4-2-1-1-1 1-3-1-7-5-6-3-4-5-5-3-5 2-1-1-3-3-3-1-4 0-8-4-11-3-15 0-5-1-6-2-6-3-4-1-3-7-8-5-4 1-6-1-2-2 0-2-2 2-3-2 0-3 0-2-1-2-5-1-2-2-2-3 0-1-2 0-3-2-2-3-2-2-1-2-6-4-2-2 1-1 2-1 2-2-1-1-1-2-5-1-4 1-6 2-5 2-9 2-6 1-2 2-8 4-10-2 1-2 4-1-2-1-2 1-5-2-9 2-2 4-7 0-4 2-3-1-3 1-5 0-2 1-2 3-2-1 0-1-1-4 1-1 0 0-2 0-3 1-1 0-3 0-2 1-3-2 0-1 0 0-2 2-1-1-3 1-3 0-3-1-3 0-3-1-3-1-5-2-4-2-5-5-8 0-5-1-2-2 10-1-2 0-5-1-3 1-5-3-5 0-3-2-6 0-1 3 1-3-3-1 1-2-3 0-10-2-3 1-4-2-12-3-4 1-7 0-6 1-2 2-1-3 1-7 0-1-4-2-2-2-4-1-5 1-1-3-2-3-4-4-3 1 2 1 1-2 3 2 5-2 3-1 4-1 2-4 4-3 2-2 0-2-1-3-2 0-5-1 0-1 0 1 4 0 2 3 3-1 1-5 2-1 0-1 0 0 2-1 1-7 2-1 3-1 3-4 4-4 3-1 0-2-1 0-3 2-3-1-4 0 2-3 5-1 1-3 0-4 0-1-4 0-3 0-2 0-1-1 2 0 2-2 2-4 2 0-5 1-2 0-3 1-4 0-3-1 5-1 0-2 1-2 3-2 2-4 3-2 0 0-3 2-12 1-1 1-2 1-7 2-2 0-5 3-5 0-8 0-3-2-4-2-11-5-9 0-2-2-4 2 0-4-3-1-2-1-7 0-4 0 1-1 2-2 1 1 4 0 1-1 2-3-2-3-2-6-9 1-1 1 0 5 4 2 0 4-2 1-3-1-2-2 0-1-1-2-2-1-3-2-1-2-1 3-4-4 0-4-4-2 0-3-1-2 1 1 4 0 2-2-1-4-6 3-3-2 0 1-6-1 0-1 3-3 4-1-1-1-1 1-2 1 0 0-1-1-3-2-1-1-3-1 0 1 3 0 5-4-5-6-7-1-2-1 0-3-6-4-6-1-10 0-4-3-6-2-10 1-4-2 2-3-6-5-6-1-3 0-2-2 2-3 2-2 3-2 0-6 1-3-4-5-9 0-2 0-5-1-5 0-4-1 0 0 1 0 2-1 2-4 0-4-1 4 2 3 1 2 2 1 2 0 2-2 2-2 1 0 2 2 2-2 1-1 1 0 2 1 2 1 2 0 1 3 5 0 2-1 3-6 6-2 4-2 2-2 1 0-1-2-1 0-2 0-2 4-4-2 0-2 2-3 2-1-3-1-3 0-3 3-4-3 2-1 3 0 3 0 3-1 3-2 2-2 1-1 2-2 1 0-3-1-3-1-9-1 2 1 5 0 4-1 3-3 2-2 1-1-1-2-1-2-3-1-4 0-2-1 4-2 0 2 3 0 2 1 3-3 1-1-1-2-2 0 2-3 2-1-2 0-2 1-8 0-1-1 0-1-1-1-1-2 8 1 4 0 1-4 2-4-4-1-1-1 4-3 0-2-2 3-10 1-3-3-2-3-1-1-4 0 4 2 1 2 1 2 2-2 2-1 1-3 5-3 3-5 2-13 4-3 1-4 4-2 4-1 3 2 4 1 7 1 1-1 2-3 3-2 3 0 2 0 1-7 4-4 5-2-1-1 0 2 2-1 1 0 1-2 0-10 3-8 3-2 0 0-1 2 0 0-4-2 0-1-1-6 4-2 4 0 1 1 0 4-2 2 0 0 1-6 4-12 11-1 2-2 2-2 3-4 5-8 8-2 4-12 6-3 2-5 6-5 5-6 4-11 6-6 5-2 3 0 1 0 2 1 2 1 1-1 3-2 3-3 2-11 5-10-1-3 1-1 2-3 8-3 3-2 3-1 0-2-1-1 1-1-3-4-1-7 3-3 2-5 11-1 7 1 8 2 7 0 2 0 4-1 2-1 2 1 4 2 6 1 2 0 3 2 5-1 0-1-3-2-3-3 3 1 2 5 3 2 2-3 19-3 7-3 4-1 2-4 7-2 8-1 3 1 4-1 2-1 2 3-1 1 2 0 2 0 12 0 13-3 0-2 0-4-1-4 1-2 1-2 3 1 4-8 10-1 3-1 3 1 2 2 1 2 1 5 1 2 1 2 1-6-1-6-1-16 5-4 3-2 3-2 6 0 4-2 4-8 5-5 2-2 1-6-1-6-5-3-3-10-12-2-2-1-5-1-2-2-2-2-6-2-13 1 0 2 2 0 4 1 5 1 0 1 0-3-11-3-3-1 0 0-2 0-3-2-4-6-12-2-8-4-9-2-3-3-6-3-3-3-4-3-3-7-14-2-8-2-4-1-3-3-12 0-5-2-5-3-5-1-4 1-1-2-6-1-2-3-4-1-2-4-6-1-1-3-4-2-6-2-3 4 0-4-4-1-1 2-2-3 0-1-2-2-4-4-5-1-3-3-9-3-21-2-9 0-3-3-8-1-6-1-4-1-4-1-6-1-1 0-2 1-2 2-5 1-2-1-4-2 4-2 1-1-3 0-5 1-1 4 0-5-2-1-3 1-2-2-1-1-6 0-2 1-7 4-14 1-3-1-5-1-3 0-5-2 0-2-2-2-5 3-3-1 0-2 0 5-5 6-2 3-1-4 1-4 0-8 0 1-5 2-2 1-1-2 1-3-1 1-5 2-1 5-1-3-1-3-1-3 1-4 0-4 0 2 0 1 2 0 3-1 2-3 1-1 2-1 1-1 2 4 1 1 1 1 2 0 4-5 9-2 2-12 5-5 3-10 4-4 1-5-1-6-3-10-7-3-3-8-9-5-5-5-5-5-4-5-6-1-3 0-3 2-1 2 0 2 3 1 1 1 0 8-4 3 1 2-2 2 0 6-3 4 0 5-7 3-5 2-1-1-2-2 0-2 4-3-1-3 1-8 2-3 3-2 0-12-2-11-6-5-4-3-5-4-7 1-1 9-7-7 3-2 1-3 3-3 1-2-8 0 2-1 1-2-3-1 1-1 0-3-2-1 2-4 0-1-3-2 1-2-1-1-3-1-1-2-1-1-2-1-6-3-11-2-2-11-2-1-2 1-5 0-3-4-5-1-3-3-3-3 0-3 0-1 1-1 2 6-1 3 2-1 0-3 0-2 0-10 1-6 2-7-1-10 2-8 0-3 4-2-1-1-1-11-3-1-1-2-1-2 2-1 0-6-1-5 1-1 2 0 2-6 0-3-1-5 1-9-1-3 0-3 2-2 1-2 0-2-1-1-1-2 0-1 2-5 0-5 0-6-1-3 2-9-2-12-3-1-1-1-3-2-1-3 4-11-2-3 1-2-1-6-1-4-2-7 2-5 0-7-4-7-1-6 0-3 0-5-2-3-1-4 1-1-2-11-2-2-4-2-3 0-4-3-6-1-10-1-3-1-3-2-3-3-3-2-1-11-2-2 0-4 2-5 3-8 2-2 1-2 3-2 2-4-1-4 2-7 5-4 2-3 0-4-3-7-3-5-1-7 1-3-1-6-4-1-2-3-2-10-4-8-6-2-2-1-3-3-4-8-3-5-3-5 0-5 0-2-1-2-1-7-7 0-3-4-6-1-2-1-7-1-2-4-2-1-2 1-2 0-2-2-2-3-1-1-2 0-3 0-3-3-4-4-4-5-6-1-1-3-9-3 0-11 6-4-3-10-6-1-1-1-1 1-1 2 0 2 1 2-1-1-2-2-1-4 0 1 2-3 1-1 3 1 6-3 2-4 1-2 1-4 1-3 0-6-3-2 0-2 1 0 2 0 3 4 7 0 2-1-1-4-1-6 6 0 1 3 1 3 0 1-1 2 1 1 3 2 8 2 3 3 4 1 4 3 5 1 3 3 7 4 5 1 2 0 3 0 1-1 1 3 3 10 4-2 2 6 7 4 1 5 6 7 4 5 5 0 0-3-1-1 1 0 2 1 2 4 4 1 3-2 6-1-1-2 0 0 0 1 5 1 3 2 3 2 4 1 2 5 4 1 3 1 7 3 3 2 3 2 3 1-3-2-9 0-6 0-2 3-5 1-3 3-8 3-3 4-2 3 4 5 4 1 3-2 3-1 5 1 2 0 2 2 7 1 3-1 2-2 3-2 6-1 1-4 1 2 1 2 0 0 1-1 2-2 4 5 1 2 0 0 0 1-1 2 2 2 0 1 0 1 6 1 1 2 1 6 1 3-1 8-3 3-2 11 1 8 1 13 1 3 0 7-3 4-3 3 0 2-3 2-5 1-1 1-1 1-3 3-3 9-7 6-6 1-2 3-2 2-3 12-9 2-4 2-4 2-4 1-1 1 0 2 0 2-4 1 0 0 1 0 6-1 10-1 1-1 1 0 2 2 2 0 17 3 9 4 7 4 4 4 5 6 5 2 2 11 4 14 2 6 3 2 0 3-1 2 0 6 4 1 4 2 1 2 3 2 3 4 5 4 5 3 4 3 2 8 3 0 2 0 3-1 3-3 5-1 3-4 5-4 8-2 2-6 4-5 5-6 9-4 9-2 3-3 0-3 0-1-1 1-5-2 0-2 1-4 6-3 3 0 4-1 5-2 4-1 4 0 2 1 5 1 5 1 7-2 1-2 0-7 1-7 1-6 2-4 2-4 5-3 12-5 5-3 1-8 1-10 1-4 1-6 8-1 2 2 2 0 2-1 1-2 5-3 3-9 3-3-2-2 0-6 0-8 0-3 3-5 2-5 2-9 2-19 7-4 2-3 3-3 3-2 6 2 6-1 3-3 2-4 1-3 3-3 0-1 2-3 1-7 3-9 3-13 3-6 3-4 2-8 0-10 3-5 3-7 4-2 1-1 3-2 2-4 4-3 3-2 0-4 1-5 0-8-1-2 1-2 1-6 3-6 6-5 1-7 2-5 2-4 1-4 1-9-1-7 1-8 2-3 3-4 4-6 2-2 2-2 3-8 2-4-2-7 5-3 0-4 0-3 1-2 0-2-2-6-2-4 2 0-4-7-12 1-12-1-5-4-4 0-6-2-8 0-2-2-6-1-1 0-2 1 0 0-2-1-2-2-3-5-3 1-3 3 2 0-3-2-8 3-11-1-12-2-3 0-3-1-2-1-2-3-2 0-2-2-3-3-2-1-4-1-5-7-7-8-6-3-3-4-7-2-6-6-6 0-3-3-9-6-12-1-2-2-2-1-4-4-1-4-5-11-8-5-1-4-3-4-4-3-6-6-7-5-10 2-3-1-3-4-10 1-5 0-5 2-5-1-6-2-3 1-2-2-1-2-2 2 0-3-4-1-1-1-5-2-3-4-7-3-5-4-6-6-4-3-2-2-2-2 0-3-2-5-1-6-9-4-6 2-5-1-5-2-4-6-11-5-3-1-4-1-4-5-2-7-15-4-5-2-4-5-5-3-6-5-5-4-9-7-9-3-2-7 0-3-1-2 2 0-3 1-3 3-7 1-7 5-23-1-2-3 4-3 5-3 15-5 12-1 8 0 2-5 8-5-2-8-6-5-7-5-4-4-5-2-4 0-2-2-7-1-2-6-7-2-3-1-2-1-2-2-8-2-6-3 2 0 2-2 3-1 4 1 3 5 4 1 2 1 4-1 6 1 2 4 4 1 3 1 2 1 2 3 4 5 7 5 4 3 3 2 2 0 6 0 3 3 5 1 3 3 2 1 2 1 4 2 12 3 3 8 16 6 10 3 7 5 9 10 20 5 6 2 3 5 3 4 4-4-1-3 1-1 4 1 10 1 5 4 10 4 4 2 2 8 3 6 7 11 9 1 2 1 7 1 5 4 8 4 4 1 2 0 2-1-1-2-1 0 4 1 7 1 5-1 5 0 8 2 9 0 6 3 15 3 7 2 2 1 1 4 1 5 4 5 4 3 5 2-1 2 2 6 4 10 18 3 10 3 10 3 16 2 7 3 4 2 7 2 1 2 2 2 7 2 2 1-2-1-3 1-3 1-2 3 2 2 2 1 3 0 2 4 4 3 1 3 1 3 0 3 2 4 4 11 3 8 11 5 7 16 12 3 5 2 5 3 0 6 6 2 4 5 2 0-3 3 2 1 5 5 5 1 3 2 5-1 3-1 2-2 1-6 4-7 3-5 5-3-1 1 2 1 1 2-1 4-1 3-1 4 0 3 1 8 6 5 9 6 7 9 6 3 2 3 2 15-1 11-6 10-4 4-1 5 1 7 1 6 1 2 0 12-5 7-5 5-2 2 0 6 1 9 0 12-5 3 0 3-1 6 2 5 0 9-2 7-3 13-2 10-6 2-3 3-3 4-1 11 4 2 0-1 5-3 4-1 5 1 7 1 12-2 5-1 0 0 1 0 0 4-1 0-2 3 2 2 0 0 2 0 1-3-1-2 0-4 1-3 1-1 3-1 9-1 6 0 8-4 5-1 4-6 7-3 6-1 3-5 9-7 7-3 8-2 5-3 5-6 9-3 6-4 10-2 7-11 19-11 15-7 12-13 15-18 19-23 23-6 4-25 14-17 12-8 8-9 6-7 7-21 22-4 4-2 4-2 1-5 7-3 3-4 3-1 3-1 2-2 2-3 6-3 4-6 8-4 2-4 1-3 0-1 1 0 1-2 0 0 3 1 1-1 2-2 2 0 2-5 4-7 0-3 2-2 2-1 4 1 5-2 4-1 3-3 2-3 6-1 1-1 6-2 5-3 5-4 9-3 4-3-1-1 2-1 3-2 6 0 2-2 5-2 8-2 3-3 7 0 5 1 4 1 3 3 4 2 1 2 2 3 3 1 4 5 2 2 4 0 3-3 2-2 4-2 5 0 7 2-1 2 2 1 5-3 7-1 3 0 2 2 8 3 4 0 1-1 1 5 7 0 6 2 5 1 4 1 3 0 3-2 2 4 1 3 2 1 2 2-1 2 2 2 1 5 3 1 2 2 4 3 3-3 2 3 2-3 3 0 2 1 2-1 3-2 3-1 1 2 4-1 6 2 5 1 4-1 4 0 5 1 2-1 3 1 1 1 3 0 4-1 2-2 2-1 1 0 1 4 0 0 7-1 2 1 2-1 3 2 10 0 8 0 1 1 1 2 1 0 2-2 3 0 4 2-3 2 0 1 1 0 2 0 1 0 2 1 2-1 2-3 4-1 2 0 2-1 0-1 1 1 3 0 1-2 7-7 8-3 3-3 3 0 2-3 5-4 1-2 1 2 4-2 1-4 3-11 6-2 2-2 3-4 1-2 1-3 1-2-1-1 0-1 1-13 5-2 1-1 1-6 2-9 5-7 5-9 7-1 4-4 5-6 7-4 5 0 2-2 0-2-2 0 4-2 1-2-1-4 2-3 2-6 5-8 10-11 9-3 0-4-3-2 0 3 3 0 3 0 5-1 9 0 2 2 3 3 3 3 4 3 11 1 6 4 7 0 3 1 8 0 11 2 2 1-2-1-3 1-4 1-1 1 0 1 5 0 2-1 8 0 4 2 5-2 7-3 15 0 3 0 1 2 0 1-2 1 0 0 2-1 7-2 3-5 8-2 3-5 3-11 5-21 7-14 6-10 7-5 4-2 6-2 2-2 3 3 5 4 3 2-5 1-1-1 23-2 7-4 11-1 5-3 18-5 9-2 3-7 7-4 2-3 1-13 13-4 7-4 9-4 5-6 11-6 9-5 8-8 11-4 3-3 1-7 6-10 10-7 9-12 11-6 4-10 9-3 1-11 8-8 5-13 6-5 2-12-2-5 1-4 4-1 5-2 0-2 0-9-2-4 1-3 2-2 4-7 0-11-4-14-2-3 0-6 3-3 0-9-1-5-1-6 0-3 1-5 1-13 9-6 0-6 1-3 0-5-1-2 0-3 0-3 2-7 1-2 1-12 9-5-1-6 0-6-5-3 1 1-2 0-2-2-3-3 0-1-2-5 0-1 1-2 0 0-6-1-2-1-1-1 0-3 0-2 0-1 1-1 2 0 5-2-1-1-4-1-3 1-5 3-1-1-5-5-10-3-2-2-4-2-2-1-3-2-3-1-4 1-2 2-2 2 2 2-1 4-3 2-4 0-7 0-5-3-12-1-2-7-9-7-11-9-17-5-11-6-21-6-12-7-11-4-3-9-9-4-3-4-5-11-18-1-3-2-8-3-7 0-3 1-2 0-3-2-2-3-4-1-10-3-7 1-6-1-5 0-3 0-7-2-7-4-7-3-10-1-5 1-12-1-5 0-5-2-9 1-3 1 1 1 0 0-3 0-3-1-8-4-7-10-12-2-5-2-4-10-16-5-12-3-9-4-5-16-32-4-5-6-6-2-2-2-6-5-7-1-7 0-9 1-17 1-4 0-6 0-15-2-4 3-2 2-1 1-3 2-3 1-8 6-17 3-17 3-8 2-9 9-12 3-7 5-3 7-4 5-7 2-4 3-9 0-9 2-12-1-4-2-5-1-3-2-4-3-2-1-5-5-7-1-5-2-3 0-5-2-4-4-10 0-1 1-2 2-1-2 2 1 1 8-9 1-1-1-5 1-3-8-16-7-15-1-8-8-10-3-7-2-5-2-1 1-1 13-3 6-2 2-2-2 0-4 0-2 1-3 2-4 1-3 0-3-3-2-2-2-5 1-5-1-4-4-8-1-1-3-3-2-3-1-3 0-3-3-3-8-7 0-2-10-8-2-5-3-3-5-4-2-4-7-7-9-7-7-7-1-1 1 0 7 3 1 0 0-1-5-3-3-1-2 0-2-1-1-4-1-2-4-3-1-2-2-2 2 0 3 2 1-1-1-1-3-2-3 0 0-1 0-2-3-5-3-4 0-2 8 9 2 0 4-1-1-1-2-2-1 1-2 0-1-1 0-1 2-4-1 0-1 1-2 1-4-3-5-7 0-2-1-1-4-9 1 0 2 3 4-1 1-1 2 0 2-2 4-6 1-8-1-10 2-1 1 4 2 1 3 0 5 2 1 1 1-2 5-2-2-1-4 1-7-3-2-2-2-3-2-2 0-2 5-1 1 0 0 2 2 1 0-1 0-5-1-6 1-2-3-2-2 0-1 0 1-5 2-4 2-2 2-1 2-6 2-4 0-4 1-13 1-6 1-5 1-4-1-5-1-2-5-6 2-2-3 0-1-2-2-3 1-1 1-1 4 0-1-1-2-2 0-1 1-1 0-1-2 1-2 0-1-1-1 0 1 2-1 2-1 0-3 0-1-1-1-1-4-1-3-1-1-4-1-2 0-2-1-2 1-3-1-1-4 0-1-2-1 0 0 3-1 1-2 0-1-2 0-1 1-4-1 0 0 1-3-1-1-2-1 0-3-3 0 1 2 7-1 3-7 0-6 1-5 0-2-1-1-3 0 0 0 2-2 1-5 0-2-2-2-2-1-1 0 1 2 2 0 3-4 3-3 0-1-1-1-2 0-4-1-2-1 0 1 4 0 3 2 3-3 1-4 0-1-4 0 0-1 4-7 1-1 0 0-1 0-1 0-2-1 1-1 3-1 0-2 0-3-1-5-4-6-5-2-5-3-8 0-1 1 1 1-1-2-1-1 0 0-4 4-1 1-3-4 2-5-2-1-2 1-1 5 0 2-1-1 0-2 0-1-1 0-1-1 0 0 1-3 2-2-2 0-2-1-1-1-1-5-6-6-6-6-3-8-2-18 0-1 0 1-1 7-4-1 0-6 2-2 0-2 3-16 1-13 1-13 2-15 3-5 3-2 2-3 5-5 1-14 0-11 6-6 1-3 3-6 2-3 3-8 1-12 4-4 2-3 3-7 3-2 0-5-3-4-2-9-2-6-1-8-2 1-1 3 1 2 0 0-1-4-1 0-4-1-1-1 1-2 5-1 1-15-3-3-2-3 0-7 0-5 1-2 1 14-1 1 0 1 1-17 2-7 0-2 0-2-1-7-1-1 1-1 1 7 0 1 1-14 1-9 2-18 7-8 2-2 1-4 3-5 2-5 3-4 0-3 0-9-4-7-2-25-13-6-5-8-8-17-16-4-2-5-1-3-2-3-1-1-5-5-2-8-4-7-7-5-4-5-3-16-5 0-2 2-3-3-3 1-2-1 0-1 1-4 0-2-3-2 0-1-1-1-6-1-2-2-2-3 0-2-4-2-2 1-2 1 0 2 1 2 1 2-3 2-2 1-1 0-1-2 1-4 0 0 1-2 1-1-4 0-4 4 0 0-1-2 0-4-3-1-3 1-2 0-1-3-3 0-1-1-2-4-4-3 1 1-3 0-4-2-2 1-2-1 0-1 1-2 0-4-2-1-3-1-2-1 0-3 0-7-3-5-9 0-2 1-3 0-1-3 2-2-5 0-2-2 0-2-1-1 1-1 4-1 0-1-1 0-3-1-2 1-3-1 0-3 3-1 0 0-4-2 0-3-2 0-3 2-1-1-1-1 0-1 1-1-1 1-2 5-3 5 0-1-2-3-1-2 1-2 1-1 0-3-3 0-1 1-2 2-1 5 0 4-1 0-1 0-1-1 0-2 1-7 0-2 1-4 3-4 1-4-1 1-3 0-1-1 0-5 1-4-2-2-2 1-3 1-1 1-1-2 0-4 1-7-5-2-3 0-1 3-1 3-2 2 1 1 0 0-1 0 0-3-1-1-2-1 1-1 2-1 0-1 1-1-1 0-1 0-1 0-5 1-3-1-5-1-5 2-3 2-1 1 1 1 2 1 2 4 1 4-1 2 0 0-1 1-2 10-1 5-1 4 0 1 0 0 0-3-1-8 1-8 1-6 3-3-1-2-3-2-6-1-3-3-2-1-1 1-2 3-1 0-1-1 0-2 1-1 0-1-3-2-3-2-5-3-3-3-4-2-2-3-1-2 0-1 2-2-2 3-1 8-4 8-11 8-12 1-3 0-13 1-5 1-4 3-9 4-8 3-10 2-10-1-9-1-9-2-6-1-8-3-4-5-4-1-2 1-1 3-1 2-3-4 2 5-9 1-7 0-4 1-2-4-6-2-6-2-2-1 0 0 1-1 2-2-1-3-5-4-8-1-1-2 2-2 7-1-1 5-31 4-7 3-4 4-1 5-8 1-7 3-3 1-3-1-2 2-4 4-5 1-4 4-6 0-1 0-2-5 5 2-5 4-3 5-3 11-12 4-2 4-5 1-5 1-10 1-6 2-4 3-8 3-3 1-7 2-3 2-1 4-4 6-2 8-4 3-3 2-4 3-8 4-9 2-7 4-3 2-4 5-2 9-1 13-4 12-5 3-3 4-4 6-6 12-6 5-4 8-10 5-8 4-5 3-4 2-5 2-7-1-3-3-5-3-1 0-2 1-4 0-7 1-11 3-9 9-11 2-5 1-10 12-11 6-8 3-2 5-4 21-9 12-5 6-5 4-5 12-20 11-29 0-3 9-1 3-1 3-2 3 0-1 2 0 3 2 5 4 4 8 6 5 2 9 2 9-3 6 0 2-1 3 2 6 0 5-1 4-2 2-3 1 3 1 1 1 4 1 1 3 0 3 0 6 0 11 1 3 0 7-3 5-4 4-2 4-4 3-2 5-3 13-6 2 0 5 1 4 0 2-3 3-5 5-3 5-3 8-3 5-3 8-2 20-2 10-1 7 0 7-4 4-2 15 0 7-3 27 0 3 1 4 2 5 4 3 1 4-1 8-4 9-2 6-2 2-4 4-1 3 2 9 3 6-1 3 0-1-4 6 1 5 2 5 3 4 1 6-2 12 0 7-2 7-5 2-2 15-4 4 1 0 1-1 2 1 2 2-1-1-3 6 0 3 2 0 5 4 6-1 3 3 1 3-2 2-3 5-1 5-4 3-1 1 4 1 3-2 1-2 3-5 8-4 2-4 3-1 2 0 3 1 4 2 5 3 3 3 1 6 4 0 3 0 3 1 3 2 3-5 7-2 5-5 6-4 4-10 6-2 3-1 2-1 2 0 3 3 6 4 4 4 2 8-1-1 2 1 3 5 0 1-3 4 2 2 6 3 2 0 0-2 2 4 1 2-1 7 4 4 0 13 8 4 1 9 1 11-3 4-1 7 3 3 1 5 0 9 2 2 1 6 4 2 2 19 3 2 3 3 4 0 6 1 4 2 6 3 4 3 3 4 2 8 3 9 1 9 0 16 4 13 5 4 3 6 2 14 11 7 4 5 0 5 0 8-4 4-2 8-10 3-5 1-3-1-4-1-3-2-4-2-4 0-8 1-6 1-3 3-3 7-7 7-5 12-6 7 0 3 0 6-5 2 0 4 1 9 0 5 1 5 3 6 1 9 4 1 5 0 2 0 2 5 4 14 1 3 1 4 3 2 1 10 0 6 0 5 1 2 1 2 2 3 5 3 6 4 0 14-3 16 3 9 2 13 2 8 6 2 0 6 0 4 3 15 1 8 4 5 2 3 1 2 0 3-1 4-2 5-2 9-7 4-1 2 0 3 0 1-2 1-1 1-1 1-2 5 0 10-3-1 1-9 3 4 1 4-1 4-1 1-2 1-2 0 0 3 0 10 4 2 0 8-3 2 2 5 5-2-1-5-4-1 2-2 4 3 2 3 0 3 4 3-1 2-2-2-3 1 0 2 1 6 5 2 1 2 0 5-2 1 1 6-2 2 2 5-1 8 0 7-2 7-3 6-6 3-3 5-10 4-9 3-13 2-6 2-5 1-3 3-6 1-4 3-3 4-12 3-5 1-6 5-6 3-2 1-2 0-2-2-7 0-3 0-4 1-5 0-2-1-4-4-5 3-9 3-5-4-9 2-4 8-8 0-4-1-2-3-2-4 2-3 3-1 0-2 1-1 3-3 1-4 1-6-2-6-3-4-2-3-1-3 1-8 6-8 9-2 1-7 4-5 1-2-1-10 2-4 0-4 2-7-2-5-2-2-3-4-6-4-3-6-2-12-6-3-1-17-1-2 2 0 9-2 2 0 4-1 2-2 1-2-2-2 0-4 1-9 3-2 0-10-3-3-2-2-2-1-4-2-2 0-4-2 0-2 1-3 0-2-1-7-3-5 0-3 4-2 1-3 0 0-1 2-3-8 1-4 2-3 0-2-1 0-1 2-1 3-1 8 0 2-1 2-3 4-2 1-1-16 0-9 0-1 1-2 0 0-3 1-2 2 1 5-2-1-2-3-2-1-1-2-1-2-1 0-3-2-4-2-2 0 0 4-2 1-5-1-3-2 0-6-3-1 1-2-3-4-2-2 1-1 1-1-1-3-1-3-1-1-2 2-2 2 0 0-3-1-4 0-2 1 0 2 0 3 2 0 3 0 2 1 2 1 1 1-3 0 0 2 1 2 0 7-1 1-1-5 0-2-1-2-3-2-4 1-1 3-2 3-3-1-1-1-1-2 1-1-2 0-1 1-2 0-2-5-5 1-2 3-2 3-4-1-1-2 0-9 1-4 1-7 1 0-2 0-1 2-3-1-7 1-4 4-1 4-6 8-7 7 1 3-2 5 0 1 2 4 2 7 0 4-2-4-3 1-1 3 0 3 0 1 1-2 3 1 0 9-1 9 1 3 0 8 0 1-1-2-2-2 0-3-2 4-3 16-3 9-1 0 0-13-2-3-1-4-3-2-3 1-5 2-2 4 0 17 3 12-2 13 4 12-1 3-2 3-5 17-9 6-5 7-2 11-3 10-4 2 0 23 2 15 0 7-4 5 1-1 2-1 1 1 2 2 3 2 2 8 4 10-3 3 1 4 8 3 3 3 3 3 0 2-2 2-1 4 0 6 2 2 4 10 2 9 1 4 3 13 2 5 0 8-3 16-3 11 4 3 1 2-1 4 1 3 0 12-5 4-3 4 0 12-7 8-10 2-4 0-5-3-6-5-17-1-2-9-3-1-4-7-4-8-2-2-1-8-6-8-5-10-9-6-5-17-14-2-1-9-2-3-1-10-10-4 2-3-1-2-1-3-1-1-2-2-4-3-2-7-3-8-2-1-1 0-1 7-3 2-1-3-2-2 0-1-1 2-1 2-1 3 2 4 2 3 2 1-2 11-2 0-2 0-2-1 0 0 0 0-3 1-3 5-5 3-7 2-1 2 1-1 1 1 2 1-3 2-3 3 0 3 1 2-1-5-5-6-5-3 0-2-1-3-4-1-4 3 0 3 1 5-3 2 0 3 1 4 0 0-2-1-3 5-2 5-1 9-4 4-1 0-1 0-1-1-3-1-3-5 0-3 3-7 1-3 0 2-2 3-1 1-1-5 1-3 2-9 4-9-1-8 1-6 5-3 0-5 2-3 2-4 4-3-2-3 0-4 1-4 2-3 1-4-1-6 2-12 8-4 6-3 3-2 1-1 0 7-6 0-4-1-2-5 6-3 1-3 2 0 4 0 3 2 4 3 6 6 9 4 3 2 1 3 0 5-3 2 0 5 1 2-2 3-1 3 0 4 1 4 1-3 6-2 6-5 1-4 0-6 1-3-3-2-1-3 0-3 1-3 4-5 2-2 4-6-1-5 1-7 2-5 7-5 4-5 1-4-1-3-1-6-4 1-1 0-1 1-2 3-8-1-2-1-4-4-4-4 1-2-1-8-5-4 0-4 1-2-1-1-2 9-7 9-5 3 0 6-3 5-4-1-3-1-2-4 1-5-2-2-2-7 2-4 0-9 2-4-2-8-5-3-1-3 1-1-2 2-1 2 0 2 0 0-1 0-2-4-1-4 0-3-1-1-2 4 0 4 1 8 1 6 1 2-2 3-2 1-1-6 2-7-1-2-2-2-2-1-3 1-2-1-5-2-4-1-2-2-2 2 4 1 3 1 3 0 7-1 3-2 0-4 0-3-1 1-4-2 2-3 4-2 0-5 0-10 2-2 7-1 2 0 1-4 6-9 8-11 5-3-1-2 1-1 1 0 3 2 2 2 7-3 13-2 4-14 3 1-1-1-3 0-2 1-1-3-1-1 1-1 2 0 3-2 4 0 2-1 2 0 1 2-1-1 3-4 4-1 3 0 11-2 6-1 10-2 4-4-2-6 2-2 4-3 3-1 5 0 9-2 1-2 1-8 8 5 2 2 2 3 4 4 6 1 2-1 4 2 4 4 6 4 3 17 7 3 1-2 6-1 1-5 1-13-3-3 0-3 1-4 2-5-1-7 1-2 5-5 5-8 4-5 2-9 8-4 4-3 2 0-2 1-2 0-4 3-2 3-2 7-3 2-3-6 0-6 1-4-1-3 0-2-5-5-2-10-2-5-2-2 1-4-2-2 1-6 3-3 0-4-2-2-1-3 1-4 5-4 2-4-1-5 0 0 2 1 2 2 3-1 2 1 2 2 0 3 0 5 3 2 3 1 3-3-3-2-2-3 0-4-2-2-1-3 2 0 1 3 3 2 1 2 2 1 3-2 2-3-2-5-7-6-1-1 1 1 4 1 1 6 4-1 1-1 0-6-2-2-3 0-5-12-6-1-3 1-1 1-2-3 1-2 1-3 1-1 2 1 2-1 3-1 6 1 2 6 8 3 6 1 2 4 2 3 4 2 3 1 3-3 3-2 0-1-1 2-3-1-1-4-3-2 1-3 2 2 3 1 2 1 2 3 0-4 3-4 1-5 1-1 0 2 1 1 0 3 2 6 2 4 2 3 0 3 4 6 2 3 4 4 1 4 2 1 1 0 3 1 6 0 6 0 2-1 1-1 0-3-3-8-8-1-1-1 0-2 2-7 1-4 2 0 0 1 1 2 2 0 3 1 3 2 0 3 0 1 1 0 1 3 3-1 0-6 2-3 2-1-1 0-3-5-2-2-1-2-1-2 1 1 5 3 3 4 9 2 5 0 3-1 4 2 3 1 3-1 0-4-2-4-6-1-3-2 0-3 1-3 6 0 4-2-1-1-1 0-6-4-6-2 0-1-2-2-2-2 0-1 1-1 6-1 2-4-4-4-7-1-4 4-3-1-3-3-5-4-3-3-1-1-3-2-2-2-1 0-1 0-1 5-3 3-6 1 0 3 1 3 0 2-3 2-2 4 0 8 4 9 3 4 2 2 2 4 1 0-2-1-1 2-1 4 0 2-2-1-1-4-1-2 0-3-1-2-2-5-2-4-3-1 2-2 1-3 0-7-2-4 2-5 0-5 1-2-3-1-2 0 0-1 2 0 1-4 1-2-1-3-9-3-4-3-1 0-2 0-2 3 0 5 2 1-1 2 0-1-2 0-2-3 0-3 0-4 1-2-1 0-1-4-3-2-3-5-2-3-8-3-3-2-2-1-3 0-2-4-6-10-5-2-3-2-4 1 0 2 1 1-1-1-2-3-5 0-1 1-5 3-4-1-6 1-4-1-3 0-3 2-5 1-1 1-2 0-5-3-2-4 0-4-3-2-4-6-6-7-4-1-1 1-1-2 0-1 0-1 0-5-3-5-4-9-5-7-2-9-4-6-2 5 0 14 6-1-2-4-2-6-5-5-3-6-6-9-3-6-2-7 1-2 0-2-1-1-1 0-2 0-1-4-3-4-3-4-3-9-9-2-3 2 0 1 0 2-1 2 0 3 1-6-4-8-8-2-3-1-4 1-5-1-4-7-5-2-2-4-2-2 0-2 2-1 4-4 6-3 6-2 0-1-1-3-5-3-4-1-4-3-9 2-1 2-1 4-3-4-5-2 0-3 2-7-2-2 1-1 2-2 2-4 1-4 2-7 3-2 0 3-3-1 0-4 2-2 2-1 7 1 1 3 6 4 2-2 4-2 2-2-1-1 0-1 3 2 10 2 7 3 3 6 5 6 3 10 8 6 2 2 2 3 6 3 7 4 11 2 5 5 6 10 9 9 7 8 4 7 0 15-1 3 1 3 1 1 3-1 1-4 2-3 3 0 4 3 2 15 7 15 6 5 2 5 5 14 6 2 3 8 6 4 5 0 4-1 4-1 3-1 2-4-1-4-2-6-12-11-1-6-3 0-1-1-1-1-1-4 0-3 1-3 5-4 6-4 9 0 4 2 3 6 2 5 3 3 4 1 8 1 4-2 3-4-1-6 2-3 3-2 2 0 8 0 2-8 5-4 6-2 4-9 0-2-3 0-4 1-3 4-1 2-6-1-4 3-4 6-1 0-6-3-3-2-10-5-9-2-8-2-4-3-2-5 0-3-1-10-5 0-1 0-2 1-2-1-3-1-3-2-2-2-1-4 0-2 1-2 0-2 1-2 0 4-4-1-1-4-2-5-1-1 1-1 0 0-2-5-9-4-3-1-1-3 1-6-2-3 0-4 2-2-1 0-1-5-4-6-2-12-11-4-5-7-4-5-7-4-3-5-2-3 1-2 0-1-1 1 0 2-1-1-2-6-7-4-2-3-5-1-1-2 0-2 0 1-6-1-2-2-6-3-4-2-12-2-3-4-3-9-2-12-8-3 0-7-3-5 0-5 2-8 7-6 8-2 1-7 3-7 1-6 2-3 2-8 7-4 2-1 2-1 2-2 2-3 1-5 1-5 2-2 0-7 0-3-3-8-2-2-4-6 0-1 0 0-3-3 0-2 0-1 2-1-1-1 0 0 1-2 0-2 0-7-2-5-1-1-1-2-2-1-1-4 1-4 3-14 9-3 4-3 6 0 2 1 9 3 4 1 3 1 1 1 2-3 1-1 0 0 3 0 1 2 1 0 1 0 4-3 3-4 3-19 10-4 5-2 1-14 3-11 3-4 2-9 7 2 1 3 3-1 1-4 2-2 0-1 0 0 0-7 10-6 7-3 3-3 5-7 11 0 4 3 11 2 3 3 3 5 2 2 2-2 2-5 4-10 4-3 4-1 4-3 2-1 5-2 4-2 3 0 2 3 2-1 1-2 1-14 1-9 5-4 5-4 9-5 6-2 1-3-3-4 0-4 1-2 2-3 1-4-1-6-1-4 0-4 2-4-1-7-1-15 1-2 1-2 2-5 4-7 0-7 3-1 1-3 5-1 3 0 0-1-1-1 1-1 2-2 1-2 1-5-2-5-3-2-1-3-4-2-3-1-3 0-2 0-1-3-1-1-3 2-4 2-1 1-1-3 0-2 3-2-4-11-8 0-1 0-1-1 2-2 0-5 0-9 1-10 5-3 0-5-2-10-1-3 0-4 1-3 0-2 2-2-1 2-4 3-8 0-5 1-5-1-4-2-3 2-7 0-4-2-5 6 1-2-2-1-1-4 0-5 2-2 0-1 0 0-3-1-4 2-1 2 0 2-2 2-2-1-3 2-3 4-2-2 0-3 2-4 5-1 3-6 2-3-1 0-2 0-2 1-4 0-5 2-4 0-3 1-2 2-1 3-4 9-18-1-2-1 0 1-3 2-11 1-2 2-3 1-9-1-2 0-3-2-4-2-9 0-3 2-2-3 0-1-2 0-2 3-4-2 1-1-1 0-5 6-6-1 0-3 0 0-2 1-1 2-1-2-1-1-1 0-3 1-2-1-1-5 2-1 0 0-3 3-3 0-1-3-1-3-2-3-3 0-2 2-5 4-2 5-3 5 0 4 0 3-2 2-1 3-1 0-2-1-1 1-2 7-4 4 0 4-2 3 1 3 0 2 1 4 4 6 1 4-1 8 0 4 0 7 0 4 0 7-2 5 2 9 1 6 2 16 3 6 0 8-2 4-1 3 1 5-2 2 1 3 2 10 2 3-2 2 0 8 1 7 3 4 0 6-1 4-2 6-1 4-4 4-16 2-18 2-3 3-1-2-3-1 1-1 2-1 0 2-17 1-6 2-6 4 2 3 3 2 2 2 8 1 1 3 2-1-2-2-1-2-10-2-3-2-3-8-5-1-1-1-2 3 0 2 1-1-2-1-4-1-10 1-1-1-2-4-1-3-1-11-6-3-5-4-5-1-2 0-2 2-4-2-2-2-1-1-1 2-4 3 0 3 0 2 2 3 0-7-3-10 1-3-1-2 0 0-3 1-1 2-2-2-1-2-1-6 0-1 0 2-3-1-1-5 1-3 0-3-3-3 0-1-1-2 0-2 0-1-1-11-3-5 0-4 1-3 0-2-2-1-4-7-2 1-2 4 0 3-1 2-2-3-1-2-1-1-1-1-1 1-1 1 1 3 0 4 0-1-2-3-1-4 0-1 1-4-1-1-1 0-2 1-3 5-3 13-3 6 1 4-1 5-2 2-2 6-1 7 2 5 7 3 2 7-4 10 0 2 3 1-2 2-3 2 1 0 2 11-1 2 0-3-2-2-3-1-15-3-4-3-6-2-4 0-1 0-2 5 0 3 1 6-2 3 1 0 3 1 4 2 4 5-1 6 2 7 0 9 2 5-1 4-3 8-2 0 0-4 0-4-2-1-1 2-6 12-5 9-2 9-3 4-4 3-4 2-2-1-1 1-16 1-3 1-3 3-2 4-2 15-2 14-8 8-3 5-1 5-1 3 2 5 0 3-1 3 1 3-1-2-1-4-1-5 1-3-1-3-1-2-1-2-2 1-1 2-1 5 0 4 1 7 4 2 0 2 0-1-1-5-2-2-2 5 0-1-1 0-2-5-5 2-4 1-3 4-2 5-5 3-4 2-5 3-14 2-5 2 1 2 0 5-2 8-5 2-4 3-2 9-4 5-2 21-1 3 3 2 1 2 1 4 1-1-2-3-1 1-4 0-3 3-4 2-1 10-1 10 1 5 5-2 3 3 1 1 0 2-5 0-1 4 2 1 1 0 5 1-6-1-5 1-4 2-3 8 1 9-1 3 2 7 8 3 1 3 1-4-2-9-10-3-1-4 0-3-1-1-2-1-1 0-10-1-1-2-1-1 1-3 0 0-3 0-1 5-1 4-2 0-3-2-2-3-4-3-3 0-8-1-2-2-4 3 0-1-7-1-4-7-3-6-4 2-15-2-6 1-18 2-1 1 0 5 3 3 0 1 1 2 1 1-2 1-3 4-4 5-3 2 2 1 2 2-12-4-1-3 1-3 5-3 6-5 1-4 2-3-2-2-2 0-2 0-2 4-5 5-5 6 0 4-2 2 0 7 0 4-1 3-2 8-10 4-4 8-1 8-5 2 0-4 3 0 2-1 2 3 4-1 3 0 6-2 2-3 6-1 1 0 7 0 2 0 6 2 3 3 1 10 0 3 3-1 4-1 2-3 2-4 2-2 0-3-3-2 1-1 1-3 8-1 6-1 0-1 0-3 0-3 1 2 1 1 2 0 1-3 1-2 2-2 2-3 2-2 2 3 9-1 3-4 3-1 3 3 0 2 1 1 1 1 1 0 1 1 5 4 1 1 2 2 2 1 4-3 2-2 2 8-1 2 3 4-1 10 5 6-2 2-1 1 4-1 4-6 4 2 3 1 0 5 0 9 2 1-1 7-5 3-2 8-1 2-2 4-2 2-2 5-5 13 2 3 5 9 6 7-1 3 5 1 7 3 2 2 1 6 1 6 2 3 2-1-3 1-2-1-2-5-2-5 0-4 0-3 0-1-3 1-2-3-2 0-2 0-1 12 8 4 0 9-4 16-4 17-5 4 0 4-1 1-2 2-1 2-3 5-4 9-2 3-2 7-3 17-3 6-1 7 0 6 2 6 4 1 2-3-2-5-2-2-1 4 9 3 3 4 3 4 1 12-2 4-2 6-4 3-3 2-5 1-6 4-2 8 0 3-1 4-4 5-5 5-7 1-3 1-4 1-1-1 5-2 5-5 7-7 7 2 1 3 1 3 1 3 0 6-1 1-7 0-6-1-3 1-4-2-6-3-8 0-8-1-9 0-15 1-8 5-4 3-3 2-5 0-4 1-4 8-10 6-1 8-2 9-3 2 6 11 8 3 2 4 10 10 4 8-1 9-7 3-3 1-3-1-12-2-6 1-5 4-8 0-6 2-1 0-1-1-2-3-1-2 0-3 4-3 1-3-2-7-2-2-3 0-3-3-3-2-3 1-3 3-1 1-2-4 1-1-1 0-1-2-4 1-2 1-1-1-2 0-1 1-2 0-3 4-2 4-2 8 0-1-4 4 0 5-4 6 1 8-3 16 0 2-1 0-2 0-2 3 1 4 0 19 3 5 0 6 3 3 1 10 0 16 2 3-3 2-3-1-4-1-3 1-2 2-1 3 3 3 1 3-1 0-4 2-1 3 1 4 1 3-1 2 0 1-1 1-2 2-3 2-2 14 2 13 4 1-2 0-2-5-3-3-3-4-4-5 0-5 1-9 0-7-6-4-2-4-5-1-2 4 2 1-5-2-2-2-1-9 5-12 1-2 2-4 0-2 1-6-3-1 0-4 1-3 2-7 1-3 0-2 1 0-2 1-3 1-2 0-2-1 0-2 3-1 4-2 2-5 1-5-3-2 0 1 2 1 2 0 1-2 0-3 1-3 2-1 0-1-2-3 1-3 2-5 0-3 2-6 2-3 0-7 2-2 3-2 1-3-1-9 1-8 2-4 0-3-1-4 3-4 3-5 1-1 0 1-2 3-2 2-2 0-2-1-1-2 0-2-3-3-4-1 0 0 1-1 3-1 1-1 1-2 1-1 0-5 0-1-1 0-1 1-3-1 0 1-2 1 0 2 0 0-1 0-1-2 0 0-1 2-4 0-1-1 1-8-1-9-4-2-1-1-3-2 0-4 2-2-1-3-1 0-2 0-6-1-3-1-5 1-4 2-3 1-2 1-4 0-6-1-2 0-1 2 0 0-1-2-2 1 0 2 0 0-1-1-4-1-1-4-9-4-3 3-10 0-3-1-3-4-3-2-9 1-3 0-2 2-2 7-7 0-4 5 0-2-3 0-2-1-2 8-1 2 1 6-2 6-3 0-1-2-4 1-1 2 1-1-2 0-1 2 0 4-3 0-3 6-2 7-6 4-2 3-1 7-7 3 0 1-4 6-6 2 0 2-5 7-6 5-7 2-3 1-3 3 0 2-2 6-1 5 0 2 1 2 0 0-3-1-2 1-1 3-1 0-3-1-1-2-2 1-5 0-5 1-5-3-4-11-5-2 0-3 0-2-4 1-5-1 0-2 2-3 2-5-2-9 2-6-2-3 1-4 0-6 1-2 1-1 1-5-2-5-4-4 3-2 0-2-2-2-1-1 1-1 2-1 2 0 1 0 5-1 1-4 0 0 1 1 0 0 1-1 1-5 0-1 1 2 2-1 1-1 1-6 1-3 0-1 1 0 1 0 1 2 1 0 1 0 1-1 1-3-3-1 0 0 1 2 2 1 2 1 2 0 2-4 5-4 3-2 3-2 3 2 1 2 3 3 8 4 3-2 4-6 4-6 5-7 14-3 2-6 2-2 2-5 3-8 2-4 3-1 4-2 0-2-1-2-1 0 3-4-2-2 2-2 4-5 5-6-1-1 1 2 0 0 1-1 0-2 0-2 1-2 0-2 5-4 1-1 1-1 1 5 0-1 4-6 3-1 1-1 1-3 0 1-2-4 0-2-2 0 0 0 2 1 2 1 3-1 2-1 1 1 1 2 0 1 1-2 1-4 4-3 0-2 2-2 0-2-2-2-1-1 2 0 2 1 4 3 3 3 1-2 1-2 2-1 6-1 3-1 4 0 4 2 4-3-1-4-1 0 3-2 3 1 5-1 4 1 1 1 1-1 2 0 1 0 5 1 6 0 2 2 6-1 4 3 3 6 0 1 0 1 2 1 2 2 0 3-2 3 0 1 3 5 5 2 1 4 1 4 4 0 4 2 2 5 1 2 2 1 2 1 2 2 5-1 3-2 1-5 3-4 3-5 4-2 0-1 2-2 0-1 0-6 3 0 1 5 1 2-1 2-1 1-1 2 1 3-2 2 1 1 2-3 2-2 0-2 4-2 3-5 2-4 3-4 2-2-1-2 2-6 3-3 3-7 3-3 2-10 0-9-1-3 2 3 0 2 1 3-1 8 2 4 3-3 2-4 1 3 9-2 2 0 10-3 0-1 4 1 2 0 5 0 3 2 2-1 3-4 7 0 3 1 2 0 3-3 10-2 4-4 5-1 3-5 11-2 2-2 2-3-2-3-1-3 1-5 1-8-1-7 0-2 1 1 4-3 1-3-1-4 3-4 3-1 2 0 4 2 4 1 4-4 5-3 0-7-1-14 3-12-2 1-3 0-2 1-6 0-2-1-3-2-3-7-10-2-4-2-2 1 0 6 2 1 0 2-1-2-3-1-1-1-3 3 0 2 0 2-3-1-4-3-1-2 0-4-7-4-3-7-13-3-9-3 1-2-7 0-3-4-1-1-11-4-1-3-4 0-9-3-2-3 0 1-2 0-2-1-8-1-8-1-2 0-3 0-2 1-2 3 0 2 2 0-1 0-2-7-1-1 0-2-1-5-1-3-4-2-4-1-2 0-7 0-3-1-4-1 3 1 5-3 1-2 1 0 3 1 1 0 2 0 4-5 9-2 1 0 1-3 0-3 2-4 0-1-2-4-4-3 0 2 2 2 2-1 2-1 1-8 4 2 2-2 2-2 0-2 1 0 2-7 4-11 11-6 3-4 3-4 0-4 3-12 2-7-1-5 1-3-2-1-1 1-1-1-1-2 0-1 1 0 2-1 1-4-2-1-1 1-2 3-2-1 0 0-1-5 0-3-1-9-4-2-2-7-4-4-4-2-4 0-4 1-6 2-2 7 2 6 4 1 0 3-3 4-2-1-1-7 3-2-2-3-3 0-1 1-2 1-2-1-2 0-3 3-2 4-3 3-3 3-2 0 0-4 1-3 2-4 3-5 2-3 1-4 2-3 3-3 2-5 0-1-3 1-9 2-4 1-4 3 0 2-3 2 0 1 2 5 1 3-3 3-1 7-3 0-1-11 2-2-1-1-2 2-2 6-5 2-2 1-2 0-1 1-3 5-5 5-2 2 2-2 6 0 2 4-9 2-2 2-1 4-1 1-2-5 1-13 3-5 3-2 2-3 4-2 2-1 4-2 1-3 1-4 4-1 4-7 5-2 2-1 0-1-1 0-7 2-3 1-3-1-2 1-2 1 0 3 1 4 0 5-3-1-1-7 0-3-2-3-4-1-6 1-2 10-6 3-2-2 0-4 3-5 2-4-3-2-3-1-6 1-4-1-4 3-1 2 0 3 1 6-1 13-2 9 1 3 0 6-2 4 0 4 1 2 2 0 3 2 2 1-1-1-2 0-3 14-4 1-1-5-1-2-3 3-5 0-1-3 3-2 4 1 3-1 1-3 1-6 0-4-1-4-1-1-1 0-2-1-1-1 2-2 4-3 1-8-1-12 0-6 2-3 0-6-3-3-3 0-5 0-3 5-1 2 0 2-1-4-2-2-4-3-1-2-2-1-5 1-3 1-1 4 1 10 0 15 4 13-1 7-2-1-1-8 2-8-1-18-4-6 1-3-1-1-3 1-6 3-1 1 2 2 0 2-3 1-1 2-3 5-3 2 0 3-2 2 1 1 1 2 1 3 0 11-2 3-3-7 1-5 1-4 1 0-2 1-2 2-1 1-3 2-1 3 0 8-1 6 0 9 1 6 3 2 0 3-1 1-1-5-1 0-2 0-1 8-2 8 0-2-2-17 2-5-1-3 0-3 1-7 1-1-1 1-3 4-5 1-1 2-1 10-3 5-3 3-1 2 0 3 0 7 1 3 4 3 1 9 6-1-2-7-7-3-2-2-3 0-3 3-3 8-1 2-1 0-2-1-2-3 0-3-1-1-2 1-1 5-3 3-1 5-1 8 2 0 1-2 3 0 2 2 0 5-5 5-1 3-1 2 0 4 4 2 1 1 1 1 4 1 0 2-2 3-1 4-1 7 1 3 0 2 0-2-4-1 0 2-3 1-2 5-2 5-1 3-2 4-1-2-3-3-1-1-1 8-4-1-1-3-1-3 1-3 2-5 3 2 0 2 3-3 3-17 9-8 3-3-1-1-2-2-2-2-4-3 0-1 1-1-1 1-4 3-3 4-2 2-3 2-5 6-4 9-11 8-3 3-4 4-1 4-3 3-1 5-2 3-3-2-1-5 3-2 0 0-3 1-4 4-3 19-9 2 2 2 2 5 0 7-5 5-6-3 1-3 2-5 3-3 1-2 0 0-3-2 0-2 0-2-1 0-4 2-6 2-3 2-3 8-8 1-5 4-2 5 0 1 0-2-3-5-2 0-2 17-4 8 0 2-1 5-2 3-2-2-1-13 3-2 0-2 1-7 0-1-9 1-5 2 0 1-5 3-3 4 0 2-2 2-2 5 1 5-1-1-1-6-2-2-2 2-2 3-1 2 0 4-5 2-2 3 0 3-2 4 1 4-2 4-1 18 0 1-2-4-1-13 0-7 0-3 0-1 0 0-2 3-2 1-2 5-5 6-4 4 1 5 4 3 0 2 1 2 5 1 0 0-5 3-3-1-1-5 1-4-1-2-3-1-3 2-2 1-1-1-2-7 4-5 1-2 0 1-4-1-3 7-7 2-1 4 1 4 2 3 0 3-1-1-2-6-1-2-2 0-1 5-2 5-3 5-1 5-2 1 2 2 8 4 6 1 1-1-6 1-2 2-1 0-1-2-1-1-2-3-6 1-2 5-4 7 0 6 2 3 0 4-1 7-2 4 0 2 0 0-1-4-2-6 1-17 0-2-1 0-2 2-3 2-2 6-3 7 0 7-5 3-4 1-6 5-5 11-3 0-1-1-2 0-5 3-5 2-2 1 0 3 1 2 4 5 2 6 1 1-1-4-3-4-2 0-3 2-2 2 1 4-1 3-2 0-3 1-1 4-5 14-3 1 2-1 8-1 5 0 4 2-4 4-10 2-6 3-2 3-1 2-2 3-1 0 2 1 2-1 10 0 3-2 4-6 9 0 1 2-1 2-1 8-9 7 1 0 0-2-3-3-2-1-3 1-8 2-3 6 0 4 0 1 1 4 0 2-5 5-1 5 4 5 2 4 4 1-1-2-8-2-4-6-1-6-4-1-2 0-1 5-1 7 1 6-3 2 1 4-2 3 3 2-1 1-3 7-2 5 2 2 2 1 3 2 7 4 3 2 2 3 1 1-2-2-2-1-3 1-5 1-2 8-7 7-4 4-1 7-8 2-2 1 0 0-3-4-1 0-3 5-3 6-6 3 0 2 2 6 2 3 3 3 1 1 0 2-2 2-1 3 1 2 1 2 0 2 1 0 2-3 2-6 5-5 6-2 3-1 9-5 5 0 4 2 1 4-1 6-5 2-5 14-14 7-8 7-7 5-1 2 4-2 6-3 3 2 2 0 4-2 5 0 2 3 0 9-5 4-8 1-4 4-3 6 0 0-1-8-4 0-2 2-2 8-5 3 0 3 2 9 0 7 4-1 5-1 2-2 2-9 4-1 2 3 1 6-3 1 2-2 5 0 7-1 4 0 3 1 2 3-9 4-3 1-6 4-7 4-4 2-2 7 1 4 1 2 4 3 1 6 1 3 2 0 1 2 1 4-3 3 0 5 4-1 3 0 1 6-1 5 2 9 6 1 3 0 3-14 4-5 4-10 1-32-2 1 2 22 6 2 2-1 3 0 3 0 2 2 1 3 1 5 0 3 1 2-2 0-4 2-1 3 1 1 5 1 1 2-4 3 0 3 0 9 1 12 4 2 0 4-1 3-5 3-1 3 1 1-1-2-4 0-2 12 4 5 3 10 3 2 2 0 2 0 2-3 1-4 0-16-3-3 2 2 2 5 2 1 3 8 0 6 1 4 0 0 1-2 3 1 1 8-3 3-1 2 1 1 2-2 3 0 3-2 5-4 2-1 3 5-2 3-1 5-8 2-1 15 0 3 0 14 4 4 0 5 0 2-2 1-1 16 5 21 9 31 15 17 13 2 3 7 2 1-1 4 1 20 12 7 0-2-5 2 1 2 2 4 4 5 4 5 5 4 2 3 1 3 1 6 2 3 12 2 3 0 6 3 2 3 1 0 4-2 9-3 4-18 18-12 7-23 8-17 3-7 0-14-2-8-1-9-5-9-2-6-1-11 0-24-5-4-1-15-8-6 2-3 0-3-3 1 0 1-1-9-3-7 0-3-2-5-2-2 1-1 0-9-3-4-3-5-6 1-1 2-2-15-3-14 0 2 1 6 1 4 2 5 3-1 4 6 4 5 4 0 1 2 1 7 1 1 4-1 1 1 2 5 2 3 1 4 1-2 3-3 2-3 1 1 0 4 0 16 4 8 5 8 8 2 4 0 2 0 2-1 3-1 2-2 7-2 3-4 2 7 11 4 8 0 3 1 5 3 2-1 1-2 1 1 7 4 5 7 4 4 1 6-2 4 2 10 7 4 6 2 2 10 2 7 2 11 4 2 0 5-3 10-3 3-3-1-3-2-5-1-5-3-2-3-2-8 1-4 0-3-1-4-4-8-9-4-2-1-2-1-3 0-4 3 0 4-2 3-8 4-2 3 0 10 4 14 11 3 1 3 0 5 0 1 1 3 2 2 0 12 3 14 7 5-1 2-3 1-2 6-3 4-1 5 1 1-1-1-5-3-5-4-3-7-8-3-5-1-4 2-7 14-7 5-4 5-6 3-1 8-1 11-5 9-6 8-10 4-2 2 0 4 1 4 3 6 1 6-1 6 1 9 4 3 3-3 4-1 2 3-1 3-1 3 1 3 2 2 2 2 2 1-4-1-6 3-8 3-3 5-9-2-6 0-7-1-3-3-4-6-3-6-2-2-3 1-3 1-5 5-11 5-16 1-3-1-2 1-2-1-5-1-4-21-13-2-1 0-2 2-1 2 0 16 7 3 0 25-2 12 2 11 3 7 9 15 16 0 5-7 1-7 1-18 3-5 3-12 10-1 3 1 3 6 3 12 5 5 9 4 4 2 2 3 1 6 0 4 1 1 1 2-1 4-1 22-4 5-2 1-4 2-11 2-3 2-5-1-3 0-3 11-3 10-2 5 0 2-2-5-7 1-1 3 1 3 1 5-1 22-9 8-5 5-2 8-5 4-2 7 0 7-2 8-4 10-3 2 0 2 1 4 3-2 4 2 1 1 1 2-1 3-1 5-2 2-3-3-1-2-4-3-1-3 0 9-6 21-9 10-4 11 0 9 0-4 2-14 1-2 1 0 1 4 1 1 2-1 1-1 1-2 4-2 4 5 4 0 5-3 3-4-1-3 1-6 2-2 1-1 2 4 1 4 0 12 1 4-1 8-1 2-1 3 1 4 4 4-1 2-8 6-5 7-4 8-1 6-2 4-1 6 1 10 0 8 3 6 1 9-5 20-12 2 3 3-4 16-4 3 0 1 1 1 4 3 2 4 6-2 1-2 1-3 4 0 8 14 4 3 0 3-1 1-1 1-1 1-3 0-1-2-5 1-5 7 1 9-2 4-3 5-5 4-4-3-8-5 2-9-17-5-7 3-3 8-2 7-6 3-2 3 0 21 4 24 1 20 4 23 7 11 5 10 5-1 4 3-1 9 3 5 1 6 2 2 3 8 2 9 4 9 3 7 1 4 6 14 8 2 3 12 6 6 4 4-2 9-10 9-19-6 0-5 2-3-1-3-1-5-5-7-9-1-9-2-3-6-2-5-3-15-5-3 2-1 3-1 2-1-3-1-2 0-4 0-5 3-9 4 1 2-2 3-4-1-3-2-2 0-4 3-10 1-12-2-3-2-2-9 2-3-1-1-3 0-1 2-3 3-6-4 1-2-2 4-3 4-7 10-3 7-3 12-7 8-7 6-9 4-8 6-20 6-15 10-15 6-1 2 0 0 1-1 1 0 2 2 1 4 0 8-1 14 1 23-2 3 1 9 4 5 0 9 2 6 2 5 3-1 11-1 7-4 14-1 4-6 10-2 6-4 4-6 4-1 1-1 3 6 8 14 8 4 9 0 8-1 18-1 3-5 6 2 5 2 19 0 15-2 5 0 11 0 4 1 5 3 5 4 3 10 5 10 7 1 4-3 2-6 7-3 5-1 5 2 5-1 6-2 4-4 4-10 5-20 27-5 3-9-1 6 10-1 3-5 0-8 4-3 2-6 2-5-2-5-2 1-2 1-1 3-2 4-2-3 0-4 2-5 1-5-3-4-4-2 0-4 1-14-1-4 1-2 1 1 1 1 2 3 7 6 3 8 1 8 4 10 3 22-1 6 0 6 1 10 4 4 0 7-4 2-8 1-2 25-12 5-2 8-6 2-5 3-11 3-4 16-13 3-4 0-6 0-4-1-4-3-7-3-4-4-6 3-12 3-4 15-5 13-2 14-4 6-1 4 1 4 4 4 6 10 9 3 6 1 7 0 18-2 8 4 2 2 1 5 3 3 3 2 0 6 1 26-1-1-1-1-1-8-1-11-2-16-3-2-8 1-4 3-9 3-2 3 0 4-1-2-6-1-5-3-7-4-13-5 0-4-3-19-8-18-6-12 0-4 0-10 6-7 2-12-3-11 1-4-1-2-3 4-11-2-4-5-5-3-5 1-5 7-18 3-5 7-9 4-6-1-4-16-21-4-7-2-3-4-3-6-3-2-3 16-21 8-3 10-3 5-2 9-4 5-3 2-3 1-3 0-9-1-6-1-4-7-10 3-2 2 0 6 0 6 3 3 5 3 6 0 6 1 4 2 2 1 3-1 2-2 1-2 3-5 10-3 1-1 8 7 8-1 6-1 2-4 4 1 2 1 2 11 4 10 2 18 1 5 4 2-3 16 1 14 9 7 3 5 1 12-1 2-1 2-3-6 1-2 1-2 0-4-1-3-2-3-3-4-9-9-3-6 1-6 0-10-5-7-2-12-6-3-2-3-4-5-12 3-1 8-4 12-1 6 1 13 8 6 1 12-4 1-2-2-5-4-2-6-2-8 3-3-2 1-3 1-2 4 0 3-2 7-5 7-2 7-1 26 0 15 9 14 3 7 3 1 1 2 1 1 5 18 11 4 2 12 0 13-2 6-1 6 1 3 2 4 2-2 4-2 2-3 6-2 1-12 7-4 1-2 9-1 5 3 6 0 3-2 5-3 6 2 10 0-2 0-2 1-3 5-8 4-10 4-3 4 0 4 3 1 4 0 6-1 6-3 8-5 6-1 4 2 3 3 3 2 0 4 0 1-1 0-2-1-6 6-2 5-1 5-4 1-3 1-4-4-11-7-11-5-6 3-8 5-10 2-3 1-1 0-3-1-4-5-8-4-2-12-2-3-1-9-7-1-2-3-7-3-2-8-3-6-1-8 0-5-2-8-5-3-9-2-3 1-2 3-6 2-4-3-5-3-1-4-2-1-3-1-4 0-4-1-3 2-3 4-3-1-3 0-3 25-3 10-1 48-1 3-1 21-2 9-2 9 2 11 0 4-5 10-2 17-2 9 0 2 2 1 2-9 6-9 5-8 2-7 5-1 2 0 4 1 2 8 3 5 4 6 3 5 2 1-1-17-9-4-3-2-2 1-3 2-2 2-2 2-1 6-2 21-2 5-5 2-3 6-3-2-1-5 0-4-2-14-17-3-3-11-2-5-2 5-6 6-1 4 0 3 2 7 4 9-2-3-2-6-2-6-4-7-4-9-2-9-1 3-5 5 0 1-1 2-3 13 7 6-2 5-3 10-9 2-4-5-3-4-1-6 0-1-2 3-3 4-1 14 3 23-9 7-4 16-6 8 1 16-8 23-3 13 0 10-4 16-2 5-1 27-5 14-3 2-3-13 3-3-2-2 1-2 2-7-4-1 1-2 2-2 1-3-1-1-4 4-5 3 3 5-5 2 0 8 3 6-3 7-1 8 1 3 0 2-3 13 3 9-2 6 0 9 2 5 1-3 5-9 6 3 1 5-3 16-4 2 1-1 4-2 1 11-2 9-5 4-1 4 3 4-3 1-2 7-1 3-3 5-1 4-1 9-4 3 1 6 1 5 2 11 4 1 1 1 1 3 2-2 5-2 6-5 2 3 1 2-1 3-4 4-3-1-12-6-6-4-2-10-6-4-3-4-2 1-2 20 2 10-1 11 1 14-3 6 3 7 0 8 2 3-3-14-3-5 1-2-2 2-3 2-5-2-5-3-2 0-5 2-5 6-2 3-5 6-5 30-18 15-7 5-1 7 0 12-6 5 0 17 5 5 3 9 3 11 2 5 2 3 2 2 4-9 2-10 7-13 3-16 3-4 1 32 1 9 0 1 5 3 1 9-3 6 0 10 2 2-1 5-1 9 3 4 4-7 6-6 5-9 9-2-1-5 0 1 5 7 0 4 2 10-3 13 1 2-1 5-3 2-5 2-3 4-1 5 1 8 0 20-2 17 2 14-2 17 2 8 2 6 3 5 1 4 3 5 5-2 3-3 2 6-2 4-1 4 2 5 1 2 10 2 1 1 4-2 3-2 1 5 0 6-3 1-2 2-2-2-2-2-2 2-1 5 1 3 4 2 4 4 12 8-1 0 3-3 9-4 6-1 2-3 0 1-4-1-1-2-2-8-1-13-8-4 0-1 0 0 1 7 5 7 9 5-2 3 0 3 4 5 2 5 3-3 9-19 15-21 9-9 7-15 4-12 6-14 5-4 5-11 3 2 3-1 3-2 2-8 4-12 3-24 19-13 4-13 0-3 1-11 12-3 2-13 1-15 19-7 6-7 4 7-1 8-2 10-6 3-3 1-3 3-3 5-2 17-2 7 1 11 0 7-4 4-1 4 0 2-3 6 0 14-3 2-1 5-5 8 2 7-1 15-9 10-3 3-2-2-2-2-1-10 3-8 1-9-1-2-1-1-3 3-4 3-3 6-3 5-2 18 4 4 1 2-7 6 1 6 1-3 1-6 2 2 4 2 4 12 4 9 2 7 0 11-2 2-1 2-4-3-7 3 1 3 2 4 4 4 7 2 3-1 4-6 6 4 4 5 2 0 11 0 5-3 6-3 2-4 4 1 3 1 2 4 4 9 1 2-1-3-1-6-2-3-1-2-4 3-4 2-3 4-6 1-5-1-4 3-3 3-2 2 0 1-2-2-1-2 0-5-3-1-4 10-2 5-2 21-2 15-5 32 2 23 4 31 0 12 3 1 1 1 2-5 1-9 0-2 5 2 7 14 7 13 2 9 5 5 0 19 0 11 2 10-2 11 0 4 1 4 3 6 1 8 0 4 0 2-1-1-2-6-2 0-2 3-1 11 4 4 0 4-2 4-8 2-1 2-1 1 0-3-4-4-5 0-3-1-1-1-6 3-5 2-2 9 2 4-3 2-1 10-3 4 1 8 2 22 10 0 4 5-1 3-2 6-1 4-1 1 0 2 2-3 4 1 2 1 0 6 3 8-5 3-5 3-1 19 3 6 2 1 1 1 2 3 2 4 1 0 4 9 0 4 1 4 3 0 2 1 2 4 0 1 0-1 3-6 4-3 2-4 2 2 1 10 1 6 5 0 3-3 2-9 5-5 2-3 0-3 0 4 2 16 1 4 3 4 6 0 8-4 4-10 0-12-9-8-3-11-6-2 1 3 5 5 3 9 9 16 17 3-1 3-3 1-2-1-4 2 2 2 3 5 6-6-1-8 2-3 3 2 3 6 0 3 5 4 5 10 14 8 3 7 6 7 3 4 0 2-3 2 1 2 6 3 3 4 1 3-2 5-3 3-3 6-11 4-5 4-2-2-2 1-3 2-7 4-8 3-5 6-8 3-2 2 3 1 4 1 1 1 1 8 8 8 6 8 2 11 3 17 0 3-4 6-3 9-1 5-4 10-1 5 1 9 2 20 8 5 3 3 3 7 5 4 2 4 2 1-1 0-1-2-1-2-2 5-2 0-1 2-1 6-1-11-3 0-2 2-2 2-3 2-2 3-2 2 0 6 2 4-4 3 0 6 4 6 6 3 0 9-2 9 0-1-4-7-7 1-10-5-2-5-1 8-3 6-7 4-1 5-2-1-1-15 0-3 0-2 3-7 0-1-9 9-7 4-2 23 1 7-2 11-3-3-3 0-4-9-7 1-1 1-1 2 0 14 1 6 4 15 4 41 1 4 1 17 2 8 1 17 2 8 2 7 2 10 2 5 1-1 5-21-1-7-1-9 0-3 0-6 4-6 2-5 1 3 3 5 1 16-4 43-2 7 0-1 3-6 6-5 4-8 5-3 0 6-10-3 0-2 0-7-4-1 0-2 1 0 1-1 6 3 2 0 4-10 3-4 0-4-2-1 0-1 1 1 3 0 1-2 2-1 2 3 2 3 1 17-3 8-3 8-6 14-14 7-5 4-2 4-1 27 2 16 3 15 5 7 4 6 5 1 2 0 3-4 2-16 1-7 2-2 1-1 3 1 1 7 0 8 2 10 3 4 4 1 1 15-1 1 1 1 2-4 4-4 2-8 6 4-2 16-5 5-1 4 1 13 4 5 3 9 10-3 1-6 1 20 8 8 0 19-2 9 0 17-5 17-3 16 0 8-3 22 0 21 1 17 2 18 5 18 7 11 7 2 2 3 5 3 10-1 5-3 3-1 4 0 4-3 6 3 4 8 3 17 4 5 2 0 8 2 6 1 11 3 3 5 3 1 4-6 12-4 2-4 3 7-1 4-4 3-8 4-2 2-2 0-8-2-7 0-5 1-4 11-8 7-3 5-2 16-2 7-1 9 1 5 0 7-2 6 1 10 5 34 1 7 2 25 2 5-2 15-9 7 0 2 2 3 3 3 3 2 6 2 9 3 1 5 1 10 3 10 4 3 8 5 6 13 0 13-2 13-10 0-5-3-6-5-6-4-10-11-2 1-3 4-3 4-5 1-4-1-9 21 2 20 4 16 1 9 3 5 2 6 2 2-4 3-2 8 3 6 1 10 0 13 1 14 0 13-3 5 1 5 2 8 4 15 6 13 2 15 6 14 2 11 3 2 1 1 4 9 1 16 12zM6408 1508l-22 12-15 2 0 4-4 1 1 3-16 7 2 7-7-1-9 6-13 2-2 4-5-4 2 6-5 10-7 14-2-2-7 8-1 7 8 3 8 9 4 18 6-11-6 29 7 7 1 5 18 24 12 11 18 27 9 7 11 3 5 7-12-1-11 4-6 19 1 9-5 10-5-3-1 2-3 8 1 14 5 23 8 5 21 4 6 8 17 11 23 6 12 0 44-10 4 0-7 2 8 1 2-2-6-33 1-33-4-9-12-4-3 2-1-2 3-9 10 2-4-4 0-9-13-1 1 7-6-9-2-12 6-21 5 7 13 1 7 5 14-1-1-5 10-1 1-7-17-15-7-19-3-1-16 1-6 4-4 9 2 2-1 15-11-23 0-7 5-11-1-11-19-4-8-9-9-1 0-10-13-24-16-8 1-6 3-1 13 0 9 4 10-1-7-3-8-10 11-15 28-2 22 3-12-9 10-21-2-10 3-7-7-10-12-1-10 5-26-9zM4568 739l19-7 8 0-9 5-6 8 12 4 0 5-4 7 12-2 2 5-4 5 8-3 16 6-2 5-3 2 4 4-3 4 5 3-1 4-7 2 0 5-5 6-10 0-1 9-5 5-11 6-23 5-22 14-33 7-4 8-8 0 1 2-2 1-10 2-43-6-8-6 3-4-1-1-7 3-13-7-1-3-8 4-33 2-2-12 6 4 12-3 11-13 6-1-5-1-12 4 5-3-3-1 1-5 10-5-16 4-4-4 2-4-6-4-25-1-13 4-5-6 34-8 25 0 3-6-7 3-10-2-2-3 17-9-4-3-9 0-2-2-14-2-28 8-16-5 6-5 11 4-4-4-2-7 13 4 9-3-11-1-4-3 9-2-7-6 1-2 8 2-5-4 5-4 10 5 2 5 10-2 1 7 5-2 0-7-14-7 12-2-5-4-12 0 6-5 13 1 28 19-3 2 6 4-2 7-2 2-6-2 9 7-2 5 5 2 3 7 5-13 4-4 4-1 6 4 3-6 0-15 4-3 20 15 3-14 15-5 15 14 4 7 1-4-5-16 11 1 9 8 12-11 8 4 10-3 2-4-3-8 8-3 7 0zM2978 2389l-1 2-7-3-5-4zM5463 1643l12 3-10 0zM5478 1639l-15 0-8-3zM5466 1634l-8-1-1-3 11 1 1 1zM9247 233l-3 2-6-3 6-3zM6871 582l-3 4-6-2 5-4zM6849 532l0 2-3-3-2-9 2-2zM9300 1423l-5 1 0-3 6-10 2 1zM6658 3l-10 2-11-5 27 0zM2903 4390l-4 0 0-7 3-9-1-9 5-2 6 15 0 7zM2908 4459l0 3-3-1 0-9 8 1-4 3zM2934 4542l26 8 8 8-12-2-8-7-11-1-12-12 4 0zM3064 4618l22 4 12-2 2 3-6 4 9 4-1 3 7 6 1 6-8-5-15-2-2-4 1-5-11-2-2 5 4 7-12-7-1-3-4 0-4-4 3-9zM2914 4392l-11 14-4-1 4-4-1-3-3-2 3-4 11-2zM6493 2563l12 0 9 3-10 5-12 1-11-6 6-5zM6631 2347l-2 0 0-3 7-10 2 4zM6561 2150l-7 7-14 3-4-2 13-4 0-5 12-1 2 1zM6166 2448l2 0 0-3 3 3 0 4-7-3-4-5 3-4zM6115 2477l7 3-10-2-2-7 4 2zM6406 2181l-1 2-3-4 0-8 3 0zM6341 2069l-4-1 0-7 1-3 5 6zM9679 3387l-7 0-2-4 2-2zM9675 3374l-10-2 3-2 3-3zM9679 3409l4 4-2 3-7-1-1-2-2 0 3-4zM9664 3348l-6 1 9-5zM9632 3331l2 10 7-7 3 16-12 4-3-6-3-19 2-3zM9673 3364l-2-15 3 12zM9650 3367l12 10-9 4-2-2-2-10-6-2 3-6zM9441 3154l-26-14-13-13 7 1 11 8 9 4 11 8-1 2zM9375 3120l-2 3-9-3-18-19 16 7 4 8zM8366 2747l7 3-4 3-2-2-9 0 4-4zM2914 4357l-5-3 8-2 2 2zM2955 4252l-5-7 3-3zM2929 4383l-10 2-3-4-6-18 7-3 4-3 0 6 7 13zM3207 4610l20 0-6 3-8 0-8 4-4-3zM3305 4500l4 0-2 5-2 0-3-3zM2974 4563l2 4 11 0 7 8-5 8-13 5-3-3 6-7-8-2-1 7-4-1-2-1 0-9-5 1-5-7-5-1 4-4 7-1 9 4 2-4zM3137 4627l-5 5-7-4-7 3-10-2-5-9 5-2 24 2zM3028 4616l5 4 11-2 4 6-6 4-3-4-6 0-11-7-6 1 1-3zM3131 4651l-8-2 3-3 3-2zM2929 4481l-2 4-12 0-4 6-2 3-1-3 4-10 4 1 11-4zM2915 4445l-5 3-6-1 4-12 12 3 1 3zM2922 4494l1 7 7 6-5 11-4 0-7-18zM2950 4218l0 1-4 2-5-1 0-2zM3017 4584l10 3 1 5-3 5-16-6-8 3-7-9 2-5 4-2zM2941 4505l-8-3-1-5 9 6zM2952 4237l-7 3-1 4 5 8 2 15-7 3-2-1 0-4-15-19 4-2 0-4 11-3 0-7 3-2 8 5zM2936 4282l-10 1 5-15 5-4 2 15zM2957 1559l-11 1 7-4 6-5zM3280 1496l4 0-6 1 2-6 10-8 5 0zM3106 1598l-3 0-1 3-2-2 3-5zM8162 3114l-10 3-20-2 3-7 6 0 25 0 3 3zM629 2865l5 3-2 0-5-3 2-3-4-2 5 2zM852 3413l4 1 0 4-4-4-7 0-1-5 3-2 4 1zM213 3293l4 6-1 3-9 0-6-8zM237 3309l-12-1-4-4 5-2 7 2zM9021 2546l-3-5 5-5 3 1zM9958 3450l-15 4 11-5zM9708 3466l-1 3-3-1-4-4 1-4 3 0zM9704 3449l-10-2 3-8zM9667 3521l3 0 0 5-7-1-2-5 5-2zM9650 3513l-9-5-1-2 4-3-4-2 5-2 2 1zM9615 3216l-7 3-3-3 7-2 4 0zM9460 3246l-3 0-10-6-3-2 3-1zM9465 3148l7 8-1 5 6 5 5 18-16-18-2-12-3-5zM9492 3206l11 2 7 10-16-3-7-4-1-6-6-1 1-3 2 0zM9382 3146l4 7-2 3-7-5 0-4-6 0-3 1-1-3 8-7 3 1 1 6zM9392 3158l-5 2-2-2 3-4 5 1zM9352 3137l-5-6 2-4 7 4zM9366 3142l-6-3 4-4zM9876 3970l-2 1-4-5 2-2zM106 4215l-5 4-1-4-3 1 5 8-3 2-4 1-1-2 2-6-8-1 7-4zM9617 4462l1 3-10-2 6-8 4-1zM9671 4322l-3 3 5 1 0 4-15 6-5 0 8-12 0-7 4-1zM8875 3381l-9 5 0-4 3-4 8-2 3 3zM8798 3302l4 0-3 9 5 2 0 2-17-1 3-3 0-7 6-5zM8624 3242l4 3-3 2-12-1 0-4 2 1 0-6 4-4zM8628 3234l11-2 7-4 8 7-2 5-15 9-12-9-4-11zM8144 3657l-6-8-2-7 2-1zM9093 4203l-1 4-4 0-2-3 2 0 3-5zM8998 4094l-3-7 4-10 3 1 2 11zM9120 4100l4 4-3 2-4-1-6-2zM9111 4082l8 8-1 3 2 2-7 3-5-11-3-1 4-5zM8822 3953l13 1 2 3-2 1-11 0-6 6-7-3-1 2-11-1-6-4 2-5 20-5 7 1zM9252 3648l-3-6 2-11 5-5-1-6 3-2 2 7zM9198 3581l5 7-3 0-5-6 1-2zM8336 2577l4-2 2 6-10-2-2-6zM8334 2590l-2 0-3-7 3 0 3 2zM8407 2624l-3 2-1-2 4-7 2 2zM8427 2653l0-14 9-15 9-22 0 24-9 8zM8461 2644l-7 4-11 0-4-5 3-3 12-7 6 4zM8340 2770l-10 6-1-2 9-6zM8391 2738l-3 0-4-6 2-1 4-2 8 4zM8491 2640l-5-6 3-7 2 0zM8386 2538l6 2-2 7-6-3zM8391 2571l-2 7-2-6 2-3 0-4 4-2zM8407 2573l-6-4 1-1 6 1zM8437 2573l9 9 0 6-16-13-9 9 2-19zM8454 2535l-5 3-3-2 3-12 2-1 5 6zM8390 2496l-1 10-2-1-3-9zM9112 3078l-7-5 0-4 8 3zM9088 3067l-4-4 3-2 2 1zM9085 2971l10 3-6 3-8 0-10 1 1-6zM9296 3067l-3-9 2-2 3 5zM9179 2990l-8 0-5-5 3-2 10 2zM9197 3196l5-3-1 7-8-2-1-4-4-7zM9176 3181l-6-4 2-4 4 1zM9181 3177l10 4 0 5-2-1-10-1 2-2-2-5zM9240 3166l9 3 0 4-7-1-6-5zM9265 3236l6 4-6 1-5-4-2 1-2-6zM8761 2934l14 2 13 11-7 3-6-1-4-10-3 2zM8763 2961l37 4 3 1-8 2-11 1-20-6zM8858 3150l-8-1 1-2 4-3zM8621 2963l2 8-5 2-10-1-4-4zM8639 2953l-4 0-5-9 10-2zM8634 2916l13 5 1 3-9 2-9-7-1 1 5 5 2 3-4 1-2-4-4 1-1-2-7-2 3-4zM8568 2859l-4 1-2-7 9-9 4 4-2 7zM8535 2930l-4 1 2-8 3 1zM8543 2925l4 4-2 4 7 6-3 2-4-3-3 1-6-10 1-3 3 2zM8560 2962l-17 2-4-4 7-7zM8743 3075l0 13-3 5-6 0-8-9 5-1 1-4-4-4 4 0 4-7 3 0zM8737 3096l-5 10-4 3-4-4 2-8 1-9zM8692 3080l6-16 0 7zM8689 3079l-3 2-2-9zM8563 3018l-8 3-2-2 10-5 2 0zM8422 3043l0 7-4-2-2 11 6 6-6 2-2 3-3 4-4 0-2-5 5-8 5-21 4-2zM8407 3063l-2 3-8 0 3-9-1-8 9-4 2 8-4 6zM8390 3068l-6-6 1-4 5 2zM8423 3031l-4 3-3-6 7-1zM8501 2984l-5-11 4-1zM8501 2966l7 2-24 2 1-3zM8471 2964l5-1 5 4-5 2-20 3-2-4 2-6zM8423 2949l0 6 6-4 3 2-3 5-5-2-1 5-3-1 1-7-7 7-3-4 3-7zM8523 2804l-3 1 3-7-3-4 3-4 3 7zM8348 3091l-2 4 0-9 1-9 1 4zM8648 3139l-6 0-1-4 5-11 8-7 0-2 4 0 0 8zM8607 3138l-4 2-3-3 0-3 6 0zM8522 3130l1 2-7 2-3 4-12-2-6 2 4-8 7 1 11-4zM8415 3221l-3-1 0-4 15-8 1 5zM8460 3143l16 2-1 4-18 2-3-1 1-4zM8452 3148l-6 6-4-2 3-4 2 1 5-4zM8442 3147l-4 0-6 8-9-1 7-6-3-1 11-3zM8425 3149l-8 1 3-3 6 0zM8276 2804l-6 1-3-3 3-4 5 2zM8231 3024l-6 5-2-10 2-10 5-2zM8047 2949l-7 2 1-7 4 0 3 1zM8009 2814l-6-1 4-3-7-4 7-7 4 7zM7825 2859l2 3-1 5-7 0-2-7zM7845 2889l-4-3-1-8 6 4zM7847 2876l0 3-12-4-1-4zM7862 2896l-14-3-2-1 1-3 2-4 12 7zM7866 2892l-13-5 2-3zM7905 2883l2 4-1 5-5-2 0-3-5 1 0-2zM7910 2921l7 3-3 1-6-3-3 1-4-1 3-6zM7902 2926l3 3-6 6-3-6zM8006 3000l-4 6-6-4-7 4 0-5 2-13 4-1 11 4 2 4zM7708 2876l12 13-3 12-4-1-2-7-5-3-9-13 4 0 3-3zM7844 3069l-7-4 1-2 6 3zM7790 3005l1 4-4-3-4-11 2-1 5 6zM7783 2992l-5 3-1-6 1-3zM7773 2981l-6-2-1-6 3 1zM7755 2966l-9-3-7-13 2-7 5-1 3 4 8 16 1 3zM7735 2931l-4 0 3-8-3-7 6 7zM7680 2851l-19-8-2-5 1-1 4-1 14 10zM8254 2717l-2 1 0-4 5-2 0 3zM5637 1060l-3 2-2-2-6 5-3-7-10-3 11-1 5-5 7 4 3 6zM5648 1071l-7-2 2-3 5 1zM5995 787l1 8-2 1-5-3-2-5zM5747 84l-12-4 0-6 15 7zM5807 68l16-1-9 5-22-3-13 4-4-1 14-7 12-1zM6428 4l-27 1-10-4 17-1 16 0zM5313 86l0 5 4-1 11 7 9 12-5 1-10-10-11-3-16-19-2-10 11 4 6 7-2 3zM5534 330l-3 2-6-3-3-4 2-2 9 0 2 3zM6476 496l2 4-4 7 2 2-3 1-8-11-9-3-5-2 2-4 12 0 0-2zM7074 412l-16-8 3-5 6-1 15 4-6 1zM7097 381l-4 1 1-3 5-3 13-1-6 5zM7132 381l-19-4 5-2zM7156 442l-21-1 20-17 19 4 3 4zM7208 420l-17-2-7-5 15-13 10 9zM7297 346l-6 1-3-4 7 0zM7321 347l-4 2-17-3 10-3 10 2 3 1zM7354 326l-1 3-8-1-1-2 4-2 10-1zM7407 297l10 0 3 3-5 6-7-1-12-3zM7283 273l1 4-5 0-2 6-3-4-5 2-3-3-2-2 6-5 6 2-1-4 7-1zM7681 224l2 3-7 1-1 5-17-4-10-1 1-4 6 2 6-3zM7711 206l-7-2-1-4 2 0zM7675 181l-12 3-5-3-12 0 35-11 1 5zM7486 171l-10-2 4-4 9-1 2 4zM7118 22l36 8-25 2 0-3-14-2-2-5zM7992 115l-6 5-4-3-26-2 30-3zM7952 111l-7-1 1-3 8 0 3-4 7 1 0 3zM7984 168l-3 0-1-3 2-3 7 1 2 4zM8124 204l5 7-2 3-8-5-9-5zM8341 400l-13 2-5-4 4-1 8-1zM8459 359l-4-1-1-3 2-1 6 3zM8776 273l-13 2 6-26 6 8 7 5-5 5 1 5zM9143 202l-19-1 7-4 19-2zM8783 356l-2 1-20-17 0-3 6 2 12 7 6 6zM8832 483l-7 4-7-3-5 1-6-3 21-3zM9464 518l-6 0-1-6 3 0zM9700 580l-8 0-16-5-14-7 1-4 9-6 33 7 1 5-2 0zM9545 1069l-4 4-1-3 8-9 1-9 21-9 4 11-1 3-10 2zM9668 1228l-16-8-1-3 2 0zM9629 1218l0 5-25-23 5-2 10 2-1 5zM9345 1375l-6-2 0-3 8-2zM9331 1388l-14 9-5-2-1-6 4-1 9-4 6-10 6-4 0 8zM9222 1509l-5 4-3-2 4-1 11-10zM9158 1553l-7 1 6-8 19-13 6 0zM9128 1564l-10 3-9 8-7 1-13 14-9 5 8-12 11-10 9-6 1-5 4 4 7-1 13-8 1 5zM8832 1208l7 2-7 10-8 5-6-9-6 4 1-4 9-12zM8810 1208l-3 6-9-1 7-5zM9061 1592l10 2-1 2-17 10-9 8-1 6-3-2 1-5 8-6 10-15zM8563 2158l-11 7 1 3-5 7-2-2 2-8 5-4 0-4 5 1 5-7 2 3zM8596 2112l-3 2-5-4 11-6 3-2 1 3zM8628 2050l-5-1-1-3 3-3 5 3zM8638 2045l-3-1 5-11zM8574 1972l5 1 1 3-2 0-4 1zM8613 1989l-2 1-1-4 1-6 5 0 1 6zM8843 1813l-3 0 2-11 5-5-1 8 3 0zM8748 1925l-3 3-4-1 4-8 5-2zM8594 1923l-3 0 1-8 4-2zM8576 1909l-3 2-3-2 2-4 4-3zM8557 1909l-2 3-4-3 2-4zM8509 1958l-4-1 1-3 13-6 6 1-1 6zM8506 1923l-3-1 3-4 5 1zM8385 2012l-15-5-3-5 7 2zM8397 2059l-7-2-2-4 9 2zM7891 2627l-1 9-2-5-3-4zM7888 2879l-4 2-5-1 5-4zM7734 2696l-4 4 1-10 3 1zM7608 2726l-2 3-4-8 0-5 5 0zM7569 2622l-3 0 0-7 4-3 1 6zM7576 2594l-6-9 4-9 3-1-1-16 5-20 4-1 0 8-5 9 3 11-3 3 0 7-4 6zM7738 2589l-1 5-4-4 0-3zM7734 2565l1 3-4 4 0-10zM7602 2391l-5-5 3-1 4 1zM7603 2366l7 4-4 4-5-6zM7532 2290l-3 2 1-12 2 5zM7522 2293l-8 0 5-7-5-15 5 1 5 9zM4751 517l-4-1 16-9 5-6 10-2 0 7zM678 2382l-2 1-6-3 0-9-5-10 7-8-2-4 1-4 18 9 11 13zM633 2318l14 2-4 3-12-2zM653 2326l6 0 8 6-3 3-9 1-2-6-5-3 0-3zM617 2311l4 5-4 1-5-4 0 2-4 0-4-8 8-3zM573 2297l-2 2-8-3 0-5 11-2zM9985 1348l-5 0-15-7-1-3 6 1zM9992 1329l-5 0-1-3 4-2 4 2zM9928 1330l-2 1-2-2 7-5 1-3 3 0-2 6zM9826 1312l-9-2 3-2 7-1zM9800 1287l8 1 10 5-8 2-6 2-13-7zM202 992l10 3 4 4-11-1-13-7 5-5zM537 1199l3-2 2 7-6 1-2 1-2-6 3-4zM559 1207l-10 8 3-8 7-6zM393 1247l-6 1-1-5 6-1 5 4zM334 1275l-30 19 10-15 9-2 0-6 8-4 8 2zM372 1254l3 0 4-4 4 2-9 8 6 1-15 10-18 6-8 0 18-9 4-7 5 2 1-3-9-3 2-5 10-2zM179 1320l15 2-23 1-4-2zM148 1324l-17 0 27-7 2-2-5-2 2-1 5-3 3 3 0 4-3 2 1 2zM95 1330l4 2 0 3-9 4-2-2-4 3 8-14 4 1zM79 1336l-14 1 11-5 4-4 2 1zM59 1338l-5-1 2-3-6-4 7-2 8 4zM7047 4550l-6 2-6-8 16 5zM6924 4400l-3-6 6 0zM6052 4325l-7 0 2-4 5 2zM5773 1874l-3-1 0-7 5-6 9-2 0 2-4 9zM5755 1888l-2 1-1-5 2-6 2-1zM5710 1841l-3 1-3-5 5-4zM5745 1814l7 3-8 2-6-3zM5694 1815l-1 2-6-6 1-3 5 3zM5725 1800l-3 2-3-3 3-3-4-7 5-1 4 2zM5734 1764l4 8 0 2-2-1 1 2-10-1-2-2 4-2-5 2-4-1-2-2 2-3 7-3zM5707 1743l-3 6-3-3-3 2-2-5 6 1 5-3zM5688 1722l-7-1 3-5 4 2zM4522 1969l14 4-4 3-9-2zM4546 2107l-2 6-7 5-7-10 2-1 20-6zM4619 2090l-4 2 1-5 9-6 2 1-1 6zM4606 2113l-4 3-5-1 8-4 6-14 5 0-1 9-2 4zM4652 2709l-12-3 10-2 2 1zM4572 2113l-1 11-6 1-4-4 3-8zM4301 2441l-4 0-1-4 9-2 1 2zM4363 2461l7 2-1 4-7 0zM4325 2501l-4 0-1-4 4-1zM4505 2103l-5-8 2-2 5 1zM4349 2496l-2 3-5-1-2-10zM6235 3254l1 7-6-5zM6255 3279l-3-2 1-7 3 2zM6207 3248l-6-4 2-10 2 1zM6097 3088l2 6 0 1-2 1-1-1-1-2-1 0-2-2-2 0-2-3 1-2 0-5 2-2 1-4 1 3 1 4 1 4zM6601 3493l-9-1 5-9 5-4 3 6zM6550 3518l-12-2-4-6 2-5 10 0 5 7zM6107 3053l0 9-4 5-1-14zM5243 2812l6 1-6 12-3 2-5-2 0-5 3 0zM5185 2913l-4 1 0-7 5-2 1 2zM3653 3708l-2 1 1-7 3-5zM5304 1943l-6-1 0-3 5-1 3 2zM4877 1243l-5 5-5-1 5-7 6-5 2 5zM4858 1194l-6-1-2-5 2-4 5 2zM4840 1159l-15 2 4-8-4-4 5-2 10 6zM4830 1175l1 11-6 2-1-7-4 4 1-6zM4834 1180l-3-1 5-5-2-1 7-5zM4964 989l4 5 3-1-1 3-6 21 1-10-4-3-7-4 8-2-2-6-4-1 6-5zM4883 1276l5 0-1 2-8 5-2-2-3-3-1-5 7-1zM4915 1051l8 4-2 2-10-1-1-3-3 0 1-6 7 2zM4814 951l-5-4-1-4 5 3zM4800 921l4 3-6 1-4-4zM4816 917l-1 6-5-1 3 6-8-5-4-8 6-1zM4828 1079l-4 7-6 4 4 0 0 2-15 11-4-2 7-5-6-3 1-9 8 2-1-5 15-8zM4829 1113l1 8 13 3-9 8-2-7-8 0-3-5-6-1-3-3 11-9 3 0zM4800 1106l3 2-3 4-8-4zM4799 1129l-4-1-1-7 0-3 4 0zM5555 997l7 3-1 3-4 1-1 4-8-1-1-7 4 2 0-7zM5589 873l6 0-3 3-5-1-1-3zM5459 1161l-3 2 0-3 0-10 16-29 3 0zM5419 1211l-11-3 1-6 1-2 10 6zM5381 1235l0 4-7-2-3 4-5-5 2-8 5-5 6 6-2 3zM5349 1213l-11 3-1-1 2-3 2-3zM5316 1216l10 3 1 5-5 1-4 1-11-6 0-6zM5279 1216l-7-1 0-6 6 3zM5298 1221l-3-4 7-7zM5231 1220l2-8 0 3 7 1zM4970 1373l-5 4-7-3 6-4zM5119 1748l-12-4 0-4 10 1zM5040 1778l-1 2-5-2 2-4 9-2zM4248 1787l-6-1-2-4 6 0 3 2zM4218 1793l2 1-4 1-6-1-2-4zM4288 1813l13 0-2 3-6 1-8-2-3-4zM5411 1576l-3 0-7-4 4-5zM5422 1598l-8-5-5-8zM5402 1587l-4-9 0-9 4 7zM5573 1795l4 10-7-1-2-4-3 2 2-5 3 0 1-5zM5580 1814l3 3-5 1-5-5 2-3zM5575 1788l-4 1 1-6 3-3zM5558 1761l-6-1-6-9 1-2 6 1-2 3 3 7zM5110 1335l3 3-7-1-3-2zM3583 581l-5 1-4-10 0-6 7-3 11 3-6 5zM3971 771l-4 0-1-3 0-4 5-2 3 3zM3513 506l-12-4 11-9 4 8zM3472 416l-14 12-10-5-5 0-5-3 7-4 13 0 9-3zM3565 516l-13-1 1-5 8 1 5 3zM3715 979l-3 5-12-5 17-7zM1595 1465l2 4 0-2 4 4-1 2-7-8-3-3 4-5 2 3-4 2zM1551 1416l-13-8 6 0zM1482 1413l-8-4 1-3-1-2 6 0zM1523 1395l-5-8 1-3 3 0 4 7zM2301 2173l-7-20 0-8zM2843 2229l-3 3 2 1 2-3 3 11-2 4-5-1-7-14zM2855 2181l-5-4 4-4 1-12-8-8-10-3 9 1 13 11 1 6-4 3zM2971 2319l-3 6-7 1-7 0-1-5 7-2 6 1 5-5zM2939 2289l8-10-1-5 3 0 0 6zM2871 2193l14 10-1 15-4-5 3 0 1-9-5-6-12-3 2-4zM2921 2269l-4-5-7-3 3-3-4-8zM2908 2231l-5 2 2-4-5-7-4-4 3-1zM2840 2216l0 7-8 5-3-6-6-1-2-3 3 0 3 0-2-3 3-5 1-9 5 4zM2707 2308l-11 4-7-5 5 1-2-7 3-4 7 2zM2820 2156l15 0 0 2-22 5-7-6 5 3 5-2 1-4zM2585 2345l-1-6 4-2 2 0zM3308 2530l-1 3-3-2 2-6 2-3zM3310 2511l-1 2-5-1 1-4-3-2-2-5 8 3zM3305 2634l-25 2 12-6 1-7-6-6 2 0 19-3-3 5zM3347 2551l-3-1-1-5 6 4zM3226 2606l1 4-2 3-14-3 5-3 5 3zM3298 2489l-3 1-2-11 5 3zM3296 2462l-5 0 0-7 10 6zM3289 2468l-2 1-3-3 1-8 5 2zM3090 2580l-7-3-4-4 1-2zM530 1070l-4 0-1-4 11-5zM750 1128l-8 5-2-5 2-2 10 1zM764 1074l-4-3 7-3zM703 1156l-2-1 4-4 5-1zM934 993l8 1-15 6-2-5 4-4zM896 1019l-3 1 1-4 13-12 5-7 6 3-16 17zM888 1009l-7 0 2-2 4-2 4 3zM898 993l-2 11-4-5 3-7zM1309 1216l7 0-2 8-3-1-8-9-4-9-6-4 4-2 6 4zM1278 1139l7 8-3 3-3 18-3 0-3 2-2-5 1-9 3-1-8-12 3-7 4 0zM1297 1190l-9 11 0-5-3-4zM1352 1208l3 7-6 0 0-3-3-2-1-9 5 2zM1313 1152l-5 0 1-7 1-4 7 7 1 2zM1330 1168l0 7-5 0-4-5-6 0-1-5 9-12 9 10zM1312 1163l-7-5 3-3 6 0 1 5zM1269 1084l-4 1-6-3 4-2zM1418 1306l0 2-5-5-4-8 8 5zM1382 1251l-4 5-6-4-1 4-1-4 6-5zM1393 1281l-18-14 1-3 14 7 6 8zM1447 1345l-5-2-1-6 4-1zM1434 1310l-2 1 2-15 4 0zM1412 1283l-4 0 0-3 2-5zM1138 580l-3 2-4-3 4-3 7 3zM2774 2999l-4 1 4-9 6 1zM3560 2956l-3 1 7-10 1-7 3-6 8-3 3 4-3 10zM3618 2909l-2 7-13 0-1-3 2-3zM3603 2862l-5 1-1-3 2-4zM3593 2920l-8 5-3-2 1-4 7-2zM3627 2919l-11 0 6-4 6 0zM3599 2912l0 5-5-2 5-14 2-1 1 9zM3607 2905l-3 1-1-4 5-2 1-1 1 3zM2491 2938l-6-3 0-3 8-2 2 5zM2516 2942l-5-1 5-5 5 1zM2733 2712l-7-3 3-5zM2460 2929l-5 0-1-5 5-1zM2465 2916l13 21-3 5-13 3-4-5 5-4 6-4-7-8-2-7-4-1 6-3zM2484 2926l-6-1-1-3 4 0zM1857 2086l-12-11 0-5 2 1 4 7 5 1zM1801 2116l-5-1 2-7 2 0zM1883 2088l-2 7-6-3 1-9 5-2zM1887 2221l-6-7 4-13-1 11zM8461 2596l-5-1-2-4 3-1 3 2zM6945 727l-5 0-10-10 1-2 11 2 5 1 0 5zM7690 229l-3-1 3-8 6 3zM7782 24l-7 1 2-5 3-1 6 2zM9485 613l0-5-9-5 1-11-3-4 1-3 11-8 3 2 0 4-7 7 1 13 4 6zM2595 508l26-7 15 0 3 1-2 3 2 2 5 0 4-25-1-6-18-3-15-15 16-13 8 1 21 9-16-14 6-3-20-3-7-9-1-6 2-8 9-5 28 9-1-2-31-12-2-3 12-12 17-6 18 2-4-6 30-10 34 1 7 5 6 15 15 10 0 11 9 9-26 23 13-8 4 1-9 12 7 6-7 2 0 8 21-16 8 2-6-8 7-6 7 7 8-4 9 6-1 12 12 8-8-11 2-9 3-4 33 9-1-2-21-7-5-6 4-7 16-7 24 1 20 7 13 0 12 5 4 6 2 7-13 12-11 15 14-14 14-6 15 2 5 4-3 7-25 7 14 2-8 23 6-6 8-16 10-1 7-5 4 3-13 16 13-9 15 15-2-13 10-7 9 4 19 2 16 8 3 8-8 7-12 1-20 13 9 0 9-9 7-2 16 4 10-7 5 5-4 11-31 18 5 2 8-8 4 3-4 18 12-22 12-8 17-6 22 5 18 7 4 7-13 8-24 6-10 8 7-1 9-5 20-2 1 3-8 8 7 2 15-9-3-3 7-7 6 2 14 12 4 9 0 6-22-2-10 6-13 1-12 6 21-3 17 5 18 0 15 8 0 7-47-3-18 6 18-3 16 5 2 1 0 5-4 7-15-3-8 2-17-2 13 5 15 1 11 10 8-1 12 4 13 0-8 6 6 6-3 7 5-3 2 4 1-8 12-3-2 11-7 9 2 1 14-11-1 5 3 2 5-3 5 1-1 9 4 5 0-10 14-7 2 2-5 4 0 5 11-2 13 10 4-1 4 4-6 3 2 7-19 0 9 4 15 0 7-5 15 6-6 10-12 10 20-6 16 2 7-7 23 19-6 4-11-6-6 2 13 7 3 4-8 4-20-4 5 4-4 4 15 9-17 0 6 9-8 9-14-1-8-8 1 6-6 2 9 2-1 18-7 13-8-8-4 0-3 2-5-4 2-11-8 13-3-2-13-14-8-13 6-8 10-4 11-14-6 2-10 9-11 4-11 0-1-4 5-6-11 4-12-7-8-13-6-3 1 3-3 1-7-2 4 7-1 5-19-7 5 9 15 11-5 5-13-2-18-13-8 3 15 5 1 10 9 4-2 10 10-4 13 9-6 5 7 4 3 7 4 1 3 12 2-9 11 7-2 3 3 3 7-8 12 8 2 0 5 4-7 5 10 0 2 4-3 5-11 1 7 3 5 6 0 3 13 0-3 5 6 1 5 8-4 1 1 18-4 1-8-15-7-8 5 19-1 5 11 13-6 2-8-2 3 10-2 3-31-21 0 5-5-1-7-11 1 8-2 0-9-10-6-1-18-17 4 14-21-14-10-1-1 2 21 23 13 4-2 4 31 17 10 13 8 4-4 5 2 8-5 2-33-12-31-5-16-7-13-15-18 0-16-6-8-4 4-5-11 2-18-15 11-2 6-5-9-6-16-1 3-7-9 3-5-9-21-17 5-8-18 0-1 5-3 2-2-8-9-2-6-8-7 2 8 10-7 4-23-2-2 6-9 0-17 6-30-5-10-12-1-6 6-12 17-8-3-7 4-4 24 4 18 6 8 8-2 7 4 2 3-7-12-13 17 0 5-4 14 0 14-6 12 1-5-13-15-11-4-7 31-23 7-3 7-14 12-5 4-6-14-26-17-22 1-4-10 3-5-3-1-5 3-8-2-4-8 0 4 8-12-2-8-11-6 0 5-5-6-2 7-4-3-1-11 7-9-2-20 11-9 2 0-16 20-2 5-5-2-7-20-8-1-6 7-4-7-1-7 6-9-3 6-7-4-3-16-1-5-19-15 0-21-18-10 10 13 5 5 10-1 4-8 4-12 2-18-5-39-6-2 1 20 12 2 4-2 2-18-10-20 5-24-9-19 3-44-8-10 4-15-5-5-11 3-5-8 3-12-1 2 5-16 0-6 3-16-9-12-4-10-12-7-16 21 1 24 5 19-3-20-10-33-4-22-11-5-23 11-12-6-4 0-8 14-21 4-16 12-11 2-5 27-17 37-7 36 3 3 2 1 4-29 20-17 24-1 5 9 16 0 18 3 12 5 6 28 22-10 6zM3070 0l230 0-302 0 42 0-22 6 7 2-5 6-19 5-13 0-48-11-14 2 33 5 8 10-5 6-59 6-39-6 36 17 14 2 17-2-1 11-3 1-17 0-19-5-41 4-33-1 20 8 29-5 16 1 13 7 19 2 17 7 1 1-3 7-9 4-43 2 26 7 8 5-10 6-8 13-31 5-29-1-2 25-6 6-11 4-52 2-30-12 10 10-21 3 8 5 18-3 12 1 13 6 20-3 4 2 1 11 2 2 12 3 12-6 6 3 4 5 1 6-4 6-5 4-34 15-32 8-8 0 4-13-4-4-6-2-15 1-9-8-13-5 7 8 1 6-46 1-10-13-1 19-24 3-27-8-9-8-7 12-18-5-4-8 0 12-25-1-3-21-3 7 1 13-28-4 2-20 26-14 49-6-11-9-7-1-7-5-11-17 2-4 22-6 13 1 16 7 17 17 23 6 32-5 19-17 9-15-23 22-14 6-16-3-10 4-7-1-5-2 0-13-7-9 26-16 11 1-10-5-10 1 4-18-7 13-15 13-18 1 8-15-14 8-13 5-18-3 2-15 19-22 50-8 48 9 8-5 23-1 11-7-19 4-52-4-7-6 5-3 22 4-17-10-30-28-24-5-8-6-2-10-3 0 109 0 28 20 28 5 15-4-24-2-24-16-31-3 170 0-412 0zM2380 469l14 0 2 7 20 15 4 14-3 11 18 11 8 12 0 5 8-2 6 8-9 2-12-5-6 7 15 3-25 18 16 0 11 7 20-6-7 6 28 3-7 2-6 8-4-3-5 2 13 9 8 11-3 19 10 11 9-11 6-26 11-12 6 0 23 17 8 10 4 18-2 4-7 0-3-4-3 2 1 17 3 8 19 20 4 8 23-14 4-15 12-13 8-29 5-5 18 0-7-3 7-12-15-7-3-31 9 2 24-1 18 7 29 0 7 2-4 6-7 2 13 4 2 8 8-2 16 5 1 3-18 12 16 1 4 5-1 5-17 9-9-2-9 3 9 14 6-2-1 13 21 20-5 20-13 5-7 9-34 19-5-1-11-16-9-2-1-2 2-1-7-6-9-3-7 6 2 1 8-3 14 12 12 18-2 4-11-4-6 6-4-2-13-5-9-10-5-1-31 2 1 7 19 8 1 3-31 31-10 5-15-1-21-15-28-11-5 0 1 3-42-4 10 6-1-4 3-1 29 7 27 19 54 7 0 6-7 11-23 29-20 8-11-5 2 6-13-2-6-7-6 2 5 8-9-1 5 8-4 5-6 3-7-2-6 3-30-7-2-3-6 2-10-2-24-9-8-6 3 5-2 5 3 3 8 1-3-5 33 11-7 7 17-7 24 12 7 6-2 14-18 7-16-2-10 2 2 4 10 3 0 3-2 2-7-2-8 2-6 8 7 8-19-9 8 7-4 3 0 4-8 1 2 3-2 1-6 0 7 7-17 12 1 6-5 2 0 7-12 22-7 5 3 3-4 19 0 29-5 8 19 14-1 17 5-18 27 1 20 57-5 11-5 4 10-4 4-1-1 3 34-10 15 0 22 10 27 7 20 13 17 18 50 16 13 10-4 11 8-8 32-2 26 4 16 6 5 10-6 22 8 16 0 21-4 9 19 22 0 4-6 4 8-1 25 18 5 14-11 10 11-7 10 1 7 4 14 15-10-13 0-9 6-8 5-2 7 6 4 10 5-11-7-10 15-19-8-14 0-8-5-7-5-23 1-6 3-1-4-4 2-3-6-3 3-3-6-3-10-16 34-13 20-11 28-27 6-14-1-33-9-23-7-11-37-23-1-3 2-9 19-20-3-4 4-8 10 4-3-4 4-5-1-5 2-4-8-3 4-3-7-11 5-5-8-4 5-8-16 0 13-16 0-10 6-5-14-12-3-19 6-6 15-7 43 12 4 2-3 3 12-5 20 8 0-4 26-11 23 15 5 0 1 4-3 8 7-4 8 4 5 7-5 4 10-4 6 3-6 7 6 1-3 3 9 8 19 4 13 0 8 9 8-3 2-5 4 1 2 7-6 7-4 8 4 11-1 6-8 3-20-1 26 5 4 10-3 14 10 1-5 18-4 2-3-5-3 4-8 3 10 3 15-8 16 0 9 6 4 11-4 13-19 10 18-6 6-14 5-3 3 7-5 7 9-11 2 17 3-9 24-12 10-12 7 6 3 9 2-6-4-10 6-1-2-3 6-2-1-2 10-2-7-2-2-4 3 0 2-6 3 2-2-7 12 4-10-6-2-5 1-5 4-2 8 2-4-6 10-17 8 2 3 4-10 7 13-2 3 4-1 9 5-3 8 13-5 5 4 1 0 3 7-2 3 6-6 4-9 1 20 0-1 8 7 0 5 8-19 14 9-6 2 3 15-4-6 12-12 8 21-6 5 7 10 3 0 12-15 5 16 3 2 2-4 4 10 3 8 7-1 13-19-1-8-2 2-3-6 1 21 11-7 3 1 1 15 3-8 2 0 3 9 0 2 7-4 2 7 1 3 4 10-3 5 8 2-3 4 1-2 5 6 7-12 16 11-7 13-2 2 4 7 1-11 14 16-15 7 2 6 12 11 2 12-4 4 6 11 5-8 8-12 2-8 4-6 7-8 1-16 7-9 0-6 4-3 5-7-2 9 6-6 4-1 5 47-27 20-5-11 0 0-4 25 2 8 14-11 7 5 5 14-10 9-1 15 11 5 10-3 8 3 13-15 4 17 2-1 5-7-2 10 8-10 10-27 17-13 0-16 5-13 1-18 19-26 19-20 1-26 5-5-5-22-2-15 2-17-3-39 0-34 4-12 8-12 23-26 6 2 1-20 12-20 22-38-9 32 10 3 3-6 12-20 22-16 12-26 8-13 9-8 3-14 16-7 1-9 8-7-1 8 3 1 3-20 12 32-15 11-20 29-19 24-7 20-10 29-33 35-23 45-18 30-5 19 3 16 9 1 5-8-2 7 6-2 9-8 2-6 6-12 6-18-5-5 3-10-1-7 3 10-1 14 5 7 9 16-6-1 2 10 2-6 13-11 9 13 1-2 6 10 23 18 3 2 2-6 3 9 5 6 0 6 4 16 0-1 4 7 1 15-9 5 7 8-1 4 4 2 5-5 2 12 3-63 22-9-1 2 5-2 2-6-1-5-5-3 5-1-3-4 1 1 8-17 16-6 4-4 0-3 6-4 1-7-1-4-8-4 2-3-3-2-11 3-7 6-7-7 4 1-2 13-6 4-3-7 2 2-2 21-12 13-5 0-3 3 1-1 6 6 4-1-4 3-3 20-5-34-1-5 3-3-1 1-4 14-13-4 1-4-5 1 5-5 6-31 14-6-3 2-3-4 2 2 3-10 6-2-2-10 3-1-3-6-1 1 10 3 2-5 5-18 3-6 7-3-4-6 2-2-2-3 8-7-3 2-3-2 0 1-4-6 4-3 12-4 4-8 3-1-3-2 3-1-4-2 5-2-2 0 5-5-1 1-2-6 3-3 3 2 2-9 9-8 18 6 7-7 2-5 7 8 4 2 8 7 8 12-3-3-7-4-1 4 0 3 4 1 9-20 5-1-6-13 7 1-8-4 2-3-4-4 14-39 3-18 9-11 9 3-10-3-7 1 11-9 13 1 3 7 1-3 20 0-6-5 12-4 2 0 6-14 14 1-7-7-2-11-9 3-10 7-2 3-4-11 7-4 4 1 6 7 16 6 6-3 6 4 1 1 5-25 41-1-8 8-18-5-1 2-3-4-3 2-6-6 2-5-5 0-5 6-1-5-4-4 2 2-4 3-1-2-3-2 1 0-3 4 0 1-3-2 1-1-4 5-6 5 0-3-1 3-3-5-2-1 4-3 2-1-2-1 4-1-3-3 6-4-2 4 5-1 3-3-1 2 17 3 6-5-3-3-5 0 2 9 15-11-6-3-4-1 3-3-5-6 1 5-15-8 16 8 1 4 5 10 3 8 7-3 7-4 0-17-16 16 16 6 3-1 2 2 1 1 4-4-1-2 4-8-8 13 15-3 2-7-8-17-3 16 5 5 9 14-1 13 35-12-27-1 6 5 12-9-6 0 5-4-2 2 3-5-1-5 4-4-7 0 9 18-1 0 9 6-8 3 3-1 7-11 9-9-2-2-4-5 3-8-3 15 8-8 9-8-5 3 4 6 3 8-2 3 2-2 3-8 4-12 0-4 3-3-4 1 7-11 7-5 11 0-7-2 8-11 0-12 6-10 15-1-5-1 8-9 4-6 7-3-1-1 5-11 5-8-1 5 3-3 4-6-5 3 8-7 8-5 2 1 3-5 7 2 1-6 5 3 3-4 2-2 12 7 31 20 39-1 7 3 11-4-8 0-11-2 6 0-7-4-6 2 11 19 48-2 29-10 18-17 2-1-5 6 2-5-4-7-13-10-5-3-5-1-8-3-2 4-6-6 4 1-12-5 1 0 3-3-1-12-19 9-10-6-4-1 7-5-3 5-20 0-12-29-31-10-6-7 2-2 4-26 7-3-2 0-3 3 3-1-4-9-7 2-5-5 3-18-7 9 0-4-3-26 5 6-3-1-4-4 1-3 6-6 2 1-4-5 4-11 1 6-1-6-13-3 10-22-1-11 2-8 5-17-6-5 7 3 3 8 0 7-4 2 2-4 3 5 3 4-4 3 0 1 7-10 6 6 6 13 7-4 5-2-2-4 3 1-2-5-6-17-8 3 6-5 7-5-6-5 1-5 4-15-5 4-1-3-7-7 0-4-6-7-3-6 5 1 3-5 1-11-1-14-6-18 2-2-3 3-4-2-1-3 5 2 4-24 9 6-5-7 0 1-6-2 0-2 2-3 0 3 10-10 12-27 14 6-4-12 1-5-3 6 7-7 4-3-3-2 7-9 2 1 2 3-1-1 3-3 4-7 1 4 5-5 10-9-4 2 5 6 2-2 8 3 14 9 14-1 8-10 22-4 18-2 43-3 9 2 15 13 16-3 9 1-9-10-13 3 12 14 29 19 21 4 15 15 16-4-1 8 4-2-2 14 2 11 5 7 10 4 0 23-7 19-1 12-6 13-2 3 3-1 3 10 2 8-5-2-8-3 0 19-13 2-11 5-6 1-18 3-13 15-8 26-4 12-4 12-1 21 4 2-2-5-1 9-1 6 5 0 12-16 23-1 10-7 7 1 2 7-1-7 7 0 3 4-1-9 29-6-7 1-9-5 3-4 11 6 0 1 3-5 18 2 3-3 25-16 18 0 3 8 4 2-3-2-2 13 7 12-6 6 3 16 1 15-1 12-5-1-2 13 4 15-3 11 6 4-1-3-1 7 1 14 11-9-2 0 3 5 0 4 5 8 0-4-4 7 4 6 7-3 5-2-3-2 3 3 2 3 11-8 17-2 12 1 26-3-2 1-7-4 6 2 6 0 8-3-1-2 5 4 1 1 6-6 9 15 28 16 18 11 7 1 6 4 0-2 5 5 3 8-1-3-5 10 9 13 0 26-11 16-11 12 2 5 3 12 0 19 10 27 27-1 4 3 1 0-11-4-7 18-12 7-11 11-2-1-8 4-13-5 2 7-14 17-14 14 4-5 3 3 3 7-15 24 0 16-11 12-5 4-9 15-7 10 3 3 8-8 8-15 6 4 10 5 5-3 1 4 9-14 24 14 21 10-3 4-5 1-10-12-23-1-7 2-5 34-12 4-4 8 1 0-5-11 1-2-7 2-6 5-3 4 4 7 16 11-1 11 2 12 8 4 8-1 5 4 6 53-4 11 10 20 6 8-1 18-10 13-1-15-2-1-2 67-3-14 5-15 1 7 7-2 6 6-4 6 12 3-3 2 2-1-5 3 0 9 10-1-5 5-2 8 7 8 2 6 6-6 5-6 16-11 0 9 5 14-5 18-1 27 16 10 9 10 11-6 27 7-13 12 2 13 12 8 4 2 19 6-13 20 3 8 2 1 3 0-6 2-1 28-1 13 2 9 3-3 12 8-11 11 6 16 3 16 14 0 5 2-3 5 4 3 6-2 4 5-8 5 16 3-6 9 6 14 54 3 1 4 7 14 5 2 14-11 9-13 17-15 9-11 18-1 8-5 4-2 5-7 0-12 5 13 3 7-2 29-18 2 3-2 2 6 18 8 7 11-5 8 3 11-6-9 26 5-4 7-16 6-3 8-9 7 3 3-4-3-2 0-7 9-11 16-2 4 3 0-4 17 4 5 5 11 2 16 9 5 0 4 10 7-7 10 7-2 2 4-1 3 8-6 6 2 3 7-5 1 5-4 1-2 5-3 17 8-7 5-13 4 1-3 8 8-6 13-2 2-4 12 3 19 9 11-1 11 4 28-3 14 2 41 24 12 14 12 10 9 3 3 6 17 5 17-1 13 3 7 11 11 41 0 26-14 35-11 14-4-1 0 5-14 18-15 9-7 7-4 9-1-4-9 24-15 21-7 3-1-5-5-4-4 5 2 3-9 19 3 1-2 12 1 2 2-2-3 17 5 35-9 37 1 15-13 16-4 38-6 5-11 24-11 9-5 10-2 8 1 14-19 9-8 8 1 6-3 5-25 1-6-8-2 2 0 6-18 3-2-1 8-1-5-3-22 4-1 5 3 2-21 9-4 6-14 0-25 13-31 23 2 1 0 3-8 8 1-3-7-2-2 5-7-2 1 4 9 3-4 6-4 1 3 3-2 7-3 3 3 4-1 9 3 15-2 26-5 15-13 9-13 15-15 32-17 26-32 26 0-9 5 1 5-3 12-9 3-11 5 0 1-6 7-6-1-9 4 1 0-6-12 3-8-10 1 7 3 3-4 12-2-2-4 13-13 8-6 16 2 9-6 8-9 22-21 19-10 19-11 9-20 9-21-5-15 4-18-7-9-7-18 0-16-17-1-6 2-17 7-7-3-15 1 15-2 4-5 1-3 17 4 16-4 4 7 12 20 10 11 11 0 5-5 6-1 6 9 13 10 3-1 18-18 25-5 11-17 11-46 13-36 5-20-1-14-5 2 14 6 5-3 0 3 3-2 11-4 3-3 10 0 8 4 7-4 7-16 8-18 1-34-11-1-3-5 3-3 10 5 33 13 5-2 5 13-1 2-4-5-1 9-4 3 0 5 6 1 9-3 8-12 2-4-7-6-5-14 6-1 3 19 7-14 7-12 13-1 27-10 10 1 12-16-1-11 7-9 3-19 27 3 14 20 19 26 6 3 6-1 8-3 5-10 4 9 0 3 4-16 15-21 12-9 9-6 11-3 22-3 5-10 4-11-13 0 7-9 2 11 0 4 6-14 8-6 18-6 6 5-2 4 21-12 1 14 4 16 23-1 2-22-6-6 2-5 8-29 9-4 2-4 17-1 21-8 4-11-3-14-6-6-11 3-4 10 0 3 6-2 5 3-2 1-9 13-8 3-7-6-3-21 11-9 7-2 8-13-6-1-2 4-5 0-9 5-4 7 2 10-6 9 1 8-3-20-3-6 4-8-4-8 14 0 5-9 1-9-8 12-5 4-7-3-1-2 5-18 2-3-2-1-9-3 0-4-10 13 4 4-1 0-5 12 3 13-7 6 9-3 7 4-4-2-13 3-6-17-12-2 1 11 5 6 5-1 2-9 2-12 8-4-1-7-9-12-4 4-4 3 1 0-13-24-7-8-14 11-1-2-7 4-4 7 5 7 12 8 4 3-9 3-1-2-6-8 12-6-8 0-4 7 1-13-6-6-6 8-8 11 1-11-8 1-6 6-2 7 2-7-6 4-15-2 0-6 17-4-4 1-28 9-5-13 0-3-17 21 2 9 5 3-1-6-6-3-12-6 10-8 1-12-9 4-5 8 4 3-3-10-6 9-8 0-8-4-6-4-1-2 4-13-5 0-8-15 7 4 5-1 3-6-3-2-5 22-19-4-6 0-4 25-4 2-3-1-6 5-3 3 1-6 17 1 4-10 6 11-2 3-11 4-1 1 9-7 16 3 1 5-9 2-14 0-4-5-6 1-5 5 0 8-4 9 3-8-6-6-1 1-5 1-4 17-8 2-5 1-6-17-9 1-9 4-1 2-8-2-10 6-10 3 0-3-12 3-6 3 0-3-8 3-2 7 6-3-13-6 0-3-3 5-5 8-3 1-5-6 6-11-6-8 9-8 1-6-2 3-6-5-2-5-13 9-38 7-6 5-18-8-23 1-15-5-11 0-12 2-5 10-1 3-15 3-1 6-21 6-7-1-6 11-15 6-29 9-16-2-18 4-4 5-18-8-54 1-9 8-5 2-15-6-22 10-17 15-61-2-16 7-16-3-18 1-23 4-9-6-9 1-6 6-6 7-43-3-19 1-29-5-38-28-20-1-8-4-4-26-16-35-15-38-22-12-15-11-7-13-22 4-2 1-12-17-29-9-8-2-11-11-11-3-12-13-21-16-42-17-22-7-15-10-14-30-18-3-5 2-4 5 1 1-6-12-27 1-10 14-16 23-16 6-16-3-14-2 13-3 0 1-5-8 10-18-13-1-2 5-3 1-4-4-24 9-6 3-7 5 1-6-7 13-15-2-17 10-6 23-6 1-7-4-5 6-6 6 2 0-16 5-4 10 0 7-6 4-5-1-4 4-1 5-8 8-15-5 0-1-4-2 3-1-9-3 1 4-5 2-9-2-17-5-6 8-6-6-11 3-12-22-27-7-14 3-1 1-4 3-4 11 7-9-10-4 3-5-3 0 4-3-8-12-8-14-2-7 4-3 6 2 1-20 11 0 4 12 16-7 2-4 4-12 1-6-19-5 8-7-3-6-11-12-2-2-3-13 0-5 2 0 5-11-17-6-1 5 8-8-2-4-4 3-5-3-10-13-8-10-3-4-10-15-10 2 7 8 6-5 6-7-6-8-3-7-11 5-12-6-5 4-2 0-3-20-18-11-15-22-18 2-4 7 3-4-12-9-1 0 3-6 3-18-3 4 3-21-8-15-3-18-9-25-3-25-16-46-42-12-7-2 2 12 6-18-6 1-4-5 2-3-4-3 4 6 2-10 1-9 6-29 9-19-7-15-2-11-7-11-3-6-6-26-5-32-14-21-13-9-9-22-3-20-7-13-15-29-14-15-19-5-12 11-5-2-5-5-2 8-9 1-11-7-4-6-10 0-10-4-9-17-17-14-20-23-17 6 3 1-4-13-3-9-14 7 0-18-9-3-5-7 2-1-2 5-5-5 3-6 0-4-12 7-8 2 1-4-8-6-5-8 0-5-11-9-3-6-5-4-10 3-6-17-3-9-13-6-2-14-17-1-7-5-3-1-5-9-14-10-25 2-11-16-6-4-6-5-2-2 3-4 0-22-12 4 8-2 15 7 20 0 11 7 10 17 14 7 13 4-1 1 4 3 1 4 9 6 2 4 18 11 9 4 10 5 4 4 12 4 2-2-8 6 5 8 27 7 8 9 19-1 8 2 8 8 7 3-7 24 25-3 9-14 8-10-21-36-28-4 1-8-12 1-19-9-19-17-11-4-11-3 5-9 2-7-7-17-8-3-6-12-9-1-3 13 1 7-2 0 3 6 3-2-8-3 0 6-15-25-28-20-12-4-6 0-11-5-3-2-12-6-5-1-7-10-11-1-6 3-3-7-5-6-10-11-30-17-13-9-1-3-8-18-3-12-10-25-2-4-3 0-15-6-5-1-6-11-8-16-21-2-8 3-9-2-3-7-1-7-7-3-11 0-7 2-1 4 7 6 3-9-15 2-2 22-1-14-3-3 2-7-2-2 1-1 9-12-7-2 2 1-8 3 3-1-2-22-23-4-28-13-16-2-8 5-9 4-23-13-45 5-18 4-2-2 0 3-9 7-65-2-22 21 2-7-4-16 0 0-12 3 6 2-8-5-3-2-4 8-3-8-3 0 3-7-25-8-11-1-14 20 7 24 1 4 3 6-3 3 9-11 12-2 7 6-2-4 0 0-2 14-16 1 5-5 6 4 5-1 6-4-1-1 4-2-4-5 7 11-1 7-8-1-14 4-8-4-6 0 3-3-1 0-4 3-2-7-6 4-2-1-9-4-1-4-8-4-2-3 3 0-5-3-1-1-4 8-1 2-4-4 3-7-1 2-12-4 8-5 2-12-5-3-4 2-3 5 6 6-4-5 1-3-3-1-9 4-4-3-3-2 0 2 4-3 6-4 4-8 1-8-7-10-17 6-8 0-8-6 13-11 0-2-5-3 7-13-2-9-3 15-4-17 1 4-6-4-1 0-7-4 5-11 2-18-10 0-8 8-9 20-4-18 0-9 8-5-7-1-5 4-7-4 1 2-8 10-6 6-2 14 13-13-15 7-10-2-4-2 7-12 11-9 4-7 17-7-14 8-6 0-5 3-3-9 7 6-21-9 3-4-12-16-8-2-6 4-6 5-1-2 6 10 5 12 0 5 5-7-7-9 0-4-3-3-7 7-5-5-2-7 3-7 8-1 8-9 6-10-11-11-7 8-15 11-4-12 2-10-9 2-9 22-31-4 1-2-5-2 9-5 10 1-11-3-13 2-8-3 9 3 14-5 9 0 5-9 7-9-2-5-13 8-7-3-1-2-15-6-10 3-4-21 8-4 13-5-1-2-7 10-16 8-1-10-2-8-7-5-8-3-1 0-4-9-6-1-6-17-5 0-6-5-12 2-2 12 5-11-11 0-2 9 0-10-2-4 4-9-10 0-8 4-10-9 12-16-9-6-13-4-3-6-23-3 4 2 4-3 0 12 36 0 3-6 0-8-6-9 0 1-7-5-10 6-3-5 1-4-7 1 9-3 2-9-7-13-3 2 3-3 3 12 2 6 5-2 3 7 1 5 6-1 4-11 1-4 3-26-13-13-15-14-7 0-2-35-15 8-7-2-6 2-5 5 4 1 11 2-9 6-1-12-7-14 9-14 4-11-2-16-6 3-5-3-4-1 4-6 2-36-6-33 4 2-3-3-3-13-3-7-4 6-14-16 12-18-4 7-8-14 0-2-4-9 1 5-3-7-4 1-7 9-2-9-1-21 9-6-3-3 3-6 1-3-3 7-11-8 6-9 1-1 2 5-1-4 8-6 1 9 6-2 4-9 4 15-3 4 3-6 4-1 10-6 7-9 2-10-4-4 2-4-5-5 14-4-6-2 7-6-2 1 4-6 5-11 1-10 13-6-3 0 3-16 2-6-3 2-5 13-5 10-11-11 5-9-2-2-3 3-9 10-12 2-8-1-11 25-12 9 4 14-1 15 3-27-13 9-8 11-5-8 0-10 9-18-1-27 14-5 5 1 4-15 9 0 7-7 4-14-1 10 7 0 6-2 3-13 3 5 1-2 5-7 2-1-4-7 4-3 6-9 6-3 8 21 8 3 3-3 6-12 7-6 9-6 2 2 1-1 5-21 6-4 5-12 6-5 7-6 1-2 3-10 4 1 6-7 8-22 9-4 6-13 1-1 2 4 1-13 4-4 4 4 1 3 4-5 5-3-5-6 8-20 7-4 7 0-7-3-1-20 12-11 1-8 4-8 1 1-6 6-1-9-2-15 18-9 4-3-7-3-1-2 10-5 1-7-4 0 6-6 3 2-11 10-3 21-20 12-8 14-4 0 3 9-2-3 4 5 5 3-4 11 2-6-8 6-12 39-22 0 3 6 0 1-9 9-11 13-9 11 1-6-7 2-15 2-3 10-3-9-2-1-7 16-13-2-1 6-15-9 11-29 10-9-9 2-6 10 1-10-5-7 7-3-2 0 21-4 2-20-21-7 4-12-9-13 7-12 3-3 5-11 3-11-2 12-6-2-9 4-4-7 2-2-3-2-6 6-12-12-25-5-4 8-14 5-3-5 0-15 17 4 3-1 9-31 8-12-4 0-4-15-13-11-5 1-3-9-2 15-15 14 5 1 2-3 6 11-7 7 7 9-7-14-4 9-2-5-3-6 4-31-2-2-2 8-6-5 1-2-4-4 0-2-1 2-3-3 3 0 4-5 0-3-8-5-2 0-8-8 0-1-5 10-2-7-4 13-3-3-4 0-6 14-16 6-3 6 2-2-4 4-1 3-4-6 3 0-13 4-4 8 0-4-5 3-3 13-2 9 5-3 5 6-4 6 3 10-3 9-7 9-11 5 0 4 3 19-2 5-2 9-12-6-19-6-7-8-1 2-4 14-3 2-8-8-7-9 5-8 0-29 19-2-6-9-6-3 2 7 4-3 4-16-7-16 0-19 6-32-6-9-6 1-9-14-11 11 0 2-4 9-2-35-6-16-6-3-5 4-4 1 3 14-8 9-1 9-8 10-4 21 1 2-2-8-4 2-3 37-12 20-2 3 2-8 0 4 2-4 12-3 3 9 6 49 2 3-1 10-10 12 4-3-7-22-3 1-4-8-9-8-2-2-4-2-4 7-2 10 7-1 6 4 5 8 5 12-2 15 6 11-3-1-7-2-2-8 1-6-3-15 5-13-7-1-4 8-9-3-2-19 0 0-4-5 4-27-3-5-5-11-19-35-21-16-5-8-6-15-4 11-3 5-23 20 1 33-3 21-11 11-11 6-18 29-29 4 4-9 5 30-7 24-15 5 1-4 5 2 1-2 6 5 0 1 3 2-11 12-1-10-1-10-5 11-8 11-4 3 1-4 4 2 1 38-5 16-9 15-15 9-4 2 0-5 3 3 3 23 5 1 3-6 7-9 3 4 5 11-3 12-10 14 5-4 5 17 5 8-4 19-3 25 4 2 2-5 4-1 4 6 4 13 1-5 5 20 2 16-5 11 4 11-4 17 1 16 4 6 5 9-2 12 7 52 3 18 7 16 2 5-3 34-4 14 4 11 8 17 5 8 6 40 1 22 6 29 17 24 10 15 3 17 1 24 9-5-7-13-5-1-3 10-1-9-4 6-10 11 0 4-8 19 0 1-11 5 1 10 8-8 13 28-9 7-10 14-1-4-4 6-1 5 2 20-10 8 0 6-7 7-4 20 2 6-5 3 1 3 5-3 4-33 17-31 6-11 11-10 2-20 21 2 3 6 1-6-4 21-1 1-2-5-1 0-8 23-10 3-7 13 0 0 3 7-4 3 12 13-18 11-7 28-8 6-5-2 5-6 4 3 5 6-3 13-10 3-8 16-7-8-2-2-2 2-1-5-3 1-5 4-3 21 14 15 26 12 11 20 10 10-4-5-10 4-10 4 1 8-9-6-2 12-6 3 2 1 17 8 4-10 13 4 3 23-1 8-8 6-13 26 0 31 8 23 13 35 6 22 11 24 6 32 4-5-7 12 0 23 6 16 9 12 13-3 6-19 0-10 7-1 5-7 6 8 4 34 5 41 1 32-6 8 1 25-10 13 13 16 2 5 13 4-8 3-1 7 9 10 7 3 5-3 3-6 2-8-2 35 32-13-15-1-11 3-2 13 6-5-8 2-3-8-7-2-12-9-9 0-5 6-4-1-7 24-3 7-5 7 0 0-5 13-6 6-7-6-2-14 5-4 8-7-1-12 4-9-2-4 2 0 6-14 1-13-7 11-15 25-4 35-11 13 4 9 20 8 6 4 0 1 2 7 1 1 5 7 4 13 0 12-3 21 14 11 4 21 2 31-7 42 5 14-4-8-7 2-5 20 17 13 4 8-5-1-6-15-6-13 3-8-10 3 0-7-11 5-1 7 3 12-3-4-6 3-1 13 2 10 11 10 0 5-3-8 13 21-10-11 35 6 12 12-3-1 7 6-1 4 2 0 7-10 2-13-2-3-3-2 2 15 13 2 6 1-3-8-12 18 0 4-15-6-16-5-6 5-14 10-3 10 1 23-20 13-7-5 0-1-13-5-5-6 10-11 2-4-3 1-5 14-10-5-1 0-8 17-5-5 6 2 3 9-7-3-1 0-5-3-1-18 3-10-10-5 4-34-13-12-14-2-11 9-10 10-1-3-3 3-4-9 3-5-2-5-7 1-16 3-7 10-8 13 4 5-7-10-2-3-3 19-17 16-4zM2757 1297l-35-10 3-5 21-2 11 11zM2955 666l-26-2-5-10 10-2 25 5 2 9zM2837 863l5 2 4 9-11 5-17-14 9-2zM2722 886l1 5-4 8-25 19-10-1-9 3-1-4-5-9 15-19 11 1 8-3zM2790 909l8 7-1 10-11 18-3 1-5-5-8-5 1-14 9-11zM2096 174l-19-2-9-10-14-22 13-1 14 11 4 8 11 5 3 5zM2348 136l7 2 53 1 5 5-6 1-5 10-68-1-8-7 2-6zM2256 1l0 13-3 3-9-2-8-8-15-1-2-6zM2505 167l-11 3-26-10 0-13 9-3 18 3 9 7 5 6zM2402 295l2 9-3 11-27 1-21-8-16-2-6-6-6 0-2-4-6 0 1-5 5-6 5-2 2-7 5-4 8-5 22-6 12 2 14 10 12 16zM1950 84l8 4 4 6-1 9-28 3-21-6-10 7-17-6-29 5-3-3 4-4 26-9 14-1 30-12zM1713 264l-13 3-16-5 28-20 17-8 7 2zM2075 409l-21-15-3-5-22-11 10-10 30-4 11 1 13 7 3 4-2 12-11 15zM2222 354l24 12 41-9 14 4 5 8-18 9 8 1 3 3-1 2-15 6-16 12-1 6 13-5 9 0 8 5-1 4 8 5-1 7 15-4 4 8-2 9-8 3 6 7-5 8 4 4 0 7-27 10-16-1-4-10-4 4 7 17-13 7-15-4-14-19-24-21-11-3-6-5-8 2-7-2-7-9-11-6-9-10 4-10 10-5 8 1 18 18 22-3 2-11 8 4 1-3-4-7-9-3 0-3 6-3 14 3-15-8-14 4-18-11 5-5 10-1 13 8-3-7-9-6 0-5 13-3 13 2 2-3-6 1-2-3zM2641 783l12-8 11 10 17 4 8 8 32 14 7 10 3 10-6 8 16-2 8 2 6-3 7 7-3 1 12 5-22 15-37-11-3-10-15-4-1-6-15 4-4 11-16 10-7 11-19 9-7 0-7-25-23 2-9 4-8-1 1-5 6-9 19-10-3-19 8-44 7-14 8-4 8 6 4 8-4 5 5 3zM2898 641l14 4 3 3-1 25-3 9-16 8-30 2-6-4-6-17 5-12 14-16zM2791 370l34-1 30 9 6 8 7 2 5 8 8 5-1 4 6 6-8 3-53-3-33 7-12-6-7-19-12-3-5-3-1-5 2-3-3-10 3-5 9 0zM2286 213l-1 8 6 9 0 4-3 7 1 8-8 5 13 5 2 14-9-5-6 5 1 9 5 6-5 2-6-5 2 9-20 2-17-2-8 3-17-1-7-10 9-3-16-6 0-3 12-3 15-10 16-4-63 5-32 6-5-5 15-10 3-6 5 0 19 7 8-2-9 0-6-7 2-4-10-3-1-4 8-7-10 0-6-3 10-10 12 3 6 3 2 6 33 18 5-2-8-4-4-5 16-1-24-6 12-4-24-7-1-2 1-3 12-5 16-1 18 10 8-1-4-8 9-5zM2127 43l14 5 8 9-3 7 4 2 1 4 4-3 1-5 19-4 18 8-2 9 19-1 23 14-2 5-5 4 3 8 5 1 15 13 1 4-5 9-22 4-8-3-12-6-4-9-7-6-6-1-21-5-17 2-3-3 1-4-26 3-7 4-11-1-15-8-3-4 2-5 5-2 32 3 3-4-3-1-12-1 18-6-23-3 9-7-8-6-7 2-12 9-4-1 6-12-22-1 0-8 3-8 48-3zM2448 0l130 0 6 7-5 14-4 5 18-4 9 1 4 2 5 8 10-9 16 18 1 3-7 5-40 14-6 0-4 7-15 11-8-4-1-9 3-9-6 3-3 4-2 16 6 3 1 5-5 3-12-7-4 1 4 12-5 12-9-1-26-24-1 3 16 23-18-9-9-1-5 2 9 7-8 2-22-2-26-8-14-8 27-6-39-4-10-9 13-1-20-6-8-6 25-10 16-3 4-6 35-6-26 0-7-4-9 0-31 9-5-1 5-4-5-1-28 7-17-8 2-7 31-9 4-4-25 5-12-1-20-11-5-10-4 0zM2381 188l13-1 16 9 1 6-9 12 15-10 19 1 28-4 16 6 5 5-2 1-22-2 0 3 59 9 1 3-4 3-26 2-30-3 3 3 16 5 13 1 15 11 12 4 2 2-1 3-11 8 10 0 10 6 3-3-1-7 6-2 12 9 13-4 5 5 8-7 13 7 23 5 2-2-5-4 3-1 38-7 19-10 19 4 30-4 25 4 3 1-1 4 5 1 19 1 5 4-3 5 16 1 4 11-24 12 7 3 13-2 7 6-15 5-11-4 6 6-3 11-27 1-20 5-22-3-9-5-1-11-12-4 5 7-5 10-25 4-18-5-2 5-9-5-2 4-8 2-25-3 2 4-3 0-46-1-4-4 6-12-5-2-9 7-3-5-7 2 0 6-10 5-27-3-12-6 3-6-7 5 0 5-12-1-11-7-6-15 2-3-8-8-1-8 10-14-4-11-25-29-6-1-10 5-44 1-5-6-17-7 11-5-9 0-25-9 0-4 8 2 5-2-10-5 0-5 26-5zM2328 91l18 1 17 8 1 2-12 8 11 7-4 7-53 11-1-6-11-5-7-6 20-4-24-5-7-5 0-4-7-6 0-2 7-2-7-14 3-2 23 2 25 7zM1932 117l23 2-4 7-31 7 4 3 16 1 1 9-2 6-13 4-42 6-27-11-2-3 3-3-5-11 2-5 56-11zM1790 161l2 4-23 9 14 12-12 2 8 10-3 5-26 7-3 12-11 3-9-5-5-6 6-19-11 1-5 4-3 9-9 2 5 8-10 13-5 1-12-12-1 10-3 2 5 4 1 4-11 7-14 2-12-20-5 9-5 2-19-3-18 5-3-3 3-5-1-4-9 1 13-14 24-4 13-12 17-8 5-6 34-23 30-5 16 4 8-3 8 2 4-3-9-5 6-4 9-1zM1992 237l12 0 4 3-9 11 14-5 9 0 4 3 4 9 1-6 5-2-4-7 9-6 17 3 9 4 3 13-11 29-6 5-24 9-24-4-18 3-8-2 3-2-5-2-19 10-24 4-16 9-22 8-35 5-23-4-12-7-3-3 2-3 41-14 32-3 17-10-1-3-31 7-11-4-10 5-21 2-3-2-1-8 11-9-11 2-4-3-4 11-10-2 4 6-2 4-16 7-7-7-6 0-7 7-11-4-9-7-15 1-14-3-3-4 10-10 33-2 26-11-36 6-17-1-4-3 11-7 50-7-38 1-8-3 3-5-2-4 11-6 40 1-29-4 0-5 6-6 30-4 9 3 4 9 6 5 18-3 14 4 23 15-6 5 14 1 8 12 6 4 55 2 4-2 0-9-24-9-2-4 12-5 0-5-7-6-14-4-3-7 12-7 15-14 14-3 10 5-4 8 3 9 9 6 2 6-8 6 0 3zM2412 342l16 5 10 6 17-3 15 1 20 7-6 10-10 9-9 12-8 3 3 2-1 3-18 21-7 2-27-5-24 3 12 4 7 9-14 25-32 0-2-25-10-20-1-42 7-5 20 5-11-7-2-6 1-4 4-3 14-4zM2293 576l6-1 26 16 12 19 8 6 6-3 2 4-11 4-20 13-5 0-12-4-13 0-21-9-2-5-13 1-3-6-10 4-5-3-3-7 2-4 15-1 12-7 1-2-3-6 3-1-2-4 14 6-7-9 1-7 13-4 10 6zM1819 426l26-3 2-9 6-6 15-2 41 14-2 7-15 12 6 3 10-8 1 4 4 0 10-9 16-6 0-5-10-6-4-4 1-4 18 2 25 13 4 4-1 3 7 2 16 44 10 5 13-10-1-4 2 0-11-13-15-53 9-4-4-3 1-4 9 1 17 8 4-5 13 4 19 10 11 12 5 20 10 22 13 21 1 10-6 13 2 3 26 22 14 6 2-1-1-6 29 19 10 1 2 6 14 1 4 12-2 10-10-2-4-7-5 8-16-7-10 6 2 4-3 4-22-6 11 12-2 11 18-13 8-1 5 3-2 8 8 4-2 8-29 9-16 1-25-6-6 3-15-2-1-2 4-6-31-4-6-3-2-9-7-2-10 13-11 9-26 3-16 9-15 4-94 9-10-3-9-11-4-21-18-3-36-1-24-7-17-19-2-12 1-2 71-11 54 5 28-5-13-7-46-12-62 5-44-2-22-17 15-9 54-12-4-2 1-2 19-2-8-2-59 8-13-3 1-4 8-2 3-5-23 0-8-2-3-6 1-9 10-9 10-5-7-9 3-6 31-20 73-24 12 4 4 12-2 11zM1674 345l7-5 8 0 2 10 16-12 29 1 15 7 40 26 4 6-2 3-29 10-68 31-16 19-18 5-8 30-5 7-23 6-8-3-11 9-19 9-7 0-9-7-8-14-9-9-35-15-16-1 3-8 5-2-2-4 18-17 1-14 10-4 0-4-6-3 0-4 28-34-11-7-14-25 89-11 43 16 11 2zM2374 254l-7-2-3-8 4-2 8 0 5 10zM2795 1327l-7-2 10-3zM2810 1167l-2-1 4-10 3-1 0 5zM2807 1162l-6 15-3-1 4-9-1-3-8 13-9 3 8-12-12 10-2-3 14-18-2 8 3-1 5-15 9 7zM2778 1165l-3-1 1-3 7-3 6-4-1 4zM2312 408l-5 1-4-7 2-6 4-1 3 3 5 3-2 6zM2296 323l-9 3-2-3 9-6 3 3zM2270 358l-19 3-9-2-3-3 12-4 35-7-1 6zM2494 587l1 3-4 6-5-6zM2486 597l-7-3 0-4 4 0zM2944 901l-13-3-4-2 2 0 15 3zM2920 639l-14-8 3-8 6 0 7 9zM2806 647l-5-2 0-5 8 1 1 2zM2870 867l-7-1-12-8 6-4 14 8zM3199 903l9 0 3 3-4 4-8 0-3-3zM3259 701l-5-1 6-5 7 0zM3105 1001l-4 0 1-4 5-9 5 0 4 5-1 2zM3046 904l-12-3-6-8-6-4 2 0 19 6 5 7zM3199 954l-15-8-2-4 9-1 9 1 4 3zM3113 581l-8-3 6-3 7 2zM2794 569l1 4-5 4-14 0 2 6-13-7-9-1 2-3 7 0 1-3 6 0 2 3zM2833 573l1 4-2 1-14 6-8 0 1-2 17-10zM2843 840l-8 2 0-3 9-1zM2800 615l-4 0-1-4 20-16 0-4 9-2 3 4-15 17zM2861 601l-6 0-4-6 1-7 6-1 12 3zM3194 932l5 5-2 2-9-6 2-3zM2586 553l8 0 3 5-10 1-13-4 6-4zM2674 759l14 4-3 4-7-4-5 2 2-4-3-2-9 1 0-6-9-7 1-3 18 7 2 2zM2595 669l-9-7 2-6-4-5 4-6 4-4 7 6 1 14zM2648 769l-3 0-9-8-1-12 6 0 5 7 4 9zM2160 239l6 5-11 4-4 5-11 1-10-1 8-8-5-3-15 4-6-2 5-6-13-1-4-3 1-4 35-8 14 2 3 11zM2188 207l-11-2 19-7 19 0zM2111 207l8-1 19 9-12 6-22 0-4-2-5-14 14-3 3 1zM2139 114l-8 0 5-6 6-1 3 3zM2175 141l-19-2-2-8 23-1 12 3 5 6zM2508 211l-7 1-6-2-10-12 4-5 12-1 7 6-3 6zM2331 268l-10 1-11 7-5-6 1-2 17-8 11 5zM2353 324l-13-3-2-2 2-1 7-2 6 6zM1838 138l-13 2-9-3-10-9-1-3 19-6 1 2 19 12zM1637 255l-5-1 6-5 1-5 3 0 0 5zM1846 197l-5 2-29-2-2-3 12-4 19 0 6 3zM2108 294l-14-1-8-5 12-15 11 0 8 4 4 10-5 5zM3459 1342l-3 6-12 2 0 5 6 1 0 5-25 35-4 11 1 6 17-19 1 7 6-3 12 1-17 13 7-1-6 7 8-2 3 3 9-2 1 4 3-5-4 16 5-6 6-1 13-9 2 7 3-4 10 0 10 4 1 7-16 12 8-1-3 4 7 2-2 5-9 4 30-9-3 9-13 7 1 4-8 3 6 0-6 8 3 5 4-1 9-12 11-4-8 17 1 7 10-12 2 1 1 10-6 15-6 14-6-3-8 3 0-18-11 11-4 0 0-4 8-17-4-11-5-4-9 16-2 1 3-6-5 5-6 1-13 17-13 1-4-2 1-3 12-5 8-10 11-8-16 0-2 6-4 1-15-1 7-3 0-8-25 9-43-4 0-2-22 5-6-5-1-6 3-4 26-18-24-2 10-6-2 3 5 2 9-17 11 3-3-3 3-6-5-1-1-4 5-6 7 2-4-8 14-29 3-3 4-1-4-3 7-6 1-5 6-5 4-7 18-9 9 4 1-4zM3497 1408l4 3-8 2-1-2zM2216 617l-5 4-3-3-2 1-1-5 1-7 5 0 6 6zM2222 607l0 3-4-1-2-5 2-2 2 1zM2214 534l-9-3 0-6 10 4zM2347 580l4 5-2 4-4 2-4 0 1-8-4-1-2 9-2-6 3-7zM2190 588l-3 1 2-5-4-2 3-2 6 4zM2171 628l-13-5 8-7 8 4 0 5zM2096 637l-12-4-2-4 4-1 12 4 1 3zM2003 685l-2 3-5-5 0-9 3-2 1 2zM1997 703l8 0-2 6zM3285 1111l3 6-5-1-5-5zM3079 1051l-5 3 0-6 4-1zM5616 996l7 3-3 1 1 5-3 0-5-5zM3211 996l-1 3-8-3-3-5 5-1zM5690 796l-7 0 0-3 5-2 6 3zM5832 569l-5 1 2-7 6 4zM5225 869l-8-2 4-3 5 1zM5235 855l-5-1 13-5 1 4zM5347 754l-2 0 2-3 4-2 4 1zM5345 748l-3 0 4-7 5 1 0 2zM5549 548l9 4-5 3-4 0-4-7 2-3zM5651 518l-10 11-7 3-11 1-7-2-5-5 27-3 7-5zM5577 554l-4 2-6-3 2-4 5-2 4 2zM5711 501l15 6 0 2-10 1-13-3zM5656 531l1 5-9 7-6 1-1-4-4 0 3-6 6 0 8-6zM5667 530l-5 2-5-3 1-6 3-2 8 5zM5385 643l7 1-2 3-18 6-5 3 0-4 2-4 4 0 3-4zM5360 662l-4 3 4-10 5-1zM5486 579l14 4 2 6-4 3 1 6-11 2-2-2-11 9-4-2-4-1 4-3 1-11 10-1 1-3-4-1 6-3zM5535 555l2 3 8 0-1 2-7 8-9 3-6 9-18 1-2-3 4-3 5-5 8 0 0-6 10-7 2-10 3-1zM5438 629l8-6 3-7 5-2 4 3 1 9-15 11-6-1-9 5-5-3-6 5-3-2-9 6-7 1-3-1 0-3 9-7 14-2 9-8 4-13-3-2 1-6 11-12 7 1-9 12 3 14zM5422 611l6 7-5 9-9 0-4-3-7 2-4-4 4-3 1-2 7 1 2-6 5 1 0-5zM5312 801l-11 1-3-1 2-2 9-3zM5141 999l0 5-2-1-1-6 1-4zM2804 244l0 4-16 1-2-2 9-8 13-7 2 2zM3009 163l-10 1-13-4 2-4 10-1 18 4zM4511 11l-12 7-17 0-11-4-3-5 4-5 13-4 30 0 2 4zM4472 125l-3 2-6-25 9-5 2 1 1 18zM4484 238l-3 1-11-24 1-15 4 0 5 3zM4500 274l3 11 4 3 7 0 3 6-5 3-31-1-6-4 1-13 6-4 5 3zM4501 145l-7-2 11-12 4 1 1 4zM4168 0l515 0-243 0-1 9 4 5 19 3 2 3-3 21 7 1 4 9-20 7-9 14-16 2-14 9 5 4 0 3-22 46 0 5 5 3 5-3 7-9 7-4 39 12 5 6 0 2-5 1-19-7-14 4 6 10 6 5 26 8 11-3 13 1 4 8-1 12-8 9-35-9-17 0-13 2 0 3-18 9-20-7-8 7 6 4 14 2 4 10 7 8 17-2 22 5 6 5-2 7 12 14 3 15 1 11-4 6-8 2-11-9-8 0-12 9-9 1-11 6-17-5 15 8 20-6 6 10-1 5-6 8 5 1 6-5 6-13 5-3 7 3 12 19 7 4 1 12-3 3-8 1-17-1 1 4-25 5-23-7 6-13-7-5 2 7-11 8 3 5-3 8 9 5 19 0 26 6-4 20-3 1-26 2-22 9-24-7-15-8-11-12-8 7-6 2-24-14 20 19-14 4-12 8-9 1-34-9 3 3 18 7-5 4-24 1 6 4 5-3 12 0 37-8 4-4 6-2 26-1 6 1 18 11 7 1 4 4 23 9-1 27-6 3 0 12-50-20-8-10-7-18-56 17 7 2 44-12 4 17-1 4-14 6 2 2 15-4 28 15 30 12 4 7 11 1-14 12 0 7 1 7 4-9 9-4 6 1 2 32 4 16-3 3-9 2-12-1-1-20-7 21-18-1-18-10-8-20-8-9-37-18-33-2-3 1 2 3 35 3 4 6-1 9-27 12-47-2 11 5-2 10-28 13 15-2 15 4 39-3 3 3-2 2-18 5-10 7-1 4 6 2 10-10 24-3 18-5 52 11 38 0 2 1-2 4-21 7 0 5-23 3 4 7-16 0 2 5-2 2-25 9 3 5-13 6-4 7-22 11-76 18-18-1-9 6-14-3 3 6-11 3-12-3-25-15 4 9-5 2 6 7 0 4-28 17-10 12 0 5-16 25-5 5-4 0-6 9-15 8-7 0-12-9 6 14-21 14 0-5-4-3-3 10-8 1-4-4-7 3-2 6-10 3-5-1-2-4 6-7 0-5 14-15-24-4 11 6-6 5-4 11-11-5 8 8 1 6-12 4-43 3 17 10-2 2-17 11-12-3-11 1 0 3 3 7 9-2 13 20-8 6-7 0-2 5-22-3 15 8 12-1-1 9 3 9-7 4 0 5-7 0-3 8 1 3-8 9-12 0-10-6 3 4 12 6-7 10-4 2-25-1 22 7-5 18 5 6 1 6-4 4-9 2 7 2 0 3-11 35-9 11-25-2 18 5 4 5 1 11-5 6-18-5 8 7-7 2-5-1 1-3-9 1-2-5 6-7 1-4-11 11-22-8 1-7 11-4 6-8-18 9-18-7-3-7 8-13 0-6-4 6-16 5-8 6-26 0 2 4-3 0-11-3 13-8-17-1-1-7-14-4-3-11-7-2 3-4-6-9 16-8-8-2-7 5-7 0-2-6 4-4-22-10 1-11 14-14-17 10-17-19-15-22 3-7-3-4 36-9-6 0 1-5-32 9-3-4 8-12 5-4 11 0 0-4 9-2 4 1 6 8 4 2-3-11-5-4-6 1-13-20 7 18-2 3-12 5 2-7-3 1-16 24-2 0-4-5-6-37-5-2-2-6 25-17 15-3-18 2-17 12-6 0-6-6-12 0-1-8 4-9-5-1-2-4 36-20 23-17-50 31-16 3-1-12 6-11 11-9 18-2-30-2-6-3-6-7 3-13 23-13 12-4 17 5 20 1 16 6-15-8 7-5-2-1-22 4-16-5-18 4-12 8-9 2 5-14 12-18 43 7 12-15-8-1-5 6-16 3-16-5-17 1 10-15 12-5 8 0 19 8 14-3 9-9-13 3 5-19 22-2-7-4-15 2 8-23 12-6-4-7 5-5-13 2-9-3-11 3-21-3-21-12-27-6-15-14 10-6 38 3 36 16 16 4 7-2-18-10 2-13-14-8 21 0-10-6-19 0-13-4-13 1-3-6 6-8 25-7 6-4-12 2-13-2-14 7-7-2-1-3 9-9-5 1-3-11-7-8-4-7 5-4-8 3 4 9 8 8 1 7-9 9-7 1 3 7-1 3-10 4-14 0-14-2-7-7-2-7 9-21 14-15-14 10-7 1-1-6 9-3-8-5 4-3 9 0 5-4 5-6 1-9-10-8-6 4-10-4-1-5 9-5 2-7-4-7-8 4-4-6-6-3 3-11 4 0-11-20-7-3-21 3 15-5 2-3-2-8 12-6-17-9-9-11-17-8-10-11-11-6-1-2 10-7-7-10-75-27-43-5-15-6-15 8-13-6-17 8-13 3-14-7-16 6-15-4-2 3 11 10-4 1-42-7-29-14-3-4 17-9 21-5-43-5-6-6 5-9-21 11-4-1-5-3 1-3-11-6-1-3 6-5 10-2 26-2 19 2 11-9 12-2 34 1 15 5-2-7 5-7-1-3-14-7-24 10-13-1-13-4-16 8-22-5-4-2 0-3-12-5 12-7-17 3-15-2-22-7-14-9-7-6 7-6-4-5 1-2 8-6 21-7 20-1 26-9 28-5 1-1-2-4 18-6 28-5 36 0 7-3 14-17 14-35 17 0-84 0z';
+
+        const pins = all.map(c => ({ c, p: project(c.map) }));
+        // [غرب، شمال، شرق، جنوب] بالدرجات
+        const REGIONS = [['العالم', [-128, 66, 150, -36]], ['العالم الإسلامي', [-14, 45, 82, 10]], ['أوروبا', [-13, 59, 42, 34]], ['آسيا', [58, 48, 146, 0]], ['أفريقيا', [-20, 38, 54, -30]], ['الأمريكتان', [-112, 32, -58, -26]]];
+        const map = { k: 1, x: 0, y: 0, w: 0, h: 0 };   // المقياس، وإحداثيات لوحة الخريطة عند مركز الشاشة
+
+        const minK = () => Math.max(map.w / MAP_W * 0.98, map.h / MAP_H * 0.5);
+        const maxK = () => Math.max(map.w, 700) / MAP_W * 40;
+        const clampMap = () => {
+            map.k = Math.min(maxK(), Math.max(minK(), map.k));
+            const hw = map.w / 2 / map.k, hh = map.h / 2 / map.k;
+            map.x = hw * 2 >= MAP_W ? MAP_W / 2 : Math.min(MAP_W - hw, Math.max(hw, map.x));
+            map.y = hh * 2 >= MAP_H ? MAP_H / 2 : Math.min(MAP_H - hh, Math.max(hh, map.y));
+        };
+        const toScreen = ([x, y]) => [(x - map.x) * map.k + map.w / 2, (y - map.y) * map.k + map.h / 2];
+        const fitRegion = ([west, north, east, south]) => {
+            const a = project([north, west]), b = project([south, east]);
+            map.k = Math.min(map.w / (b[0] - a[0]), map.h / (b[1] - a[1]));
+            map.x = (a[0] + b[0]) / 2; map.y = (a[1] + b[1]) / 2;
+            clampMap();
+        };
+
+        const textWidth = (() => {
+            const ctx = document.createElement('canvas').getContext('2d');
+            return (text, size) => { ctx.font = `700 ${size}px Tajawal, Inter, sans-serif`; return ctx.measureText(text).width; };
+        })();
+
+        // يضع النقاط، ثم يكتب من الأسماء ما لا يتداخل
+        const drawMap = () => {
+            const svg = document.getElementById('map');
+            if (!svg) return;
+            clampMap();
+            document.getElementById('map-land').setAttribute('transform', `translate(${map.w / 2 - map.x * map.k} ${map.h / 2 - map.y * map.k}) scale(${map.k / 10})`);
+            const taken = [], shown = [];
+            pins.forEach(pin => {
+                const el = pin.el, [x, y] = toScreen(pin.p), out = x < -20 || y < -20 || x > map.w + 20 || y > map.h + 20;
+                const hide = state.hidden.includes(pin.c.cat);
+                el.style.display = hide || out ? 'none' : '';
+                el.setAttribute('tabindex', hide ? -1 : 0);
+                pin.at = hide || out ? null : [x, y];
+                if (!pin.at) return;
+                el.setAttribute('transform', `translate(${x} ${y})`);
+                taken.push([x - 7, y - 7, x + 7, y + 7]); shown.push(pin);
+            });
+            const free = (b) => b[0] > 2 && b[2] < map.w - 2 && b[1] > 2 && b[3] < map.h - 2 && taken.every(t => b[2] < t[0] || b[0] > t[2] || b[3] < t[1] || b[1] > t[3]);
+            shown.forEach(pin => {
+                const [x, y] = pin.at, w = pin.w ??= textWidth(pin.label, 13) + 4, text = pin.el.lastElementChild;
+                const spots = [[10, 5, 'l'], [-10 - w, 5, 'l'], [-w / 2, -12, 'c'], [-w / 2, 22, 'c']];
+                const spot = spots.find(([dx, dy]) => free([x + dx - 1, y + dy - 12, x + dx + w + 1, y + dy + 4]));
+                const [dx, dy] = spot || spots[x + 10 + w > map.w ? 1 : 0];
+                text.setAttribute('x', dx + w / 2); text.setAttribute('y', dy);
+                pin.el.classList.toggle('is-named', !!spot);
+                if (spot) taken.push([x + dx - 1, y + dy - 12, x + dx + w + 1, y + dy + 4]);
+            });
+            state.view = [map.k / minK(), map.x, map.y];
+        };
+        let mapFrame = 0;
+        const queueMap = () => { mapFrame ||= requestAnimationFrame(() => { mapFrame = 0; drawMap(); }); };
+
+        const mapHtml = () => `
+            <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden fade-in">
+                <div class="p-4 sm:p-5 border-b border-slate-200 ar" lang="ar">
+                    ${catToggles()}
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-3">
+                        ${REGIONS.map(([t], i) => `<button type="button" data-region="${i}" class="cty-btn ar-name text-sm font-bold px-2.5 sm:px-4 rounded-xl transition">${t}</button>`).join('')}
+                        <span class="flex items-center gap-1.5 mr-auto">
+                            <button type="button" data-mapzoom="0.625" class="cty-btn w-10 rounded-xl" aria-label="تصغير الخريطة" title="تصغير"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                            <button type="button" data-mapzoom="1.6" class="cty-btn w-10 rounded-xl" aria-label="تكبير الخريطة" title="تكبير"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mt-3">اضغط أي نقطة لفتح بطاقتها. اسحب للتنقل، وكبّر لتظهر بقية الأسماء.</p>
+                </div>
+                <div id="map-box" dir="ltr">
+                    <svg id="map" role="group" aria-label="خريطة المدن التاريخية">
+                        <g id="map-land"><path class="map-land" d="${LAND}"></path></g>
+                        ${pins.map(({ c }) => `<a href="${DATA.link(c.id)}" id="pin-${c.id}" class="pin c-${c.cat} ${state.focus === c.id ? 'is-focus' : ''}" aria-label="${esc(c.ar)}، ${esc(landName(c))}"><circle r="13" fill="transparent"></circle><circle class="ring" r="9"></circle><circle class="dot" r="6"></circle><text text-anchor="middle" direction="rtl" lang="ar">${esc(c.ar.replace(/\s*\(.*\)/, ''))}</text></a>`).join('')}
+                    </svg>
+                </div>
+            </div>`;
+
+        const bindMap = () => {
+            const box = document.getElementById('map-box'), svg = document.getElementById('map');
+            pins.forEach(pin => { pin.el = document.getElementById('pin-' + pin.c.id); pin.label = pin.el.lastElementChild.textContent; });
+            const size = () => { map.w = box.clientWidth; map.h = box.clientHeight; };
+            size();
+            const f = state.focus && DATA.byId[state.focus];
+            if (f) { [map.x, map.y] = project(f.map); map.k = minK() * 6; }
+            else if (state.view) { map.k = state.view[0] * minK(); map.x = state.view[1]; map.y = state.view[2]; }
+            else fitRegion(REGIONS[map.w < 640 ? 1 : 0][1]);
+            drawMap();
+            if (document.fonts) document.fonts.ready.then(() => { pins.forEach(p => { p.w = undefined; }); if (svg.isConnected) drawMap(); });
+            new ResizeObserver(() => { if (svg.isConnected && box.clientWidth && (box.clientWidth !== map.w || box.clientHeight !== map.h)) { size(); drawMap(); } }).observe(box);
+            if (f) box.scrollIntoView({ block: 'center' });
+
+            // نقطة على الشاشة تبقى تحت الإصبع أو المؤشر في أثناء التكبير
+            const zoomAt = (px, py, factor) => {
+                const wx = map.x + (px - map.w / 2) / map.k, wy = map.y + (py - map.h / 2) / map.k;
+                map.k = Math.min(maxK(), Math.max(minK(), map.k * factor));
+                map.x = wx - (px - map.w / 2) / map.k; map.y = wy - (py - map.h / 2) / map.k;
+                queueMap();
+            };
+            box.zoomBy = (factor) => { zoomAt(map.w / 2, map.h / 2, factor); save(); };
+
+            const local = (ev) => { const r = svg.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+            const nearest = (x, y) => pins.filter(p => p.at).map(p => ({ p, d: Math.hypot(p.at[0] - x, p.at[1] - y) })).sort((a, b) => a.d - b.d)[0];
+            const fingers = new Map();
+            let moved = false, near = null;
+            const setNear = (pin) => { if (near === pin) return; near?.el.classList.remove('is-near'); near = pin; if (near) { near.el.classList.add('is-near'); svg.appendChild(near.el); } };
+            svg.addEventListener('pointerdown', (ev) => {
+                if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+                if (!fingers.size) moved = false;
+                fingers.set(ev.pointerId, local(ev));
+            });
+            svg.addEventListener('pointermove', (ev) => {
+                const [x, y] = local(ev), old = fingers.get(ev.pointerId);
+                if (!old) { if (ev.pointerType === 'mouse') { const n = nearest(x, y); setNear(n && n.d < 16 ? n.p : null); } return; }
+                if (!moved && Math.hypot(x - old[0], y - old[1]) < 5) return;
+                if (!moved) { moved = true; setNear(null); svg.classList.add('is-dragging'); try { svg.setPointerCapture(ev.pointerId); } catch (e) { } }
+                const other = [...fingers].find(([id]) => id !== ev.pointerId);
+                fingers.set(ev.pointerId, [x, y]);
+                if (other) {
+                    const o = other[1], d0 = Math.hypot(old[0] - o[0], old[1] - o[1]), d1 = Math.hypot(x - o[0], y - o[1]);
+                    map.x -= (x - old[0]) / 2 / map.k; map.y -= (y - old[1]) / 2 / map.k;
+                    if (d0 > 10) zoomAt((x + o[0]) / 2, (y + o[1]) / 2, d1 / d0);
+                } else { map.x -= (x - old[0]) / map.k; map.y -= (y - old[1]) / map.k; }
+                queueMap();
+            });
+            const lift = (ev) => { fingers.delete(ev.pointerId); if (!fingers.size) { svg.classList.remove('is-dragging'); save(); } };
+            svg.addEventListener('pointerup', lift);
+            svg.addEventListener('pointercancel', lift);
+            svg.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') setNear(null); });
+            svg.addEventListener('dragstart', (ev) => ev.preventDefault());
+            // عند تقارب النقاط تُفتح أقربها إلى موضع الضغط. أما لوحة المفاتيح فتتبع الرابط نفسه
+            svg.addEventListener('click', (ev) => {
+                if (ev.detail === 0 && ev.target.closest('.pin')) return;
+                if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+                ev.preventDefault();
+                if (moved) { moved = false; return; }
+                const n = nearest(...local(ev));
+                if (n && n.d < 22) location.hash = n.p.c.id;
+            });
+            svg.addEventListener('dblclick', (ev) => { const [x, y] = local(ev); zoomAt(x, y, 2); save(); });
+            // العجلة وحدها تحرك الصفحة، ومع Ctrl (أو حركة القرص في لوحة اللمس) تكبّر الخريطة
+            svg.addEventListener('wheel', (ev) => {
+                if (!ev.ctrlKey && !ev.metaKey) return;
+                ev.preventDefault();
+                zoomAt(...local(ev), Math.exp(-Math.max(-60, Math.min(60, ev.deltaY)) * 0.01)); save();
+            }, { passive: false });
+        };
+
+        /* ------------------------------ الخط الزمني ------------------------------ */
+
+        // كل فترة ازدهار شريط، وللمدينة أكثر من شريط إذا ازدهرت مرات
+        const SPANS = all.flatMap(c => c.gold.map(([from, to], i) => ({ c, from, to, i })));
+        const FIRST_YEAR = Math.floor(Math.min(...SPANS.map(s => s.from)) / 100) * 100, LAST_YEAR = Math.max(...SPANS.map(s => s.to));
+        const ERAS = [['ancient', 'القديم'], ['medieval', 'الوسيط'], ['modern', 'الحديث'], ['all', 'الكل']];
+        const RANGES = { ancient: [FIRST_YEAR, 476], medieval: [476, 1500], modern: [1500, LAST_YEAR + 6], all: [FIRST_YEAR, LAST_YEAR + 6] };
+        const range = () => RANGES[state.era] || RANGES.medieval;
+        const eraOfYear = (y) => y < 476 ? 'ancient' : y < 1500 ? 'medieval' : 'modern';
+
+        // مقياس الرسم: بكسل لكل سنة. القديم مضغوط لطول مدته وقلة مدنه.
+        const SCALE = [[-4000, 0.35], [-800, 0.8], [476, 1.5], [1500, 2.4]];
+        const PAD = 24, LANE = 36;
+        const raw = (year) => SCALE.reduce((x, [start, k], i) => {
+            const end = i + 1 < SCALE.length ? SCALE[i + 1][0] : Infinity;
+            return year > start ? x + (Math.min(year, end) - start) * k * state.zoom : x;
+        }, 0);
+        const xOf = (year) => PAD + raw(year) - raw(range()[0]);
+        const yearAt = (x) => {
+            let left = Math.max(0, x - PAD) + raw(range()[0]);
+            for (let i = 0; i < SCALE.length; i++) {
+                const [start, k] = SCALE[i], end = i + 1 < SCALE.length ? SCALE[i + 1][0] : Infinity, w = (end - start) * k * state.zoom;
+                if (left <= w) return Math.min(range()[1], Math.round(start + left / (k * state.zoom)));
+                left -= w;
+            }
+        };
+
+        // يوزع الشرائط على مسارات متوازية بحيث لا يتداخل شريط ولا اسم
+        const shortName = (c) => c.ar.replace(/\s*\(.*\)/, '');
+        const layout = (list) => {
+            const ends = [];
+            return list.slice().sort((a, b) => a.from - b.from || a.to - b.to).map(s => {
+                const [r0, r1] = range(), x = xOf(Math.max(s.from, r0)), w = Math.max(8, xOf(Math.min(s.to, r1)) - x), label = textWidth(shortName(s.c), 14) + 20;
+                const short = label > w, right = x + (short ? w + label : w) + 6;
+                let lane = ends.findIndex(end => end <= x);
+                if (lane < 0) lane = ends.length;
+                ends[lane] = right;
+                return { s, x, w, short, lane, right, cutF: s.from < r0, cutT: s.to > r1 };
+            });
+        };
+
+        const ticks = () => {
+            const out = [], every = state.zoom >= 2 ? 50 : 100;
+            for (let y = -2000; y < -800; y += 200) out.push(y);
+            for (let y = -800; y < 476; y += state.zoom >= 2 ? 50 : 100) out.push(y === 0 ? 1 : y);
+            for (let y = 500; y <= LAST_YEAR; y += every) out.push(y);
+            return out.filter(y => y >= range()[0] && y <= range()[1]);
+        };
+
+        // بداية العرض في كل عصر
+        const ERA_START = { ancient: -620, medieval: 600, modern: 1500, all: 600 };
+        const flourishing = (y) => [...new Set(SPANS.filter(s => s.from <= y && s.to >= y && !state.hidden.includes(s.c.cat)).map(s => s.c))];
+
+        const timelineHtml = () => `
+            <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden fade-in">
+                <div class="p-4 sm:p-5 border-b border-slate-200 ar" lang="ar">
+                    ${catToggles()}
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-3">
+                        ${ERAS.map(([id, t]) => `<button type="button" data-era="${id}" aria-pressed="${state.era === id}" class="cty-btn ar-name text-sm font-bold px-2.5 sm:px-4 rounded-xl transition ${state.era === id ? 'cty-chip' : ''}">${t}</button>`).join('')}
+                        <span class="flex items-center gap-1.5 mr-auto">
+                            <button type="button" data-zoom="-1" class="cty-btn w-10 rounded-xl" aria-label="تصغير الخط الزمني" title="تصغير"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                            <button type="button" data-zoom="1" class="cty-btn w-10 rounded-xl" aria-label="تكبير الخط الزمني" title="تكبير"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                        </span>
+                    </div>
+                    <div id="tl-status" class="text-sm text-slate-600 leading-relaxed mt-3" aria-live="polite"></div>
+                </div>
+                <div id="tl-scroll" class="tl-scroll" tabindex="0" role="region" aria-label="الخط الزمني للعصور الذهبية، الأقدم يمينًا"></div>
+            </div>`;
+
+        const paintStatus = () => {
+            const el = document.getElementById('tl-status');
+            if (!el) return;
+            if (!state.year) { el.innerHTML = 'كل شريط عصر ذهبي لمدينة. اضغطه لفتح بطاقتها، أو اضغط مكانًا فارغًا لترى المدن التي ازدهرت في سنة واحدة.'; return; }
+            const list = flourishing(state.year).sort(byAge);
+            el.innerHTML = `<p><span class="font-bold text-slate-800">سنة ${yearText(state.year)}</span>: ${list.length ? `المدن المزدهرة ${list.length}` : 'لا مدينة في عصرها الذهبي هنا'}. <button type="button" data-clear-year class="cty-link font-bold py-1">إلغاء التحديد</button></p>
+                ${list.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${list.map(c => `<a href="${DATA.link(c.id)}" class="cat-chip c-${c.cat} ar-name font-bold px-2.5 py-1 rounded-lg hover:brightness-95">${esc(shortName(c))}</a>`).join('')}</div>` : ''}`;
+        };
+
+        const paintYear = () => {
+            const box = document.getElementById('tl-scroll');
+            if (!box) return;
+            const y = state.year, on = y && y >= range()[0] && y <= range()[1];
+            box.classList.toggle('has-year', !!on);
+            box.querySelectorAll('.tl-bar').forEach(b => b.classList.toggle('is-on', !!on && +b.dataset.from <= y && +b.dataset.to >= y));
+            box.querySelectorAll('.tl-cursor').forEach(c => c.remove());
+            if (on) {
+                const line = document.createElement('div');
+                line.className = 'tl-cursor';
+                line.style.right = xOf(y) + 'px';
+                box.querySelector('.tl-track').appendChild(line);
+            }
+            paintStatus();
+        };
+
+        const scrollToYear = (year, smooth, center) => {
+            const box = document.getElementById('tl-scroll');
+            box.scrollTo({ left: -(xOf(year) - (center ? box.clientWidth / 2 : 16)), behavior: smooth && !calm() ? 'smooth' : 'auto' });
+        };
+
+        const paintTimeline = () => {
+            const box = document.getElementById('tl-scroll');
+            const groups = cats.filter(c => !state.hidden.includes(c.key)).map(c => ({ c, bars: layout(SPANS.filter(s => s.c.cat === c.key && s.from < range()[1] && s.to > range()[0])) })).filter(g => g.bars.length);
+            const width = Math.max(xOf(range()[1]), box.clientWidth - PAD, ...groups.flatMap(g => g.bars.map(b => b.right))) + PAD;
+            const marks = ticks();
+            const axis = `<div class="tl-axis" aria-hidden="true">${marks.map(y => `<span class="tl-tick" style="right:${xOf(y)}px">${yearText(y)}</span>`).join('')}</div>`;
+            box.innerHTML = `
+                <div class="tl-track" style="width:${width}px">
+                    ${marks.map(y => `<div class="tl-grid" style="right:${xOf(y)}px"></div>`).join('')}
+                    ${groups.map(({ c, bars }) => `
+                        <section class="c-${c.key}">
+                            ${axis}
+                            <h3 class="tl-cat ar-name" lang="ar"><i class="fa-solid ${c.icon}"></i>${c.ar}</h3>
+                            <div class="tl-lanes" style="height:${(Math.max(...bars.map(b => b.lane)) + 1) * LANE + 10}px">
+                                ${bars.map(({ s, x, w, short, lane, cutF, cutT }) => `<a href="${DATA.link(s.c.id)}" data-from="${s.from}" data-to="${s.to}" draggable="false" lang="ar" class="tl-bar ar-name ${short ? 'is-short' : ''} ${cutF ? 'cut-f' : ''} ${cutT ? 'cut-t' : ''} ${state.focus === s.c.id ? 'is-focus' : ''}" style="right:${x}px;width:${w}px;top:${lane * LANE}px" title="${esc(s.c.ar)} · ${rangeText(s.from, s.to)}" aria-label="${esc(s.c.ar)}، ${rangeText(s.from, s.to)}"><span class="tl-name">${esc(shortName(s.c))}</span></a>`).join('')}
+                            </div>
+                        </section>`).join('')}
+                    ${groups.length ? '' : '<p class="ar p-8 text-slate-500" lang="ar">اختر تصنيفًا واحدًا على الأقل من الأعلى.</p>'}
+                </div>`;
+            paintYear();
+        };
+
+        let drag = null, dragged = false;   // السحب بالفأرة، أما اللمس فيتولاه المتصفح
+        window.addEventListener('pointermove', (ev) => {
+            if (!drag || !drag.box.isConnected) return;
+            const dx = ev.clientX - drag.x;
+            if (Math.abs(dx) > 4) { dragged = true; drag.box.classList.add('is-dragging'); }
+            if (dragged) drag.box.scrollLeft = drag.left - dx;
+        });
+        window.addEventListener('pointerup', () => { drag?.box.classList.remove('is-dragging'); drag = null; });
+
+        const bindTimeline = () => {
+            const box = document.getElementById('tl-scroll');
+            paintTimeline();
+            const f = state.focus && DATA.byId[state.focus], y = state.year;
+            if (f) {
+                scrollToYear(Math.max(range()[0], f.gold.find(g => g[1] > range()[0])[0]), false);
+                document.querySelector('.tl-bar.is-focus')?.scrollIntoView({ block: 'center', inline: 'nearest' });
+            } else if (y && y >= range()[0] && y <= range()[1]) scrollToYear(y, false, true);
+            else scrollToYear(state.at ?? ERA_START[state.era], false);
+
+            box.addEventListener('pointerdown', (ev) => { dragged = false; if (ev.pointerType === 'mouse' && ev.button === 0) drag = { box, x: ev.clientX, left: box.scrollLeft }; });
+            box.addEventListener('click', (ev) => {
+                if (dragged) { ev.preventDefault(); ev.stopPropagation(); dragged = false; return; }
+                if (ev.target.closest('.tl-bar')) return;
+                state.year = yearAt(box.querySelector('.tl-track').getBoundingClientRect().right - ev.clientX) || 1;
+                save(); paintYear();
+            }, true);
+            box.addEventListener('scroll', () => { state.at = yearAt(-box.scrollLeft + 16); save(); }, { passive: true });
+        };
+
+        /* ------------------------------ التصنيف والقارة والبلد ------------------------------ */
+
+        const catHtml = () => cats.map(c => { const l = all.filter(x => x.cat === c.key).sort(byAge); return group(head(c.icon, `cat-chip c-${c.key}`, c.ar, '', l.length), l); }).join('');
+        const contHtml = () => conts.map(c => { const l = all.filter(x => x.cont === c.key).sort(byAge); return group(head(c.icon, 'cty-chip', c.ar, '', l.length), l); }).join('');
+        const lands = [...new Set(all.map(c => c.country))].map(name => ({ name, ar: landName({ country: name }), list: all.filter(c => c.country === name).sort(byAge) })).sort((a, b) => a.ar.localeCompare(b.ar, 'ar'));
+        const countryHtml = () => `
+            <div class="ar flex flex-wrap justify-center gap-x-4 gap-y-1 mb-8 text-sm" lang="ar">
+                ${lands.map((l, i) => `<button type="button" data-jump="land-${i}" class="cty-link ar-name font-bold py-1.5">${esc(l.ar)}</button>`).join('')}
+            </div>
+            ${lands.map((l, i) => `<div id="land-${i}" class="cty-section">${group(head('fa-flag', 'cty-chip', l.ar, DATA.countries[l.name] ? `<a href="${DATA.travelLink(l.name)}" class="cty-link font-bold">صفحتها في Travel</a>` : '', l.list.length), l.list, c => esc(DATA.cats[c.cat].ar))}</div>`).join('')}`;
+
+        /* ------------------------------ البحث ------------------------------ */
+
+        const searchHtml = () => {
+            const q = norm(state.query), hit = (s) => norm(s).includes(q);
+            const found = { name: [], place: [], people: [] };
+            all.forEach(c => {
+                const old = c.names.map(n => n[0]).filter(hit), who = c.people.map(p => p[0]).filter(hit), states = c.states.map(s => s[1]).filter(hit);
+                const land = [c.country, landName(c)].some(hit);
+                const why = (label, list) => `<span class="font-bold text-slate-700">${label}</span> ${esc([...new Set(list)].join('، '))}`;
+                if ([c.ar, c.en].some(hit) || c.id.includes(q)) found.name.push(card(c));
+                else if (old.length) found.name.push(card(c, why('من أسمائها:', old)));
+                else if (land) found.place.push(card(c));
+                else if (who.length) found.people.push(card(c, why('من أعلامها:', who)));
+                else if (states.length) found.place.push(card(c, why('ممن حكمها:', states)));
+            });
+            const part = (k, icon, title) => found[k].length ? `<section class="mb-8">${head(icon, 'cty-chip', title, '', found[k].length)}${grid(found[k].join(''))}</section>` : '';
+            return part('name', 'fa-city', 'المدن') + part('place', 'fa-flag', 'البلدان والدول') + part('people', 'fa-user', 'الأعلام')
+                || `<p class="text-center text-slate-400 italic py-8">No cities match your search.</p>`;
+        };
+
+        /* ------------------------------ الصفحة الرئيسية ------------------------------ */
+
+        const VIEWS = { map: [mapHtml, bindMap], timeline: [timelineHtml, bindTimeline], cat: [catHtml], cont: [contHtml], country: [countryHtml] };
+
+        const paintList = () => {
+            const box = document.getElementById('cty-list');
+            if (norm(state.query)) { box.innerHTML = searchHtml(); return; }
+            const [html, bind] = VIEWS[state.tab];
+            box.innerHTML = html();
+            if (bind) bind();
+        };
+
+        const openTab = (id) => {
+            state.tab = id; save();
+            if (state.query) { state.query = ''; document.getElementById('cty-search').value = ''; }
+            TABS.forEach(([x]) => document.getElementById('tab-' + x).setAttribute('aria-selected', x === id));
+            paintList();
+        };
+
+        const renderList = () => {
+            document.title = 'Cities | hejaili.com';
+            setBreadcrumb();
+            contentEl.innerHTML = `
+                <div class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 leading-tight">المدن التاريخية</h1>
+                    <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">${all.length} مدينة صنعت التاريخ: من حكمها، ومتى ازدهرت، وماذا بقي منها اليوم مما يستحق الزيارة.</p>
+                </div>
+                <div class="max-w-md mx-auto mb-4 fade-in relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="search" id="cty-search" value="${esc(state.query)}" placeholder="Search cities, old names, countries..." aria-label="Search by current or old city name, country or person" class="w-full bg-white border border-slate-200 rounded-2xl pl-11 pr-4 py-3 text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div role="tablist" class="max-w-2xl mx-auto mb-8 fade-in flex justify-center gap-0.5 sm:gap-1 bg-white border border-slate-200 rounded-2xl p-1 sm:p-1.5 shadow-sm">
+                    ${TABS.map(([id, label, icon]) => `<button role="tab" id="tab-${id}" aria-controls="cty-list" aria-selected="${state.tab === id}" class="cty-tab flex-auto sm:flex-1 px-1.5 sm:px-3 py-2.5 rounded-xl border border-transparent text-[13px] sm:text-sm font-bold transition whitespace-nowrap"><span class="hidden sm:inline mr-1.5"><i class="fa-solid ${icon}"></i></span>${label}</button>`).join('')}
+                </div>
+                <div id="cty-list" role="tabpanel"></div>`;
+            paintList();
+            document.getElementById('cty-search').addEventListener('input', (ev) => { const was = norm(state.query); state.query = ev.target.value; if (was || norm(state.query)) paintList(); });
+            TABS.forEach(([id]) => document.getElementById('tab-' + id).addEventListener('click', () => { state.focus = null; openTab(id); }));
+        };
+
+        /* ------------------------------ بطاقة المدينة ------------------------------ */
+
+        const panel = (title, icon, body, cls = '', tag = '') => body ? `
+            <section class="cty-section bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm fade-in ar min-w-0 ${cls}" lang="ar">
+                <h2 class="ar-name text-xl font-bold text-slate-800 mb-4 flex flex-wrap items-center gap-2"><i class="fa-solid ${icon} text-base" style="color:var(--cty-tx)"></i> ${title}${tag ? `<span class="cty-chip text-xs font-bold px-2 py-0.5 rounded-lg">${tag}</span>` : ''}</h2>
+                ${body}
+            </section>` : '';
+        const para = (t) => `<p class="leading-loose">${esc(t)}</p>`;
+        const fact = (label, value) => `
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 min-w-0">
+                <p class="text-xs font-bold text-slate-500 mb-1">${label}</p>
+                <div class="font-bold text-slate-800 leading-relaxed">${value}</div>
+            </div>`;
+        const pill = (href, icon, html) => `<a href="${href}" class="ar-name inline-flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-700 hover:brightness-95 transition"><i class="fa-solid ${icon} text-xs" style="color:var(--cty-tx)"></i><span>${html}</span></a>`;
+
+        // "battle:hattin" أو "rev:french" ← رابط باسمه، ولا يظهر إذا لم توجد البطاقة
+        const refHtml = (ref) => {
+            const [kind, id] = String(ref || '').split(':');
+            const x = kind === 'battle' ? BTL?.byId[id] : kind === 'rev' ? REV?.byId[id] : null;
+            return x ? `<div class="mt-1.5">${pill(kind === 'battle' ? DATA.battleLink(id) : DATA.revolutionLink(id), kind === 'battle' ? 'fa-shield-halved' : 'fa-fire', esc(x.ar))}</div>` : '';
+        };
+
+        const countryValue = (c) => DATA.countries[c.country] ? `<a href="${DATA.travelLink(c.country)}" class="cty-link">${esc(landName(c))}</a>` : esc(c.country);
+        const statesHtml = (c) => `<ol>${c.states.map(([id, name, when]) => `<li class="stage"><p class="text-sm font-bold" style="color:var(--cty-tx)">${esc(when)}</p><p class="leading-relaxed font-bold text-slate-800">${id && EMP?.byId[id] ? `<a href="${DATA.empireLink(id)}" class="cty-link">${esc(name)}</a>` : esc(name)}</p></li>`).join('')}</ol>`;
+        const eventsHtml = (c) => `<ol>${c.events.map(([when, what, ref]) => `<li class="stage"><p class="font-bold" style="color:var(--cty-tx)">${esc(when)}</p><p class="leading-relaxed">${esc(what)}</p>${refHtml(ref)}</li>`).join('')}</ol>`;
+        const namesHtml = (c) => c.names.map(([n, why]) => `<div class="cty-row py-3 first:pt-0 last:pb-0"><p class="ar-name font-extrabold text-slate-800">${esc(n)}</p><p class="leading-relaxed text-slate-600">${esc(why)}</p></div>`).join('');
+        const peopleHtml = (c) => c.people.map(([n, t, ref]) => `<div class="cty-row py-3 first:pt-0 last:pb-0"><p class="leading-relaxed"><span class="font-bold text-slate-800">${esc(n)}</span><span class="text-slate-600">: ${esc(t)}</span></p>${refHtml(ref)}</div>`).join('');
+        const quotesHtml = (c) => c.quotes.length ? `<div class="space-y-5">${c.quotes.map(([q, by, where]) => `<figure class="cty-quote"><blockquote class="ar-name text-lg leading-loose text-slate-800">«${esc(q)}»</blockquote><figcaption class="text-sm text-slate-600 mt-1"><span class="font-bold text-slate-800">${esc(by)}</span>، ${esc(where)}</figcaption></figure>`).join('')}</div>` : '';
+        const sitesHtml = (c) => `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${c.sites.map(([n, era, t]) => `<div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 min-w-0"><h3 class="ar-name font-extrabold text-slate-800 leading-snug">${esc(n)}</h3><p class="text-sm font-bold mt-1" style="color:var(--cty-tx)">${esc(era)}</p><p class="leading-relaxed mt-1.5">${esc(t)}</p></div>`).join('')}</div>`;
+        const goldHtml = (c) => {
+            const peers = DATA.together(c).slice(0, 8);
+            return `<p class="font-extrabold text-slate-800 leading-relaxed">${esc(c.goldText)}</p>
+                <p class="text-sm font-bold mt-0.5" style="color:var(--cty-tx)">${goldSpan(c)}</p>
+                <p class="leading-loose mt-2">${esc(c.goldFor)}</p>
+                ${peers.length ? `<p class="text-sm font-bold text-slate-600 mt-4 mb-2">مدن ازدهرت في الوقت نفسه</p><div class="flex flex-wrap gap-1.5">${peers.map(p => `<a href="${DATA.link(p.city.id)}" class="cat-chip c-${p.city.cat} ar-name text-sm font-bold px-2.5 py-1 rounded-lg hover:brightness-95">${esc(shortName(p.city))}</a>`).join('')}</div>` : ''}`;
+        };
+
+        const stepLink = (c, icon, label, after) => c ? `<a href="${DATA.link(c.id)}" class="cty-btn ar-name flex-1 min-w-0 rounded-2xl px-4 py-3 shadow-sm transition ${after ? 'text-left' : 'text-right'}"><span class="block text-xs font-bold text-slate-500"><i class="fa-solid ${icon} mx-1"></i>${label}</span><span class="block font-bold text-slate-800 leading-snug mt-0.5">${esc(c.ar)}</span><span class="block text-sm text-slate-500">${esc(landName(c))}</span></a>` : '<span class="flex-1"></span>';
+
+        const renderCity = (c) => {
+            document.title = `${c.en} · Cities | hejaili.com`;
+            setBreadcrumb(c.en);
+            const n = all.indexOf(c);
+            contentEl.innerHTML = `
+                <div class="mb-8 fade-in flex flex-col items-center c-${c.cat}">
+                    <h1 class="ar-name text-4xl md:text-5xl font-extrabold text-slate-800 text-center leading-tight" dir="rtl" lang="ar">${esc(c.ar)}</h1>
+                    <p class="text-lg text-slate-500 mt-2 text-center">${esc(c.en)}</p>
+                    <div class="ar-name flex flex-wrap justify-center gap-2 mt-4" dir="rtl" lang="ar">
+                        <span class="cat-chip text-sm font-bold px-3 py-1 rounded-xl">${DATA.cats[c.cat].ar}</span>
+                        <span class="cty-chip text-sm font-bold px-3 py-1 rounded-xl">${DATA.continents[c.cont].ar}</span>
+                    </div>
+                </div>
+                <section class="bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm mb-6 fade-in ar" lang="ar">
+                    <p class="text-lg leading-loose text-slate-800">${esc(c.sum)}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+                        ${fact('البلد الحالي', `${countryValue(c)}<a href="${DATA.mapLink(c.map)}" target="_blank" rel="noopener noreferrer" class="cty-link flex items-center gap-1.5 text-sm font-bold mt-1.5 w-fit"><i class="fa-solid fa-map-location-dot text-xs"></i>الموقع على خرائط Google</a>`)}
+                        ${fact('التأسيس', esc(c.founded))}
+                        ${fact('المؤسس', c.founder ? esc(c.founder) : '<span class="font-medium text-slate-500">غير معروف</span>')}
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t border-slate-200">
+                        <button type="button" data-show="map" data-id="${c.id}" class="cty-btn ar-name text-sm font-bold px-3.5 rounded-xl transition"><i class="fa-solid fa-map ml-1.5"></i>موضعها على الخريطة</button>
+                        <button type="button" data-show="timeline" data-id="${c.id}" class="cty-btn ar-name text-sm font-bold px-3.5 rounded-xl transition"><i class="fa-solid fa-chart-gantt ml-1.5"></i>موضعها في الخط الزمني</button>
+                    </div>
+                </section>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" dir="rtl">
+                    <div class="grid gap-6 min-w-0">
+                        ${panel('أسماؤها ومعانيها', 'fa-signature', namesHtml(c))}
+                        ${panel('العصر الذهبي', 'fa-sun', goldHtml(c), 'gold-panel')}
+                        ${panel('أبرز من عاش فيها', 'fa-user-group', peopleHtml(c))}
+                        ${panel('ماذا قالوا عنها', 'fa-quote-right', quotesHtml(c))}
+                    </div>
+                    <div class="grid gap-6 min-w-0">
+                        ${panel('الدول التي حكمتها', 'fa-crown', statesHtml(c))}
+                        ${panel('أهم الأحداث', 'fa-timeline', eventsHtml(c))}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6" dir="rtl">
+                    ${panel('ماذا بقي منها اليوم', 'fa-landmark', sitesHtml(c), 'lg:col-span-2')}
+                    ${panel('نصيحة للزائر', 'fa-person-walking-luggage', para(c.tip), 'tip-panel')}
+                    ${panel('معلومة لافتة', 'fa-lightbulb', para(c.fact))}
+                    ${c.note ? panel('اختلاف المؤرخين', 'fa-scale-balanced', para(c.note), 'lg:col-span-2') : ''}
+                </div>
+                <nav class="flex gap-3 sm:gap-4 mt-6" dir="rtl" lang="ar" aria-label="المدينة السابقة والتالية">${stepLink(all[n - 1], 'fa-arrow-right', 'السابقة', false)}${stepLink(all[n + 1], 'fa-arrow-left', 'التالية', true)}</nav>`;
+        };
+
+        const renderMissing = (id) => {
+            document.title = 'Cities | hejaili.com';
+            setBreadcrumb();
+            contentEl.innerHTML = `
+                <div class="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200 p-12 text-center fade-in shadow-sm max-w-2xl mx-auto">
+                    <div class="w-20 h-20 cty-chip rounded-full flex items-center justify-center mx-auto mb-4 text-3xl"><i class="fa-solid fa-city"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-700 mb-2 capitalize">${esc(id.replace(/-/g, ' '))}</h1>
+                    <p class="ar-name text-slate-500 mb-6" dir="rtl" lang="ar">لا توجد بطاقة بهذا الاسم.</p>
+                    <a href="${PAGE}#" class="cty-link font-semibold">All cities</a>
+                </div>`;
+        };
+
+        /* ------------------- الرابط المباشر: cities.html#cordoba ------------------- */
+
+        let onList = false, listScroll = 0, lastScroll = 0;
+        const route = () => {
+            let id = location.hash.slice(1);
+            try { id = decodeURIComponent(id); } catch (e) { }
+            id = DATA.slug(id);
+            if (!id) { renderList(); onList = true; if (!state.focus) window.scrollTo(0, listScroll); state.focus = null; return; }
+            if (onList) listScroll = lastScroll;
+            onList = false;
+            if (DATA.byId[id]) renderCity(DATA.byId[id]); else renderMissing(id);
+            window.scrollTo(0, 0);
+        };
+
+        document.addEventListener('click', (ev) => {
+            lastScroll = window.scrollY;
+            const btn = ev.target.closest('button');
+            if (!btn) return;
+            const d = btn.dataset;
+            if (d.jump) {
+                document.getElementById(d.jump)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
+            } else if (d.region) {
+                fitRegion(REGIONS[d.region][1]); drawMap(); save();
+            } else if (d.mapzoom) {
+                document.getElementById('map-box').zoomBy(+d.mapzoom);
+            } else if (d.show) {
+                const c = DATA.byId[d.id];
+                Object.assign(state, { tab: d.show, focus: c.id, query: '', year: null, hidden: state.hidden.filter(x => x !== c.cat) });
+                if (d.show === 'timeline') state.era = eraOfYear(c.gold[0][0]);
+                save(); location.hash = '';
+            } else if (d.cat) {
+                state.hidden = state.hidden.includes(d.cat) ? state.hidden.filter(x => x !== d.cat) : [...state.hidden, d.cat];
+                btn.setAttribute('aria-pressed', !state.hidden.includes(d.cat));
+                save();
+                if (state.tab === 'map') drawMap(); else paintTimeline();
+            } else if (d.era) {
+                Object.assign(state, { era: d.era, year: null, at: null }); save(); paintList();
+            } else if (d.zoom) {
+                const box = document.getElementById('tl-scroll'), mid = yearAt(-box.scrollLeft + box.clientWidth / 2);
+                state.zoom = Math.min(4, Math.max(0.4, state.zoom * (d.zoom > 0 ? 1.5 : 1 / 1.5)));
+                save(); paintTimeline(); scrollToYear(mid, false, true);
+            } else if ('clearYear' in d) {
+                state.year = null; save(); paintYear();
+            }
+        }, true);
+        window.addEventListener('hashchange', route);
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
