@@ -283,7 +283,7 @@
                 const items = powerHit ? all : all.filter(c => norm(c.name).includes(q) || norm(c.ar).includes(q));
                 return { key, p, items };
             }).filter(x => x.items.length).sort((a, b) => b.items.length - a.items.length || a.p.en.localeCompare(b.p.en)).map(({ key, p, items }) => {
-                const own = DATA.isReady(p.country);
+                const own = DATA.isReady(p.country) && !!DATA.bySlug(DATA.slug(p.country)).colonies;
                 return `
                     <section class="mb-10">
                         <div class="flex flex-wrap items-center gap-3 mb-4">
