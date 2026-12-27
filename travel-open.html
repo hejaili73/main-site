@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel | hejaili.com</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- رابط مباشر إلى دولة في Travel:  travel-open.html#egypt
+         تعرض travel.html قائمة القارات دائمًا، فتحمّلها هذه الصفحة كما هي ثم تطلب منها فتح الدولة.
+         الاسم بعد # هو اسم الدولة في travel.html بحروف صغيرة وشرطات: saudi-arabia
+         والدخول يحرسه الحارس الموجود في travel.html نفسها. -->
+    <script>
+        (async () => {
+            let slug = location.hash.slice(1);
+            try { slug = decodeURIComponent(slug); } catch (e) { }
+            slug = slug.toLowerCase().replace(/[^a-z0-9-]/g, '');
+            try {
+                const res = await fetch('travel.html');
+                if (!res.ok) throw new Error(res.status);
+                const page = await res.text(), end = page.lastIndexOf('</body>');
+                if (!slug || end < 0) throw new Error('no country');
+                // أسماء الدول وقاراتها من colonization-data.js الذي تقرؤه travel.html
+                const open = `<script type="module">
+                    addEventListener('load', () => {
+                        const c = window.COLONIZATION && window.COLONIZATION.bySlug('${slug}');
+                        if (c && window.renderCities) window.renderCities(c.continent, c.name, c.iso);
+                    });
+                <\/script>`;
+                history.replaceState(null, '', 'travel.html');
+                document.open();
+                document.write(page.slice(0, end) + open + page.slice(end));
+                document.close();
+            } catch (e) { location.replace('travel.html'); }
+        })();
+    </script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Empires | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== Empires ===== */
+        :root { --emp-bg: #F7EFD9; --emp-bd: #E8D9AE; --emp-tx: #8A6414; }
+        .c-islamic  { --f: #bfe3cf; --b: #74bf97; --t: #065f46; }
+        .c-european { --f: #c3dff5; --b: #82b9e0; --t: #075985; }
+        .c-asian    { --f: #f3cccc; --b: #dd9399; --t: #9f1239; }
+        .c-african  { --f: #f3d3ac; --b: #dba566; --t: #8f3410; }
+        .c-american { --f: #ddc9f0; --b: #b595d8; --t: #6b21a8; }
+        .c-neareast { --f: #ddd5c6; --b: #ab9f87; --t: #4a4436; }
+        .ar { font-family: 'Inter', 'Tajawal', sans-serif; direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .emp-chip { background: var(--emp-bg); border: 1px solid var(--emp-bd); color: var(--emp-tx); }
+        .emp-tab { color: var(--ink-soft); }
+        .emp-tab[aria-selected="true"] { background: var(--emp-bg); border-color: var(--emp-bd); color: var(--emp-tx); }
+        .emp-link { color: var(--emp-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--emp-bd); }
+        .emp-link:hover { text-decoration-color: var(--emp-tx); }
+        .emp-btn { background: var(--surface); border: 1px solid var(--border); color: var(--ink); min-height: 40px; }
+        .emp-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+        .emp-btn.emp-chip { background: var(--emp-bg); border-color: var(--emp-bd); color: var(--emp-tx); }
+        .civ-chip { background: var(--f); border: 1px solid var(--b); color: var(--t); }
+        .civ-toggle { min-height: 36px; }
+        .civ-toggle[aria-pressed="false"] { background: transparent; border-color: var(--border-strong); color: var(--ink-soft); }
+        .civ-dot { background: var(--b); }
+        .civ-card { border-top: 4px solid var(--b) !important; }
+        .emp-section { scroll-margin-top: 72px; }
+
+        /* الخط الزمني: الأقدم يمينًا، والسحب يسارًا يتقدم في الزمن */
+        .tl-scroll { overflow-x: auto; overflow-y: hidden; direction: rtl; cursor: grab; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+        .tl-scroll.is-dragging { cursor: grabbing; user-select: none; }
+        .tl-scroll::-webkit-scrollbar { height: 12px; }
+        .tl-scroll::-webkit-scrollbar-thumb { border: 3px solid var(--surface); }
+        .tl-track { position: relative; }
+        .tl-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--border); }
+        .tl-axis { position: relative; height: 26px; border-bottom: 1px solid var(--border-strong); background: var(--surface-alt); }
+        .tl-tick { position: absolute; top: 4px; transform: translateX(50%); font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+        .tl-civ { position: sticky; right: 0; display: inline-flex; align-items: center; gap: 8px; padding: 12px 12px 6px; font-weight: 700; color: var(--t); }
+        .tl-lanes { position: relative; }
+        .tl-bar { position: absolute; height: 30px; border-radius: 8px; background: var(--f); border: 1px solid var(--b); color: var(--t); display: block; transition: opacity .2s, box-shadow .2s; }
+        .tl-bar:hover, .tl-bar.is-focus { box-shadow: 0 0 0 2px var(--t); z-index: 3; }
+        /* الاسم يلازم طرف الشاشة ما دام شريط الدولة ظاهرًا */
+        .tl-name { position: sticky; right: 0; display: inline-block; padding: 0 9px; line-height: 28px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+        .tl-bar.is-short .tl-name { position: absolute; right: 100%; padding: 0 6px; }
+        .tl-bar.ca-f { border-right-style: dashed; border-right-width: 2px; }
+        .tl-bar.ca-t { border-left-style: dashed; border-left-width: 2px; }
+        /* دولة بدأت قبل العصر المعروض أو استمرت بعده */
+        .tl-bar.cut-f { border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+        .tl-bar.cut-t { border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+        .has-year .tl-bar:not(.is-on) { opacity: .28; }
+        .tl-cursor { position: absolute; top: 0; bottom: 0; width: 2px; margin-right: -1px; background: var(--emp-tx); z-index: 4; pointer-events: none; }
+        .emp-event + .emp-event { border-top: 1px solid var(--border); }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .tl-scroll:focus-visible { outline: 2px solid var(--emp-tx); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover, .tl-bar { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="app-content"></main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | History · Empires</p>
+        </div>
+    </footer>
+
+    <!-- بيانات الدول: أضف الدول الجديدة في هذا الملف فقط -->
+    <script src="empires-data.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const DATA = window.EMPIRES;
+        const contentEl = document.getElementById('app-content');
+        const breadcrumbEl = document.getElementById('breadcrumb');
+        const PAGE = 'empires.html';
+
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+        // توحيد النص ليعمل البحث بالعربية والإنجليزية مهما اختلفت الهمزات والتشكيل
+        const norm = (s) => String(s || '').toLowerCase()
+            .replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').trim();
+
+        /* ------------------------------ التواريخ ------------------------------ */
+
+        const HIJRA = 622;
+        const yearText = (y) => y < 0 ? `${-y} ق.م` : `${y}م`;
+        const about = (e, side) => (e.ca || '').includes(side) ? 'نحو ' : '';
+
+        // «750 – 1258م»، و«27 ق.م – 14م»
+        const rangeText = (a, b) => a === b ? yearText(a) : (a < 0) === (b < 0) ? `${Math.abs(a)} – ${yearText(b)}` : `${yearText(a)} – ${yearText(b)}`;
+        const spanText = (e) => about(e, 'f') || about(e, 't') ? `نحو ${rangeText(e.from, e.to)}` : rangeText(e.from, e.to);
+        const hijriSpan = (e) => e.h ? `${e.h[0]} – ${e.h[1]}هـ` : '';
+
+        // أول أيام السنة الهجرية بحسب التقويم الحسابي، ثم سنتها الميلادية (باليولياني قبل 1582م كما أرّخ المؤرخون)
+        const hijriStart = (h) => 1948440 + (h - 1) * 354 + Math.floor((3 + 11 * h) / 30);
+        const yearOfDay = (jd) => {
+            const y = new Date((jd - 2440588) * 864e5).getUTCFullYear();
+            const lag = jd < 2299161 ? Math.floor(y / 100) - Math.floor(y / 400) - 2 : 0;
+            return new Date((jd - 2440588 - lag) * 864e5).getUTCFullYear();
+        };
+        // السنة الهجرية تقع في سنة ميلادية أو سنتين، والعكس
+        const toGregorian = (h) => [yearOfDay(hijriStart(h)), yearOfDay(hijriStart(h + 1) - 1)];
+        const toHijri = (y) => {
+            const guess = Math.floor((y - HIJRA) / 0.970229) + 1, out = [];
+            for (let h = Math.max(1, guess - 2); h <= guess + 3; h++) if (toGregorian(h).includes(y)) out.push(h);
+            return out;
+        };
+        const pair = (list, unit) => (list.length > 1 && list[0] !== list[list.length - 1] ? `${list[0]}–${list[list.length - 1]}` : list[0]) + unit;
+
+        // السنة المختارة: { y, cal } حيث cal إما ad أو bc أو ah
+        const describe = (s) => {
+            if (s.cal === 'ah') { const g = toGregorian(s.y); return { from: g[0], to: g[1], main: `${s.y}هـ`, other: pair(g, 'م') }; }
+            const y = s.cal === 'bc' ? -s.y : s.y;
+            return { from: y, to: y, main: yearText(y), other: y >= HIJRA ? pair(toHijri(y), 'هـ') : '' };
+        };
+        const standing = (s) => {
+            const d = describe(s);
+            return DATA.empires.filter(e => s.cal === 'ah' && e.h ? e.h[0] <= s.y && e.h[1] >= s.y : e.from <= d.to && e.to >= d.from);
+        };
+        const rulersAt = (e, d) => e.rulers.filter(r => r[1] <= d.to && r[2] >= d.from && Math.max(r[1], e.from) <= Math.min(r[2], e.to)).map(r => r[0]);
+
+        /* ------------------------------ الحالة ------------------------------ */
+
+        const TABS = [['timeline', 'Timeline', 'fa-chart-gantt'], ['year', 'Year', 'fa-calendar-day'], ['era', 'Eras', 'fa-hourglass-half'], ['civ', 'Civilizations', 'fa-earth-asia']];
+        const civs = Object.entries(DATA.civs).map(([key, c]) => ({ key, ...c }));
+        const LAST_YEAR = Math.max(...DATA.empires.map(e => e.to)), FIRST_YEAR = Math.min(...DATA.empires.map(e => e.from));
+
+        const state = { tab: 'timeline', query: '', year: null, era: 'medieval', zoom: innerWidth < 640 ? 0.75 : 1, hidden: [], at: null, focus: null };
+        try { Object.assign(state, JSON.parse(sessionStorage.getItem('empires') || '{}'), { query: '', focus: null }); } catch (e) { }
+        if (!TABS.some(t => t[0] === state.tab)) state.tab = 'timeline';
+        const save = () => { try { const { tab, year, era, zoom, hidden, at } = state; sessionStorage.setItem('empires', JSON.stringify({ tab, year, era, zoom, hidden, at })); } catch (e) { } };
+
+        const crumbSep = `<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>`;
+        const setBreadcrumb = (name) => {
+            breadcrumbEl.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>`
+                + `${crumbSep} <a href="history.html" class="hover:text-slate-900 transition font-medium">History</a>`
+                + `${crumbSep} <a href="${PAGE}#" class="hover:text-slate-900 transition">Empires</a>`
+                + (name ? `${crumbSep} <span class="text-slate-800">${esc(name)}</span>` : '');
+            breadcrumbEl.scrollLeft = breadcrumbEl.scrollWidth;   // في الجوال: أظهر آخر المسار
+        };
+
+        /* ------------------------------ البطاقات المختصرة ------------------------------ */
+
+        const card = (e, extra) => `
+            <a href="${DATA.link(e.id)}" class="civ-card c-${e.civ} bg-white border border-slate-200 rounded-2xl p-4 card-hover shadow-sm ar flex flex-col" lang="ar">
+                <h3 class="ar-name font-bold text-slate-800 text-lg leading-snug">${esc(e.ar)}</h3>
+                <p class="text-xs font-semibold text-slate-500 mt-0.5" dir="ltr" lang="en" style="text-align:right">${esc(e.en)}</p>
+                <p class="text-sm font-bold mt-2" style="color:var(--t)">${spanText(e)}${e.h ? ` <span class="text-slate-500 font-medium whitespace-nowrap">· ${hijriSpan(e)}</span>` : ''}</p>
+                <p class="text-sm text-slate-600 mt-1 leading-relaxed">${extra || esc(e.capital)}</p>
+            </a>`;
+        const grid = (cards) => `<div dir="rtl" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${cards}</div>`;
+        const head = (icon, chip, title, note, n) => `
+            <div class="ar flex items-center gap-3 mb-4" lang="ar">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 ${chip}"><i class="fa-solid ${icon}"></i></div>
+                <div class="min-w-0"><h2 class="ar-name text-xl font-bold text-slate-800">${esc(title)}${n ? ` <span class="text-base font-medium text-slate-500">(${n})</span>` : ''}</h2>${note ? `<p class="text-sm text-slate-500 leading-relaxed">${esc(note)}</p>` : ''}</div>
+            </div>`;
+        const byStart = (a, b) => a.from - b.from || a.to - b.to;
+        const civHead = (c, n) => head(c.icon, `civ-chip c-${c.key}`, c.title, '', n);
+
+        /* ------------------------------ الخط الزمني ------------------------------ */
+
+        // كل عصر يُعرض وحده فتظهر دوله متقاربة، و«الكل» يعرضها على خط واحد
+        const RANGES = {
+            ancient: [FIRST_YEAR, 476], medieval: [476, 1500], modern: [1500, LAST_YEAR + 1], all: [FIRST_YEAR, LAST_YEAR + 1]
+        };
+        const range = () => RANGES[state.era] || RANGES.medieval;
+        const eraOfYear = (y) => y < 476 ? 'ancient' : y < 1500 ? 'medieval' : 'modern';
+
+        // مقياس الرسم: بكسل لكل سنة. القديم مضغوط لطول مدته وقلة دوله.
+        const SCALE = [[-3100, 0.25], [-1000, 0.6], [476, 1.5], [1500, 2]];
+        const PAD = 24, LANE = 36;
+        const raw = (year) => SCALE.reduce((x, [start, k], i) => {
+            const end = i + 1 < SCALE.length ? SCALE[i + 1][0] : Infinity;
+            return year > start ? x + (Math.min(year, end) - start) * k * state.zoom : x;
+        }, 0);
+        const xOf = (year) => PAD + raw(year) - raw(range()[0]);
+        const yearAt = (x) => {
+            let left = Math.max(0, x - PAD) + raw(range()[0]);
+            for (let i = 0; i < SCALE.length; i++) {
+                const [start, k] = SCALE[i], end = i + 1 < SCALE.length ? SCALE[i + 1][0] : Infinity, w = (end - start) * k * state.zoom;
+                if (left <= w) return Math.min(range()[1], Math.round(start + left / (k * state.zoom)));
+                left -= w;
+            }
+        };
+
+        const measure = (() => {
+            const ctx = document.createElement('canvas').getContext('2d');
+            return (text) => { ctx.font = "700 14px Tajawal, Inter, sans-serif"; return ctx.measureText(text).width; };
+        })();
+
+        // يوزع الدول على مسارات متوازية بحيث لا يتداخل شريط ولا اسم
+        const layout = (list) => {
+            const ends = [];
+            return list.slice().sort(byStart).map(e => {
+                const [r0, r1] = range(), x = xOf(Math.max(e.from, r0)), w = Math.max(8, xOf(Math.min(e.to, r1)) - x), label = measure(e.ar) + 20;
+                const short = label > w, right = x + (short ? w + label : w) + 6;
+                let lane = ends.findIndex(end => end <= x);
+                if (lane < 0) lane = ends.length;
+                ends[lane] = right;
+                return { e, x, w, short, lane, right, cutF: e.from < r0, cutT: e.to > r1 };
+            });
+        };
+
+        const ticks = () => {
+            const out = [], every = state.zoom >= 2 ? 50 : 100;
+            for (let y = -3000; y < -1000; y += 500) out.push(y);
+            for (let y = -1000; y < 476; y += state.zoom >= 2 ? 100 : 200) out.push(y === 0 ? 1 : y);
+            for (let y = 500; y <= LAST_YEAR; y += every) out.push(y);
+            return out.filter(y => y >= range()[0] && y <= range()[1]);
+        };
+
+        // بداية العرض في كل عصر
+        const ERA_START = { ancient: -900, medieval: 610, modern: 1500, all: 610 };
+
+        const timelineHtml = () => `
+            <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 ar" lang="ar">
+                    <div class="flex flex-wrap items-center gap-2">
+                        ${civs.map(c => `<button type="button" data-civ="${c.key}" aria-pressed="${!state.hidden.includes(c.key)}" class="civ-toggle civ-chip c-${c.key} ar-name text-sm font-bold px-3 rounded-xl transition">${c.ar}</button>`).join('')}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-3">
+                        ${[...DATA.eras.map(x => [x.id, x.ar]), ['all', 'الكل']].map(([id, t]) => `<button type="button" data-era="${id}" aria-pressed="${state.era === id}" class="emp-btn ar-name text-sm font-bold px-2.5 sm:px-4 rounded-xl transition ${state.era === id ? 'emp-chip' : ''}">${t}</button>`).join('')}
+                    </div>
+                    <div class="flex items-center gap-3 mt-3">
+                        <p id="tl-status" class="flex-1 min-w-0 text-sm text-slate-600 leading-relaxed" aria-live="polite"></p>
+                        <span class="flex items-center gap-1.5">
+                            <button type="button" data-zoom="-1" class="emp-btn w-9 sm:w-10 rounded-xl" aria-label="تصغير الخط الزمني" title="تصغير"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                            <button type="button" data-zoom="1" class="emp-btn w-9 sm:w-10 rounded-xl" aria-label="تكبير الخط الزمني" title="تكبير"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                        </span>
+                    </div>
+                </div>
+                <div id="tl-scroll" class="tl-scroll" tabindex="0" role="region" aria-label="الخط الزمني للدول، الأقدم يمينًا"></div>
+            </div>`;
+
+        const paintStatus = () => {
+            const el = document.getElementById('tl-status');
+            if (!el) return;
+            if (!state.year) { el.innerHTML = 'اسحب يمينًا ويسارًا للتنقل في الزمن. اضغط شريط دولة لفتح بطاقتها، أو مكانًا فارغًا لتحديد سنة.'; return; }
+            const d = describe(state.year), n = standing(state.year).length;
+            el.innerHTML = `<span class="font-bold text-slate-800">سنة ${d.main}</span>${d.other ? ` (${d.other})` : ''}: الدول القائمة ${n}. <button type="button" data-open-year class="emp-link font-bold">اعرضها</button> <button type="button" data-clear-year class="emp-link mr-2">إلغاء التحديد</button>`;
+        };
+
+        const paintYear = () => {
+            const box = document.getElementById('tl-scroll');
+            if (!box) return;
+            const d = state.year && describe(state.year), on = d && d.to >= range()[0] && d.from <= range()[1] ? new Set(standing(state.year).map(e => e.id)) : null;
+            box.classList.toggle('has-year', !!on);
+            box.querySelectorAll('.tl-bar').forEach(b => b.classList.toggle('is-on', !!on && on.has(b.dataset.id)));
+            box.querySelectorAll('.tl-cursor').forEach(c => c.remove());
+            if (on) {
+                const line = document.createElement('div');
+                line.className = 'tl-cursor';
+                line.style.right = xOf((d.from + d.to) / 2) + 'px';
+                box.querySelector('.tl-track').appendChild(line);
+            }
+            paintStatus();
+        };
+
+        const scrollToYear = (year, smooth, center) => {
+            const box = document.getElementById('tl-scroll');
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            box.scrollTo({ left: -(xOf(year) - (center ? box.clientWidth / 2 : 16)), behavior: smooth && !calm ? 'smooth' : 'auto' });
+        };
+
+        const paintTimeline = () => {
+            const box = document.getElementById('tl-scroll');
+            const groups = civs.filter(c => !state.hidden.includes(c.key)).map(c => ({ c, bars: layout(DATA.empires.filter(e => e.civ === c.key && e.from < range()[1] && e.to > range()[0])) })).filter(g => g.bars.length);
+            const width = Math.max(xOf(range()[1]), document.getElementById('tl-scroll').clientWidth - PAD, ...groups.flatMap(g => g.bars.map(b => b.right))) + PAD;
+            const marks = ticks();
+            const axis = `<div class="tl-axis" aria-hidden="true">${marks.map(y => `<span class="tl-tick" style="right:${xOf(y)}px">${yearText(y)}</span>`).join('')}</div>`;
+            box.innerHTML = `
+                <div class="tl-track" style="width:${width}px">
+                    ${marks.map(y => `<div class="tl-grid" style="right:${xOf(y)}px"></div>`).join('')}
+                    ${groups.map(({ c, bars }) => `
+                        <section class="c-${c.key}">
+                            ${axis}
+                            <h3 class="tl-civ ar-name" lang="ar"><i class="fa-solid ${c.icon}"></i>${c.ar}</h3>
+                            <div class="tl-lanes" style="height:${(Math.max(...bars.map(b => b.lane)) + 1) * LANE + 10}px">
+                                ${bars.map(({ e, x, w, short, lane, cutF, cutT }) => `<a href="${DATA.link(e.id)}" data-id="${e.id}" draggable="false" lang="ar" class="tl-bar ar-name ${short ? 'is-short' : ''} ${cutF ? 'cut-f' : about(e, 'f') && 'ca-f'} ${cutT ? 'cut-t' : about(e, 't') && 'ca-t'} ${state.focus === e.id ? 'is-focus' : ''}" style="right:${x}px;width:${w}px;top:${lane * LANE}px" title="${esc(e.ar)} · ${spanText(e)}" aria-label="${esc(e.ar)}، ${spanText(e)}"><span class="tl-name">${esc(e.ar)}</span></a>`).join('')}
+                            </div>
+                        </section>`).join('')}
+                    ${groups.length ? '' : '<p class="ar p-8 text-slate-500" lang="ar">اختر حضارة واحدة على الأقل من الأعلى.</p>'}
+                </div>`;
+            paintYear();
+        };
+
+        const bindTimeline = () => {
+            const box = document.getElementById('tl-scroll');
+            paintTimeline();
+            const f = state.focus && DATA.byId[state.focus], y = state.year && describe(state.year).from;
+            if (f) {
+                scrollToYear(f.from, false);
+                document.querySelector('.tl-bar.is-focus')?.scrollIntoView({ block: 'center', inline: 'nearest' });
+            } else if (y && y >= range()[0] && y <= range()[1]) scrollToYear(y, false, true);
+            else scrollToYear(state.at ?? ERA_START[state.era], false);
+
+            // السحب بالفأرة، أما اللمس فيتولاه المتصفح
+            let drag = null, moved = false;
+            box.addEventListener('pointerdown', (ev) => { moved = false; if (ev.pointerType === 'mouse' && ev.button === 0) drag = { x: ev.clientX, left: box.scrollLeft }; });
+            window.addEventListener('pointermove', (ev) => {
+                if (!drag || !box.isConnected) return;
+                const dx = ev.clientX - drag.x;
+                if (Math.abs(dx) > 4) { moved = true; box.classList.add('is-dragging'); }
+                if (moved) box.scrollLeft = drag.left - dx;
+            });
+            window.addEventListener('pointerup', () => { drag = null; box.classList.remove('is-dragging'); });
+            box.addEventListener('click', (ev) => {
+                if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; return; }
+                if (ev.target.closest('.tl-bar')) return;
+                const x = box.querySelector('.tl-track').getBoundingClientRect().right - ev.clientX;
+                const y = yearAt(x) || 1;
+                state.year = y < 0 ? { y: -y, cal: 'bc' } : { y, cal: 'ad' };
+                save(); paintYear();
+            }, true);
+            box.addEventListener('scroll', () => { state.at = yearAt(-box.scrollLeft + 16); save(); }, { passive: true });
+        };
+
+        /* ------------------------------ سنة معينة ------------------------------ */
+
+        const PRESETS = [
+            [{ y: 1, cal: 'ah' }, 'الهجرة'], [{ y: 170, cal: 'ah' }, 'خلافة الرشيد'], [{ y: 656, cal: 'ah' }, 'سقوط بغداد'], [{ y: 857, cal: 'ah' }, 'فتح القسطنطينية'],
+            [{ y: 1274, cal: 'bc' }, 'معركة قادش'], [{ y: 117, cal: 'ad' }, 'أوج روما'], [{ y: 1914, cal: 'ad' }, 'الحرب العالمية الأولى']
+        ];
+        const CALS = { ah: 'هجرية', ad: 'ميلادية', bc: 'قبل الميلاد' };
+        const LIMIT = { ah: () => toHijri(LAST_YEAR).pop(), ad: () => LAST_YEAR, bc: () => -FIRST_YEAR };
+
+        const yearHtml = () => {
+            const s = state.year || { y: 656, cal: 'ah' };
+            return `
+            <div class="bg-white border border-slate-200 rounded-3xl shadow-sm p-5 sm:p-6 mb-8 ar" lang="ar">
+                <form id="year-form" class="flex flex-wrap items-end gap-3">
+                    <label class="block"><span class="block text-sm font-bold text-slate-500 mb-1.5">السنة</span>
+                        <input id="year-input" type="number" inputmode="numeric" min="1" value="${s.y}" class="w-32 bg-slate-50 border border-slate-200 rounded-xl px-4 h-12 text-lg font-bold text-slate-800"></label>
+                    <div role="group" aria-label="التقويم" class="flex gap-1.5">
+                        ${Object.entries(CALS).map(([k, t]) => `<button type="button" data-cal="${k}" aria-pressed="${k === s.cal}" class="emp-btn ar-name h-12 px-3 sm:px-4 text-sm font-bold rounded-xl transition ${k === s.cal ? 'emp-chip' : ''}">${t}</button>`).join('')}
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" data-step="-10" class="emp-btn h-12 px-3 text-sm font-bold rounded-xl" aria-label="عشر سنين إلى الخلف"><bdi>−10</bdi></button>
+                        <button type="button" data-step="10" class="emp-btn h-12 px-3 text-sm font-bold rounded-xl" aria-label="عشر سنين إلى الأمام"><bdi>+10</bdi></button>
+                    </div>
+                </form>
+                <div class="flex flex-wrap items-center gap-2 mt-4">
+                    ${PRESETS.map(([p, t], i) => `<button type="button" data-preset="${i}" class="emp-chip ar-name text-sm font-bold px-3 py-1.5 rounded-xl hover:brightness-95 transition">${t} <span class="font-medium">${describe(p).main}</span></button>`).join('')}
+                </div>
+            </div>
+            <div id="year-result"></div>`;
+        };
+
+        const paintYearResult = () => {
+            const s = state.year, d = describe(s), list = standing(s).sort(byStart);
+            document.querySelectorAll('[data-cal]').forEach(b => { const on = b.dataset.cal === s.cal; b.setAttribute('aria-pressed', on); b.classList.toggle('emp-chip', on); });
+            const row = (e) => {
+                const r = rulersAt(e, d);
+                return card(e, `${r.length ? `<span class="font-bold text-slate-700">الحاكم:</span> ${esc(r.join('، '))}<br>` : ''}${esc(e.capital)}`);
+            };
+            document.getElementById('year-result').innerHTML = `
+                <div class="ar mb-6" lang="ar" aria-live="polite">
+                    <h2 class="ar-name text-2xl font-extrabold text-slate-800">سنة ${d.main}${d.other ? ` <span class="text-lg font-medium text-slate-500">توافق ${d.other}</span>` : ''}</h2>
+                    <p class="text-slate-600 mt-1">${list.length ? `الدول القائمة في هذه الصفحة: ${list.length}` : 'لا توجد دولة من هذه الصفحة في تلك السنة.'}</p>
+                </div>
+                ${civs.map(c => { const x = list.filter(e => e.civ === c.key); return x.length ? `<section class="mb-8">${civHead(c, x.length)}${grid(x.map(row).join(''))}</section>` : ''; }).join('')}`;
+        };
+
+        const setYear = (y, cal) => {
+            cal = cal || state.year.cal;
+            state.year = { y: Math.min(Math.max(1, Math.round(y) || 1), LIMIT[cal]()), cal };
+            save(); paintYearResult();
+        };
+
+        const bindYear = () => {
+            if (!state.year) state.year = { y: 656, cal: 'ah' };
+            const input = document.getElementById('year-input');
+            const sync = () => { input.value = state.year.y; };
+            document.getElementById('year-form').addEventListener('submit', (ev) => { ev.preventDefault(); setYear(+input.value); sync(); input.blur(); });
+            input.addEventListener('input', () => { if (+input.value > 0) setYear(+input.value); });
+            input.addEventListener('blur', sync);
+            // عند تغيير التقويم تبقى السنة نفسها في الزمن قدر الإمكان
+            document.querySelectorAll('[data-cal]').forEach(b => b.addEventListener('click', () => {
+                const to = b.dataset.cal, from = state.year.cal, y = state.year.y;
+                if (to === from) return;
+                if (from === 'ah' && to === 'ad') setYear(toGregorian(y)[0], to);
+                else if (from === 'ad' && to === 'ah') setYear(toHijri(Math.max(y, HIJRA)).pop(), to);
+                else setYear(y, to);
+                sync();
+            }));
+            document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+                // «إلى الأمام» قبل الميلاد تعني نقص الرقم
+                setYear(state.year.y + b.dataset.step * (state.year.cal === 'bc' ? -1 : 1)); sync();
+            }));
+            document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { const p = PRESETS[b.dataset.preset][0]; setYear(p.y, p.cal); sync(); }));
+            paintYearResult();
+        };
+
+        /* ------------------------------ العصور والحضارات ------------------------------ */
+
+        const eraHtml = () => DATA.eras.map(x => {
+            const list = DATA.empires.filter(e => DATA.erasOf(e).includes(x)).sort(byStart);
+            return `<section class="mb-10">${head(x.icon, 'emp-chip', `العصر ${x.ar}`, x.about, list.length)}${grid(list.map(e => card(e)).join(''))}</section>`;
+        }).join('');
+
+        const civHtml = () => civs.map(c => {
+            const list = DATA.empires.filter(e => e.civ === c.key).sort(byStart);
+            return `<section class="mb-10">${civHead(c, list.length)}${grid(list.map(e => card(e)).join(''))}</section>`;
+        }).join('');
+
+        /* ------------------------------ البحث ------------------------------ */
+
+        const searchHtml = () => {
+            const q = norm(state.query), hit = (s) => norm(s).includes(q);
+            const found = { name: [], ruler: [], capital: [] };
+            DATA.empires.forEach(e => {
+                const rulers = [...e.rulers.map(r => r[0]), e.founder].filter(hit);
+                if (hit(e.ar) || hit(e.en) || e.id.includes(q)) found.name.push(card(e));
+                else if (rulers.length) found.ruler.push(card(e, `<span class="font-bold text-slate-700">الحاكم:</span> ${esc(rulers.join('، '))}`));
+                else if (hit(e.capital)) found.capital.push(card(e, `<span class="font-bold text-slate-700">العاصمة:</span> ${esc(e.capital)}`));
+            });
+            const part = (k, icon, title) => found[k].length ? `<section class="mb-8">${head(icon, 'emp-chip', title, '', found[k].length)}${grid(found[k].join(''))}</section>` : '';
+            return part('name', 'fa-crown', 'الدول') + part('ruler', 'fa-user', 'الحكام') + part('capital', 'fa-city', 'العواصم')
+                || `<p class="text-center text-slate-400 italic py-8">No empires match your search.</p>`;
+        };
+
+        /* ------------------------------ الصفحة الرئيسية ------------------------------ */
+
+        const VIEWS = { timeline: [timelineHtml, bindTimeline], year: [yearHtml, bindYear], era: [eraHtml], civ: [civHtml] };
+
+        const paintList = () => {
+            const box = document.getElementById('emp-list');
+            if (norm(state.query)) { box.innerHTML = searchHtml(); return; }
+            const [html, bind] = VIEWS[state.tab];
+            box.innerHTML = html();
+            if (bind) bind();
+        };
+
+        const openTab = (id) => {
+            // من صفحة السنة إلى الخط الزمني: يُفتح عصر السنة المختارة
+            if (id === 'timeline' && state.tab === 'year' && state.year && state.era !== 'all') state.era = eraOfYear(describe(state.year).from);
+            state.tab = id; save();
+            if (state.query) { state.query = ''; document.getElementById('emp-search').value = ''; }
+            TABS.forEach(([x]) => document.getElementById('tab-' + x).setAttribute('aria-selected', x === id));
+            paintList();
+        };
+
+        const renderList = () => {
+            document.title = 'Empires | hejaili.com';
+            setBreadcrumb();
+            contentEl.innerHTML = `
+                <div class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 leading-tight">الدول والإمبراطوريات</h1>
+                    <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">الدول الكبرى في التاريخ ومن عاصر كلًا منها، من مصر القديمة حتى القرن العشرين، ومحورها التاريخ الإسلامي.</p>
+                </div>
+                <div class="max-w-md mx-auto mb-4 fade-in relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="search" id="emp-search" value="${esc(state.query)}" placeholder="Search empires, rulers, capitals..." aria-label="Search by empire, ruler or capital" class="w-full bg-white border border-slate-200 rounded-2xl pl-11 pr-4 py-3 text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div role="tablist" class="max-w-xl mx-auto mb-8 fade-in flex justify-center gap-1 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm">
+                    ${TABS.map(([id, label, icon]) => `<button role="tab" id="tab-${id}" aria-controls="emp-list" aria-selected="${state.tab === id}" class="emp-tab sm:flex-1 px-2.5 sm:px-3 py-2.5 rounded-xl border border-transparent text-sm font-bold transition whitespace-nowrap"><i class="fa-solid ${icon} mr-1.5 hidden sm:inline-block"></i>${label}</button>`).join('')}
+                </div>
+                <div id="emp-list" role="tabpanel"></div>`;
+            paintList();
+            document.getElementById('emp-search').addEventListener('input', (ev) => { state.query = ev.target.value; paintList(); });
+            TABS.forEach(([id]) => document.getElementById('tab-' + id).addEventListener('click', () => { state.focus = null; openTab(id); }));
+        };
+
+        /* ------------------------------ بطاقة الدولة ------------------------------ */
+
+        const panel = (id, title, icon, body, span) => body ? `
+            <section id="${id}" class="emp-section bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm fade-in ar min-w-0 ${span ? 'lg:col-span-2' : ''}" lang="ar">
+                <h2 class="ar-name text-xl font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fa-solid ${icon} text-base" style="color:var(--emp-tx)"></i> ${title}</h2>
+                ${body}
+            </section>` : '';
+        const fact = (label, value, wide) => `
+            <div class="${wide ? 'col-span-2 lg:col-span-1 ' : ''}bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <p class="text-xs font-bold text-slate-500 mb-1">${label}</p>
+                <p class="font-bold text-slate-800 leading-relaxed">${value}</p>
+            </div>`;
+        const bullets = (items) => `<ul class="space-y-2.5 leading-relaxed">${items.map(t => `<li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style="background:var(--emp-tx)"></span><span>${esc(t)}</span></li>`).join('')}</ul>`;
+        const nameLink = (e) => `<a href="${DATA.link(e.id)}" class="emp-link font-bold">${esc(e.ar)}</a>`;
+        const kin = (list) => `<ul class="space-y-2">${list.map(x => { const e = DATA.byId[x]; return `<li class="leading-relaxed">${e ? `${nameLink(e)} <span class="text-sm text-slate-500 whitespace-nowrap">${spanText(e)}</span>` : esc(x)}</li>`; }).join('')}</ul>`;
+
+        const LEGACY = [['science', 'العلم', 'fa-flask'], ['arch', 'العمارة', 'fa-archway'], ['admin', 'الإدارة', 'fa-scale-balanced'], ['culture', 'الثقافة', 'fa-feather-pointed']];
+
+        const relationItem = (e, r) => {
+            const o = DATA.overlap(e, r.other);
+            return `
+                <li class="c-${r.other.civ} emp-event py-3.5 first:pt-0 last:pb-0">
+                    <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1"><span class="civ-dot w-2.5 h-2.5 rounded-full shrink-0"></span>${nameLink(r.other)}<span class="civ-chip text-xs font-bold px-2 py-0.5 rounded-lg">${DATA.kinds[r.kind]}</span>${o ? `<span class="text-sm text-slate-500">تعاصرتا ${rangeText(...o)}</span>` : ''}</p>
+                    <p class="text-slate-600 mt-1 leading-relaxed">${esc(r.text)}</p>
+                </li>`;
+        };
+
+        const contemporaries = (e) => {
+            const rel = DATA.relationsOf(e.id).sort((a, b) => byStart(a.other, b.other));
+            const told = new Set(rel.map(r => r.other.id));
+            const other = rel.filter(r => r.other.civ !== e.civ), same = rel.filter(r => r.other.civ === e.civ);
+            const rest = DATA.empires.filter(x => x !== e && x.civ !== e.civ && !told.has(x.id) && DATA.overlap(e, x)).sort(byStart);
+            const sub = (t) => `<h3 class="ar-name text-sm font-bold text-slate-500 mb-3 pb-1 border-b border-slate-200">${t}</h3>`;
+            const parts = [
+                other.length && `<div>${sub('من الحضارات الأخرى')}<ul>${other.map(r => relationItem(e, r)).join('')}</ul></div>`,
+                rest.length && `<div>${sub(other.length ? 'وعاصرها أيضًا' : 'من الحضارات الأخرى')}<div class="space-y-3">${civs.map(c => {
+                    const list = rest.filter(x => x.civ === c.key);
+                    return list.length ? `<div class="c-${c.key} flex flex-wrap items-center gap-2"><span class="text-sm font-bold ml-1" style="color:var(--t)">${c.ar}</span>${list.map(x => `<a href="${DATA.link(x.id)}" class="civ-chip ar-name text-sm font-bold px-3 py-1.5 rounded-xl hover:brightness-95 transition" title="${spanText(x)}">${esc(x.ar)}</a>`).join('')}</div>` : '';
+                }).join('')}</div></div>`,
+                !other.length && !rest.length && `<p class="text-slate-600">لا توجد في هذه الصفحة دولة من حضارة أخرى في زمنها.</p>`,
+                same.length && `<div>${sub('من حضارتها نفسها')}<ul>${same.map(r => relationItem(e, r)).join('')}</ul></div>`
+            ].filter(Boolean);
+            return `<div class="space-y-7">${parts.join('')}</div>`;
+        };
+
+        const renderEmpire = (e) => {
+            document.title = `${e.en} · Empires | hejaili.com`;
+            setBreadcrumb(e.en);
+            const c = DATA.civs[e.civ], dates = (i) => `${about(e, i ? 't' : 'f')}${yearText(i ? e.to : e.from)}${e.h ? ` <span class="font-medium text-slate-500">(${e.h[i]}هـ)</span>` : ''}`;
+            const chips = [
+                ...e.people.map(p => [DATA.peopleLink(p), 'fa-users', DATA.peoples[p]]),
+                ...(e.colony || []).map(n => [DATA.colonyLink(n), 'fa-landmark', 'مستعمراتها في Colonization'])
+            ];
+            const jumps = [['rulers', 'الحكام'], ['events', 'الأحداث'], ['reasons', 'القيام والسقوط'], ['legacy', 'الإرث'], ['sites', 'المعالم'], ['same-time', 'من عاصرها؟']];
+            contentEl.innerHTML = `
+                <div class="mb-8 fade-in flex flex-col items-center c-${e.civ}">
+                    <h1 class="ar-name text-4xl md:text-5xl font-extrabold text-slate-800 text-center leading-tight" dir="rtl" lang="ar">${esc(e.ar)}</h1>
+                    <p class="text-lg text-slate-500 mt-2 text-center">${esc(e.en)}</p>
+                    <div class="ar-name flex flex-wrap justify-center gap-2 mt-4" dir="rtl" lang="ar">
+                        <span class="civ-chip text-sm font-bold px-3 py-1 rounded-xl">${c.ar}</span>
+                        ${DATA.erasOf(e).map(x => `<span class="emp-chip text-sm font-bold px-3 py-1 rounded-xl">العصر ${x.ar}</span>`).join('')}
+                    </div>
+                </div>
+                <section class="bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm mb-6 fade-in ar" lang="ar">
+                    <p class="text-lg leading-loose text-slate-800">${esc(e.sum)}</p>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+                        ${fact('التأسيس', dates(0))}${fact('السقوط', dates(1))}${fact('العاصمة', esc(e.capital), true)}${fact('المؤسس', esc(e.founder), true)}
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">${fact('أقصى اتساع', esc(e.extent))}${fact('الأراضي الحالية', esc(e.lands))}</div>
+                    ${e.note ? `<p class="mt-4 text-slate-600 leading-relaxed"><span class="font-bold text-slate-700">في التاريخ:</span> ${esc(e.note)}</p>` : ''}
+                    ${chips.length ? `<div class="flex flex-wrap items-center gap-2 mt-5"><span class="text-sm font-bold text-slate-500">في صفحات أخرى:</span>${chips.map(([href, icon, t]) => `<a href="${href}" class="ar-name inline-flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-700 hover:brightness-95 transition"><i class="fa-solid ${icon} text-xs" style="color:var(--emp-tx)"></i>${esc(t)}</a>`).join('')}</div>` : ''}
+                    <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t border-slate-200">
+                        ${jumps.map(([id, t]) => `<button type="button" data-jump="${id}" class="emp-chip ar-name text-sm font-bold px-3.5 py-1.5 rounded-xl hover:brightness-95 transition">${t}</button>`).join('')}
+                        <button type="button" data-show="${e.id}" class="emp-btn ar-name text-sm font-bold px-3.5 rounded-xl transition"><i class="fa-solid fa-chart-gantt ml-1.5"></i>موضعها في الخط الزمني</button>
+                    </div>
+                </section>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" dir="rtl">
+                    ${panel('rulers', 'أبرز الحكام', 'fa-crown', `<ul>${e.rulers.map(r => `
+                        <li class="emp-event py-3 first:pt-0 last:pb-0"><p class="flex flex-wrap items-baseline gap-x-2"><span class="font-bold text-slate-800">${esc(r[0])}</span><span class="text-sm text-slate-500 whitespace-nowrap">${rangeText(r[1], r[2])}</span></p><p class="text-slate-600 mt-0.5 leading-relaxed">${esc(r[3])}</p></li>`).join('')}</ul>`)}
+                    ${panel('events', 'أهم الأحداث', 'fa-timeline', `<ul>${e.events.map(x => `
+                        <li class="emp-event py-2.5 first:pt-0 last:pb-0 flex items-baseline gap-4"><span class="font-bold shrink-0 w-20" style="color:var(--emp-tx)">${yearText(x[0])}</span><span class="leading-relaxed">${esc(x[1])}</span></li>`).join('')}</ul>`)}
+                    ${panel('reasons', 'أسباب القيام', 'fa-arrow-trend-up', bullets(e.rise))}
+                    ${panel('fall', 'أسباب السقوط', 'fa-arrow-trend-down', bullets(e.fall))}
+                    ${panel('legacy', 'الإرث', 'fa-seedling', `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">${LEGACY.map(([k, t, icon]) => `<div><h3 class="ar-name font-bold text-slate-800 mb-1"><i class="fa-solid ${icon} text-sm ml-1.5" style="color:var(--emp-tx)"></i>${t}</h3><p class="text-slate-600 leading-relaxed">${esc(e.legacy[k])}</p></div>`).join('')}</div>`, true)}
+                    ${panel('sites', 'معالم باقية تُزار اليوم', 'fa-map-location-dot', `<ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">${e.sites.map(([name, city, country, note]) => {
+                        const ar = DATA.countries[country];
+                        return `<li><p class="font-bold text-slate-800">${esc(name)}</p><p class="text-sm mt-0.5"><span class="text-slate-500">${esc(city)}،</span> ${ar ? `<a href="${DATA.travelLink(country)}" class="emp-link font-bold">${esc(ar)}</a>` : `<span class="font-bold text-slate-600">${esc(country)}</span>`}</p><p class="text-sm text-slate-600 mt-0.5 leading-relaxed">${esc(note)}</p></li>`;
+                    }).join('')}</ul>`, true)}
+                    ${panel('before', 'من سبقها', 'fa-backward-step fa-flip-horizontal', kin(e.prev))}
+                    ${panel('after', 'من خلفها', 'fa-forward-step fa-flip-horizontal', kin(e.next))}
+                    ${panel('same-time', 'من عاصرها؟', 'fa-people-arrows', contemporaries(e), true)}
+                </div>`;
+        };
+
+        const renderMissing = (id) => {
+            document.title = 'Empires | hejaili.com';
+            setBreadcrumb();
+            contentEl.innerHTML = `
+                <div class="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200 p-12 text-center fade-in shadow-sm max-w-2xl mx-auto">
+                    <div class="w-20 h-20 emp-chip rounded-full flex items-center justify-center mx-auto mb-4 text-3xl"><i class="fa-solid fa-crown"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-700 mb-2 capitalize">${esc(id.replace(/-/g, ' '))}</h1>
+                    <p class="ar-name text-slate-500 mb-6" dir="rtl" lang="ar">لا توجد بطاقة بهذا الاسم.</p>
+                    <a href="${PAGE}#" class="emp-link font-semibold">All empires</a>
+                </div>`;
+        };
+
+        /* ------------------- الرابط المباشر: empires.html#abbasid ------------------- */
+
+        let onList = false, listScroll = 0, lastScroll = 0;
+        const route = () => {
+            let id = location.hash.slice(1);
+            try { id = decodeURIComponent(id); } catch (e) { }
+            id = DATA.slug(id);
+            if (!id) { renderList(); onList = true; if (!state.focus) window.scrollTo(0, listScroll); state.focus = null; return; }
+            if (onList) listScroll = lastScroll;
+            onList = false;
+            if (DATA.byId[id]) renderEmpire(DATA.byId[id]); else renderMissing(id);
+            window.scrollTo(0, 0);
+        };
+
+        document.addEventListener('click', (ev) => {
+            lastScroll = window.scrollY;
+            const b = ev.target.closest('button');
+            if (!b) return;
+            const d = b.dataset;
+            if (d.jump) {
+                const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                document.getElementById(d.jump).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+            } else if (d.show) {
+                const e = DATA.byId[d.show];
+                Object.assign(state, { tab: 'timeline', era: eraOfYear(e.from), focus: e.id, year: null, hidden: state.hidden.filter(x => x !== e.civ) }); save();
+                location.hash = '';
+            } else if (d.civ) {
+                state.hidden = state.hidden.includes(d.civ) ? state.hidden.filter(x => x !== d.civ) : [...state.hidden, d.civ];
+                b.setAttribute('aria-pressed', !state.hidden.includes(d.civ));
+                save(); paintTimeline();
+            } else if (d.era) {
+                state.era = d.era; state.focus = null; save(); paintList();
+                const f = state.year ? describe(state.year).from : NaN;
+                if (!(f >= range()[0] && f <= range()[1])) scrollToYear(ERA_START[d.era], false);
+            }
+            else if (d.zoom) {
+                const box = document.getElementById('tl-scroll'), mid = yearAt(-box.scrollLeft + box.clientWidth / 2);
+                state.zoom = Math.min(4, Math.max(0.5, state.zoom * (d.zoom > 0 ? 1.5 : 1 / 1.5)));
+                save(); paintTimeline(); scrollToYear(mid, false, true);
+            } else if ('clearYear' in d) { state.year = null; save(); paintYear(); }
+            else if ('openYear' in d) { openTab('year'); window.scrollTo(0, 0); }
+        }, true);
+        window.addEventListener('hashchange', route);
+        route();
+        // تُقاس أطوال الأسماء من جديد بعد وصول الخط
+        if (document.fonts && document.fonts.load) document.fonts.load('700 14px Tajawal', 'دولة').then(() => {
+            const box = document.getElementById('tl-scroll');
+            if (box) { const at = box.scrollLeft; paintTimeline(); box.scrollLeft = at; }
+        }).catch(() => { });
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
