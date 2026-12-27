@@ -300,7 +300,11 @@
         const headAr = (text) => `<h2 class="ar ar-name text-xl font-bold text-slate-800 mb-4" lang="ar">${esc(text)}</h2>`;
 
         const LISTS = {
-            people: () => gridPeople(ready),
+            // كل شعب تحت قارة أول دولة في قائمته
+            people: () => DATA.continents.map(cont => {
+                const items = ready.filter(p => countryOf(p.countries[0]).continent === cont.name);
+                return items.length ? block(headEn(cont.icon, cont.color, cont.name), gridPeople(items)) : '';
+            }).join(''),
             country: () => DATA.continents.map(cont => {
                 const items = readyCountries.filter(c => c.continent === cont.name).sort(byName);
                 return items.length ? block(headEn(cont.icon, cont.color, cont.name), gridCountries(items)) : '';
