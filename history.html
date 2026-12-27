@@ -183,6 +183,15 @@
     </nav>
 
     <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="app-content">
+        <!-- شريط حدث اليوم: يُملأ عنوانه من on-this-day-data.js -->
+        <a href="on-this-day.html" id="today-strip" dir="rtl" lang="ar" class="max-w-3xl mx-auto mb-10 fade-in flex items-center gap-3 sm:gap-4 rounded-2xl border px-4 py-3 shadow-sm card-hover" style="background:#E1F1F0;border-color:#C2E0DE;color:#1F6F6B;font-family:'Tajawal','Inter',sans-serif">
+            <i class="fa-solid fa-calendar-day text-2xl shrink-0" aria-hidden="true"></i>
+            <span class="flex-grow min-w-0">
+                <span class="block text-sm font-medium">حدث في مثل هذا اليوم<span id="today-date"></span></span>
+                <span id="today-title" class="block text-lg font-bold leading-snug" style="min-height:1.6em"></span>
+            </span>
+            <i class="fa-solid fa-chevron-left text-sm shrink-0" aria-hidden="true"></i>
+        </a>
         <div class="text-center mb-10 fade-in">
             <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight">History</h1>
             <p class="text-slate-500 max-w-2xl mx-auto text-lg font-light">Select a section to explore.</p>
@@ -203,7 +212,8 @@
            icon من Font Awesome، والألوان: bg للخلفية وbd للإطار وtx للأيقونة. */
         const SECTIONS = [
             { title: "Colonization", desc: "Colonial history by country", href: "colonization.html", icon: "fa-landmark", bg: "#F6E7DF", bd: "#E8CDBF", tx: "#9A4A2B" },
-            { title: "Peoples", desc: "What writers said of peoples", href: "peoples.html", icon: "fa-users", bg: "#F7E4EA", bd: "#E9C6D1", tx: "#9B3A57" }
+            { title: "Peoples", desc: "What writers said of peoples", href: "peoples.html", icon: "fa-users", bg: "#F7E4EA", bd: "#E9C6D1", tx: "#9B3A57" },
+            { title: "On This Day", desc: "What happened on each day", href: "on-this-day.html", icon: "fa-calendar-day", bg: "#E1F1F0", bd: "#C2E0DE", tx: "#1F6F6B" }
         ];
 
         document.getElementById('sections-grid').innerHTML = SECTIONS.map(s => `
@@ -212,6 +222,23 @@
                 <h2 class="text-2xl font-bold text-slate-800 mb-2">${s.title}</h2>
                 <span class="text-sm font-medium text-slate-500">${s.desc}</span>
             </a>`).join('');
+
+        /* شريط حدث اليوم: التاريخ بتوقيت الرياض، والعنوان هو الحدث الرئيسي لليوم.
+           تُحمّل البيانات بعد عرض الصفحة حتى لا تؤخرها. */
+        (() => {
+            const p = Object.fromEntries(new Intl.DateTimeFormat('en-US-u-nu-latn', { timeZone: 'Asia/Riyadh', month: 'numeric', day: 'numeric' })
+                .formatToParts(new Date()).map(x => [x.type, x.value]));
+            const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            document.getElementById('today-date').textContent = ` · ${p.day} ${months[p.month - 1]}`;
+            const s = document.createElement('script');
+            s.src = 'on-this-day-data.js';
+            s.onload = () => {
+                const key = `${p.month}-${p.day}`, e = window.ON_THIS_DAY.days[key].events[0];
+                document.getElementById('today-title').textContent = `${e.title} (${e.y < 0 ? -e.y + ' ق.م' : e.y + ' م'})`;
+                document.getElementById('today-strip').href = window.ON_THIS_DAY.link(key);
+            };
+            document.body.appendChild(s);
+        })();
     </script>
 
     <!-- (2) حارس الدخول المشترك -->

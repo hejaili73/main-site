@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>On This Day | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== On This Day ===== */
+        :root { --otd-bg: #E1F1F0; --otd-bd: #C2E0DE; --otd-tx: #1F6F6B; }
+        .ar { direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .otd-icon, .otd-badge { background: var(--otd-bg); border-color: var(--otd-bd); color: var(--otd-tx); }
+        .otd-badge, .otd-chip { display: inline-flex; align-items: center; gap: .375rem; border: 1px solid; border-radius: 9999px; padding: .125rem .75rem; font-size: .8125rem; font-weight: 700; white-space: nowrap; }
+        .otd-badge { border-color: var(--otd-bd); }
+        .otd-main { border-color: var(--otd-bd); border-top: 5px solid var(--otd-tx); }
+        .otd-story { font-size: 1.125rem; line-height: 2; color: var(--ink); }
+        .otd-text { font-size: 1rem; line-height: 1.85; color: var(--ink); }
+        .otd-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .otd-row + .otd-row { border-top: 1px solid var(--border); }
+        .otd-tag { border-radius: .5rem; padding: .0625rem .5rem; font-size: .8125rem; font-weight: 700; white-space: nowrap; }
+        .otd-tag.born { background: var(--panel-emerald); color: var(--tx-emerald); }
+        .otd-tag.died { background: var(--panel-slate); color: var(--tx-slate); }
+        .otd-link { color: var(--otd-tx); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--otd-bd); }
+        .otd-link:hover { text-decoration-color: var(--otd-tx); }
+        .otd-btn, .otd-filter, .otd-field { background: var(--surface); border: 1px solid var(--border-strong); border-radius: .875rem; color: var(--ink); }
+        .otd-btn, .otd-filter { min-height: 42px; padding: .375rem 1rem; font-weight: 700; transition: background .2s, border-color .2s; }
+        .otd-btn { background: var(--otd-bg); border-color: var(--otd-bd); color: var(--otd-tx); }
+        .otd-btn:hover, .otd-filter:hover { border-color: var(--otd-tx); }
+        .otd-filter[aria-pressed="true"] { background: var(--otd-tx); border-color: var(--otd-tx); color: #fff; }
+        .otd-field { min-height: 42px; }
+        .otd-field:focus { outline: none; border-color: var(--otd-tx); }
+        .otd-event { scroll-margin-top: 72px; }
+        #otd-hijri { scroll-margin-top: 80px; }
+        .otd-focus { box-shadow: 0 0 0 3px var(--otd-tx); }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--otd-tx); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"><a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a><i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i> <a href="history.html" class="hover:text-slate-900 transition font-medium">History</a><i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i> <span class="text-slate-800">On This Day</span></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="app-content"></main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | History · On This Day</p>
+        </div>
+    </footer>
+
+    <!-- بيانات الأيام: أضف الأحداث وعدّلها في هذا الملف فقط -->
+    <script src="on-this-day-data.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const DATA = window.ON_THIS_DAY;
+        const contentEl = document.getElementById('app-content');
+
+        const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        const HIJRI_MONTHS = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+        const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+        // شكل كل تصنيف: الأيقونة ولون الخلفية والإطار والنص من ألوان الموقع
+        const LOOK = {
+            islamic: ['fa-mosque', 'emerald'],
+            arab: ['fa-scroll', 'amber'],
+            world: ['fa-earth-asia', 'sky'],
+            science: ['fa-flask', 'purple']
+        };
+        const catStyle = (c) => { const k = LOOK[c][1]; return `background:var(--panel-${k});border-color:var(--bd-${k});color:var(--tx-${k})`; };
+
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+        // توحيد النص ليعمل البحث مهما اختلفت الهمزات والتشكيل
+        const norm = (s) => String(s || '').toLowerCase()
+            .replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').trim();
+
+        /* ------------------------------ التواريخ ------------------------------ */
+
+        const KEYS = Object.keys(DATA.days);   // 366 يومًا مرتبة من 1-1 إلى 12-31
+        const parts = (date, options, locale = 'en-US-u-nu-latn') => Object.fromEntries(
+            new Intl.DateTimeFormat(locale, options).formatToParts(date).map(p => [p.type, p.value]));
+
+        // تاريخ اليوم بتوقيت الرياض
+        const today = () => {
+            const p = parts(new Date(), { timeZone: 'Asia/Riyadh', year: 'numeric', month: 'numeric', day: 'numeric' });
+            return { y: +p.year, key: `${+p.month}-${+p.day}` };
+        };
+
+        // التاريخ الهجري بتقويم أم القرى، أو null لليوم 29 فبراير في السنة غير الكبيسة
+        const fullDate = (key, year) => {
+            const [m, d] = key.split('-').map(Number);
+            const date = new Date(Date.UTC(year, m - 1, d, 12));
+            if (date.getUTCDate() !== d) return null;
+            const p = parts(date, { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric' }, 'en-US-u-ca-islamic-umalqura-nu-latn');
+            return { weekday: WEEKDAYS[date.getUTCDay()], hy: parseInt(p.year), hm: +p.month, hd: +p.day };
+        };
+
+        const dayName = (key) => { const [m, d] = key.split('-'); return `${d} ${MONTHS[m - 1]}`; };
+        const yearText = (y) => y < 0 ? `${-y} ق.م` : `${y} م`;
+
+        /* ------------------------------- الحالة ------------------------------- */
+
+        let key = '', year = 0;      // اليوم المعروض وسنته (السنة لحساب اليوم الهجري)
+        let filter = 'all', query = '', limit = 40;
+        let focus = null;            // عنوان حدث يُبرز بعد فتح يومه (من البحث أو الحدث العشوائي)
+
+        const shown = (e) => filter === 'all' || e.cat === filter;
+
+        /* ------------------------------- البطاقات ------------------------------- */
+
+        const chip = (c) => `<span class="otd-chip" style="${catStyle(c)}"><i class="fa-solid ${LOOK[c][0]}" aria-hidden="true"></i> ${DATA.cats[c]}</span>`;
+        const when = (e) => `<span class="font-extrabold text-slate-800">${yearText(e.y)}</span>${e.h ? `<span class="text-slate-500 text-sm font-medium"> · ${e.h} هـ</span>` : ''}`;
+        const place = (e) => e.place ? `<span class="text-sm text-slate-500"><i class="fa-solid fa-location-dot text-xs" aria-hidden="true"></i> ${esc(e.place)}</span>` : '';
+        const about = (e) => e.link ? `
+            <a href="${e.link}" class="otd-link inline-flex items-center gap-1.5 text-sm font-bold mt-3">
+                <i class="fa-solid ${e.link.startsWith('peoples') ? 'fa-users' : 'fa-landmark'} text-xs" aria-hidden="true"></i>${esc(e.about)}
+                <span class="font-medium text-xs text-slate-500" dir="ltr" lang="en">${e.link.startsWith('peoples') ? 'Peoples' : 'Colonization'}</span></a>` : '';
+
+        const mainCard = (e) => `
+            <article class="otd-main otd-event bg-white border rounded-3xl p-6 sm:p-8 shadow-sm" data-title="${esc(e.title)}">
+                <div class="flex flex-wrap items-center gap-2 mb-4"><span class="otd-badge"><i class="fa-solid fa-star text-[10px]" aria-hidden="true"></i> الحدث الرئيسي</span>${chip(e.cat)}</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-snug mb-2">${esc(e.title)}</h2>
+                <p class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 text-lg"><span>${when(e)}</span>${place(e)}</p>
+                <p class="otd-story">${esc(e.text)}</p>${about(e)}
+            </article>`;
+
+        const eventCard = (e) => `
+            <article class="otd-event bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col items-start" data-title="${esc(e.title)}">
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-2"><span>${when(e)}</span>${chip(e.cat)}</div>
+                <h3 class="text-lg font-bold text-slate-800 leading-snug">${esc(e.title)}</h3>
+                ${place(e)}
+                <p class="otd-text mt-2">${esc(e.text)}</p>${about(e)}
+            </article>`;
+
+        const section = (icon, title, note, html, id = '') => `
+            <section class="mt-10"${id ? ` id="${id}"` : ''}>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="otd-icon w-10 h-10 rounded-xl flex items-center justify-center text-lg border shrink-0"><i class="fa-solid ${icon}" aria-hidden="true"></i></div>
+                    <div><h2 class="text-xl font-bold text-slate-800">${title}</h2>${note ? `<p class="text-sm text-slate-500">${note}</p>` : ''}</div>
+                </div>${html}
+            </section>`;
+
+        const peopleSection = (list) => section('fa-user-pen', 'وُلد وتوفي في هذا اليوم', '', `
+            <ul class="bg-white border border-slate-200 rounded-2xl shadow-sm">${list.map(p => `
+                <li class="otd-row flex items-baseline gap-3 px-5 py-3">
+                    <span class="otd-tag ${p.t}">${p.t === 'born' ? 'وُلد' : 'توفي'}</span>
+                    <span class="font-bold text-slate-800 whitespace-nowrap">${yearText(p.y)}</span>
+                    <span class="text-slate-700">${esc(p.text)}</span>
+                </li>`).join('')}
+            </ul>`);
+
+        const hijriCard = (e) => `
+            <article class="otd-event bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col items-start" data-title="${esc(e.title)}">
+                ${e.h ? `<span class="font-extrabold text-slate-800 mb-1">${e.h} هـ</span>` : ''}
+                <h3 class="text-lg font-bold text-slate-800 leading-snug">${esc(e.title)}</h3>
+                <p class="otd-text mt-2">${esc(e.text)}</p>${about(e)}
+            </article>`;
+
+        const grid = (html) => `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${html}</div>`;
+
+        /* ------------------------------ عرض اليوم ------------------------------ */
+
+        const paintDay = () => {
+            const day = DATA.days[key], full = fullDate(key, year), isToday = key === today().key;
+            const hijri = full ? DATA.hijri.filter(h => h.m === full.hm && h.d === full.hd) : [];
+
+            document.getElementById('otd-date').innerHTML = `
+                <span class="text-3xl sm:text-4xl font-extrabold text-slate-800">${dayName(key)}</span>
+                ${isToday ? '<span class="otd-badge">اليوم</span>' : ''}`;
+            document.getElementById('otd-sub').innerHTML = full
+                ? `${full.weekday} ${dayName(key)} ${year} م · <span class="whitespace-nowrap">${full.hd} ${HIJRI_MONTHS[full.hm - 1]} ${full.hy} هـ</span>`
+                + (hijri.length ? ` <a href="#hijri" id="otd-tohijri" class="otd-link font-bold whitespace-nowrap">أحداث هذا اليوم الهجري (${hijri.length})</a>` : '')
+                : 'يوم لا يأتي إلا في السنة الكبيسة، مرة كل أربع سنوات';
+            const [m, d] = key.split('-').map(Number);
+            document.getElementById('otd-month').value = m;
+            fillDays(m, d);
+
+            const [main, ...rest] = day.events, list = rest.filter(shown);
+            document.getElementById('otd-body').innerHTML = `
+                ${shown(main) ? mainCard(main) : ''}
+                ${list.length ? `<div class="${shown(main) ? 'mt-4' : ''}">${grid(list.map(eventCard).join(''))}</div>` : ''}
+                ${!shown(main) && !list.length ? `<p class="text-center text-slate-500 py-8">لا توجد أحداث من تصنيف «${DATA.cats[filter]}» في هذا اليوم.</p>` : ''}
+                ${day.people ? peopleSection(day.people) : ''}
+                ${hijri.length ? section('fa-moon', 'في مثل هذا اليوم الهجري', `${full.hd} ${HIJRI_MONTHS[full.hm - 1]}`, grid(hijri.map(hijriCard).join('')), 'otd-hijri') : ''}`;
+
+            const go = document.getElementById('otd-tohijri');
+            if (go) go.addEventListener('click', (ev) => { ev.preventDefault(); document.getElementById('otd-hijri').scrollIntoView({ behavior: 'smooth' }); });
+
+            if (focus) {
+                const el = [...document.querySelectorAll('.otd-event')].find(x => x.dataset.title === focus);
+                focus = null;
+                if (el) { el.classList.add('otd-focus'); el.scrollIntoView({ block: 'center' }); return; }
+            }
+            // عند تغيير اليوم من أسفل الصفحة ارجع إلى بدايته
+            const top = document.getElementById('otd-panel').getBoundingClientRect().top;
+            if (top < 0) window.scrollBy(0, top - 80);
+        };
+
+        /* -------------------------------- البحث -------------------------------- */
+
+        let index = null;
+        const buildIndex = () => index = [
+            ...KEYS.flatMap(k => DATA.days[k].events.map(e => ({ k, e, label: dayName(k), head: norm(e.title), body: norm(`${e.title} ${e.place} ${e.text} ${e.about || ''} ${e.y} ${e.h || ''}`) }))),
+            ...KEYS.flatMap(k => (DATA.days[k].people || []).map(p => ({ k, p, label: dayName(k), head: norm(p.text), body: norm(`${p.text} ${p.y}`) }))),
+            ...DATA.hijri.map(h => ({ h, label: `${h.d} ${HIJRI_MONTHS[h.m - 1]}`, head: norm(h.title), body: norm(`${h.title} ${h.text} ${h.h || ''} ${HIJRI_MONTHS[h.m - 1]}`) }))
+        ];
+
+        const resultCard = (r) => {
+            const label = `<span class="otd-badge">${r.label}</span>`;
+            if (r.e) return `
+                <a href="#${r.k}" data-focus="${esc(r.e.title)}" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm card-hover block">
+                    <span class="flex flex-wrap items-center gap-2 mb-2">${label}<span>${when(r.e)}</span>${chip(r.e.cat)}</span>
+                    <span class="block text-lg font-bold text-slate-800 leading-snug">${esc(r.e.title)}</span>
+                    <span class="otd-text otd-clamp mt-1">${esc(r.e.text)}</span>
+                </a>`;
+            if (r.p) return `
+                <a href="#${r.k}" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm card-hover block">
+                    <span class="flex flex-wrap items-center gap-2 mb-2">${label}<span class="otd-tag ${r.p.t}">${r.p.t === 'born' ? 'وُلد' : 'توفي'}</span><span class="font-extrabold text-slate-800">${yearText(r.p.y)}</span></span>
+                    <span class="block text-lg font-bold text-slate-800 leading-snug">${esc(r.p.text)}</span>
+                </a>`;
+            return `
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                    <span class="flex flex-wrap items-center gap-2 mb-2">${label}${r.h.h ? `<span class="font-extrabold text-slate-800">${r.h.h} هـ</span>` : ''}</span>
+                    <span class="block text-lg font-bold text-slate-800 leading-snug">${esc(r.h.title)}</span>
+                    <span class="block otd-text mt-1">${esc(r.h.text)}</span>${about(r.h)}
+                </div>`;
+        };
+
+        const paintSearch = () => {
+            const words = norm(query).split(/\s+/);
+            const all = (index || buildIndex()).filter(r => (filter === 'all' || (r.e && r.e.cat === filter)) && words.every(w => r.body.includes(w)));
+            // ما وُجد في العنوان أولًا، ثم حسب السنة
+            const rank = (r) => words.every(w => r.head.includes(w)) ? 0 : 1, yearOf = (r) => r.e ? r.e.y : r.p ? r.p.y : (r.h.h || 0) + 622;
+            all.sort((a, b) => rank(a) - rank(b) || yearOf(a) - yearOf(b));
+            document.getElementById('otd-body').innerHTML = all.length ? `
+                <p class="text-slate-500 text-sm font-medium mb-4">عدد النتائج: ${all.length}</p>
+                ${grid(all.slice(0, limit).map(resultCard).join(''))}
+                ${all.length > limit ? '<div class="text-center mt-6"><button type="button" id="otd-more" class="otd-btn">عرض المزيد</button></div>' : ''}`
+                : '<p class="text-center text-slate-500 py-8">لا توجد نتائج لهذا البحث.</p>';
+            const more = document.getElementById('otd-more');
+            if (more) more.addEventListener('click', () => { limit += 40; paintSearch(); });
+        };
+
+        /* -------------------------------- الصفحة -------------------------------- */
+
+        const paint = () => {
+            const searching = !!norm(query);
+            document.getElementById('otd-panel').hidden = searching;
+            searching ? paintSearch() : paintDay();
+        };
+
+        const closeSearch = () => { query = ''; limit = 40; document.getElementById('otd-search').value = ''; };
+
+        // افتح يومًا وضع رابطه في العنوان. والسنة لحساب ما يقابله بالهجري
+        const open = (k, y = today().y) => {
+            year = y; closeSearch();
+            if (location.hash === '#' + k) { key = k; paint(); }
+            else { pendingYear = y; location.hash = k; }
+        };
+        let pendingYear = null;
+
+        const step = (n) => {
+            const i = KEYS.indexOf(key) + n;
+            open(KEYS[(i + KEYS.length) % KEYS.length], year + (i < 0 ? -1 : i >= KEYS.length ? 1 : 0));
+        };
+
+        const random = () => {
+            const pool = KEYS.flatMap(k => DATA.days[k].events.filter(shown).map(e => [k, e]));
+            const [k, e] = pool[Math.floor(Math.random() * pool.length)];
+            focus = e.title; open(k);
+        };
+
+        const fillDays = (m, d) => {
+            const n = KEYS.filter(k => k.startsWith(m + '-')).length;
+            document.getElementById('otd-day').innerHTML = Array.from({ length: n }, (_, i) => `<option value="${i + 1}"${i + 1 === d ? ' selected' : ''}>${i + 1}</option>`).join('');
+        };
+
+        const route = () => {
+            const k = decodeURIComponent(location.hash.slice(1)).split('-').map(x => parseInt(x, 10)).join('-');
+            key = DATA.days[k] ? k : today().key;
+            year = pendingYear ?? today().y; pendingYear = null;
+            closeSearch(); paint();
+        };
+
+        contentEl.innerHTML = `
+            <div class="ar ar-name" lang="ar">
+                <div class="text-center mb-8 fade-in">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 leading-tight">حدث في مثل هذا اليوم</h1>
+                    <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">أحداث غيّرت مجرى التاريخ، لكل يوم من أيام السنة.</p>
+                </div>
+                <div class="max-w-4xl mx-auto fade-in">
+                    <div class="relative mb-3">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" aria-hidden="true"></i>
+                        <input type="search" id="otd-search" placeholder="ابحث بكلمة أو اسم أو سنة" aria-label="بحث في الأحداث" class="otd-field w-full pr-11 pl-4 py-3 font-medium shadow-sm">
+                    </div>
+                    <div id="otd-filters" class="flex flex-wrap justify-center gap-2 mb-6" role="group" aria-label="تصفية حسب التصنيف">
+                        ${[['all', 'الكل'], ...Object.entries(DATA.cats)].map(([c, label]) => `<button type="button" data-cat="${c}" aria-pressed="${c === 'all'}" class="otd-filter">${c === 'all' ? '' : `<i class="fa-solid ${LOOK[c][0]} text-xs" aria-hidden="true"></i> `}${label}</button>`).join('')}
+                        <button type="button" id="otd-random" class="otd-btn"><i class="fa-solid fa-shuffle text-xs" aria-hidden="true"></i> حدث عشوائي</button>
+                    </div>
+                    <div id="otd-panel" class="bg-white border border-slate-200 rounded-3xl shadow-sm p-5 mb-6">
+                        <div class="text-center" aria-live="polite">
+                            <p id="otd-date" class="flex flex-wrap items-center justify-center gap-3"></p>
+                            <p id="otd-sub" class="text-slate-500 mt-2 leading-relaxed"></p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+                            <button type="button" id="otd-prev" class="otd-btn"><i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i> السابق</button>
+                            <button type="button" id="otd-today" class="otd-btn">اليوم</button>
+                            <button type="button" id="otd-next" class="otd-btn">التالي <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></button>
+                            <span class="flex items-center gap-2">
+                                <select id="otd-day" aria-label="اختر اليوم" class="otd-field px-3 py-2 font-bold"></select>
+                                <select id="otd-month" aria-label="اختر الشهر" class="otd-field px-3 py-2 font-bold">${MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select>
+                            </span>
+                        </div>
+                    </div>
+                    <div id="otd-body"></div>
+                </div>
+            </div>`;
+
+        const on = (id, type, fn) => document.getElementById(id).addEventListener(type, fn);
+        on('otd-prev', 'click', () => step(-1));
+        on('otd-next', 'click', () => step(1));
+        on('otd-today', 'click', () => open(today().key));
+        on('otd-random', 'click', random);
+        on('otd-day', 'change', (ev) => open(`${document.getElementById('otd-month').value}-${ev.target.value}`));
+        on('otd-month', 'change', (ev) => {
+            const m = +ev.target.value, last = KEYS.filter(k => k.startsWith(m + '-')).length;
+            open(`${m}-${Math.min(+document.getElementById('otd-day').value, last)}`);
+        });
+        on('otd-search', 'input', (ev) => { query = ev.target.value; limit = 40; paint(); });
+        on('otd-filters', 'click', (ev) => {
+            const b = ev.target.closest('[data-cat]'); if (!b) return;
+            filter = b.dataset.cat; limit = 40;
+            document.querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', x === b));
+            paint();
+        });
+        // نتيجة البحث تفتح يومها وتبرز الحدث، ولو كان اليوم نفسه مفتوحًا
+        on('otd-body', 'click', (ev) => {
+            const a = ev.target.closest('a[href^="#"][data-focus], #otd-body a[href^="#"]:not(#otd-tohijri)'); if (!a) return;
+            ev.preventDefault(); focus = a.dataset.focus || null; open(a.getAttribute('href').slice(1));
+        });
+
+        window.addEventListener('hashchange', route);
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
