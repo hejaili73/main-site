@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Peoples | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== Peoples ===== */
+        :root { --ppl-bg: #F7E4EA; --ppl-bd: #E9C6D1; --ppl-tx: #9B3A57; }
+        .ar { font-family: 'Inter', 'Tajawal', sans-serif; direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .ppl-chip { background: var(--ppl-bg); border: 1px solid var(--ppl-bd); color: var(--ppl-tx); }
+        .ppl-tab { color: var(--ink-soft); }
+        .ppl-tab[aria-selected="true"] { background: var(--ppl-bg); border-color: var(--ppl-bd); color: var(--ppl-tx); }
+        .ppl-link { color: var(--ppl-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ppl-bd); }
+        .ppl-link:hover { text-decoration-color: var(--ppl-tx); }
+        .ppl-quote { font-family: 'Tajawal', 'Inter', sans-serif; font-size: 1.125rem; line-height: 2; color: var(--ink-strong); }
+        .ppl-verse { font-family: 'Tajawal', 'Inter', sans-serif; font-size: 1.125rem; line-height: 1.9; color: var(--ink-strong); }
+        .ppl-orig { font-family: 'Inter', 'Tajawal', sans-serif; }
+        .ppl-item + .ppl-item { border-top: 1px solid var(--border); }
+        .ppl-section { scroll-margin-top: 72px; }
+        a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ppl-tx); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="app-content"></main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | History · Peoples</p>
+        </div>
+    </footer>
+
+    <!-- بيانات الشعوب: أضف الشعوب الجديدة في هذا الملف فقط -->
+    <script src="peoples-data.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const DATA = window.PEOPLES;
+        const contentEl = document.getElementById('app-content');
+        const breadcrumbEl = document.getElementById('breadcrumb');
+        const bgEl = document.getElementById('dynamic-bg');
+        const DEFAULT_BG = "url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000')";
+
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const flag = (iso, w) => `https://flagcdn.com/w${w}/${iso}.png`;
+
+        // توحيد النص ليعمل البحث بالعربية والإنجليزية مهما اختلفت الهمزات والتشكيل
+        const norm = (s) => String(s || '').toLowerCase()
+            .replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').trim();
+
+        const PAGE = 'peoples.html';
+        const ready = DATA.peoples.filter(DATA.isComplete);
+        const countryOf = (name) => DATA.countries.find(c => c.name === name);
+        const readyCountries = DATA.countries.filter(c => DATA.isReady(c.name));
+        const byName = (a, b) => a.name.localeCompare(b.name);   // ترتيب travel.html داخل القارة
+
+        // القديم قبل سنة 1700م، والحديث منها فما بعدها
+        const MODERN = 1700;
+        const yearOf = (x) => x.y ?? DATA.authors[x.a].y;
+        const byYear = (a, b) => yearOf(a) - yearOf(b);
+
+        // كل النصوص في قائمة واحدة، لعرضها حسب القائل
+        const entries = ready.flatMap(p => DATA.sections.flatMap(k => (p[k] || []).map(x => ({ p, k, x }))));
+        const authors = Object.entries(DATA.authors).filter(([, a]) => !a.hide)
+            .map(([key, a]) => ({ key, ...a, items: entries.filter(e => e.x.a === key) }))
+            .filter(a => a.items.length).sort((a, b) => a.y - b.y);
+
+        const TABS = [['people', 'By People', 'fa-users'], ['country', 'By Country', 'fa-flag'], ['author', 'By Author', 'fa-feather-pointed']];
+        let tab = 'people', query = '';
+        try { if (TABS.some(t => t[0] === sessionStorage.getItem('peoplesTab'))) tab = sessionStorage.getItem('peoplesTab'); } catch (e) { }
+
+        const crumbSep = `<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>`;
+        const setBreadcrumb = (...names) => {
+            breadcrumbEl.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>`
+                + `${crumbSep} <a href="history.html" class="hover:text-slate-900 transition font-medium">History</a>`
+                + `${crumbSep} <a href="${PAGE}" class="hover:text-slate-900 transition">Peoples</a>`
+                + names.filter(Boolean).map(n => `${crumbSep} <span class="text-slate-800"><bdi>${esc(n)}</bdi></span>`).join('');
+            breadcrumbEl.scrollLeft = breadcrumbEl.scrollWidth;   // في الجوال: أظهر آخر المسار
+        };
+
+        const setBackground = (iso) => {
+            bgEl.style.backgroundImage = iso ? `url('${flag(iso, 1920)}')` : DEFAULT_BG;
+            bgEl.style.opacity = iso ? '0.05' : '0.08';
+        };
+
+        /* ------------------------------ القائمة ------------------------------ */
+
+        const count = (p) => DATA.sections.reduce((n, k) => n + (p[k] || []).length, 0);
+
+        const peopleCard = (p) => `
+            <a href="${PAGE}#${p.id}" class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col items-center text-center card-hover shadow-sm group">
+                <h3 class="ar-name font-bold text-slate-800 text-xl" dir="rtl" lang="ar">${esc(p.ar)}</h3>
+                <p class="font-semibold text-slate-500 text-sm mt-0.5">${esc(p.en)}</p>
+                <div class="flex flex-wrap justify-center gap-1.5 mt-3">${p.countries.map(countryOf).map(c => `<img src="${flag(c.iso, 40)}" alt="${esc(c.name)}" title="${esc(c.name)}" class="w-7 h-auto rounded-sm shadow-sm">`).join('')}</div>
+                ${p.old && p.old.length ? `<p class="ar-name text-xs text-slate-500 mt-3 leading-relaxed" dir="rtl" lang="ar">${esc(p.old.join('، '))}</p>` : ''}
+                <p class="ar-name text-xs font-bold mt-auto pt-3" style="color:var(--ppl-tx)" dir="rtl" lang="ar">النصوص: ${count(p)}</p>
+            </a>`;
+
+        const countryCard = (c) => `
+            <a href="${DATA.link(c.name)}" class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center card-hover shadow-sm group">
+                <img src="${flag(c.iso, 80)}" alt="" class="w-12 h-auto rounded-sm mb-3 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                <h3 class="font-semibold text-slate-700 text-sm">${esc(c.name)}</h3>
+                <p class="ar-name text-sm text-slate-500 mt-0.5" dir="rtl" lang="ar">${esc(c.ar)}</p>
+                <p class="ar-name text-xs text-slate-500 mt-2 leading-relaxed" dir="rtl" lang="ar">${esc(DATA.ofCountry(c.name).map(p => p.ar).join('، '))}</p>
+            </a>`;
+
+        const authorCard = (a) => `
+            <a href="${PAGE}?author=${a.key}" class="bg-white border border-slate-200 rounded-2xl p-4 card-hover shadow-sm ar" lang="ar">
+                <h3 class="ar-name font-bold text-slate-800">${esc(a.ar)}</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${esc(a.who)}، ${esc(a.date)}</p>
+                <p class="ar-name text-xs font-bold mt-2" style="color:var(--ppl-tx)">${esc([...new Set(a.items.map(e => e.p.ar))].join('، '))}</p>
+            </a>`;
+
+        const gridPeople = (list) => `<div dir="rtl" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">${list.map(peopleCard).join('')}</div>`;
+        const gridCountries = (list) => `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">${list.map(countryCard).join('')}</div>`;
+        const gridAuthors = (list) => `<div dir="rtl" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">${list.map(authorCard).join('')}</div>`;
+        const block = (title, html) => `<section class="mb-10">${title}${html}</section>`;
+        const headEn = (icon, color, text) => `
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg border ${color}"><i class="fa-solid ${icon}"></i></div>
+                <h2 class="text-xl font-bold text-slate-800">${esc(text)}</h2>
+            </div>`;
+        const headAr = (text) => `<h2 class="ar ar-name text-xl font-bold text-slate-800 mb-4" lang="ar">${esc(text)}</h2>`;
+
+        const LISTS = {
+            people: () => gridPeople(ready),
+            country: () => DATA.continents.map(cont => {
+                const items = readyCountries.filter(c => c.continent === cont.name).sort(byName);
+                return items.length ? block(headEn(cont.icon, cont.color, cont.name), gridCountries(items)) : '';
+            }).join(''),
+            author: () => [['القدماء', a => a.y < MODERN], ['المحدثون', a => a.y >= MODERN]].map(([t, f]) => {
+                const items = authors.filter(f);
+                return items.length ? block(headAr(t), gridAuthors(items)) : '';
+            }).join('')
+        };
+
+        // البحث بالاسم يشمل الشعوب والدول والقائلين معًا، والتبويب المختار أولًا
+        const search = () => {
+            const q = norm(query);
+            const hit = (...names) => names.some(n => norm(n).includes(q));
+            const found = {
+                people: ready.filter(p => hit(p.ar, p.en, ...(p.old || []))),
+                country: readyCountries.filter(c => hit(c.ar, c.name)).sort(byName),
+                author: authors.filter(a => hit(a.ar))
+            };
+            const draw = { people: gridPeople, country: gridCountries, author: gridAuthors };
+            const title = { people: ['fa-users', 'Peoples'], country: ['fa-flag', 'Countries'], author: ['fa-feather-pointed', 'Authors'] };
+            const order = [tab, ...TABS.map(t => t[0]).filter(t => t !== tab)];
+            return order.filter(t => found[t].length).map(t => block(headEn(title[t][0], 'ppl-chip', title[t][1]), draw[t](found[t]))).join('')
+                || `<p class="text-center text-slate-400 italic py-8">No names match your search.</p>`;
+        };
+
+        const paintList = () => { document.getElementById('ppl-list').innerHTML = norm(query) ? search() : LISTS[tab](); };
+
+        const renderList = () => {
+            document.title = 'Peoples | hejaili.com';
+            setBackground(null); setBreadcrumb();
+            const e = DATA.epigraph, ea = DATA.authors[e.a];
+            contentEl.innerHTML = `
+                <div class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4">مناقب الشعوب ومثالبها</h1>
+                    <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">ما قاله الأدباء والمؤرخون والرحالة في وصف الشعوب، قديمًا وحديثًا، مدحًا وذمًا. وهي أقوال أصحابها، لا حكم على أحد.</p>
+                    <p class="text-slate-700 max-w-2xl mx-auto mt-4 leading-relaxed">«${esc(e.q)}» <span class="text-sm text-slate-500 whitespace-nowrap">${esc(ea.ar)}، ${sourceLink(e.src)}</span></p>
+                </div>
+                <div class="max-w-md mx-auto mb-4 fade-in relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="search" id="ppl-search" value="${esc(query)}" placeholder="Search peoples, countries, authors..." aria-label="Search by name" class="w-full bg-white border border-slate-200 rounded-2xl pl-11 pr-4 py-3 text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div role="tablist" class="max-w-md mx-auto mb-10 fade-in flex justify-center gap-1 sm:gap-2 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm">
+                    ${TABS.map(([id, label, icon]) => `<button role="tab" id="tab-${id}" aria-controls="ppl-list" aria-selected="${tab === id}" class="ppl-tab flex-1 px-2 sm:px-4 py-2.5 rounded-xl border border-transparent text-sm font-bold transition whitespace-nowrap"><i class="fa-solid ${icon} mr-1.5 hidden sm:inline-block"></i>${label}</button>`).join('')}
+                </div>
+                <div id="ppl-list" role="tabpanel" class="fade-in"></div>`;
+            paintList();
+            document.getElementById('ppl-search').addEventListener('input', (ev) => { query = ev.target.value; paintList(); });
+            TABS.forEach(([id]) => document.getElementById('tab-' + id).addEventListener('click', () => {
+                tab = id;
+                try { sessionStorage.setItem('peoplesTab', id); } catch (err) { }
+                TABS.forEach(([x]) => document.getElementById('tab-' + x).setAttribute('aria-selected', x === tab));
+                paintList();
+            }));
+        };
+
+        /* ------------------------------ النصوص ------------------------------ */
+
+        const WITNESS = { seen: ['شاهد بنفسه', 'شاهدت بنفسها'], told: ['نقل عن غيره', 'نقلت عن غيرها'], view: ['حكم عام بلا مشاهدة', 'حكم عام بلا مشاهدة'] };
+
+        function sourceLink(s) {
+            return `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="ppl-link"><bdi>${esc(s.book)}</bdi>${s.ref ? `، <bdi>${esc(s.ref)}</bdi>` : ''}</a>`;
+        }
+
+        // «قال الجاحظ» أو «منسوب إلى سليمان التاجر»، ثم التعريف به وتاريخه
+        const byline = (x, verb, linked) => {
+            const a = DATA.authors[x.a];
+            const v = x.attr ? 'منسوب إلى' : (a.f ? verb[1] : verb[0]);
+            const name = linked ? `<a href="${PAGE}?author=${x.a}" class="hover:underline underline-offset-4">${esc(a.ar)}</a>` : esc(a.ar);
+            return `<p class="text-sm leading-relaxed"><span class="font-bold" style="color:var(--ppl-tx)">${v} ${name}</span> <span class="text-slate-500">${esc([a.who, a.date].filter(Boolean).join('، '))}</span></p>`;
+        };
+        const foot = (parts) => `<p class="text-sm text-slate-500 mt-2 leading-relaxed">${parts.filter(Boolean).join(' · ')}</p>`;
+        const line = (label, text) => text ? `<p class="text-sm text-slate-600 mt-2 leading-relaxed"><span class="font-bold text-slate-700">${label}:</span> ${esc(text)}</p>` : '';
+        const orig = (x) => x.orig ? `<p class="ppl-orig text-sm text-slate-500 mt-1 leading-relaxed" dir="auto"${x.lang ? ` lang="${x.lang}"` : ' lang="en"'} style="text-align:${x.lang === 'ur' ? 'right' : 'left'}">${esc(x.orig)}</p>` : '';
+        const item = (html) => `<li class="ppl-item py-5 first:pt-0 last:pb-0">${html}</li>`;
+
+        const textItem = (x, linked) => item(`
+            ${byline(x, x.q ? ['قال', 'قالت'] : ['ذكر', 'ذكرت'], linked)}
+            ${x.lead ? `<p class="text-sm text-slate-600 mt-1">${esc(x.lead)}:</p>` : ''}
+            <p class="ppl-quote mt-1">${x.q ? `«${esc(x.q)}»` : esc(x.s)}</p>
+            ${orig(x)}
+            ${line('السياق', x.ctx)}
+            ${foot([x.s ? 'تلخيص' : (x.tr ? 'ترجمة' : 'نص حرفي'), WITNESS[x.w][DATA.authors[x.a].f ? 1 : 0], sourceLink(x.src)])}`);
+
+        const proverbItem = (x, linked) => {
+            const a = DATA.authors[x.a];
+            return item(`
+                <p class="ppl-quote">«${esc(x.p)}»</p>
+                ${orig(x)}
+                ${line('المعنى', x.mean)}${line('القصة', x.story)}${line('أصله', x.from)}
+                ${foot([a.hide ? '' : `${a.f ? 'أوردته' : 'أورده'} ${linked ? `<a href="${PAGE}?author=${x.a}" class="hover:underline underline-offset-4">${esc(a.ar)}</a>` : esc(a.ar)}${a.date ? ` (${esc(a.date)})` : ''}`, sourceLink(x.src)])}`);
+        };
+
+        const poemItem = (x, linked) => item(`
+            <div class="flex flex-wrap items-start justify-between gap-2">${byline(x, ['قال', 'قالت'], linked)}<span class="ppl-chip ar-name text-xs font-bold px-2.5 py-0.5 rounded-lg">${esc(x.type)}</span></div>
+            <div class="mt-3 space-y-2" ${x.lang ? `lang="${x.lang}"` : ''}>${x.lines.map(([s, z]) => `
+                <div class="ppl-verse grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 text-center"><span>${esc(s)}</span><span>${esc(z)}</span></div>`).join('')}</div>
+            ${line('الترجمة', x.tr)}${line('المناسبة', x.on)}
+            ${x.words && x.words.length ? line('الغريب', x.words.map(([w, m]) => `${w}: ${m}`).join('. ') + '.') : ''}
+            ${foot([sourceLink(x.src)])}`);
+
+        const RENDER = { virtues: textItem, vices: textItem, notes: textItem, saidOf: proverbItem, saidBy: proverbItem, poems: poemItem };
+
+        // ترتيب زمني، مع فصل القديم عن الحديث
+        const eras = (k, items) => [['قديمًا', x => yearOf(x) < MODERN], ['حديثًا', x => yearOf(x) >= MODERN]].map(([t, f]) => {
+            const list = items.filter(f).sort(byYear);
+            return list.length ? `
+                <div class="mb-6 last:mb-0">
+                    <h4 class="ar-name text-sm font-bold text-slate-500 mb-3 pb-1 border-b border-slate-200">${t}</h4>
+                    <ul>${list.map(x => RENDER[k](x, true)).join('')}</ul>
+                </div>` : '';
+        }).join('');
+
+        /* ----------------------------- بطاقة الشعب ----------------------------- */
+
+        const panel = (id, title, icon, body, span) => body ? `
+            <section id="${id}" class="ppl-section bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm fade-in ar min-w-0 ${span ? 'lg:col-span-2' : ''}" lang="ar">
+                <h2 class="ar-name text-xl font-bold text-slate-800 mb-5 flex items-center gap-2"><i class="fa-solid ${icon} text-base" style="color:var(--ppl-tx)"></i> ${title}</h2>
+                ${body}
+            </section>` : '';
+
+        const peopleBody = (p) => {
+            const has = (k) => p[k] && p[k].length;
+            const sub = (k, title) => has(k) ? `<div class="min-w-0"><h3 class="ar-name font-bold text-slate-800 mb-4">${title}</h3>${eras(k, p[k])}</div>` : '';
+            const both = has('saidOf') && has('saidBy');
+            const proverbs = has('saidOf') || has('saidBy')
+                ? `<div class="grid grid-cols-1 ${both ? 'lg:grid-cols-2' : ''} gap-x-10 gap-y-8">${sub('saidOf', 'أمثال قيلت فيهم')}${sub('saidBy', 'أمثال من عندهم')}</div>` : '';
+            const alone = !(has('virtues') && has('vices'));
+            const parts = [
+                ['virtues', 'المناقب', 'fa-star', has('virtues') ? eras('virtues', p.virtues) : '', alone],
+                ['vices', 'المثالب', 'fa-scale-unbalanced', has('vices') ? eras('vices', p.vices) : '', alone],
+                ['proverbs', 'الأمثال', 'fa-comments', proverbs, true],
+                ['poems', 'الشعر', 'fa-feather-pointed', has('poems') ? eras('poems', p.poems) : '', true],
+                ['notes', 'الطرائف والمشاهدات', 'fa-binoculars', has('notes') ? eras('notes', p.notes) : '', true]
+            ].filter(x => x[3]);
+            const countries = p.countries.map(countryOf).map(c => `<a href="${DATA.link(c.name)}" class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 font-semibold text-slate-700 hover:brightness-95 transition"><img src="${flag(c.iso, 40)}" alt="" class="w-6 h-auto rounded-sm shadow-sm">${esc(c.ar)}</a>`).join('');
+            return `
+                <section class="bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm mb-6 fade-in ar" lang="ar">
+                    ${p.old && p.old.length ? `<p class="leading-relaxed"><span class="text-sm font-bold text-slate-500">الأسماء القديمة:</span> <span class="font-bold text-slate-800">${esc(p.old.join('، '))}</span></p>` : ''}
+                    <div class="flex flex-wrap items-center gap-2 mt-3"><span class="text-sm font-bold text-slate-500">الدول الحالية:</span> ${countries}${p.also ? `<span class="text-sm text-slate-600">${esc(p.also)}</span>` : ''}</div>
+                    ${p.note ? `<p class="mt-4 text-slate-600 leading-loose">${esc(p.note)}</p>` : ''}
+                    <div class="flex flex-wrap gap-2 mt-5">${parts.map(x => `<button type="button" data-jump="${x[0]}" class="ppl-chip ar-name text-sm font-bold px-3.5 py-1.5 rounded-xl hover:brightness-95 transition">${x[1]}</button>`).join('')}</div>
+                </section>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" dir="rtl">${parts.map(x => panel(...x)).join('')}</div>`;
+        };
+
+        const peopleHead = (p, iso) => `
+            <div class="mb-8 fade-in flex flex-col items-center">
+                ${iso ? `<img src="${flag(iso, 160)}" alt="" class="w-24 h-auto rounded-lg shadow-md border border-slate-200 mb-4">` : ''}
+                <h1 class="ar-name text-4xl md:text-5xl font-extrabold text-slate-800 text-center" dir="rtl" lang="ar">${esc(p.ar)}</h1>
+                <p class="text-lg text-slate-500 mt-2 text-center">${esc(p.en)}</p>
+            </div>`;
+
+        const renderPeople = (p) => {
+            document.title = `${p.en} · Peoples | hejaili.com`;
+            setBackground(null); setBreadcrumb(p.en);
+            contentEl.innerHTML = peopleHead(p) + peopleBody(p);
+        };
+
+        /* ----------------------------- شعوب الدولة ----------------------------- */
+
+        const renderCountry = (c) => {
+            const list = DATA.ofCountry(c.name);
+            document.title = `${c.name} · Peoples | hejaili.com`;
+            setBackground(c.iso); setBreadcrumb(c.name);
+            // شعب واحد: تُفتح بطاقته مباشرة. أكثر من شعب: تُعرض البطاقات للاختيار
+            contentEl.innerHTML = list.length === 1 ? peopleHead(list[0], c.iso) + peopleBody(list[0]) : `
+                <div class="mb-10 fade-in flex flex-col items-center">
+                    <img src="${flag(c.iso, 160)}" alt="" class="w-24 h-auto rounded-lg shadow-md border border-slate-200 mb-4">
+                    <h1 class="text-4xl font-extrabold text-slate-800 tracking-tight text-center">${esc(c.name)}</h1>
+                    <p class="ar-name text-xl text-slate-500 mt-1" dir="rtl" lang="ar">الشعوب المرتبطة بـ${esc(c.ar)}</p>
+                </div>
+                <div dir="rtl" class="fade-in flex flex-wrap justify-center gap-4">${list.map(p => `<div class="w-full sm:w-64 flex [&>a]:w-full">${peopleCard(p)}</div>`).join('')}</div>`;
+        };
+
+        /* ----------------------------- نصوص القائل ----------------------------- */
+
+        const KIND = { virtues: 'المناقب', vices: 'المثالب', saidOf: 'أمثال قيلت فيهم', saidBy: 'أمثال من عندهم', poems: 'الشعر', notes: 'الطرائف والمشاهدات' };
+
+        const renderAuthor = (a) => {
+            document.title = `${a.ar} · Peoples | hejaili.com`;
+            setBackground(null); setBreadcrumb(a.ar);
+            contentEl.innerHTML = `
+                <div class="mb-8 fade-in text-center ar-name" dir="rtl" lang="ar">
+                    <h1 class="text-4xl font-extrabold text-slate-800">${esc(a.ar)}</h1>
+                    <p class="text-lg text-slate-500 mt-2">${esc(a.who)}، ${esc(a.date)}</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-6">${ready.filter(p => a.items.some(e => e.p === p)).map(p => `
+                    <section class="bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm fade-in ar" lang="ar">
+                        <h2 class="ar-name text-xl font-bold mb-5"><a href="${PAGE}#${p.id}" class="ppl-link">${esc(p.ar)}</a></h2>
+                        ${DATA.sections.map(k => {
+                            const items = a.items.filter(e => e.p === p && e.k === k).map(e => e.x).sort(byYear);
+                            return items.length ? `<div class="mb-6 last:mb-0"><h3 class="ar-name text-sm font-bold text-slate-500 mb-3 pb-1 border-b border-slate-200">${KIND[k]}</h3><ul>${items.map(x => RENDER[k](x, false)).join('')}</ul></div>` : '';
+                        }).join('')}
+                    </section>`).join('')}
+                </div>`;
+        };
+
+        const renderSoon = (title, text) => {
+            document.title = 'Peoples | hejaili.com';
+            setBackground(null); setBreadcrumb();
+            contentEl.innerHTML = `
+                <div class="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200 p-12 text-center fade-in shadow-sm max-w-2xl mx-auto">
+                    <div class="w-20 h-20 ppl-chip rounded-full flex items-center justify-center mx-auto mb-4 text-3xl"><i class="fa-solid fa-users"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-700 mb-2 capitalize">${esc(title.replace(/-/g, ' '))}: Soon</h1>
+                    <p class="ar-name text-slate-500 mb-6" dir="rtl" lang="ar">${text}</p>
+                    <a href="${PAGE}" class="ppl-link font-semibold">All peoples</a>
+                </div>`;
+        };
+
+        /* ---- الروابط المباشرة: peoples.html#persians  ·  peoples.html?country=iran  ·  peoples.html?author=jahiz ---- */
+
+        const route = (y) => {
+            let id = location.hash.slice(1);
+            try { id = decodeURIComponent(id); } catch (e) { }
+            id = DATA.slug(id);
+            const params = new URLSearchParams(location.search);
+            const country = DATA.slug(params.get('country')), author = params.get('author');
+            if (id) {
+                const p = DATA.bySlug(id);
+                if (DATA.isComplete(p)) renderPeople(p); else renderSoon(id, 'لم تُضف بيانات هذا الشعب بعد.');
+            } else if (country) {
+                const c = readyCountries.find(x => DATA.slug(x.name) === country);
+                if (c) renderCountry(c); else renderSoon(country, 'لم تُضف شعوب هذه الدولة بعد.');
+            } else if (author) {
+                const a = authors.find(x => x.key === author);
+                if (a) renderAuthor(a); else renderSoon(author, 'لا توجد نصوص لهذا القائل.');
+            } else renderList();
+            window.scrollTo(0, y || 0);
+        };
+
+        // تنقل داخلي بلا إعادة تحميل، مع حفظ موضع التمرير عند الرجوع
+        try { history.scrollRestoration = 'manual'; } catch (e) { }
+        document.addEventListener('click', (ev) => {
+            const jump = ev.target.closest('[data-jump]');
+            if (jump) {
+                const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                document.getElementById(jump.dataset.jump).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+                return;
+            }
+            const a = ev.target.closest(`a[href^="${PAGE}"]`);
+            if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+            try {
+                history.replaceState({ y: window.scrollY }, '');
+                history.pushState({ y: 0 }, '', a.getAttribute('href'));
+            } catch (e) { return; }   // إن تعذّر ذلك فتح المتصفح الرابط بنفسه
+            ev.preventDefault();
+            route(0);
+        });
+        window.addEventListener('popstate', (ev) => route(ev.state && ev.state.y));
+        route(0);
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
