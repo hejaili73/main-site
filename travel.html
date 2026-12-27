@@ -292,6 +292,8 @@
         <span id="toast-message" class="text-sm font-medium">Action successful!</span>
     </div>
 
+    <!-- بيانات قسم Colonization: يُقرأ منها هل بطاقة الدولة مكتملة -->
+    <script src="colonization-data.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -963,6 +965,17 @@
             const empty = document.getElementById('no-country-match'); if (empty) empty.classList.toggle('hidden', shown !== 0);
         };
 
+        // مربع Colonization: رابط إن اكتملت بيانات الدولة في colonization-data.js، وإلا يظهر باهتًا وعليه Soon
+        const colonizationTile = (countryName) => {
+            const data = window.COLONIZATION, ready = !!(data && data.isReady(countryName));
+            const box = 'flex items-center justify-center gap-3 p-2 min-h-[58px] rounded-2xl border transition-all md:col-span-4 lg:col-span-1';
+            const label = '<i class="fa-solid fa-landmark text-xl w-6 text-center"></i><span class="font-bold text-sm">Colonization</span>';
+            const colors = 'background-color:#F6E7DF;border-color:#E8CDBF;color:#9A4A2B';
+            return ready
+                ? `<a href="${data.link(countryName)}" target="_blank" class="${box} hover:brightness-95" style="${colors}">${label}</a>`
+                : `<div class="${box} cursor-not-allowed select-none" style="${colors};opacity:.55" aria-disabled="true">${label}<span class="text-[10px] font-bold uppercase tracking-wider">Soon</span></div>`;
+        };
+
         window.renderCities = (continentName, countryName, isoCode) => {
             state.view = 'cities'; state.continent = continentName; state.country = countryName; state.city = null; window.setBackground(isoCode); window.updateBreadcrumb();
             const countryData = dbTemplate[continentName].countries.find(c => c.name === countryName); const countryInfo = countryData.info || {};
@@ -983,6 +996,7 @@
                         <div class="flex items-center gap-3 bg-slate-50 p-2 pl-4 rounded-2xl border border-slate-200 focus-within:border-red-300 transition-all"><i class="fa-brands fa-youtube text-red-500 text-xl w-6 text-center"></i><input type="url" placeholder="Paste YouTube link..." value="${countryInfo.youtube || ''}" onchange="updateCountryLink('${continentName}', '${escAttr(countryName)}', 'youtube', this.value, event)" class="flex-grow bg-transparent text-sm focus:outline-none text-slate-700 font-medium w-full min-w-0"><a href="${countryInfo.youtube || '#'}" target="_blank" class="w-10 h-10 shrink-0 bg-white text-slate-400 rounded-xl border border-slate-200 flex items-center justify-center hover:text-red-500 transition"><i class="fa-solid fa-arrow-right"></i></a></div>
                         <div class="flex items-center gap-3 bg-slate-50 p-2 pl-4 rounded-2xl border border-slate-200 focus-within:border-sky-300 transition-all"><i class="fa-brands fa-telegram text-sky-500 text-xl w-6 text-center"></i><input type="url" placeholder="Paste Telegram link..." value="${countryInfo.telegram || ''}" onchange="updateCountryLink('${continentName}', '${escAttr(countryName)}', 'telegram', this.value, event)" class="flex-grow bg-transparent text-sm focus:outline-none text-slate-700 font-medium w-full min-w-0"><a href="${countryInfo.telegram || '#'}" target="_blank" class="w-10 h-10 shrink-0 bg-white text-slate-400 rounded-xl border border-slate-200 flex items-center justify-center hover:text-sky-500 transition"><i class="fa-solid fa-arrow-right"></i></a></div>
                         <div class="flex items-center gap-3 bg-slate-50 p-2 pl-4 rounded-2xl border border-slate-200 focus-within:border-yellow-300 transition-all md:col-span-4 lg:col-span-1"><i class="fa-solid fa-note-sticky text-yellow-500 text-xl w-6 text-center"></i><input type="url" placeholder="Paste Google Keep link..." value="${countryInfo.keep || ''}" onchange="updateCountryLink('${continentName}', '${escAttr(countryName)}', 'keep', this.value, event)" class="flex-grow bg-transparent text-sm focus:outline-none text-slate-700 font-medium w-full min-w-0"><a href="${countryInfo.keep || '#'}" target="_blank" class="w-10 h-10 shrink-0 bg-white text-slate-400 rounded-xl border border-slate-200 flex items-center justify-center hover:text-yellow-500 transition"><i class="fa-solid fa-arrow-right"></i></a></div>
+                        ${colonizationTile(countryName)}
                     </div>
                 </div>
                 <div class="bg-white/90 backdrop-blur-sm p-6 rounded-3xl border border-slate-200 shadow-sm mb-10 fade-in">

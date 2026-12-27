@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>History | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"><a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a><i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i> <span class="font-medium">History</span></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="app-content">
+        <div class="text-center mb-10 fade-in">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight">History</h1>
+            <p class="text-slate-500 max-w-2xl mx-auto text-lg font-light">Select a section to explore.</p>
+        </div>
+        <div id="sections-grid" class="flex flex-wrap justify-center gap-6 fade-in"></div>
+    </main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | History</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        /* أقسام History: لإضافة قسم جديد انسخ سطرًا وعدّل قيمه.
+           icon من Font Awesome، والألوان: bg للخلفية وbd للإطار وtx للأيقونة. */
+        const SECTIONS = [
+            { title: "Colonization", desc: "Colonial history by country", href: "colonization.html", icon: "fa-landmark", bg: "#F6E7DF", bd: "#E8CDBF", tx: "#9A4A2B" }
+        ];
+
+        document.getElementById('sections-grid').innerHTML = SECTIONS.map(s => `
+            <a href="${s.href}" class="w-full sm:w-72 bg-white border border-slate-200 rounded-3xl p-8 flex flex-col items-center justify-center text-center card-hover shadow-sm">
+                <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl mb-6 border" style="background:${s.bg};border-color:${s.bd};color:${s.tx}"><i class="fa-solid ${s.icon}"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">${s.title}</h2>
+                <span class="text-sm font-medium text-slate-500">${s.desc}</span>
+            </a>`).join('');
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
