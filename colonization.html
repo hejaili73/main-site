@@ -389,7 +389,7 @@
                     <p class="mt-6 leading-loose">${esc(c.summary)}</p>
                 </section>
                 ${powers.length ? panel('القوى المستعمِرة', 'fa-landmark', powerRows(c.colonizers)) : ''}
-                ${c.pressures && c.pressures.length ? panel('ضغوط أجنبية لم تبلغ الاستعمار', 'fa-scale-unbalanced', powerRows(c.pressures)) : ''}
+                ${c.pressures && c.pressures.length ? panel('ضغوط أجنبية واحتلالات جزئية أو مؤقتة', 'fa-scale-unbalanced', powerRows(c.pressures)) : ''}
                 ${c.colonies ? panel('المستعمرات والأقاليم', 'fa-earth-americas', colonyList(c)) : ''}
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6" dir="rtl">
                     ${panel('الأثر الباقي اليوم', 'fa-seedling', bullets(c.legacy))}
