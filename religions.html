@@ -471,7 +471,8 @@
                 else if (who.length) found.people.push(sectCard(s, `<span class="font-bold text-slate-700">من أعلامه:</span> ${esc(who.join('، '))}`));
             });
             const part = (k, icon, title) => found[k].length ? `<section class="mb-8">${head(icon, 'rel-chip', title, '', found[k].length)}${grid(found[k].join(''))}</section>` : '';
-            return part('rel', 'fa-hands-praying', 'الأديان') + part('sect', 'fa-sitemap', 'المذاهب والفرق') + part('founder', 'fa-user', 'المؤسسون') + part('people', 'fa-user-group', 'الأعلام')
+            const pages = BRANCHES.filter(b => hit(b.ar) || hit(b.en) || hit(b.keys)).map(branchCard).join('');
+            return (pages && `<section class="mb-8">${pages}</section>`) + part('rel', 'fa-hands-praying', 'الأديان') + part('sect', 'fa-sitemap', 'المذاهب والفرق') + part('founder', 'fa-user', 'المؤسسون') + part('people', 'fa-user-group', 'الأعلام')
                 || `<p class="text-center text-slate-400 italic py-8">No religions or schools match your search.</p>`;
         };
 
@@ -624,10 +625,20 @@
                     </div>
                 </section>`;
 
+        // فروع لها صفحة مستقلة، وتظهر في صفحة الدين أو المذهب وفي البحث
+        const BRANCHES = [{ in: ['christianity', 'catholic'], href: 'popes.html', icon: 'fa-church', ar: 'معجم الباباوات', en: 'Popes', keys: 'بابا الفاتيكان روما pope vatican', note: 'باباوات روما من بطرس إلى اليوم: عهودهم، وعلاقتهم بالمسلمين، ودورهم في الحروب الصليبية ونشر المسيحية.' }];
+        const branchCard = (b) => `
+            <a href="${b.href}" class="bg-white border border-slate-200 rounded-2xl p-5 card-hover shadow-sm ar flex items-center gap-4" lang="ar">
+                <span class="rel-chip w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0"><i class="fa-solid ${b.icon}"></i></span>
+                <span class="min-w-0 flex-1"><span class="ar-name block font-bold text-slate-800 text-xl leading-snug">${esc(b.ar)}</span><span class="block text-sm text-slate-600 leading-relaxed">${esc(b.note)}</span></span>
+                <i class="fa-solid fa-chevron-left text-sm" style="color:var(--rel-tx)"></i>
+            </a>`;
+        const branchesOf = (id) => BRANCHES.filter(b => b.in.includes(id)).map(b => `<div class="mb-6 fade-in">${branchCard(b)}</div>`).join('');
+
         const renderReligion = (r, part) => {
             document.title = `${r.en} · Religions | hejaili.com`;
             setBreadcrumb([r.en]);
-            const top = title(r, chip(kindOf(r).ar, `k-chip k-${r.group}`)) + intro(r);
+            const top = title(r, chip(kindOf(r).ar, `k-chip k-${r.group}`)) + intro(r) + branchesOf(r.id);
             if (r.brief) {
                 contentEl.innerHTML = top + cols(r.brief.map(([t, icon, items]) => panel(t, icon, bullets(items))).join(''));
                 return;
@@ -669,6 +680,7 @@
                         <button type="button" data-show="${s.id}" class="rel-btn ar-name text-sm font-bold px-3.5 rounded-xl transition"><i class="fa-solid fa-sitemap ml-1.5"></i>موضعه في الشجرة</button>
                     </div>
                 </section>
+                ${branchesOf(s.id)}
                 ${cols(`
                     ${panel('سبب النشأة', 'fa-seedling', para(s.why))}
                     ${panel('ما يميزه عن غيره', 'fa-fingerprint', para(s.marks))}
