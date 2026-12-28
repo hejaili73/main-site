@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Missions · Religions | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== Missions: ألوان قسم Religions نفسها ===== */
+        :root { --rel-bg: #E8EDDD; --rel-bd: #CDD8B8; --rel-tx: #4B6327;
+                --c-c: #2f6fb5; --c-m: #1f9a6b; --c-x: #c27a2c; --c-n: #b9b2a6; }
+        .ar { font-family: 'Inter', 'Tajawal', sans-serif; direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .rel-chip { background: var(--rel-bg); border: 1px solid var(--rel-bd); color: var(--rel-tx); }
+        .rel-tab { color: var(--ink-soft); }
+        .rel-tab[aria-selected="true"] { background: var(--rel-bg); border-color: var(--rel-bd); color: var(--rel-tx); }
+        .rel-link { color: var(--rel-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rel-bd); }
+        .rel-link:hover { text-decoration-color: var(--rel-tx); }
+        .rel-btn { background: var(--surface); border: 1px solid var(--border); color: var(--ink); min-height: 40px; }
+        .rel-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+        .rel-btn[aria-pressed="true"] { background: var(--rel-bg); border-color: var(--rel-bd); color: var(--rel-tx); }
+        .rel-item + .rel-item { border-top: 1px solid var(--border); }
+        .rel-select { background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); height: 48px; }
+        details.fold > summary { cursor: pointer; list-style: none; }
+        details.fold > summary::-webkit-details-marker { display: none; }
+        details.fold[open] > summary .fa-chevron-down { transform: rotate(180deg); }
+        .flag-img { box-shadow: 0 0 0 1px var(--border-strong); border-radius: 4px; }
+
+        /* الخارطة */
+        .map-box { position: relative; height: min(66vh, 640px); min-height: 380px; background: #e3ecef; overflow: hidden; }
+        .map-svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+        .map-svg.is-dragging { cursor: grabbing; }
+        .map-svg.is-over { cursor: pointer; }
+        .map-svg path { stroke: rgba(74, 62, 40, .42); stroke-width: .6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+        .map-svg .land-other { fill: #ddd6c8; }
+        .map-svg .outline { fill: none; stroke: var(--ink-strong); stroke-width: 1.8; pointer-events: none; }
+        .map-svg circle { stroke: rgba(74, 62, 40, .6); stroke-width: 1; }
+        .map-svg circle.is-near { stroke: var(--ink-strong); stroke-width: 2; }
+        .map-tip { position: absolute; top: 12px; right: 12px; max-width: calc(100% - 76px); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; padding: 7px 13px; pointer-events: none; box-shadow: 0 4px 14px var(--shadow); line-height: 1.6; }
+        .map-tip:empty { display: none; }
+        .map-zoom { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+        .map-zoom button { width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 2px 8px var(--shadow); }
+        .key { display: inline-flex; align-items: center; gap: 7px; }
+        .key i { width: 18px; height: 14px; border-radius: 4px; border: 1px solid rgba(60,50,30,.18); flex: none; }
+
+        /* شرائط النسب: مسيحيون ثم مسلمون ثم أديان أخرى ثم بلا دين */
+        .bar { display: flex; gap: 2px; height: 20px; border-radius: 6px; overflow: hidden; }
+        .bar > span { min-width: 0; height: 100%; }
+        .s-C { background: var(--c-c); } .s-M { background: var(--c-m); } .s-X { background: var(--c-x); } .s-N { background: var(--c-n); }
+        .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex: none; }
+
+        /* الجدول */
+        .tbl-wrap { overflow: auto; max-height: 76vh; }
+        .tbl { border-collapse: separate; border-spacing: 0; width: 100%; }
+        .tbl th, .tbl td { padding: 9px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+        .tbl thead th { position: sticky; top: 0; z-index: 2; background: var(--surface-alt); padding: 0; vertical-align: bottom; }
+        .tbl thead button { width: 100%; padding: 11px 12px; font-weight: 700; text-align: right; color: var(--ink-soft); white-space: normal; line-height: 1.35; }
+        .tbl thead th[aria-sort="ascending"] button, .tbl thead th[aria-sort="descending"] button { color: var(--rel-tx); }
+        .tbl th:first-child { position: sticky; right: 0; z-index: 1; background: var(--surface); font-weight: 700; }
+        .tbl thead th:first-child { z-index: 3; background: var(--surface-alt); }
+        .tbl tbody tr { cursor: pointer; }
+        .tbl tbody tr:hover td, .tbl tbody tr:hover th { background: var(--surface-alt); }
+        .tbl .num { font-variant-numeric: tabular-nums; }
+        @media (max-width: 767px) { .tbl th:nth-child(2), .tbl td:nth-child(2) { display: none; } .tbl th:first-child { max-width: 128px; white-space: normal; } }
+        .mini { display: block; height: 4px; border-radius: 2px; background: var(--border); margin-top: 4px; width: 72px; overflow: hidden; }
+        .mini i { display: block; height: 100%; border-radius: 2px; }
+
+        /* المقارنة */
+        .cmp-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .cmp-pair > * { padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+        .cmp-pair > * + * { border-right: 1px solid var(--border); }
+        .cmp-row + .cmp-row { border-top: 1px solid var(--border); }
+        .cmp-label { padding: 10px 16px 0; color: var(--rel-tx); }
+        @media (min-width: 768px) {
+            .cmp-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); }
+            .cmp-label { padding: 18px 20px; border-left: 1px solid var(--border); background: var(--surface-alt); }
+            .cmp-pair > * { padding: 18px 22px; }
+        }
+
+        /* صفحة أفريقيا */
+        .af-sec { scroll-margin-top: 72px; }
+        .rg-svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .rg-svg .grid { stroke: var(--border); stroke-width: 1; }
+        .rg-svg .line { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+        .rg-svg text { font: 500 11px 'Inter', 'Tajawal', sans-serif; fill: var(--ink-soft); }
+        .rg-svg .end { font-weight: 700; fill: var(--ink-strong); }
+        .rg-svg .cross { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+        .db-row { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: center; column-gap: 12px; min-height: 34px; }
+        .db-track { position: relative; height: 26px; background: linear-gradient(to left, var(--border) 1px, transparent 1px) 0 0 / 25% 100%; border-left: 1px solid var(--border); }
+        .db-line { position: absolute; top: 12px; height: 3px; border-radius: 2px; opacity: .45; }
+        .db-a, .db-b { position: absolute; top: 7px; width: 12px; height: 12px; margin-right: -6px; border-radius: 50%; }
+        .db-a { background: var(--surface); border: 2.5px solid; }
+        .db-b { box-shadow: 0 0 0 2px var(--surface); }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--rel-tx); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="app-content"></main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | Religions · Missions</p>
+        </div>
+    </footer>
+
+
+    <!-- بيانات الدول والبطاقات وحدود الخارطة: أضف الجديد في هذا الملف فقط -->
+    <script src="missions-data.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const DATA = window.MISSIONS;
+        const contentEl = document.getElementById('app-content');
+        const breadcrumbEl = document.getElementById('breadcrumb');
+        const PAGE = 'missions.html';
+        const { countries, byId, actors: ACTORS, continents: CONTS, africa: AF, geo: GEO } = DATA;
+
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        // النص مع روابطه الداخلية: دولة، أو بابا، أو مذهب، أو صفحة نشر المسيحية في معجم الباباوات
+        const HREF = { c: id => DATA.link(id), p: id => `popes.html#${id}`, r: id => `religions.html#${id}` };
+        const rich = (s) => esc(s).replace(/(\d[\d.]*%)/g, '\u200e$1').replace(/\[\[(?:([cpr]):([a-z0-9-]+)|mission)\|([^\]]+)\]\]/g, (_, k, id, t) => `<a href="${k ? HREF[k](id) : 'popes.html#mission'}" class="rel-link font-bold">${t}</a>`);
+
+        // توحيد النص ليعمل البحث بالعربية والإنجليزية مهما اختلفت الهمزات والتشكيل
+        const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0653-\u0655]/g, '')
+            .replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').replace(/['’«»]/g, '').trim();
+
+        const pct = (n) => n < 0.1 ? 'أقل من \u200e0.1%' : `\u200e${n}%`;   // \u200e يثبّت علامة النسبة بعد الرقم
+        const contOf = (c) => CONTS.find(x => x.id === c.ct);
+        const CENT = { 1: 'القرن الأول', 2: 'القرن الثاني', 3: 'القرن الثالث', 4: 'القرن الرابع', 5: 'القرن الخامس', 6: 'القرن السادس', 7: 'القرن السابع', 8: 'القرن الثامن', 9: 'القرن التاسع', 10: 'القرن العاشر', 11: 'القرن الحادي عشر', 12: 'القرن الثاني عشر', 13: 'القرن الثالث عشر', 14: 'القرن الرابع عشر', 15: 'القرن الخامس عشر', 16: 'القرن السادس عشر', 17: 'القرن السابع عشر', 18: 'القرن الثامن عشر', 19: 'القرن التاسع عشر', 20: 'القرن العشرون' };
+        const FAITH = { C: 'المسيحية', M: 'الإسلام', N: 'بلا دين', H: 'الهندوسية', B: 'البوذية', J: 'اليهودية', O: 'أديان شعبية' };
+
+        /* ------------------------------ الحالة ------------------------------ */
+
+        const TABS = [['map', 'Map', 'fa-earth-africa'], ['africa', 'Africa', 'fa-chart-line'], ['eras', 'Eras', 'fa-timeline'], ['muslim-lands', 'Muslim Lands', 'fa-mosque'], ['means', 'Means', 'fa-toolbox']];
+        const VIEWS = [['map', 'الخارطة', 'fa-map'], ['table', 'الجدول', 'fa-table'], ['compare', 'المقارنة', 'fa-code-compare']];
+        const state = { tab: 'map', view: 'map', query: '', metric: 'C', cam: null, ct: '', sort: ['C', -1], pair: ['nigeria', 'ethiopia'], db: 'C' };
+        try { Object.assign(state, JSON.parse(sessionStorage.getItem('missions') || '{}'), { query: '' }); } catch (e) { }
+        if (!TABS.some(t => t[0] === state.tab)) state.tab = 'map';
+        if (!VIEWS.some(t => t[0] === state.view)) state.view = 'map';
+        if (!Array.isArray(state.sort)) state.sort = ['C', -1];
+        if (!Array.isArray(state.pair) || state.pair.length !== 2 || !state.pair.every(id => byId[id])) state.pair = ['nigeria', 'ethiopia'];
+        const save = () => { try { const { query, ...keep } = state; sessionStorage.setItem('missions', JSON.stringify(keep)); } catch (e) { } };
+
+        const crumbSep = `<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>`;
+        const setBreadcrumb = (name) => {
+            const step = (href, t) => `${crumbSep} <a href="${href}" class="hover:text-slate-900 transition">${t}</a>`;
+            breadcrumbEl.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>`
+                + step('religions.html', 'Religions') + step('religions.html#christianity', 'Christianity') + step(`${PAGE}#`, 'Missions')
+                + (name ? `${crumbSep} <span class="text-slate-800">${esc(name)}</span>` : '');
+            breadcrumbEl.scrollLeft = breadcrumbEl.scrollWidth;   // في الجوال: أظهر آخر المسار
+        };
+
+        /* ------------------------------ ألوان الخارطة ------------------------------ */
+
+        const BLUE = ['#f8f3e8', '#d3e2f1', '#abc9e5', '#7daad6', '#4f88c2', '#2f6aa8', '#174a80'];
+        const GREEN = ['#f8f3e8', '#cfe9db', '#a3d3ba', '#70b995', '#409c72', '#1f7d56', '#0c5a3b'];
+        const STEPS = [1, 10, 25, 50, 75, 90];
+        const STEP_AR = ['أقل من 1%', '1–10%', '10–25%', '25–50%', '50–75%', '75–90%', '90% فأكثر'];
+        const scale = (ramp, k) => ({ of: c => ramp[STEPS.filter(s => c[k] >= s).length], keys: STEP_AR.map((t, i) => [ramp[i], t]) });
+        const TOPS = { C: '#2f6fb5', M: '#1f9a6b', H: '#d9622b', B: '#d9a514', J: '#b8408c', N: '#a39c90', O: '#6f5f4c' };
+        const ERAS = [[6, 'القرون 1–6', '#5b3a12'], [14, 'القرون 7–14', '#86571d'], [16, 'القرنان 15–16', '#ad7a35'], [18, 'القرنان 17–18', '#cda161'], [19, 'القرن 19', '#e3c593'], [21, 'القرن 20', '#f3e4c5']];
+        const WHO = { orders: '#2f6fb5', prot: '#d9a514', both: '#b8408c', state: '#6f5f4c', local: '#1f9a6b', settlers: '#d9622b', traders: '#7fa8a3' };
+        const SOON = '#e6dfd0';
+        const pale = (hex) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.5 + 253 * 0.5).toString(16).padStart(2, '0')).join('');
+        const era = (c) => c.card?.org && ERAS.find(e => c.card.org.c <= e[0]);
+        const METRICS = {
+            C: { ar: 'نسبة المسيحيين', ...scale(BLUE, 'C'), tip: c => `مسيحيون ${pct(c.C)}` },
+            M: { ar: 'نسبة المسلمين', ...scale(GREEN, 'M'), tip: c => `مسلمون ${pct(c.M)}` },
+            top: { ar: 'الديانة الغالبة', of: c => c.most ? TOPS[c.top] : pale(TOPS[c.top]), keys: Object.keys(TOPS).map(k => [TOPS[k], FAITH[k]]), note: 'اللون الباهت: أكبر الفئات من غير أن تبلغ نصف السكان.', tip: c => `${FAITH[c.top]} ${pct(c.top === 'O' ? c.parts.O : c[c.top] ?? c.parts[c.top])}` },
+            org: { ar: 'بدء التنصير المنظم', of: c => era(c)?.[2] || SOON, keys: () => ERAS.filter(e => countries.some(c => era(c) === e)).map(e => [e[2], e[1]]), soon: true, tip: c => c.card?.org ? CENT[c.card.org.c] : 'لا تاريخ موثقًا' },
+            who: { ar: 'الجهة الرئيسية', of: c => WHO[c.card?.main] || SOON, keys: () => Object.keys(WHO).filter(k => countries.some(c => c.card?.main === k)).map(k => [WHO[k], ACTORS[k].ar]), soon: true, tip: c => c.card?.main ? ACTORS[c.card.main].ar : 'لا تاريخ موثقًا' }
+        };
+        if (!METRICS[state.metric]) state.metric = 'C';
+        const REGIONS = [['africa', 'أفريقيا'], ['world', 'العالم'], ['europe', 'أوروبا'], ['asia', 'آسيا'], ['oceania', 'أوقيانوسيا'], ['north', 'أمريكا الشمالية'], ['south', 'أمريكا الجنوبية']];
+
+        /* ------------------------------ أجزاء مشتركة ------------------------------ */
+
+        const SEG = [['C', 'مسيحيون'], ['M', 'مسلمون'], ['X', 'أديان أخرى'], ['N', 'بلا دين']];
+        const barOf = (v, cls = '') => `<div class="bar ${cls}" role="img" aria-label="${SEG.map(([k, t]) => v[k] ? `${t} ${v[k]}%` : '').filter(Boolean).join('، ')}">${SEG.map(([k]) => v[k] > 0 ? `<span class="s-${k}" style="flex:${v[k]} 0 0"></span>` : '').join('')}</div>`;
+        const barKey = (names = SEG) => `<div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">${names.map(([k, t]) => `<span class="key"><span class="dot s-${k}"></span>${t}</span>`).join('')}</div>`;
+        const flag = (c, w) => `<img class="flag-img shrink-0" src="https://flagcdn.com/w${w > 40 ? 160 : 80}/${c.iso}.png" alt="" width="${w}" loading="lazy" onerror="this.remove()">`;
+        const pageHead = (title, text) => `<div class="ar mb-5" lang="ar"><h2 class="ar-name text-2xl sm:text-3xl font-extrabold text-slate-800">${title}</h2><p class="text-slate-600 leading-relaxed mt-1 max-w-3xl">${text}</p></div>`;
+        const chip = (t, cls = 'rel-chip') => `<span class="${cls} text-sm font-bold px-3 py-1 rounded-xl">${t}</span>`;
+        const countryCard = (c) => `
+            <a href="${DATA.link(c.id)}" class="bg-white border border-slate-200 rounded-2xl p-4 card-hover shadow-sm ar block" lang="ar">
+                <span class="flex items-center gap-3">${flag(c, 34)}<span class="min-w-0"><span class="ar-name block font-bold text-slate-800 text-lg leading-snug">${esc(c.ar)}</span><span class="block text-xs font-semibold text-slate-500" dir="ltr" lang="en" style="text-align:right">${esc(c.name)}</span></span></span>
+                <span class="block mt-3">${barOf(c)}</span>
+                <span class="block text-sm text-slate-600 mt-2">مسيحيون ${pct(c.C)} · مسلمون ${pct(c.M)}</span>
+            </a>`;
+
+        /* ------------------------------ الخارطة ------------------------------ */
+
+        // فك الحدود: كل ضلع سلسلة فروق، والأضلاع مشتركة بين الدول المتجاورة
+        const ARCS = GEO.arcs.split(' ').map(s => {
+            const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', out = [];
+            let x = 0, y = 0, v = 0, sh = 0, odd = false;
+            for (const ch of s) {
+                const d = A.indexOf(ch);
+                v |= (d & 31) << sh; sh += 5;
+                if (d & 32) continue;
+                const n = v & 1 ? -(v >>> 1) : v >>> 1;
+                if (odd) { y += n; out.push([x, y]); } else x += n;
+                odd = !odd; v = 0; sh = 0;
+            }
+            return out;
+        });
+        const ringPts = (ring) => ring.flatMap((i, n) => { const a = i < 0 ? ARCS[~i].slice().reverse() : ARCS[i]; return n ? a.slice(1) : a; });
+        const shapeOf = (polys) => {
+            let d = '', big = 0, box = null;
+            polys.forEach(p => p.forEach((ring, n) => {
+                const pts = ringPts(ring);
+                d += 'M' + pts.map(q => q.join(' ')).join('L') + 'Z';
+                if (n) return;
+                const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], a = (b[2] - b[0]) * (b[3] - b[1]);
+                if (a >= big) { big = a; box = b; }
+            }));
+            return { d, box };
+        };
+        const SHAPES = countries.map(c => {
+            if (GEO.shapes[c.iso]) return { c, ...shapeOf(GEO.shapes[c.iso]) };
+            const [x, y] = GEO.points[c.iso];
+            return { c, d: '', box: [x, y, x, y] };
+        });
+        const OTHER = GEO.territories.map(t => shapeOf(t).d).join('');
+
+        const mapHtml = () => `
+            <div class="ar" lang="ar">
+                <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="ما تعرضه الألوان">${Object.entries(METRICS).map(([k, m]) => `<button type="button" data-metric="${k}" aria-pressed="${state.metric === k}" class="rel-btn ar-name px-3.5 text-sm font-bold rounded-xl transition">${m.ar}</button>`).join('')}</div>
+                <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+                    <div class="flex flex-wrap gap-1.5 p-3 border-b border-slate-200" role="group" aria-label="تكبير منطقة">${REGIONS.map(([k, t], i) => `<button type="button" data-region="${k}" class="rel-btn ar-name px-3 text-sm font-bold rounded-xl transition">${i ? '' : '<i class="fa-solid fa-earth-africa ml-1.5" style="color:var(--rel-tx)"></i>'}${t}</button>`).join('')}</div>
+                    <div class="map-box" id="map-box" dir="ltr">
+                        <svg class="map-svg" id="map" role="img" aria-label="خارطة دول العالم. الأرقام نفسها في الجدول.">
+                            <g id="map-g"><path class="land-other" d="${OTHER}"></path>${SHAPES.map((s, i) => s.d ? `<path data-i="${i}" d="${s.d}"></path>` : '').join('')}<path class="outline" id="map-line" d=""></path></g>
+                            <g id="map-dots">${SHAPES.map((s, i) => `<circle data-i="${i}" r="5" style="display:none"></circle>`).join('')}</g>
+                        </svg>
+                        <div class="map-tip ar ar-name text-sm" lang="ar" id="map-tip" aria-live="polite"></div>
+                        <div class="map-zoom"><button type="button" class="rel-btn" data-zoom="1.6" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button><button type="button" class="rel-btn" data-zoom="0.625" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button></div>
+                    </div>
+                    <div class="p-4 border-t border-slate-200" id="map-key"></div>
+                </div>
+                <p class="text-sm text-slate-500 leading-relaxed mt-3">اضغط الدولة لفتح بطاقتها، واسحب للتحريك، وكبّر بالأزرار أو بإصبعين. الدول الصغيرة نقاط، وتظهر كلها مع التكبير. النسب تقديرات لسنة 2020م، و12 دولة صغيرة لسنة 2025م. والأقاليم التابعة لدول أخرى بلون محايد.</p>
+            </div>`;
+
+        const bindMap = () => {
+            const box = document.getElementById('map-box'), svg = document.getElementById('map'), g = document.getElementById('map-g'), line = document.getElementById('map-line'), tip = document.getElementById('map-tip');
+            const paths = [...g.querySelectorAll('[data-i]')], dots = [...document.querySelectorAll('#map-dots circle')];
+            const cam = { x: 0, y: 0, k: 1, w: box.clientWidth, h: box.clientHeight };
+            const minK = () => Math.min(cam.w / GEO.w, cam.h / GEO.h) * 0.95, maxK = () => 1.6;
+            let shown = [], queued = 0, near = null, moved = false;
+
+            const draw = () => {
+                queued = 0;
+                cam.k = Math.min(maxK(), Math.max(minK(), cam.k));
+                const hw = cam.w / 2 / cam.k, hh = cam.h / 2 / cam.k;
+                cam.x = hw * 2 >= GEO.w ? GEO.w / 2 : Math.min(GEO.w - hw, Math.max(hw, cam.x));
+                cam.y = hh * 2 >= GEO.h ? GEO.h / 2 : Math.min(GEO.h - hh, Math.max(hh, cam.y));
+                const ox = cam.w / 2 - cam.x * cam.k, oy = cam.h / 2 - cam.y * cam.k;
+                g.setAttribute('transform', `translate(${ox.toFixed(2)} ${oy.toFixed(2)}) scale(${cam.k.toFixed(5)})`);
+                // الدولة التي لا تكاد تُرى بهذا التكبير تصير نقطة، ولا تتراكب نقطتان
+                shown = [];
+                SHAPES.forEach((s, i) => {
+                    const b = s.box, size = Math.max(b[2] - b[0], b[3] - b[1]) * cam.k, x = ox + (b[0] + b[2]) / 2 * cam.k, y = oy + (b[1] + b[3]) / 2 * cam.k;
+                    const on = size < 9 && x > -6 && y > -6 && x < cam.w + 6 && y < cam.h + 6 && shown.every(p => Math.hypot(p.x - x, p.y - y) > 10);
+                    dots[i].style.display = on ? '' : 'none';
+                    if (on) { dots[i].setAttribute('cx', x.toFixed(1)); dots[i].setAttribute('cy', y.toFixed(1)); shown.push({ i, x, y }); }
+                });
+                state.cam = [Math.round(cam.x), Math.round(cam.y), +cam.k.toFixed(5), cam.w];
+            };
+            const queue = () => { queued ||= requestAnimationFrame(() => { if (svg.isConnected) draw(); }); };
+            const paint = () => {
+                const m = METRICS[state.metric];
+                paths.forEach(p => p.setAttribute('fill', m.of(SHAPES[p.dataset.i].c)));
+                dots.forEach(p => p.setAttribute('fill', m.of(SHAPES[p.dataset.i].c)));
+                const keys = typeof m.keys === 'function' ? m.keys() : m.keys;
+                document.getElementById('map-key').innerHTML = `<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600"><span class="ar-name font-bold text-slate-800">${m.ar}</span>${[...keys, ...(m.soon && countries.some(c => m.of(c) === SOON) ? [[SOON, 'لا بداية موثقة']] : [])].map(([f, t]) => `<span class="key"><i style="background:${f}"></i>${t}</span>`).join('')}</div>
+                    ${m.note ? `<p class="text-sm text-slate-500 mt-2">${m.note}</p>` : ''}`;
+            };
+            const fly = (view) => {
+                const [x0, y0, x1, y1] = GEO.views[view], k = Math.min(cam.w / (x1 - x0), cam.h / (y1 - y0)), to = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k }, from = { ...cam }, t0 = performance.now();
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) { Object.assign(cam, to); draw(); save(); return; }
+                const step = (now) => {
+                    if (!svg.isConnected) return;
+                    const f = Math.min(1, (now - t0) / 450), e = 1 - (1 - f) ** 3;
+                    cam.k = from.k * (to.k / from.k) ** e; cam.x = from.x + (to.x - from.x) * e; cam.y = from.y + (to.y - from.y) * e;
+                    draw(); if (f < 1) requestAnimationFrame(step); else save();
+                };
+                requestAnimationFrame(step);
+            };
+            const zoomAt = (px, py, f) => {
+                const wx = cam.x + (px - cam.w / 2) / cam.k, wy = cam.y + (py - cam.h / 2) / cam.k;
+                cam.k = Math.min(maxK(), Math.max(minK(), cam.k * f));
+                cam.x = wx - (px - cam.w / 2) / cam.k; cam.y = wy - (py - cam.h / 2) / cam.k;
+                queue();
+            };
+            const start = () => {
+                if (state.cam && Math.abs(state.cam[3] - cam.w) < 40) { [cam.x, cam.y, cam.k] = state.cam; draw(); return; }
+                const [x0, y0, x1, y1] = GEO.views.world;
+                cam.x = (x0 + x1) / 2; cam.y = (y0 + y1) / 2;
+                cam.k = cam.w < 640 ? cam.h / (y1 - y0) * 0.72 : Math.min(cam.w / (x1 - x0), cam.h / (y1 - y0));
+                if (cam.w < 640) cam.x = 11200;   // في الجوال: ابدأ من أفريقيا وأوروبا
+                draw();
+            };
+
+            const local = (ev) => { const r = svg.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+            // ما تحت الإصبع: النقطة القريبة أولًا، ثم الدولة
+            const pick = (ev, reach) => {
+                const [x, y] = local(ev), p = shown.map(p => ({ i: p.i, d: Math.hypot(p.x - x, p.y - y) })).sort((a, b) => a.d - b.d)[0];
+                if (p && p.d < 8) return p.i;
+                const el = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.('[data-i]');
+                if (el && svg.contains(el)) return +el.dataset.i;
+                return p && p.d < reach ? p.i : null;
+            };
+            const setNear = (i) => {
+                if (near === i) return;
+                if (near !== null) dots[near].classList.remove('is-near');
+                near = i; svg.classList.toggle('is-over', i !== null);
+                line.setAttribute('d', i === null ? '' : SHAPES[i].d);
+                if (i === null) { tip.textContent = ''; return; }
+                dots[i].classList.add('is-near');
+                const c = SHAPES[i].c;
+                tip.innerHTML = `<b class="text-base">${esc(c.ar)}</b><br>${METRICS[state.metric].tip(c)}`;
+            };
+            const fingers = new Map();
+            svg.addEventListener('pointerdown', (ev) => { if (ev.pointerType === 'mouse' && ev.button !== 0) return; if (!fingers.size) moved = false; fingers.set(ev.pointerId, local(ev)); });
+            svg.addEventListener('pointermove', (ev) => {
+                const [x, y] = local(ev), old = fingers.get(ev.pointerId);
+                if (!old) { if (ev.pointerType === 'mouse') setNear(pick(ev, 10)); return; }
+                if (!moved && Math.hypot(x - old[0], y - old[1]) < 5) return;
+                if (!moved) { moved = true; setNear(null); svg.classList.add('is-dragging'); try { svg.setPointerCapture(ev.pointerId); } catch (e) { } }
+                const other = [...fingers].find(([id]) => id !== ev.pointerId);
+                fingers.set(ev.pointerId, [x, y]);
+                if (other) {
+                    const o = other[1], d0 = Math.hypot(old[0] - o[0], old[1] - o[1]), d1 = Math.hypot(x - o[0], y - o[1]);
+                    cam.x -= (x - old[0]) / 2 / cam.k; cam.y -= (y - old[1]) / 2 / cam.k;
+                    if (d0 > 10) zoomAt((x + o[0]) / 2, (y + o[1]) / 2, d1 / d0);
+                } else { cam.x -= (x - old[0]) / cam.k; cam.y -= (y - old[1]) / cam.k; }
+                queue();
+            });
+            const lift = (ev) => { fingers.delete(ev.pointerId); if (!fingers.size) { svg.classList.remove('is-dragging'); save(); } };
+            svg.addEventListener('pointerup', lift);
+            svg.addEventListener('pointercancel', lift);
+            svg.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') setNear(null); });
+            svg.addEventListener('click', (ev) => {
+                if (moved) { moved = false; return; }
+                const i = pick(ev, 16);
+                if (i !== null) { save(); location.hash = SHAPES[i].c.id; }
+            });
+            // العجلة وحدها تحرك الصفحة، ومع Ctrl (أو حركة القرص في لوحة اللمس) تكبّر الخارطة
+            svg.addEventListener('wheel', (ev) => {
+                if (!ev.ctrlKey && !ev.metaKey) return;
+                ev.preventDefault();
+                zoomAt(...local(ev), Math.exp(-Math.max(-60, Math.min(60, ev.deltaY)) * 0.01));
+            }, { passive: false });
+            box.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => { zoomAt(cam.w / 2, cam.h / 2, +b.dataset.zoom); }));
+            document.querySelectorAll('[data-region]').forEach(b => b.addEventListener('click', () => { fly(b.dataset.region); history.replaceState(null, '', b.dataset.region === 'world' ? PAGE : `${PAGE}#map=${b.dataset.region}`); }));
+            document.querySelectorAll('[data-metric]').forEach(b => b.addEventListener('click', () => {
+                state.metric = b.dataset.metric; save(); paint();
+                document.querySelectorAll('[data-metric]').forEach(x => x.setAttribute('aria-pressed', x === b));
+            }));
+            new ResizeObserver(() => {
+                if (!svg.isConnected || !box.clientWidth || (box.clientWidth === cam.w && box.clientHeight === cam.h)) return;
+                cam.w = box.clientWidth; cam.h = box.clientHeight; draw();
+            }).observe(box);
+            paint(); start();
+            if (state.goto) { const v = state.goto; state.goto = null; const [x0, y0, x1, y1] = GEO.views[v]; Object.assign(cam, { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: Math.min(cam.w / (x1 - x0), cam.h / (y1 - y0)) }); draw(); }
+        };
+
+        /* ------------------------------ الجدول ------------------------------ */
+
+        const COLS = [
+            ['ar', 'الدولة', c => c.ar], ['ct', 'القارة', c => contOf(c).ar],
+            ['C', 'مسيحيون', c => c.C], ['M', 'مسلمون', c => c.M], ['X', 'أديان أخرى', c => c.X], ['N', 'بلا دين', c => c.N],
+            ['C0', 'مسيحيون نحو 1900م', c => c.old?.[0]], ['M0', 'مسلمون نحو 1900م', c => c.old?.[1]],
+            ['org', 'بدء التنصير المنظم', c => c.card?.org?.y], ['maj', 'صارت الغالبة', c => c.card?.maj?.y]
+        ];
+        const cell = (k, c) => {
+            if (k === 'org') return c.card?.org ? CENT[c.card.org.c] : '';
+            if (k === 'maj') return !c.card?.maj ? '' : !c.card.maj.y ? 'ليست الغالبة' : c.card.maj.y < 1500 ? `القرن ${Math.ceil(c.card.maj.y / 100)}م` : `نحو ${c.card.maj.y}م`;
+            const v = COLS.find(x => x[0] === k)[2](c);
+            return v === undefined ? '' : `<span class="num">${v < 0.1 ? 'أقل من 0.1' : v}</span><span class="mini"><i class="s-${k[0]}" style="width:${v}%"></i></span>`;
+        };
+        const tableHtml = () => `
+            <div class="ar" lang="ar">
+                <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="القارة">${[{ id: '', ar: 'الكل' }, ...CONTS].map(x => `<button type="button" data-ct="${x.id}" aria-pressed="${state.ct === x.id}" class="rel-btn ar-name px-3.5 text-sm font-bold rounded-xl transition">${x.ar} <span class="font-medium opacity-70">${countries.filter(c => !x.id || c.ct === x.id).length}</span></button>`).join('')}</div>
+                <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden"><div class="tbl-wrap" id="tbl"></div></div>
+                <p class="text-sm text-slate-500 leading-relaxed mt-3">النسب مئوية من السكان لسنة 2020م، إلا 12 دولة صغيرة فتقديرها لسنة 2025م. اضغط عنوان العمود للترتيب، والدولة لفتح بطاقتها. تقديرات 1900م لدول أفريقيا وحدها، وسنة الغلبة تقريبية، والخانة الفارغة لما لا تاريخ موثقًا له. <i class="fa-solid fa-code-branch" style="color:var(--c-x)"></i> علامة على دولة تختلف تقديراتها اختلافًا كبيرًا.</p>
+            </div>`;
+        const paintTable = () => {
+            const [key, dir] = state.sort, f = COLS.find(x => x[0] === key)?.[2] || COLS[2][2];
+            const rows = countries.filter(c => !state.ct || c.ct === state.ct).sort((a, b) => {
+                const x = f(a), y = f(b);
+                if (x === undefined || y === undefined) return (x === undefined) - (y === undefined);   // الفارغ آخرًا دائمًا
+                return dir * (typeof x === 'string' ? x.localeCompare(y, 'ar') : x - y);
+            });
+            document.getElementById('tbl').innerHTML = `<table class="tbl ar-name text-[15px]">
+                <thead><tr>${COLS.map(([k, t]) => `<th scope="col" aria-sort="${k === key ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${k}">${t}${k === key ? ` <i class="fa-solid ${dir > 0 ? 'fa-arrow-up' : 'fa-arrow-down'} text-xs"></i>` : ''}</button></th>`).join('')}</tr></thead>
+                <tbody>${rows.map(c => `<tr data-go="${c.id}"><th scope="row"><a href="${DATA.link(c.id)}" class="hover:underline">${esc(c.ar)}</a>${c.disputed ? ' <i class="fa-solid fa-code-branch text-xs" style="color:var(--c-x)" title="تختلف التقديرات" aria-label="تختلف التقديرات"></i>' : ''}</th><td class="text-slate-500 text-sm">${contOf(c).ar}</td>${COLS.slice(2).map(([k]) => `<td>${cell(k, c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        };
+
+        /* ------------------------------ المقارنة ------------------------------ */
+
+        const options = (sel) => CONTS.map(x => `<optgroup label="${x.ar}">${countries.filter(c => c.ct === x.id).sort((a, b) => a.ar.localeCompare(b.ar, 'ar')).map(c => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${esc(c.ar)}</option>`).join('')}</optgroup>`).join('');
+        const compareHash = () => `${PAGE}#compare=${state.pair.join(',')}`;
+        const numbers = (v) => `<div class="space-y-1.5">${SEG.map(([k, t]) => `<div class="flex items-center gap-2"><span class="dot s-${k}"></span><span class="flex-1">${t}</span><b>${pct(v[k])}</b></div>`).join('')}</div>`;
+        const oldOf = (c) => c.old && { C: c.old[0], M: c.old[1], X: Math.max(0, Math.round((100 - c.old[0] - c.old[1]) * 10) / 10), N: 0 };
+        const COMPARE = [
+            ['النسب اليوم', c => `${barOf(c)}<div class="mt-3">${numbers(c)}</div><p class="text-sm text-slate-500 mt-2">تقدير ${c.year}م</p>`],
+            ['نحو سنة 1900م', c => c.old ? `${barOf(oldOf(c))}<p class="mt-2">مسيحيون ${pct(c.old[0])}، ومسلمون ${pct(c.old[1])}</p>` : ''],
+            ['اختلاف التقديرات', c => c.disputed && c.alt ? `تقدير آخر لسنة 2025م: مسيحيون ${pct(c.alt[0])}، ومسلمون ${pct(c.alt[1])}` : ''],
+            ['قبل المسيحية', c => rich(c.card?.before || '')], ['أول وصولها', c => rich(c.card?.first || '')], ['بدء التنصير المنظم', c => rich(c.card?.org?.t || '')], ['متى صارت الغالبة', c => rich(c.card?.maj?.t || '')],
+            ['من قام به', c => (c.card?.who || []).map(k => ACTORS[k].ar).join('، ')], ['كيف انتشرت', c => rich(c.card?.how || '')], ['موقف الحكام', c => rich(c.card?.rulers || '')], ['السلطة الاستعمارية', c => rich(c.card?.colonial || '')], ['حال المسلمين', c => rich(c.card?.muslims || '')]
+        ];
+        const compareHtml = () => `
+            <div class="ar" lang="ar">
+                <div class="flex items-end gap-2 sm:gap-3 mb-6">
+                    ${[0, 1].map(i => `${i ? `<button type="button" data-swap class="rel-btn h-12 w-10 sm:w-12 rounded-xl shrink-0" aria-label="تبديل الاثنتين" title="تبديل"><i class="fa-solid fa-right-left"></i></button>` : ''}
+                    <label class="flex-1 min-w-0"><span class="block text-sm font-bold text-slate-500 mb-1.5">${i ? 'الدولة الثانية' : 'الدولة الأولى'}</span>
+                        <select data-pair="${i}" class="rel-select ar-name w-full rounded-xl px-2 sm:px-3 text-base font-bold">${options(state.pair[i])}</select></label>`).join('')}
+                </div>
+                <div id="cmp-body"></div>
+            </div>`;
+        const paintCompare = () => {
+            const two = state.pair.map(id => byId[id]);
+            document.querySelectorAll('[data-pair]').forEach(s => { s.value = state.pair[s.dataset.pair]; });
+            document.getElementById('cmp-body').innerHTML = `
+                ${two[0] === two[1] ? '<p class="text-slate-600 mb-4">اخترت الدولة نفسها مرتين. غيّر إحداهما للمقارنة.</p>' : ''}
+                <section class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden mb-6">
+                    <div class="cmp-row"><div class="cmp-label hidden md:block"></div><div class="cmp-pair">${two.map(c => `
+                        <div class="flex items-center gap-3">${flag(c, 38)}<h2 class="ar-name text-xl sm:text-2xl font-extrabold leading-snug"><a href="${DATA.link(c.id)}" class="rel-link">${esc(c.ar)}</a></h2></div>`).join('')}</div></div>
+                    ${COMPARE.map(([title, f]) => [title, two.map(f)]).filter(([, v]) => v.some(Boolean)).map(([title, v]) => `
+                    <div class="cmp-row">
+                        <h3 class="cmp-label ar-name font-bold">${title}</h3>
+                        <div class="cmp-pair text-[15px] sm:text-base leading-relaxed">${v.map((t, i) => `<div role="group" aria-label="${esc(two[i].ar)}">${t || '<span class="text-slate-400" aria-label="لا شيء في بطاقتها">—</span>'}</div>`).join('')}</div>
+                    </div>`).join('')}
+                </section>`;
+        };
+        const setPair = (pair) => { state.pair = pair; save(); paintCompare(); history.replaceState(null, '', compareHash()); };
+        const bindCompare = () => {
+            paintCompare();
+            document.querySelectorAll('[data-pair]').forEach(s => s.addEventListener('change', () => { const p = state.pair.slice(); p[s.dataset.pair] = s.value; setPair(p); }));
+        };
+
+        /* ------------------------------ صفحة الخارطة بأقسامها ------------------------------ */
+
+        const PARTS = { map: [mapHtml, bindMap], table: [tableHtml, paintTable], compare: [compareHtml, bindCompare] };
+        const homeHtml = () => `
+            <div class="ar flex justify-center gap-2 mb-5" lang="ar" role="group" aria-label="طريقة العرض">${VIEWS.map(([k, t, i]) => `<button type="button" data-view="${k}" aria-pressed="${state.view === k}" class="rel-btn ar-name px-4 text-[15px] font-bold rounded-xl transition"><i class="fa-solid ${i} ml-1.5"></i>${t}</button>`).join('')}</div>
+            <div id="view-body"></div>`;
+        const paintView = () => {
+            const [html, bind] = PARTS[state.view];
+            document.getElementById('view-body').innerHTML = html();
+            bind();
+        };
+
+        /* ------------------------------ أفريقيا: كيف تغيّر دينها؟ ------------------------------ */
+
+        const KEY3 = [['C', 'مسيحيون'], ['M', 'مسلمون'], ['X', 'أديان تقليدية وغيرها'], ['N', 'بلا دين']];
+        const splitHtml = () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">${AF.split.map(s => `
+                <div>
+                    <h4 class="ar-name text-lg font-bold text-slate-800 mb-3">${s.ar}</h4>
+                    ${s.rows.map(([y, v]) => { const o = { C: v[0], M: v[1], X: v[2], N: v[3] }; return `
+                    <div class="mb-4"><div class="flex justify-between items-baseline mb-1.5"><span class="font-bold" style="color:var(--rel-tx)">${y}</span><span class="text-sm text-slate-600">مسيحيون <b class="text-slate-800">${pct(Math.round(v[0]))}</b> · مسلمون <b class="text-slate-800">${pct(Math.round(v[1]))}</b></span></div>${barOf(o)}</div>`; }).join('')}
+                    <p class="text-[15px] text-slate-600 leading-relaxed">${s.count}</p>
+                </div>`).join('')}
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200">${barKey(KEY3)}</div>`;
+
+        // الزمن من اليمين إلى اليسار كبقية رسوم القسم
+        const RG = { w: 300, h: 190, l: 34, r: 30, t: 12, b: 24 };
+        const rx = (y) => RG.w - RG.r - (y - 1900) / 125 * (RG.w - RG.l - RG.r), ry = (v) => RG.t + (100 - v) / 100 * (RG.h - RG.t - RG.b);
+        const LINES = [[1, 'C'], [2, 'M'], [3, 'X']];
+        const regionSvg = (r, n) => {
+            const last = r.d[r.d.length - 1], ends = LINES.filter(([i]) => last[i] !== null).map(([i, k]) => ({ k, v: last[i], y: ry(last[i]) })).sort((a, b) => a.y - b.y);
+            ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 13) e.y = ends[i - 1].y + 13; });
+            return `<svg class="rg-svg" data-rg="${n}" viewBox="0 0 ${RG.w} ${RG.h}" role="img" aria-label="${r.ar}: ${LINES.filter(([i]) => last[i] !== null).map(([i, k]) => `${KEY3.find(x => x[0] === k)[1]} من ${r.d[0][i]}% سنة 1900م إلى ${last[i]}% سنة 2025م`).join('، ')}">
+                ${[0, 50, 100].map(v => `<line class="grid" x1="${RG.l}" x2="${RG.w - RG.r}" y1="${ry(v)}" y2="${ry(v)}"></line><text x="${RG.w - RG.r + 5}" y="${ry(v) + 4}">${v}%</text>`).join('')}
+                ${[1900, 1950, 2000].map(y => `<text x="${rx(y)}" y="${RG.h - 6}" text-anchor="middle">${y}</text>`).join('')}
+                ${LINES.filter(([i]) => last[i] !== null).map(([i, k]) => `<polyline class="line" style="stroke:var(--c-${k.toLowerCase()})" points="${r.d.map(p => `${rx(p[0]).toFixed(1)},${ry(p[i]).toFixed(1)}`).join(' ')}"></polyline>${r.d.map(p => `<circle cx="${rx(p[0]).toFixed(1)}" cy="${ry(p[i]).toFixed(1)}" r="2.6" style="fill:var(--c-${k.toLowerCase()})"></circle>`).join('')}`).join('')}
+                ${ends.map(e => `<text class="end" x="${RG.l - 6}" y="${e.y + 4}" text-anchor="end">${Math.round(e.v)}%</text>`).join('')}
+                <line class="cross" y1="${RG.t}" y2="${RG.h - RG.b}" style="display:none"></line>
+                <rect x="0" y="0" width="${RG.w}" height="${RG.h}" fill="transparent"></rect>
+            </svg>`;
+        };
+        const regionsHtml = () => `
+            ${barKey(KEY3.slice(0, 3))}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 mt-4">${AF.regions.map((r, n) => `<figure class="min-w-0"><figcaption class="flex items-baseline justify-between gap-2 mb-1"><span class="ar-name font-bold text-slate-800">${r.ar}</span><span class="text-xs text-slate-500" data-read="${n}"></span></figcaption><div dir="ltr">${regionSvg(r, n)}</div></figure>`).join('')}</div>
+            <p class="text-sm text-slate-500 leading-relaxed mt-4">الزمن من اليمين إلى اليسار، والنقاط هي سنوات التقدير: 1900 و1950 و1970 و2000 و2025م. وهذه سلسلة تقديرات واحدة متصلة، فقد تختلف قليلًا عن نسب البطاقات. وشمال أفريقيا فيها يضم السودان.</p>`;
+        const bindRegions = () => document.querySelectorAll('.rg-svg').forEach(svg => {
+            const r = AF.regions[svg.dataset.rg], cross = svg.querySelector('.cross'), read = document.querySelector(`[data-read="${svg.dataset.rg}"]`);
+            const show = (ev) => {
+                const b = svg.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * RG.w, p = r.d.reduce((a, q) => Math.abs(rx(q[0]) - x) < Math.abs(rx(a[0]) - x) ? q : a);
+                cross.style.display = ''; cross.setAttribute('x1', rx(p[0])); cross.setAttribute('x2', rx(p[0]));
+                read.innerHTML = `<b>${p[0]}م</b> ${LINES.filter(([i]) => p[i] !== null).map(([i, k]) => `<span class="dot s-${k}" style="width:8px;height:8px;margin-right:6px"></span> ${Math.round(p[i])}%`).join(' ')}`;
+            };
+            svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show);
+            svg.addEventListener('pointerleave', () => { cross.style.display = 'none'; read.textContent = ''; });
+        });
+
+        const paintDb = () => {
+            const k = state.db, i = k === 'C' ? 0 : 1, col = `var(--c-${k.toLowerCase()})`;
+            const list = countries.filter(c => c.old).sort((a, b) => (b[k] - b.old[i]) - (a[k] - a.old[i]));
+            document.getElementById('db').innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10">${list.map(c => {
+                const a = c.old[i], b = c[k];
+                return `<div class="db-row" title="${esc(c.ar)}: ${a}% ثم ${b}%"><a href="${DATA.link(c.id)}" class="ar-name text-[15px] font-bold text-slate-800 truncate hover:underline">${esc(c.ar)}</a><span class="flex items-center gap-3"><span class="db-track flex-1" role="img" aria-label="من ${a}% نحو 1900م إلى ${b}% سنة 2020م"><i class="db-line" style="right:${Math.min(a, b)}%;width:${Math.abs(a - b)}%;background:${col}"></i><i class="db-a" style="right:${a}%;border-color:${col}"></i><i class="db-b" style="right:${b}%;background:${col}"></i></span><span class="text-xs text-slate-500 w-[74px] shrink-0 text-left" dir="rtl">${Math.round(a)} ← <b class="text-slate-800">${Math.round(b)}%</b></span></span></div>`;
+            }).join('')}</div>`;
+        };
+        const beltHtml = () => `
+            <h4 class="ar-name text-lg font-bold text-slate-800 mt-6 mb-1">دول الحزام من الغرب إلى الشرق</h4>
+            <div class="mb-3">${barKey()}</div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 lg:grid-flow-col gap-x-10 gap-y-1.5" style="grid-template-rows:repeat(var(--rows),auto)" id="belt">${AF.belt.map(id => { const c = byId[id]; return `<div class="grid items-center gap-3" style="grid-template-columns:124px minmax(0,1fr)"><a href="${DATA.link(id)}" class="ar-name text-[15px] font-bold text-slate-800 truncate hover:underline">${esc(c.ar)}</a><span title="مسيحيون ${pct(c.C)}، مسلمون ${pct(c.M)}، أديان أخرى ${pct(c.X)}، بلا دين ${pct(c.N)}">${barOf(c)}</span></div>`; }).join('')}</div>`;
+
+        const box = (html) => `<div class="bg-white border border-slate-200 rounded-3xl shadow-sm p-5 sm:p-6">${html}</div>`;
+        const secHtml = (s, extra = '') => `
+            <section id="af-${s.id}" class="af-sec mb-10 ar" lang="ar">
+                <div class="flex items-center gap-3 mb-3"><span class="rel-chip w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"><i class="fa-solid ${s.icon}"></i></span><h3 class="ar-name text-xl sm:text-2xl font-bold text-slate-800 leading-snug">${esc(s.ar)}</h3></div>
+                <p class="text-lg leading-loose text-slate-800 max-w-4xl mb-4">${rich(s.lead)}</p>
+                ${extra}
+                ${box(`<dl class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">${s.items.map(([t, x]) => `<div><dt class="ar-name font-bold text-[17px] mb-0.5" style="color:var(--rel-tx)">${rich(t)}</dt><dd class="leading-loose text-slate-700">${rich(x)}</dd></div>`).join('')}</dl>${s.more ? `<p class="mt-5 pt-4 border-t border-slate-200 text-slate-600 leading-relaxed"><i class="fa-solid fa-link text-sm ml-2" style="color:var(--rel-tx)"></i>${rich(s.more)}</p>` : ''}${s.id === 'faultline' ? beltHtml() : ''}`)}
+            </section>`;
+        const africaHtml = () => `
+            ${pageHead('أفريقيا: كيف تغيّر دينها؟', AF.intro)}
+            <nav class="ar flex flex-wrap gap-2 mb-8" lang="ar" aria-label="أقسام الصفحة">${[...AF.sections.slice(0, 1), { id: 'chart', ar: 'التغير بالرسم' }, ...AF.sections.slice(1)].map(s => `<a href="${PAGE}#africa=${s.id}" class="rel-btn ar-name inline-flex items-center px-3.5 text-sm font-bold rounded-xl transition">${esc(s.ar)}</a>`).join('')}</nav>
+            ${secHtml(AF.sections[0], `<div class="mb-5">${box(splitHtml())}</div>`)}
+            <section id="af-chart" class="af-sec mb-10 ar" lang="ar">
+                <div class="flex items-center gap-3 mb-4"><span class="rel-chip w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-chart-line"></i></span><h3 class="ar-name text-xl sm:text-2xl font-bold text-slate-800">التغير من سنة 1900م إلى اليوم</h3></div>
+                <div class="mb-5">${box(regionsHtml())}</div>
+                <details class="fold bg-white border border-slate-200 rounded-3xl shadow-sm p-5 sm:p-6" id="db-fold" ${innerWidth >= 1024 ? 'open' : ''}>
+                    <summary class="flex items-center justify-between gap-3 ar-name text-lg font-bold text-slate-800"><span>كل دولة: نحو 1900م وسنة 2020م</span><i class="fa-solid fa-chevron-down text-sm transition"></i></summary>
+                    <div class="flex flex-wrap items-center gap-2 mt-4 mb-4">${[['C', 'المسيحيون'], ['M', 'المسلمون']].map(([k, t]) => `<button type="button" data-db="${k}" aria-pressed="${state.db === k}" class="rel-btn ar-name px-3.5 text-sm font-bold rounded-xl transition">${t}</button>`).join('')}<span class="text-sm text-slate-500 mr-2">الدائرة المفرغة نحو 1900م، والممتلئة 2020م. والترتيب من الأكثر زيادة.</span></div>
+                    <div id="db"></div>
+                    <p class="text-sm text-slate-500 leading-relaxed mt-3">رقم مصر سنة 1900م تقدير مرتفع، والتعداد المصري لسنة 1897م جعل المسيحيين 6.3%.</p>
+                </details>
+            </section>
+            ${AF.sections.slice(1).map(s => secHtml(s)).join('')}`;
+        const bindAfrica = () => {
+            bindRegions(); paintDb();
+            const belt = document.getElementById('belt'), fit = () => belt.style.setProperty('--rows', innerWidth >= 1024 ? Math.ceil(AF.belt.length / 2) : AF.belt.length);
+            fit(); addEventListener('resize', () => { if (belt.isConnected) fit(); });
+        };
+
+        /* ------------------------------ المراحل، وبلاد المسلمين، والوسائل ------------------------------ */
+
+        const orgHtml = (o) => `
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm min-w-0">
+                <h4 class="ar-name text-lg font-bold text-slate-800 leading-snug">${esc(o.ar)}</h4>
+                <p class="text-sm font-semibold text-slate-500 mb-3" dir="ltr" lang="en" style="text-align:right">${esc(o.en)}</p>
+                <dl class="space-y-1.5 leading-relaxed">${[['التأسيس', o.y], ['المقر', o.hq], ['أين عملت', o.where], ['اليوم', o.now]].map(([t, x]) => `<div><dt class="inline font-bold" style="color:var(--rel-tx)">${t}:</dt> <dd class="inline text-slate-700">${rich(x)}</dd></div>`).join('')}</dl>
+            </div>`;
+        const pageHtml = (key) => {
+            const p = DATA.pages[key], head = (t, i) => `<h4 class="ar-name text-lg font-bold text-slate-800 mb-3 flex items-center gap-2"><i class="fa-solid ${i} text-sm" style="color:var(--rel-tx)"></i>${t}</h4>`;
+            return `
+            ${pageHead(p.ar, p.intro)}
+            <nav class="ar flex flex-wrap gap-2 mb-8" lang="ar" aria-label="أقسام الصفحة">${p.sections.map(s => `<a href="${PAGE}#${key}=${s.id}" class="rel-btn ar-name inline-flex items-center px-3.5 text-sm font-bold rounded-xl transition">${esc(s.ar.split(':')[0])}</a>`).join('')}</nav>
+            ${p.sections.map((s, i) => `
+            <section id="af-${s.id}" class="af-sec mb-12 ar" lang="ar">
+                <div class="flex items-center gap-3 mb-3"><span class="rel-chip w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"><i class="fa-solid ${s.icon}"></i></span><h3 class="ar-name text-xl sm:text-2xl font-bold text-slate-800 leading-snug">${key === 'eras' ? `<span class="font-extrabold" style="color:var(--rel-tx)">${i + 1}.</span> ` : ''}${esc(s.ar)}</h3></div>
+                <p class="text-lg leading-loose text-slate-800 max-w-4xl mb-4">${rich(s.lead)}</p>
+                ${s.items ? box(`<dl class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">${s.items.map(([t, x]) => `<div><dt class="ar-name font-bold text-[17px] mb-0.5" style="color:var(--rel-tx)">${esc(t)}</dt><dd class="leading-loose text-slate-700">${rich(x)}</dd></div>`).join('')}</dl>`) : ''}
+                ${s.people ? `<div class="${s.items ? 'mt-5' : ''}">${box(head('أبرز الأشخاص والأحداث', 'fa-user-group') + peopleHtml(s.people))}</div>` : ''}
+                ${s.orgs ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ${s.items ? 'mt-5' : ''}">${s.orgs.map(orgHtml).join('')}</div>` : ''}
+                ${s.more ? `<p class="mt-4 text-slate-600 leading-relaxed"><i class="fa-solid fa-link text-sm ml-2" style="color:var(--rel-tx)"></i>${rich(s.more)}</p>` : ''}
+            </section>`).join('')}`;
+        };
+
+        /* ------------------------------ البحث ------------------------------ */
+
+        const searchHtml = () => {
+            const q = norm(state.query), l = countries.filter(c => [c.ar, c.name].some(s => norm(s).includes(q))).sort((a, b) => !norm(a.ar).startsWith(q) - !norm(b.ar).startsWith(q));
+            return l.length ? `<div dir="rtl" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${l.map(countryCard).join('')}</div>` : `<p class="text-center text-slate-400 italic py-8">No countries match your search.</p>`;
+        };
+
+        /* ------------------------------ الصفحة الرئيسية ------------------------------ */
+
+        const paintTab = () => {
+            const el = document.getElementById('rel-list');
+            if (norm(state.query)) { el.innerHTML = searchHtml(); return; }
+            if (state.tab === 'africa') { el.innerHTML = africaHtml(); bindAfrica(); return; }
+            if (DATA.pages[state.tab]) { el.innerHTML = pageHtml(state.tab); return; }
+            el.innerHTML = homeHtml(); paintView();
+        };
+        const hashOf = () => state.tab !== 'map' ? `${PAGE}#${state.tab}` : state.view === 'compare' ? compareHash() : state.view === 'table' ? `${PAGE}#table` : PAGE;
+        const openTab = (id) => {
+            state.tab = id; save();
+            if (state.query) { state.query = ''; document.getElementById('rel-search').value = ''; }
+            history.replaceState(null, '', hashOf());
+            TABS.forEach(([x]) => document.getElementById('tab-' + x).setAttribute('aria-selected', x === id));
+            paintTab();
+        };
+        const renderHome = () => {
+            document.title = 'Missions · Religions | hejaili.com';
+            setBreadcrumb();
+            contentEl.innerHTML = `
+                <div class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 leading-tight">انتشار المسيحية والتنصير</h1>
+                    <p class="text-slate-500 max-w-3xl mx-auto text-lg leading-relaxed">كيف انتشرت المسيحية في العالم، ومن نشرها وبأي وسائل، وأين نجح التنصير وأين تعثر ولماذا.</p>
+                </div>
+                <div class="max-w-md mx-auto mb-4 fade-in relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="search" id="rel-search" placeholder="Search by country..." aria-label="Search countries by name" class="w-full bg-white border border-slate-200 rounded-2xl pl-11 pr-4 py-3 text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div role="tablist" class="max-w-3xl mx-auto mb-8 fade-in flex justify-center gap-0.5 sm:gap-1 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm">
+                    ${TABS.map(([id, label, icon]) => `<button role="tab" id="tab-${id}" aria-controls="rel-list" aria-selected="${state.tab === id}" class="rel-tab flex-auto sm:flex-1 px-1 sm:px-3 py-2.5 rounded-xl border border-transparent text-[13px] sm:text-sm font-bold transition whitespace-nowrap"><span class="hidden sm:inline mr-1.5"><i class="fa-solid ${icon}"></i></span>${label}</button>`).join('')}
+                </div>
+                <div id="rel-list" role="tabpanel"></div>
+                <div class="ar flex flex-wrap justify-center gap-2 mt-10" lang="ar">
+                    <a href="religions.html#christianity" class="rel-btn ar-name inline-flex items-center text-sm font-bold px-3.5 rounded-xl transition"><i class="fa-solid fa-cross ml-1.5"></i>المسيحية</a>
+                    <a href="popes.html#mission" class="rel-btn ar-name inline-flex items-center text-sm font-bold px-3.5 rounded-xl transition"><i class="fa-solid fa-church ml-1.5"></i>دور الباباوات في نشر المسيحية</a>
+                </div>`;
+            paintTab();
+            document.getElementById('rel-search').addEventListener('input', (ev) => { const was = norm(state.query); state.query = ev.target.value; if (was || norm(state.query)) paintTab(); });
+            TABS.forEach(([id]) => document.getElementById('tab-' + id).addEventListener('click', () => openTab(id)));
+        };
+
+        /* ------------------------------ بطاقة الدولة ------------------------------ */
+
+        const panel = (title, icon, body, cls = '') => body ? `
+            <section class="bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm ar min-w-0 ${cls}" lang="ar">
+                <h2 class="ar-name text-xl font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fa-solid ${icon} text-base" style="color:var(--rel-tx)"></i> ${title}</h2>
+                ${body}
+            </section>` : '';
+        const para = (t) => t ? `<p class="leading-loose">${rich(t)}</p>` : '';
+        const fact = (label, value) => value ? `
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <p class="text-xs font-bold text-slate-500 mb-1">${label}</p>
+                <p class="text-slate-800 leading-relaxed">${value}</p>
+            </div>` : '';
+        const SECTS = { coptic: 'الكنيسة القبطية الأرثوذكسية', ethiopian: 'كنيسة التوحيد الإثيوبية', catholic: 'الكاثوليكية', protestant: 'البروتستانتية', anglican: 'الأنغليكانية', pentecostal: 'الخمسينية', armenian: 'الكنيسة الأرمنية', baptist: 'المعمدانية', 'church-of-the-east': 'كنيسة المشرق', chaldean: 'الكلدان', 'eastern-orthodox': 'الأرثوذكسية الشرقية', 'latter-day-saints': 'المورمون', lutheran: 'اللوثرية', malankara: 'مسيحيو مالابار', maronite: 'المارونية', melkite: 'الملكيون', methodist: 'الميثودية', moravian: 'المورافية', 'old-believers': 'المؤمنون القدامى', presbyterian: 'المشيخية', reformed: 'الإصلاحية', 'russian-orthodox': 'الأرثوذكسية الروسية', 'syriac-orthodox': 'السريان الأرثوذكس' };
+        // كبرى العائلات من السكان. والأرثوذكسية رابطها بحسب البلد، ولا رابط حيث اختلطت كنائسها
+        const ORTH = { am: 'armenian', er: 'ethiopian', ru: 'russian-orthodox', in: 'malankara' }, MIXED = ['kw', 'ae', 'sa', 'bh', 'qa', 'om', 'iq', 'ir', 'sd', 'ly', 'dj', 'sy', 'lb', 'il', 'ps', 'us', 'ca', 'au', 'gb', 'de', 'se', 'nl', 'ke', 'gy', 'tt', 'gt', 'tr'];
+        const famsHtml = (c) => {
+            if (!c.fams) return '';
+            const l = [['catholic', 'الكاثوليكية'], ['protestant', 'البروتستانتية ومنها الأنغليكانية'], [ORTH[c.iso] || (MIXED.includes(c.iso) ? '' : 'eastern-orthodox'), 'الأرثوذكسية'], ['', 'كنائس مستقلة']].map(([id, t], i) => [id, t, c.fams[i]]).filter(x => x[2] >= 0.1).sort((a, b) => b[2] - a[2]);
+            return `<ul>${l.map(([id, t, v]) => `<li class="rel-item py-2 first:pt-0 flex justify-between items-baseline gap-4"><span>${id ? `<a href="religions.html#${id}" class="rel-link font-bold">${t}</a>` : `<b>${t}</b>`}</span><b class="text-slate-800">${pct(v)}</b></li>`).join('')}</ul><p class="text-sm text-slate-500 leading-relaxed mt-2">من السكان، تقدير سنة 2025م. وقد يُعد المرء في أكثر من جماعة.</p>`;
+        };
+        const sectsHtml = (l) => (l || []).length ? `<ul>${l.map(([id, t]) => `<li class="rel-item py-2.5 first:pt-0 last:pb-0 leading-relaxed">${id ? `<a href="religions.html#${id}" class="rel-link font-bold">${SECTS[id]}</a>${t ? ': ' : ''}` : ''}${rich(t)}</li>`).join('')}</ul>` : '';
+        const peopleHtml = (l) => (l || []).length ? `<ul>${l.map(([y, n, t]) => `<li class="rel-item py-3 first:pt-0 last:pb-0 sm:flex sm:gap-4"><span class="block font-bold shrink-0 sm:w-32" style="color:var(--rel-tx)">${esc(y)}</span><span class="leading-relaxed"><b class="ar-name text-slate-800">${esc(n)}</b><span class="block text-slate-600">${rich(t)}</span></span></li>`).join('')}</ul>` : '';
+        const row = (label, v) => `<div class="mb-4"><div class="flex flex-wrap justify-between items-baseline gap-x-4 mb-1.5"><span class="font-bold" style="color:var(--rel-tx)">${label}</span><span class="text-sm text-slate-600">مسيحيون <b class="text-slate-800">${pct(v.C)}</b> · مسلمون <b class="text-slate-800">${pct(v.M)}</b>${v.X >= 5 ? ` · غيرهم <b class="text-slate-800">${pct(v.X)}</b>` : ''}</span></div>${barOf(v)}</div>`;
+        const othersText = (c) => { const l = [['H', 'هندوس'], ['B', 'بوذيون'], ['J', 'يهود'], ['O', 'أديان شعبية وغيرها']].filter(([k]) => c.parts[k] >= 0.1); return l.length > 1 || (l[0] && l[0][0] !== 'O') ? l.map(([k, t]) => `${t} ${c.parts[k]}%`).join('، ') : ''; };
+        const altOf = (c) => ({ C: c.alt[0], M: c.alt[1], N: c.alt[2], X: Math.max(0, Math.round((100 - c.alt[0] - c.alt[1] - c.alt[2]) * 10) / 10) });
+
+        const sharesHtml = (c) => `
+            ${barOf(c)}
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4">${SEG.map(([k, t]) => `
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><p class="text-sm font-bold text-slate-500 mb-1 key"><span class="dot s-${k}"></span>${t}</p><p class="${c[k] < 0.1 ? 'text-lg' : 'text-2xl'} font-extrabold text-slate-800">${pct(c[k])}</p></div>`).join('')}</div>
+            ${othersText(c) ? `<p class="text-[15px] text-slate-600 leading-relaxed mt-3">الأديان الأخرى: ${othersText(c)}.</p>` : ''}
+            <p class="text-sm text-slate-500 mt-3">تقدير سنة ${c.year}م.</p>`;
+        const disputeHtml = (c) => {
+            const text = c.card?.est ? para(c.card.est) : '';
+            if (!c.disputed && !text) return '';
+            return `${text}${c.disputed && c.alt ? `<div class="${text ? 'mt-5' : ''}">${row('التقدير المعتمد هنا، 2020م', c)}${row('تقدير آخر، 2025م', altOf(c))}</div>${text ? '' : '<p class="text-[15px] text-slate-600 leading-relaxed">يعود الاختلاف في الغالب إلى طريقة السؤال: هل يُعد من نشأ على الدين أم من يعلن انتماءه إليه، وأين يُحسب أتباع الأديان التقليدية.</p>'}` : ''}`;
+        };
+        const h1900Html = (c) => {
+            if (!c.old) return '';
+            return `${row('نحو 1900م', oldOf(c))}${row(`${c.year}م`, c)}<p class="text-sm text-slate-500 leading-relaxed">${c.card?.h1900?.note ? rich(c.card.h1900.note) : 'رقم 1900م تقدير وضعه باحثون بعد عقود. والباقي فيه أديان تقليدية في الغالب.'}</p>`;
+        };
+        const stepLink = (c, icon, label, end) => c ? `
+            <a href="${DATA.link(c.id)}" class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl p-4 card-hover shadow-sm ar flex items-center gap-3 ${end ? 'flex-row-reverse' : ''}">
+                <i class="fa-solid ${icon}" style="color:var(--rel-tx)"></i><span class="min-w-0" ${end ? 'style="text-align:left"' : ''}><span class="block text-xs font-bold text-slate-500">${label}</span><span class="ar-name block font-bold text-slate-800 leading-snug">${esc(c.ar)}</span></span></a>` : '<span class="flex-1"></span>';
+
+        const colOf = (html) => html.trim() ? `<div class="space-y-6 min-w-0">${html}</div>` : '';
+
+        const renderCountry = (c) => {
+            const k = c.card || {}, mates = countries.filter(x => x.ct === c.ct), i = mates.indexOf(c), other = state.pair.find(id => id !== c.id) || 'egypt';
+            document.title = `${c.name} · Missions | hejaili.com`;
+            setBreadcrumb(c.name);
+            const btn = (href, icon, t) => `<a href="${href}" class="rel-btn ar-name inline-flex items-center text-sm font-bold px-3.5 rounded-xl transition"><i class="fa-solid ${icon} ml-1.5"></i>${t}</a>`;
+            // البطاقة القصيرة تملأ عمودين، والأفريقية الموسعة لها ترتيبها
+            const side = !c.old, actors = panel('من قام به', 'fa-people-group', (k.who || []).length ? `<div class="flex flex-wrap gap-2">${k.who.map(w => `<span class="rel-chip ar-name text-sm font-bold px-3 py-1.5 rounded-xl"><i class="fa-solid ${ACTORS[w].icon} ml-1.5"></i>${ACTORS[w].ar}</span>`).join('')}</div>` : ''),
+                sects = panel('أبرز الطوائف المسيحية', 'fa-sitemap', famsHtml(c) + (c.fams && k.sects ? `<div class="mt-4 pt-4 border-t border-slate-200">${sectsHtml(k.sects)}</div>` : sectsHtml(k.sects)));
+            contentEl.innerHTML = `
+                <div class="mb-8 fade-in flex flex-col items-center">
+                    ${flag(c, 72)}
+                    <h1 class="ar-name text-4xl md:text-5xl font-extrabold text-slate-800 text-center leading-tight mt-4" dir="rtl" lang="ar">${c.travel ? `<a href="${DATA.travelLink(c.name)}" class="hover:underline" style="text-underline-offset:8px;text-decoration-thickness:2px" title="صفحتها في Travel">${esc(c.ar)}</a>` : esc(c.ar)}</h1>
+                    <p class="text-lg text-slate-500 mt-2 text-center">${esc(c.name)}</p>
+                    <div class="ar-name flex flex-wrap justify-center gap-2 mt-4" dir="rtl" lang="ar">${chip(contOf(c).ar)}${chip(c.most ? `الغالب: ${FAITH[c.top]}` : 'لا أغلبية لدين واحد')}${k.org ? chip(`بدء التنصير: ${CENT[k.org.c]}`) : ''}</div>
+                </div>
+                <section class="bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm mb-6 fade-in ar" lang="ar">
+                    ${sharesHtml(c)}
+                    ${k.how ? `<p class="text-lg leading-loose text-slate-800 mt-5 pt-5 border-t border-slate-200">${rich(k.how)}</p>` : ''}
+                    ${k.settlers ? `<p class="leading-loose mt-3"><span class="font-bold" style="color:var(--rel-tx)">أصل المسيحيين فيها:</span> ${rich(k.settlers)}</p>` : ''}
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        ${c.travel ? btn(DATA.travelLink(c.name), 'fa-plane', 'صفحتها في Travel') : ''}
+                        ${btn(`${PAGE}#compare=${c.id},${other}`, 'fa-code-compare', 'قارنها بدولة أخرى')}
+                        ${c.ct === 'F' ? btn(`${PAGE}#africa`, 'fa-earth-africa', 'أفريقيا: كيف تغيّر دينها؟') : ''}
+                    </div>
+                </section>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" dir="rtl">
+                    ${colOf(`
+                        ${c.card ? panel('متى وصلت ومتى غلبت', 'fa-timeline', `<div class="grid grid-cols-1 gap-3">${fact('الديانة الغالبة قبلها', rich(k.before))}${fact('أول وصولها', rich(k.first))}${fact('بدء التنصير المنظم', rich(k.org?.t))}${fact('متى صارت الغالبة', rich(k.maj?.t))}</div>`) : ''}
+                        ${side ? '' : actors}
+                        ${panel('أبرز الإرساليات والأشخاص', 'fa-user-group', peopleHtml(k.people))}
+                        ${side ? '' : sects}`)}
+                    ${colOf(`
+                        ${side ? actors + sects : ''}
+                        ${panel('سنة 1900م واليوم', 'fa-chart-simple', h1900Html(c))}
+                        ${panel('موقف الحكام المحليين', 'fa-crown', para(k.rulers))}
+                        ${panel('السلطة الاستعمارية', 'fa-landmark-flag', para(k.colonial))}
+                        ${panel('المدارس والمستشفيات', 'fa-school', para(k.services))}
+                        ${panel('ترجمة الإنجيل', 'fa-language', para(k.bible))}
+                        ${panel('الكنائس الأفريقية المستقلة', 'fa-hands-praying', para(k.indep))}`)}
+                    ${panel('حال المسلمين في الفترة نفسها', 'fa-mosque', para(k.muslims), 'lg:col-span-2')}
+                    ${panel('اختلاف التقديرات', 'fa-code-branch', disputeHtml(c), 'lg:col-span-2')}
+                </div>
+                <nav class="flex gap-3 sm:gap-4 mt-6" dir="rtl" lang="ar" aria-label="السابق والتالي في القارة">${stepLink(mates[i - 1], 'fa-arrow-right', 'السابقة', false)}${stepLink(mates[i + 1], 'fa-arrow-left', 'التالية', true)}</nav>`;
+        };
+
+        const renderMissing = (id) => {
+            document.title = 'Missions · Religions | hejaili.com';
+            setBreadcrumb();
+            contentEl.innerHTML = `
+                <div class="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200 p-12 text-center fade-in shadow-sm max-w-2xl mx-auto">
+                    <div class="w-20 h-20 rel-chip rounded-full flex items-center justify-center mx-auto mb-4 text-3xl"><i class="fa-solid fa-earth-africa"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-700 mb-2 capitalize">${esc(id.replace(/-/g, ' '))}</h1>
+                    <p class="ar-name text-slate-500 mb-6" dir="rtl" lang="ar">لا توجد دولة بهذا الاسم.</p>
+                    <a href="${PAGE}#" class="rel-link font-semibold">All countries</a>
+                </div>`;
+        };
+
+        /* ---- الروابط المباشرة ----
+           missions.html#nigeria              دولة، باسمها في travel.html بحروف صغيرة وشرطات
+           missions.html#africa               صفحة «أفريقيا: كيف تغيّر دينها؟»، ومعها قسم: #africa=why
+           missions.html#map=africa           الخارطة مقربة على قارة: africa أو europe أو asia أو oceania أو north أو south
+           missions.html#eras                 المراحل، ومعها قسم: #eras=today
+           missions.html#muslim-lands         التنصير في بلاد المسلمين، ومعها قسم: #muslim-lands=results
+           missions.html#means                الوسائل والجهات، ومعها قسم: #means=force
+           missions.html#table                الجدول
+           missions.html#compare=nigeria,ghana                                          */
+
+        let onHome = false, homeScroll = 0, lastScroll = 0;
+        const route = () => {
+            let id = location.hash.slice(1);
+            try { id = decodeURIComponent(id); } catch (e) { }
+            const [key, arg] = id.split('=');
+            const home = (tab, view) => { const same = !onHome && state.tab === tab && (tab !== 'map' || state.view === view); Object.assign(state, { tab, query: '' }); if (view) state.view = view; save(); renderHome(); onHome = true; window.scrollTo(0, same ? homeScroll : 0); };
+            if (key === 'compare') { const p = (arg || '').split(',').map(DATA.slug); if (p.length === 2 && p.every(x => byId[x])) state.pair = p; return home('map', 'compare'); }
+            if (key === 'table') return home('map', 'table');
+            if (key === 'map') { if (GEO.views[arg] && (onHome || !homeScroll)) state.goto = arg; return home('map', 'map'); }
+            if (key === 'africa' || DATA.pages[key]) {
+                if (!(onHome && state.tab === key && arg && document.getElementById(`af-${arg}`))) home(key);
+                document.getElementById(`af-${arg}`)?.scrollIntoView();
+                return;
+            }
+            id = DATA.slug(id);
+            if (!id) return home('map', 'map');
+            if (onHome) homeScroll = lastScroll;
+            onHome = false;
+            if (byId[id]) renderCountry(byId[id]); else renderMissing(id);
+            window.scrollTo(0, 0);
+        };
+
+        document.addEventListener('click', (ev) => {
+            lastScroll = window.scrollY;
+            const tr = ev.target.closest('tr[data-go]');
+            if (tr && !ev.target.closest('a')) { location.hash = tr.dataset.go; return; }
+            const b = ev.target.closest('button');
+            if (!b) return;
+            const d = b.dataset;
+            if (d.view) { state.view = d.view; save(); history.replaceState(null, '', hashOf()); document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b)); paintView(); }
+            else if (d.ct !== undefined) { state.ct = d.ct; save(); document.querySelectorAll('[data-ct]').forEach(x => x.setAttribute('aria-pressed', x === b)); paintTable(); }
+            else if (d.sort) { state.sort = [d.sort, state.sort[0] === d.sort ? -state.sort[1] : ['ar', 'ct', 'org', 'maj'].includes(d.sort) ? 1 : -1]; save(); const w = document.getElementById('tbl'), x = w.scrollLeft; paintTable(); w.scrollLeft = x; }
+            else if (d.db) { state.db = d.db; save(); document.querySelectorAll('[data-db]').forEach(x => x.setAttribute('aria-pressed', x === b)); paintDb(); }
+            else if ('swap' in d) setPair(state.pair.slice().reverse());
+        }, true);
+        window.addEventListener('hashchange', route);
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

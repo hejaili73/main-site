@@ -626,7 +626,8 @@
                 </section>`;
 
         // فروع لها صفحة مستقلة، وتظهر في صفحة الدين أو المذهب وفي البحث
-        const BRANCHES = [{ in: ['christianity', 'catholic'], href: 'popes.html', icon: 'fa-church', ar: 'معجم الباباوات', en: 'Popes', keys: 'بابا الفاتيكان روما pope vatican', note: 'باباوات روما من بطرس إلى اليوم: عهودهم، وعلاقتهم بالمسلمين، ودورهم في الحروب الصليبية ونشر المسيحية.' }];
+        const BRANCHES = [{ in: ['christianity', 'catholic'], href: 'popes.html', icon: 'fa-church', ar: 'معجم الباباوات', en: 'Popes', keys: 'بابا الفاتيكان روما pope vatican', note: 'باباوات روما من بطرس إلى اليوم: عهودهم، وعلاقتهم بالمسلمين، ودورهم في الحروب الصليبية ونشر المسيحية.' },
+            { in: ['christianity'], href: 'missions.html', icon: 'fa-earth-africa', ar: 'انتشار المسيحية والتنصير', en: 'Missions', keys: 'تبشير إرساليات مبشرون أفريقيا christianization missionaries', note: 'خارطة لكل دول العالم: نسب المسيحيين والمسلمين، ومن نشر المسيحية وكيف، وأين نجح التنصير وأين تعثر، مع تركيز على أفريقيا.' }];
         const branchCard = (b) => `
             <a href="${b.href}" class="bg-white border border-slate-200 rounded-2xl p-5 card-hover shadow-sm ar flex items-center gap-4" lang="ar">
                 <span class="rel-chip w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0"><i class="fa-solid ${b.icon}"></i></span>
