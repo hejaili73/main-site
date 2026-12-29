@@ -61,7 +61,7 @@
      يُربط الاسم عند أول ذكر له في القسم، وبعد التأكد من وجود بطاقته.
 
    قواعد الكتابة:
-     • معلومات عامة واضحة تغني عن البحث في مكان آخر: القراءة من 20 إلى 30 دقيقة، بلا حشو ولا تكرار ولا نقاش أكاديمي.
+     • معلومات عامة واضحة تغني عن البحث في مكان آخر: القراءة ما يحتاجه الموضوع، حتى نحو 40 دقيقة، بلا حشو ولا تكرار، ولا نقاش أكاديمي.
      • جمل قصيرة، وسرد مدعوم بالقصص والأمثلة والأرقام، وصياغة خاصة لا منقولة.
      • يُتحقق من كل تاريخ واسم ورقم في الإنترنت، ولا يُعتمد على الذاكرة.
      • التاريخ بالميلادي ثم الهجري: 1514م (920هـ). وإذا وقعت السنة بين سنتين هجريتين كُتبت الأولى أو كلتاهما.
@@ -86,7 +86,8 @@
         { id: "tatars", file: "in-depth-tatars.js", cat: "muslim", ar: "التتار المسلمون", en: "Muslim Tatars", icon: "fa-horse", min: 32, emp: ["golden-horde", "ilkhanate"], hook: "كيف أسلم أحفاد جنكيز خان بعد أن دمروا بغداد، وماذا صنعوا بعد إسلامهم؟" },
         { id: "minorities", file: "in-depth-minorities.js", cat: "muslim", ar: "الأقليات الإسلامية", en: "Muslim Minorities", icon: "fa-earth-asia", min: 42, hook: "كيف وصل الإسلام إلى بلاد لم يصبح أغلب أهلها مسلمين، وكيف حافظ المسلمون فيها على دينهم؟" },
         { id: "lost-lands", file: "in-depth-lost-lands.js", cat: "muslim", ar: "بلاد الإسلام المنسية", en: "Lost Lands of Islam", icon: "fa-monument", min: 39, emp: ["cordoba", "nasrid"], hook: "كيف زال الإسلام أو حكمه عن بلاد عاش فيها قرونًا، وماذا بقي منه؟" },
-        { id: "missed-chance", file: "in-depth-missed-chance.js", cat: "muslim", ar: "الفرصة الضائعة", en: "The Missed Chance", icon: "fa-hourglass-half", min: 28, emp: ["aksum", "ethiopia"], hook: "بلاد اقتربت من الإسلام ولم تدخله." }
+        { id: "missed-chance", file: "in-depth-missed-chance.js", cat: "muslim", ar: "الفرصة الضائعة", en: "The Missed Chance", icon: "fa-hourglass-half", min: 28, emp: ["aksum", "ethiopia"], hook: "بلاد اقتربت من الإسلام ولم تدخله." },
+        { id: "apostates", file: "in-depth-apostates.js", cat: "muslim", ar: "المرتدون", en: "Apostates", icon: "fa-person-walking-arrow-right", min: 31, hook: "من أشهر الذين تركوا الإسلام وماتوا على ذلك، وما الذي دفعهم؟" }
     ];
 
     const loaded = {};
