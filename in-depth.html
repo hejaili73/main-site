@@ -338,12 +338,12 @@
         .sift-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
         .sift-row + .sift-row { margin-top: 12px; }
         .sift-row > span { flex: 0 0 62px; font: 700 15.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
-        .sift button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
-        .sift button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
-        .sift button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
-        .sift button.opt[aria-pressed="true"], .sift button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
-        .sift button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
-        .sift button.opt:disabled { opacity: .45; cursor: default; }
+        :is(.sift, .lex) button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+        :is(.sift, .lex) button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
+        :is(.sift, .lex) button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
+        :is(.sift, .lex) button.opt[aria-pressed="true"], :is(.sift, .lex) button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
+        :is(.sift, .lex) button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
+        :is(.sift, .lex) button.opt:disabled { opacity: .45; cursor: default; }
         .sift-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); font: 800 18.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
         .sift .hit { line-height: 1.85; }
         .sift .hit .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
@@ -361,6 +361,29 @@
         .spread .legend { margin-bottom: 12px; }
         .flash { animation: flash 2.6s ease-out; border-radius: 12px; }
         @keyframes flash { 0%, 55% { background-color: #f6e3a1; box-shadow: 0 0 0 8px #f6e3a1; } 100% { box-shadow: 0 0 0 8px transparent; } }
+
+        /* المعجم: بحث وتصفية وبطاقات. والأزرار بشكل أزرار التصفية في الأقوال */
+        .fw { font-family: 'Inter', 'Tajawal', 'Noto Naskh Arabic', sans-serif; unicode-bidi: isolate; }
+        .lex-find { position: relative; margin-bottom: 14px; }
+        .lex-find i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-size: 15px; }
+        .lex-find input { width: 100%; min-height: 50px; padding: 6px 44px 6px 14px; border: 1px solid var(--border-strong); border-radius: 16px; background: var(--surface-alt); color: var(--ink); font: 600 17px 'Tajawal', 'Inter', sans-serif; }
+        .lex-find input::placeholder { color: var(--ink-soft); font-weight: 500; }
+        .lex-menus { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 12px; }
+        .lex-menus label { flex: 1 1 200px; display: flex; align-items: center; gap: 8px; font: 700 15.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .lex-menus label > span { flex: 0 0 62px; }
+        .lex-menus select { flex: 1; min-width: 0; min-height: 44px; padding: 2px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-alt); color: var(--ink); font: 700 15px 'Tajawal', 'Inter', sans-serif; }
+        .lex-menus select.is-on { background: var(--dep-bg); border-color: var(--dep-tx); color: var(--dep-tx); }
+        .lex-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 12px; }
+        .lex-card { border: 1px solid var(--border); border-radius: 18px; padding: 14px 18px; background: var(--surface-alt); font-size: 16px; line-height: 1.8; min-width: 0; }
+        .lex-card h4 { font: 800 21px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .lex-card h4 small { font: 600 16px 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .lex-card .lex-now { color: var(--ink); }
+        .lex-card .lex-now b { color: var(--dep-tx); }
+        .lex-card dl { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+        .lex-card dl > div { overflow-wrap: anywhere; }
+        .lex-card dt { display: inline; font-weight: 700; color: var(--ink-soft); }
+        .lex-card dd { display: inline; }
+        .lex-card .say-tags { margin-top: 6px; }
 
         /* الخارطة */
         .map-box { position: relative; height: 500px; border: 1px solid var(--border); border-radius: 18px; background: #dde9ee; overflow: hidden; }
@@ -437,6 +460,8 @@
             .verses .bayt { grid-template-columns: 1fr; margin-bottom: 10px; }
             .tl .ev { grid-template-columns: minmax(0, 1fr); padding-bottom: 9px; }
             .sift-row > span { flex-basis: 100%; }
+            .lex-menus { flex-direction: column; }
+            .lex-menus label { flex: none; width: 100%; }
             .say .say-q { font-size: 18.5px; } .say .say-q.is-sum { font-size: 17.5px; }
             /* الجدول الطويل النص يصير بطاقات متتابعة */
             .tbl.is-stack, .tbl.is-stack tbody, .tbl.is-stack tr, .tbl.is-stack th, .tbl.is-stack td { display: block; padding: 0; border: 0; }
@@ -448,6 +473,7 @@
             .tbl.is-stack td::before { content: attr(data-l) ": "; font-weight: 700; color: var(--ink-soft); }
             .tbl.is-stack td br { display: none; }
             .tbl.is-stack .sep { display: inline; }
+            .tbl.is-stack th .sep { display: none; }
         }
         @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover, .flash { animation: none; transition: none; } }
     </style>
@@ -488,12 +514,14 @@
         const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // توحيد النص للبحث، مع بقاء عدد الحروف كما هو ليُعرف موضع الكلمة في النص الأصلي
-        const DIAC = /[\u064B-\u0652\u0640]/;
+        const DIAC = /[\u064B-\u0652\u0640\u0300-\u036f]/;
+        const LIKE = { 'ı': 'i', 'ħ': 'h', 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ƙ': 'k', 'ɗ': 'd', 'ɓ': 'b', 'ی': 'ي', 'ک': 'ك', 'گ': 'ك', 'چ': 'ج', 'پ': 'ب', 'ژ': 'ج', 'ھ': 'ه', 'ہ': 'ه' };
         const fold = (s) => {
             let out = ''; const at = [];
             for (let i = 0; i < s.length; i++) {
                 if (DIAC.test(s[i])) continue;
-                out += s[i].toLowerCase().replace(/[أإآٱ]/, 'ا').replace(/[ىئ]/, 'ي').replace('ؤ', 'و').replace('ة', 'ه').replace(/[^\p{L}\p{N}]/u, ' ');
+                const c = s[i].normalize('NFD')[0].toLowerCase();
+                out += (LIKE[c] || c).replace(/[أإآٱ]/, 'ا').replace(/[ىئ]/, 'ي').replace('ؤ', 'و').replace('ة', 'ه').replace(/[^\p{L}\p{N}]/u, ' ');
                 at.push(i);
             }
             return { text: out, at };
@@ -531,12 +559,15 @@
             col: (name) => 'colonization.html#' + slug(name),
             in: (path) => PAGE + '#' + path
         };
+        // {{algebra}}: كلمة أجنبية تُعزل عن السطر العربي، فلا ينقلب ما حولها من أقواس وعلامات
+        const foreign = (w) => `<bdi class="fw" dir="auto">${w}</bdi>`;
         const LINKED = /\[\[(\w+):([^|\]]+)\|([^\]]+)\]\]/g;
         const rich = (s) => esc(s)
             .replace(LINKED, (_, kind, id, text) => HREF[kind] ? `<a href="${HREF[kind](id)}" class="dep-link">${text}</a>` : text)
+            .replace(/\{\{(.+?)\}\}/g, (_, w) => foreign(w))
             .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
             .replace(/\n/g, '<br>');
-        const plain = (s) => String(s ?? '').replace(LINKED, '$3').replace(/\*\*/g, '').replace(/\n/g, ' ');
+        const plain = (s) => String(s ?? '').replace(LINKED, '$3').replace(/\*\*|\{\{|\}\}/g, '').replace(/\n/g, ' ');
 
         /* ------------------------------ القطع: أنواعها مشروحة في in-depth-topics.js ------------------------------ */
 
@@ -591,8 +622,8 @@
                 <div class="legend">${mapLegend(m)}</div>
                 <div class="map-box"><canvas tabindex="0" role="application" aria-label="خارطة: كبّر بالأزرار أو بإصبعين، ثم اسحب للتحريك"></canvas><p class="map-wait">تُحمّل الخارطة…</p>
                     <div class="map-tools"><button type="button" data-zoom="1.6" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button><button type="button" data-zoom="0.625" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button><button type="button" data-zoom="0" aria-label="الخارطة كلها"><i class="fa-solid fa-expand"></i></button></div></div>
-                <div class="map-info" aria-live="polite">${esc(MAP_HINT)}</div>
-                <div class="marks">${(m.marks || []).map((p, i) => `<button type="button" data-mark="${i}" aria-pressed="false">${markIcon(m.kinds[p.k])}${esc(p.ar)}</button>`).join('')}</div>
+                <div class="map-info" aria-live="polite">${esc(hintOf(m))}</div>
+                <div class="marks">${(m.routes || []).map((p, i) => `<button type="button" data-route="${i}" aria-pressed="false">${routeIcon(p.c)}${esc(p.ar)}</button>`).join('')}${(m.marks || []).map((p, i) => `<button type="button" data-mark="${i}" aria-pressed="false">${markIcon(m.kinds[p.k])}${esc(p.ar)}</button>`).join('')}</div>
                 ${m.note ? `<p class="note" style="margin-top:14px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(m.note)}</p>` : ''}</div>`
         };
 
@@ -669,6 +700,64 @@
         };
         const shownCount = () => contentEl.querySelectorAll('.sift .hit').length;
 
+        /* المعجم: كلماته في lex من ملف الموضوع، وتُعرض بقطعة lexicon. البحث فيه لا يفرق بين الهمزات ولا يلتفت إلى التشكيل وعلامات الحروف اللاتينية */
+        let lexed = null;    // معجم الموضوع الذي تُبنى أقسامه الآن
+        const LEX_PAGE = () => innerWidth < 640 ? 8 : 16;
+        const lexKey = (s) => fold(plain(s).normalize('NFC').replace(/\u200c/g, '')).text.replace(/ء/g, '').replace(/\s+/g, ' ').trim();
+        const lexCount = (L, n) => { const [one, two, few, many] = L.unit || ['كلمة واحدة', 'كلمتان', 'كلمات', 'كلمة']; return n === 1 ? one : n === 2 ? two : n > 2 && n % 100 > 2 && n % 100 < 11 ? `${n} ${few}` : `${n} ${many}`; };
+        // ما يُبحث فيه مرتبًا: الكلمة ونطقها، ثم أصلها، ثم معانيها، ثم بقية البطاقة
+        const lexKeys = (L) => L.keys || (L.keys = L.items.map(x => [
+            [x.w, x.say], [x.from, x.fsay], [x.now, x.mean], [[].concat(x.way || []).join(' '), x.note, ...Object.entries(L.by).flatMap(([k, d]) => sayTags(x, k).map(v => d.of[v][0]))]
+        ].map(a => lexKey(a.filter(Boolean).join(' ')))));
+        const lexFind = (L, q) => {
+            const words = lexKey(q).split(' ').filter(Boolean); if (!words.length) return L.items;
+            const bare = (t) => t.replace(/^ال(?=..)/, ''), score = (keys) => {
+                let sum = 0;
+                for (const w of words) {
+                    let best = 0;
+                    keys.forEach((t, i) => { const p = (' ' + t + ' '); if (p.includes(' ' + w + ' ') || t.split(' ').some(y => bare(y) === bare(w))) best = Math.max(best, 40 - i * 8); else if (w.length > 1 && (p.includes(' ' + w) || p.includes(' ال' + w))) best = Math.max(best, 30 - i * 8); else if (i < 3 && w.length > 2 && t.includes(w)) best = Math.max(best, 7 - i); });
+                    if (!best) return 0; sum += best;
+                }
+                return sum;
+            };
+            return lexKeys(L).map((k, i) => [score(k), i]).filter(r => r[0]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(r => L.items[r[1]]);
+        };
+        const lexCard = (L, x) => {
+            const row = (t, h) => h ? `<div><dt>${t}:</dt> <dd>${h}</dd></div>` : '', word = (w) => /[^\u0600-\u06ff\s،()]/.test(w) || x.auto ? foreign(rich(w)) : rich(w);
+            return `<article class="lex-card" data-w="${esc(x.w)}"><h4>${word(x.w)}${x.say ? ` <small>${rich(x.say)}</small>` : ''}</h4>
+                <p class="lex-now">${L.of ? `<b>${esc(L.lead ? (L.lead.of[x[L.lead.by]] || '') + ' ' : '')}${sayTags(x, L.of).map(v => esc(L.by[L.of].of[v][0])).join('، ')}:</b> ` : ''}${rich(x.now)}</p>
+                <dl>${row('الأصل', x.from && word(x.from) + (x.fsay ? ` (${rich(x.fsay)})` : ''))}${row('معناه الأصلي', x.mean && rich(x.mean))}${row('الطريق', x.way && x.way.map(esc).join(' ← '))}${row('ملاحظة', x.note && rich(x.note))}</dl>
+                <div class="say-tags">${tonesOf(L, x)}${x.tag ? `<span>${esc(x.tag)}</span>` : ''}</div></article>`;
+        };
+        BLOCKS.lexicon = () => `<div class="lex" ${UNIT} data-lex></div>`;
+        // المعايير الكثيرة القيم (menu) قوائم منسدلة، وغيرها أزرار. ويُبنى الإطار مرة، ثم تُرسم الأعداد والنتائج وحدها فلا يضيع موضع الكتابة
+        const paintLex = (keep) => {
+            const box = contentEl.querySelector('[data-lex]'); if (!box) return;
+            const L = now.lex, st = now.look, fits = (x, sel) => Object.entries(sel).every(([k, v]) => sayTags(x, k).includes(v));
+            const found = lexFind(L, st.q), list = found.filter(x => fits(x, st.by)), some = list.slice(0, st.n);
+            const left = (k, v) => { const { [k]: _, ...rest } = st.by; return found.filter(x => fits(x, { ...rest, [k]: v })).length; };
+            if (!box.firstChild) box.innerHTML = `
+                <div class="lex-find"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ابحث في المعجم" placeholder="${esc(L.hint || 'ابحث بالعربية أو باللاتينية')}"></div>
+                <div class="lex-chips"></div><div class="lex-menus"></div><p class="sift-head"></p><div class="lex-list"></div><p class="lex-more" style="text-align:center;margin-top:14px"></p>`;
+            const input = box.querySelector('input'), part = (c) => box.querySelector(c); if (input.value !== st.q) input.value = st.q;
+            if (!keep) {
+                part('.lex-chips').innerHTML = Object.entries(L.by).filter(([, d]) => !d.menu).map(([k, d]) => `<div class="sift-row" role="group" aria-label="${esc(d.ar)}"><span>${esc(d.ar)}</span>${Object.entries(d.of).map(([v, o]) => { const n = left(k, v), on = st.by[k] === v; return `<button type="button" class="opt" data-lex-by="${k}:${v}" aria-pressed="${on}" ${n || on ? '' : 'disabled'}>${o[1] ? tone(o) : esc(o[0])}<small>${n}</small></button>`; }).join('')}</div>`).join('');
+                part('.lex-menus').innerHTML = Object.entries(L.by).filter(([, d]) => d.menu).map(([k, d]) => `<label><span>${esc(d.ar)}</span><select data-lex-menu="${k}" class="${st.by[k] ? 'is-on' : ''}"><option value="">الكل</option>${Object.entries(d.of).map(([v, o]) => [v, o, left(k, v)]).filter(([v, , n]) => n || st.by[k] === v).map(([v, o, n]) => `<option value="${v}" ${st.by[k] === v ? 'selected' : ''}>${esc(o[0])} (${n})</option>`).join('')}</select></label>`).join('');
+            }
+            part('.sift-head').innerHTML = `<span role="status">${list.length ? lexCount(L, list.length) : 'لا كلمة تطابق البحث. جرّب جزءًا منها، أو ألغِ التصفية.'}</span>${st.q || Object.keys(st.by).length ? '<button type="button" class="dep-btn" data-lex-by="clear" style="min-height:40px">ابدأ من جديد</button>' : ''}`;
+            part('.lex-list').innerHTML = some.map(x => lexCard(L, x)).join('');
+            part('.lex-more').innerHTML = list.length > some.length ? `<button type="button" class="dep-btn" data-lex-by="more">أظهر المزيد (بقي ${list.length - some.length})</button>` : '';
+        };
+        const lexAct = (key) => {
+            const st = now.look, box = contentEl.querySelector('[data-lex]');
+            if (key === 'more') { const from = st.n; st.n += LEX_PAGE(); paintLex(true); const next = box.querySelectorAll('.lex-card')[from]; if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); } return; }
+            st.n = LEX_PAGE();
+            if (key === 'clear') { st.by = {}; st.q = ''; paintLex(); if (matchMedia('(hover: hover)').matches) box.querySelector('input').focus({ preventScroll: true }); return; }
+            const [k, v] = key.split(':'); if (!v || st.by[k] === v) delete st.by[k]; else st.by[k] = v;
+            paintLex();
+            const same = [...box.querySelectorAll('[data-lex-by],[data-lex-menu]')].find(b => b.dataset.lexBy === key || b.dataset.lexMenu === k); if (same) same.focus({ preventScroll: true });
+        };
+
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -677,7 +766,7 @@
         };
 
         // أقسام الموضوع كما تُعرض: الخلاصة، ثم ما تعرفه، ثم أقسامه، ثم باختصار. وما غاب منها لا يظهر
-        const partsOf = (d) => (said = d.says || null, [
+        const partsOf = (d) => (said = d.says || null, lexed = d.lex || null, [
             d.sum && d.sum.length && { id: 'sum', ar: 'الخلاصة', icon: 'fa-align-right', top: true, html: BLOCKS.list(d.sum) },
             d.know && d.know.length && { id: 'know', ar: 'ما تعرفه، وما لا تعرفه', icon: 'fa-lightbulb', html: `<ul class="know">${d.know.map(([a, b]) => `<li ${UNIT}><p class="said"><i class="fa-solid fa-xmark" style="color:#b02e3c" aria-hidden="true"></i><b style="color:inherit">الشائع:</b> ${rich(a)}</p><p><i class="fa-solid fa-check" style="color:#1f6b42" aria-hidden="true"></i><b>الصحيح:</b> ${rich(b)}</p></li>`).join('')}</ul>` },
             ...(d.sections || []).map(s => ({ id: s.id, ar: s.ar, icon: s.icon || 'fa-bookmark', html: s.body.map(block).join(''), data: s })),
@@ -726,6 +815,10 @@
 
         // فهرس البحث: كل قطعة من كل موضوع، بنصها كما يظهر
         const index = {};
+        const lexRows = (t, d, p) => d.lex && p.data && p.data.body.some(b => b.lexicon) ? d.lex.items.map(x => {
+            const text = plain([x.w, x.say, x.now, x.from, x.fsay, x.mean, x.note].filter(Boolean).join(' · ')), f = fold(text);
+            return { t, p, at: f.at, text, fold: f.text, title: '', q: plain(x.w) };
+        }) : [];
         const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
             const box = document.createElement('template');
             box.innerHTML = p.html;
@@ -736,7 +829,7 @@
                 const text = e.textContent.replace(/\s+/g, ' ').trim();
                 const f = fold(text);
                 return { t, p, i, text, fold: f.text, at: f.at, title: fold(p.ar).text };
-            });
+            }).concat(lexRows(t, d, p));
         }));
 
         const snippet = (row, words) => {
@@ -775,7 +868,7 @@
             $('results').innerHTML = `<div class="max-w-3xl mx-auto ar" lang="ar">
                 ${named.length ? `<div class="topics mb-8">${named.map(topicCard).join('')}</div>` : ''}
                 ${hits.length ? `<p class="text-slate-500 font-bold mb-3">${hits.length > shown.length ? `أقرب ${shown.length} من ${hits.length} موضعًا` : `المواضع: ${hits.length}`}</p>${shown.map(r => `
-                    <a class="hit" href="${DATA.link(r.t.id, r.p.id)}~${r.i}"><span class="block text-sm font-bold" style="color:var(--dep-tx)">${esc(r.t.ar)} · ${esc(r.p.ar)}</span><span class="block text-slate-700 leading-loose" style="font-size:16.5px">${snippet(r, words)}</span></a>`).join('')}` : ''}
+                    <a class="hit" href="${DATA.link(r.t.id, r.p.id)}${r.q ? '=' + encodeURIComponent(r.q) : '~' + r.i}"><span class="block text-sm font-bold" style="color:var(--dep-tx)">${esc(r.t.ar)} · ${esc(r.p.ar)}</span><span class="block text-slate-700 leading-loose" style="font-size:16.5px">${snippet(r, words)}</span></a>`).join('')}` : ''}
                 ${!hits.length && !named.length ? '<p class="text-center text-slate-500 py-8">لا نتيجة. جرّب كلمة أخرى أو أقصر.</p>' : ''}
                 ${missed.length ? `<p class="text-slate-500 mt-4">تعذر تحميل: ${missed.map(esc).join('، ')}</p>` : ''}</div>`;
         };
@@ -810,7 +903,7 @@
         const renderTopic = (t, d) => {
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), c = DATA.cats[t.cat], s = store.get(t.id);
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex, look: { q: '', by: {}, n: LEX_PAGE() } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -845,11 +938,12 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
             paintSift();
+            paintLex();
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
                 const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
@@ -955,11 +1049,11 @@
 
         /* ------------------------------ الروابط المباشرة ------------------------------ */
 
-        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7
+        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر
         const parse = () => {
             let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
-            const m = h.toLowerCase().match(/^([a-z0-9-]*)(?:\/([a-z0-9-]+))?(?:~(\d+))?$/);
-            return m ? { id: m[1], s: m[2], i: m[3] === undefined ? null : +m[3] } : { id: h };
+            const m = h.toLowerCase().match(/^([a-z0-9-]*)(?:\/([a-z0-9-]+))?(?:~(\d+)|=(.+))?$/);
+            return m ? { id: m[1], s: m[2], i: m[3] === undefined ? null : +m[3], q: m[4] } : { id: h };
         };
         const message = (title, text, retry) => {
             leaveTopic(); setBreadcrumb(); document.title = 'In Depth | hejaili.com';
@@ -972,7 +1066,7 @@
         let turn = 0;
 
         const route = async () => {
-            const { id, s, i } = parse(), back = returning, mine = ++turn; returning = false;
+            const { id, s, i, q } = parse(), back = returning, mine = ++turn; returning = false;
             if (!id) { renderHome(); hold++; jump(home.y); return; }
             const t = DATA.byId[id];
             if (!t) { message('لا يوجد موضوع بهذا الاسم', 'قد يكون الرابط قديمًا أو ناقصًا.'); jump(0); return; }
@@ -988,7 +1082,9 @@
             if (!part) { if (fresh) paintResume(); settle(() => jump(0)); return; }
             const sec = $('s-' + s), u = i !== null && now.units.find(x => x.s === s && x.i === i);
             const spot = !u && now.sift.at && sec.querySelector(now.sift.at);   // موضع القارئ في التصفية
-            if (u) {
+            const lex = q && sec.querySelector('[data-lex]');
+            if (lex) { now.look = { q, by: {}, n: LEX_PAGE() }; paintLex(); settle(() => jump(topOf(lex) - TOP - 24)); }
+            else if (u) {
                 toUnit(u); u.el.classList.remove('flash'); void u.el.offsetWidth; u.el.classList.add('flash');
                 setTimeout(() => u.el.classList.remove('flash'), 2700);
             } else if (spot) { now.sift.at = null; settle(() => jump(topOf(spot) - TOP - 24)); }
@@ -1010,6 +1106,7 @@
             const b = ev.target.closest('button'); if (!b) return;
             const d = b.dataset;
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
+            if (d.lexBy) { lexAct(d.lexBy); return; }
             if (b.id === 'toc-open') $('toc-dialog').showModal();
             else if (d.cat) { home.cat = d.cat; paintTopics(); }
             else if ('resume' in d) resume();
@@ -1021,6 +1118,14 @@
             }
         });
         addEventListener('hashchange', route);
+        let typing;
+        document.addEventListener('input', (ev) => {
+            if (!now || !ev.target.closest('[data-lex]')) return;
+            if (ev.target.matches('select')) { lexAct(`${ev.target.dataset.lexMenu}:${ev.target.value}`); return; }
+            now.moved = true; now.look.q = ev.target.value; now.look.n = LEX_PAGE(); clearTimeout(typing); typing = setTimeout(() => { if (now) paintLex(); }, 90);
+        });
+        // ما يُحفظ من بطاقة في «قُطوف» يحمل رابط كلمتها، فيعود إليها وإن لم تكن من أول ما يُعرض
+        contentEl.addEventListener('pointerdown', (ev) => { const c = ev.target.closest('.lex-card'); if (c && !ev.target.closest('a')) history.replaceState(null, '', `${DATA.link(now.t.id, c.closest('[data-s]').dataset.s)}=${encodeURIComponent(c.dataset.w)}`); });
 
         /* ------------------------------ الرسم الذي تُضغط قطعه ------------------------------ */
 
@@ -1096,10 +1201,12 @@
         /* ------------------------------ الخارطة: ترسم أشكال geography-map.js ------------------------------ */
 
         const MAP_HINT = 'اضغط علامة على الخارطة أو اسمًا من القائمة لتقرأ عنه.';
+        const hintOf = (m) => m.routes ? 'اختر من القائمة لترى الطريق وحده وتقرأ عنه.' : MAP_HINT;
         const shape = (kind, x, y, r) => kind === 'star' ? Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .48 : r * 1.15; return [x + Math.cos(a) * q, y + Math.sin(a) * q]; })
             : kind === 'diamond' ? [[x, y - r], [x + r, y], [x, y + r], [x - r, y]]
             : Array.from({ length: 20 }, (_, i) => [x + Math.cos(i * Math.PI / 10) * r * .85, y + Math.sin(i * Math.PI / 10) * r * .85]);
         const markIcon = ([, color, kind]) => `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon fill="${color}" points="${shape(kind, 7, 7, 5.6).map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/></svg>`;
+        const routeIcon = (c) => `<svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M21 6H7" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M9 1L1 6L9 11Z" fill="${c}"/></svg>`;
         let legends = 0;   // رقم لكل خارطة، فلا تتشابه معرّفات النقوش بين خرائط الموضوع الواحد
         const mapLegend = (m) => { const n = ++legends; return [
             ...(m.lands || []).map(a => `<span><svg width="20" height="14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="3" stroke="${a.c}" fill="${a.c}99"/></svg>${esc(a.ar)}</span>`),
@@ -1180,7 +1287,9 @@
             });
             const marks = (m.marks || []).map((p, i) => ({ ...p, i, xy: W.project(p.at), kind: m.kinds[p.k] }));
 
-            const v = { w: 0, h: 0, k: 1, x: 0, y: 0 }; let on = -1, queued = false;
+            // الطريق منحنى خفيف بين كل محطتين، فلا تتطابق طرق تمر بالمدن نفسها
+            const routes = (m.routes || []).map((p, i) => ({ ...p, xy: p.by.map(W.project), bend: .1 + (i % 3) * .05 }));
+            const v = { w: 0, h: 0, k: 1, x: 0, y: 0 }; let on = -1, way = -1, queued = false;
             const base = () => Math.max(Math.min(v.w / (F[2] - F[0]), v.h / (F[3] - F[1])), .0001);
             const clamp = () => {
                 v.k = Math.max(base(), Math.min(base() * 9, v.k));
@@ -1217,6 +1326,18 @@
                 line(land, 'rgba(120,108,84,.55)', .8); line(dash, '#8c7f66', 1, [4, 3]);
                 if (border) { line(border, 'rgba(253,251,246,.85)', 5); line(border, '#8f3a20', 2.6, [7, 5]); }
                 flat();
+                routes.forEach((p, n) => {
+                    if (way >= 0 && way !== n) return;
+                    const q = p.xy.map(to), main = way === n;
+                    for (let i = 1; i < q.length; i++) {
+                        const [a, b] = [q[i - 1], q[i]], dx = b[0] - a[0], dy = b[1] - a[1], cx = (a[0] + b[0]) / 2 + dy * p.bend, cy = (a[1] + b[1]) / 2 - dx * p.bend, far = Math.hypot(dx, dy);
+                        const draw = (c, w) => { ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(cx, cy, ...b); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); };
+                        draw('rgba(253,251,246,.9)', main ? 7 : 5); draw(p.c, main ? 3.6 : 2.4);
+                        // رأس السهم عند ثلثي المسافة
+                        const t = .62, x = (1 - t) ** 2 * a[0] + 2 * t * (1 - t) * cx + t * t * b[0], y = (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * cy + t * t * b[1], ang = Math.atan2((1 - t) * (cy - a[1]) + t * (b[1] - cy), (1 - t) * (cx - a[0]) + t * (b[0] - cx)), r = main ? 9 : 7;
+                        if (far > 26) { ctx.beginPath(); [[r, 0], [-r * .7, r * .75], [-r * .7, -r * .75]].forEach(([u, w], j) => ctx[j ? 'lineTo' : 'moveTo'](x + u * Math.cos(ang) - w * Math.sin(ang), y + u * Math.sin(ang) + w * Math.cos(ang))); ctx.closePath(); ctx.strokeStyle = 'rgba(253,251,246,.9)'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = p.c; ctx.fill(); }
+                    }
+                });
                 const taken = [], FONT = "'Tajawal','Inter',sans-serif";
                 const label = (t, x, y, size, weight, color, halo, spots = [[0, 0]], force) => {
                     ctx.font = `${weight} ${size}px ${FONT}`; const w = ctx.measureText(t).width / 2 + 3, h = size * .6;
@@ -1242,16 +1363,22 @@
                 W.seas.forEach(s => { if (s.lv > (z > 2.5 ? 3 : 1)) return; const [x, y] = to(s.at); label(s.t, x, y, 12.5, 500, '#4b7a92', 'rgba(221,233,238,.9)'); });
             }
 
+            const choose = (i) => {
+                way = i === way ? -1 : i; on = -1; const p = routes[way];
+                root.querySelectorAll('[data-route]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.route === way));
+                root.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', false));
+                info.innerHTML = p ? `<b>${esc(p.ar)}</b><br>${rich(p.text)}` : esc(hintOf(m)); if (p) zoom(0); draw();
+            };
             const select = (i, move) => {
                 on = i === on && !move ? -1 : i; const p = marks[on];
                 root.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.mark === on));
-                info.innerHTML = p ? `<b>${p.link ? `<a class="dep-link" href="${linkOf(p.link)}">${esc(p.ar)}</a>` : esc(p.ar)}</b> <span style="color:var(--ink-soft);font-size:15.5px">${esc(p.kind[0])}${p.when ? ' · ' + esc(p.when) : ''}</span><br>${rich(p.text)}` : esc(MAP_HINT);
+                info.innerHTML = p ? `<b>${p.link ? `<a class="dep-link" href="${linkOf(p.link)}">${esc(p.ar)}</a>` : esc(p.ar)}</b> <span style="color:var(--ink-soft);font-size:15.5px">${esc(p.kind[0])}${p.when ? ' · ' + esc(p.when) : ''}</span><br>${rich(p.text)}` : esc(hintOf(m));
                 if (p && move) { const [x, y] = to(p.xy); if (x < 24 || y < 24 || x > v.w - 24 || y > v.h - 24) { v.x += v.w / 2 - x; v.y += v.h / 2 - y; clamp(); } }
                 draw();
             };
             root.addEventListener('click', (ev) => {
                 const b = ev.target.closest('button'); if (!b) return;
-                if (b.dataset.zoom) zoom(+b.dataset.zoom); else if (b.dataset.mark) select(+b.dataset.mark, on !== +b.dataset.mark);
+                if (b.dataset.zoom) zoom(+b.dataset.zoom); else if (b.dataset.route) choose(+b.dataset.route); else if (b.dataset.mark) select(+b.dataset.mark, on !== +b.dataset.mark);
             });
 
             const fingers = new Map(); let drag = 0, gap = 0;
@@ -1292,7 +1419,7 @@
             W.relief.addEventListener('load', draw, { once: true });
             if (document.fonts) document.fonts.load('700 15px Tajawal', 'تبريز').then(draw).catch(() => { });
             wait.remove(); size();
-            if (now) now.maps = [...(now.maps || []), { root, stop: () => watch.disconnect(), select, to: (i) => to(marks[i].xy) }];
+            if (now) now.maps = [...(now.maps || []), { root, stop: () => watch.disconnect(), select, choose, to: (i) => to(marks[i].xy) }];
         };
 
         route();
