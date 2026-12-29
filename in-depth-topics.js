@@ -85,7 +85,8 @@
         { id: "safavids", file: "in-depth-safavids.js", cat: "history", ar: "الدولة الصفوية", en: "Safavids", icon: "fa-crown", min: 30, emp: "safavid", hook: "طريقة صوفية أسسها شيخ شافعي، فصارت دولة شيعية غيّرت مذهب إيران إلى اليوم." },
         { id: "tatars", file: "in-depth-tatars.js", cat: "muslim", ar: "التتار المسلمون", en: "Muslim Tatars", icon: "fa-horse", min: 32, emp: ["golden-horde", "ilkhanate"], hook: "كيف أسلم أحفاد جنكيز خان بعد أن دمروا بغداد، وماذا صنعوا بعد إسلامهم؟" },
         { id: "minorities", file: "in-depth-minorities.js", cat: "muslim", ar: "الأقليات الإسلامية", en: "Muslim Minorities", icon: "fa-earth-asia", min: 42, hook: "كيف وصل الإسلام إلى بلاد لم يصبح أغلب أهلها مسلمين، وكيف حافظ المسلمون فيها على دينهم؟" },
-        { id: "lost-lands", file: "in-depth-lost-lands.js", cat: "muslim", ar: "بلاد الإسلام المنسية", en: "Lost Lands of Islam", icon: "fa-monument", min: 39, emp: ["cordoba", "nasrid"], hook: "كيف زال الإسلام أو حكمه عن بلاد عاش فيها قرونًا، وماذا بقي منه؟" }
+        { id: "lost-lands", file: "in-depth-lost-lands.js", cat: "muslim", ar: "بلاد الإسلام المنسية", en: "Lost Lands of Islam", icon: "fa-monument", min: 39, emp: ["cordoba", "nasrid"], hook: "كيف زال الإسلام أو حكمه عن بلاد عاش فيها قرونًا، وماذا بقي منه؟" },
+        { id: "missed-chance", file: "in-depth-missed-chance.js", cat: "muslim", ar: "الفرصة الضائعة", en: "The Missed Chance", icon: "fa-hourglass-half", min: 28, emp: ["aksum", "ethiopia"], hook: "بلاد اقتربت من الإسلام ولم تدخله." }
     ];
 
     const loaded = {};
