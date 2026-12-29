@@ -106,7 +106,8 @@
         { id: "apostates", file: "in-depth-apostates.js", cat: "muslim", ar: "المرتدون", en: "Apostates", icon: "fa-person-walking-arrow-right", min: 31, hook: "من أشهر الذين تركوا الإسلام وماتوا على ذلك، وما الذي دفعهم؟" },
         { id: "said-of-islam", file: "in-depth-said-of-islam.js", cat: "muslim", ar: "قالوا عن الإسلام", en: "What They Said of Islam", icon: "fa-quote-right", min: 37, hook: "أقوال غير المسلمين في الإسلام والنبي ﷺ، من قريش إلى اليوم." },
         { id: "nations-of-cross", file: "in-depth-nations-of-cross.js", cat: "history", ar: "أمم الصليب", en: "Nations of the Cross", icon: "fa-cross", min: 40, emp: ["byzantine", "holy-roman"], hook: "الكاثوليك والأرثوذكس والبروتستانت: ما فرّقهم، وما جرى بينهم من حروب." },
-        { id: "faith-changers", file: "in-depth-faith-changers.js", cat: "history", ar: "البوالس", en: "Faith Changers", icon: "fa-shuffle", min: 40, hook: "الذين غيّروا الأديان والمذاهب" }
+        { id: "faith-changers", file: "in-depth-faith-changers.js", cat: "history", ar: "البوالس", en: "Faith Changers", icon: "fa-shuffle", min: 40, hook: "الذين غيّروا الأديان والمذاهب" },
+        { id: "renewers", file: "in-depth-renewers.js", cat: "muslim", ar: "المجددون", en: "The Renewers", icon: "fa-seedling", min: 43, hook: "الذين أحيوا الأديان من داخلها" }
     ];
 
     const loaded = {};
