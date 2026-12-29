@@ -244,6 +244,8 @@
 
     <!-- بيانات الدول: أضف الدول الجديدة في هذا الملف فقط -->
     <script src="empires-data.js"></script>
+    <!-- مواضيع In Depth: يظهر رابط الملف المعمّق في بطاقة كل دولة لها موضوع -->
+    <script src="in-depth-topics.js"></script>
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
@@ -689,6 +691,7 @@
             setBreadcrumb(e.en);
             const c = DATA.civs[e.civ], dates = (i) => `${about(e, i ? 't' : 'f')}${yearText(i ? e.to : e.from)}${e.h ? ` <span class="font-medium text-slate-500">(${e.h[i]}هـ)</span>` : ''}`;
             const chips = [
+                ...(window.IN_DEPTH?.ofEmpire(e.id) || []).map(t => [IN_DEPTH.link(t.id), 'fa-book-open', 'اقرأ الملف المعمّق']),
                 ...e.people.map(p => [DATA.peopleLink(p), 'fa-users', DATA.peoples[p]]),
                 ...(e.colony || []).map(n => [DATA.colonyLink(n), 'fa-landmark', 'مستعمراتها في Colonization'])
             ];

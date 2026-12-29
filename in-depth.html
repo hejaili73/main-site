@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>In Depth | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== In Depth ===== */
+        :root { --dep-bg: #E8EAF6; --dep-bd: #CDD2EC; --dep-tx: #37408F; }
+        .ar { font-family: 'Inter', 'Tajawal', sans-serif; direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .dep-link { color: var(--dep-tx); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--dep-bd); font-weight: 600; }
+        .dep-link:hover { text-decoration-color: var(--dep-tx); }
+        .dep-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--dep-bg); border: 1px solid var(--dep-bd); color: var(--dep-tx); font-size: 14px; font-weight: 700; padding: 3px 12px; border-radius: 12px; }
+        .dep-chip.is-plain { background: var(--surface-alt); border-color: var(--border); color: var(--ink-soft); }
+        .dep-btn { background: var(--surface); border: 1px solid var(--border); color: var(--ink); min-height: 44px; border-radius: 12px; padding: 0 16px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+        .dep-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+        .dep-btn.is-main { background: var(--dep-tx); border-color: var(--dep-tx); color: #fff; }
+        .dep-btn.is-main:hover { background: #2a3172; }
+        .dep-tab { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+        .dep-tab[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-bd); color: var(--dep-tx); }
+        .meter { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+        .meter i { display: block; height: 100%; background: var(--dep-tx); border-radius: 3px; }
+        #read-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; direction: rtl; display: none; }
+        #read-line i { display: block; height: 100%; width: 0; background: var(--dep-tx); }
+
+        /* بطاقات المواضيع */
+        .topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .topic { width: min(100%, 380px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: 0 1px 3px var(--shadow); }
+        .topic-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 22px; background: var(--dep-bg); border: 1px solid var(--dep-bd); color: var(--dep-tx); flex: none; }
+        .hit { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; }
+        .hit:hover { border-color: var(--dep-bd); background: var(--surface-alt); }
+        .hit + .hit { margin-top: 10px; }
+        mark { background: #f6e3a1; color: inherit; border-radius: 4px; padding: 0 2px; }
+
+        /* صفحة الموضوع */
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 800px; margin: 0 auto; }
+        .side { display: none; }
+        @media (min-width: 1080px) {
+            .layout { grid-template-columns: 272px minmax(0, 800px); max-width: 1104px; gap: 32px; }
+            .side { display: block; }
+            .side > div { position: sticky; top: 72px; max-height: calc(100vh - 92px); overflow-y: auto; }
+            .toc-inline, #toc-open { display: none !important; }
+        }
+        .box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px 32px; box-shadow: 0 1px 3px var(--shadow); scroll-margin-top: 68px; }
+        .box + .box { margin-top: 20px; }
+        .box > h2 { font: 800 27px/1.4 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .box > h2 > i { font-size: 19px; color: var(--dep-tx); width: 26px; text-align: center; flex: none; }
+        .box > h2 > span { flex: 1; min-width: 0; }
+        .copy { width: 40px; height: 40px; border-radius: 10px; color: var(--ink-soft); font-size: 15px; flex: none; }
+        .copy:hover { background: var(--surface-alt); color: var(--dep-tx); }
+        .toc a { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 12px; border-radius: 10px; color: var(--ink); font-weight: 600; font-size: 15.5px; line-height: 1.5; border-right: 3px solid transparent; }
+        .toc a:hover { background: var(--surface-alt); }
+        .toc a[aria-current] { background: var(--dep-bg); color: var(--dep-tx); border-right-color: var(--dep-tx); }
+        .toc a > span { flex: 1; min-width: 0; }
+        .toc a > i { font-size: 12px; color: #57b27a; visibility: hidden; }
+        .toc a.is-read > i { visibility: visible; }
+
+        .text { font-size: 18.5px; line-height: 2; color: var(--ink); overflow-wrap: break-word; }
+        .text > * + * { margin-top: 16px; }
+        .text b { color: var(--ink-strong); font-weight: 700; }
+        .text > h3 { font: 800 21px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); margin-top: 30px; }
+        .text > h3:first-child { margin-top: 0; }
+        .text > h3 + * { margin-top: 8px; }
+        .dots li { position: relative; padding-right: 22px; }
+        .dots li + li { margin-top: 8px; }
+        .dots li::before { content: ""; position: absolute; right: 2px; top: .92em; width: 7px; height: 7px; border-radius: 50%; background: var(--dep-tx); }
+        .steps { counter-reset: s; }
+        .steps li { counter-increment: s; position: relative; padding: 0 48px 18px 0; }
+        .steps li::before { content: counter(s); position: absolute; right: 0; top: 3px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--dep-bg); border: 1px solid var(--dep-bd); color: var(--dep-tx); font: 700 14px 'Inter', sans-serif; z-index: 1; }
+        .steps li:not(:last-child)::after { content: ""; position: absolute; right: 15px; top: 34px; bottom: -4px; border-right: 2px solid var(--dep-bd); }
+        .steps li:last-child { padding-bottom: 0; }
+        .story { background: #f9f0da; border: 1px solid #ecdcb2; border-radius: 18px; padding: 18px 22px; }
+        .story h4 { font: 800 18px/1.6 'Tajawal', 'Inter', sans-serif; color: #7a4d06; margin-bottom: 4px; }
+        .story h4 i { margin-left: 10px; font-size: 15px; }
+        .note { font-size: 16px; line-height: 1.9; color: var(--ink-soft); background: var(--surface-alt); border: 1px dashed var(--border-strong); border-radius: 14px; padding: 12px 18px; }
+        .note i { margin-left: 8px; color: var(--ink-soft); }
+        .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+        .nums div { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 14px 12px; text-align: center; line-height: 1.6; font-size: 15px; color: var(--ink-soft); }
+        .nums strong { display: block; font: 800 25px/1.4 'Inter', 'Tajawal', sans-serif; color: var(--dep-tx); }
+        .bars > div + div { margin-top: 12px; }
+        .bars .row { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.7; }
+        .bars .bar { height: 14px; border-radius: 7px; background: var(--dep-tx); min-width: 4px; }
+        .cap { font: 700 16px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); margin-bottom: 8px; }
+        .quote { border-right: 4px solid var(--dep-tx); padding: 4px 20px 4px 0; }
+        .quote p:first-child { font-size: 20px; font-weight: 600; color: var(--ink-strong); }
+        .quote p + p, .verses p.by { font-size: 15.5px; color: var(--ink-soft); }
+        .verses { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; text-align: center; }
+        .verses .bayt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; font-size: 19px; font-weight: 600; }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 16.5px; line-height: 1.85; }
+        .tbl th, .tbl td { padding: 11px 10px; text-align: right; vertical-align: top; border-top: 1px solid var(--border); }
+        .tbl thead th { border-top: 0; font: 700 15px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .tbl tbody th { font-weight: 700; color: var(--ink-strong); }
+        .tbl .nw { white-space: nowrap; }
+        .tbl .sep { display: none; }
+        .tbl.is-even { table-layout: fixed; }
+        .battle { border: 1px solid var(--border); border-radius: 18px; padding: 18px 22px; background: var(--surface-alt); }
+        .battle + .battle { margin-top: 14px; }
+        .battle h4 { font: 800 21px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .battle .when { font-size: 16px; font-weight: 700; color: var(--dep-tx); }
+        .battle dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 18px; margin-top: 10px; font-size: 17px; line-height: 1.9; }
+        .battle dt { font-weight: 700; color: var(--ink-soft); }
+        .won { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; background: #d9efe2; color: #065f46; border: 1px solid #bfe3cf; border-radius: 10px; padding: 1px 10px; }
+        .won.is-none { background: var(--surface); color: var(--ink-soft); border-color: var(--border); }
+        .tl { position: relative; }
+        .tl::before { content: ""; position: absolute; right: 7px; top: 14px; bottom: 14px; border-right: 2px solid var(--dep-bd); }
+        .tl h4 { position: relative; font: 800 18px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); padding: 14px 32px 2px 0; }
+        .tl .ev { position: relative; display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 0 14px; padding: 5px 32px 5px 0; line-height: 1.8; font-size: 17.5px; }
+        .tl .ev::before { content: ""; position: absolute; right: 2px; top: .92em; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--dep-tx); }
+        .tl .ev > span:first-child { font-weight: 700; color: var(--ink-strong); }
+        .tl .ev small { font-size: 14.5px; font-weight: 500; color: var(--ink-soft); }
+        .folk { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+        .folk article { border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; background: var(--surface-alt); font-size: 16.5px; line-height: 1.9; }
+        .folk h4 { font: 800 19px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .folk .role { font-size: 15px; font-weight: 700; color: var(--dep-tx); line-height: 1.7; }
+        .folk .life { font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
+        .folk .fact { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--ink-soft); }
+        .know li + li { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
+        .know .said { color: var(--ink-soft); }
+        .know p i { width: 24px; }
+        .brief { counter-reset: b; }
+        .brief li { counter-increment: b; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
+        .brief li + li { margin-top: 12px; }
+        .brief li::before { content: counter(b); font: 800 19px/2 'Inter', sans-serif; color: var(--dep-tx); text-align: center; }
+        .flash { animation: flash 2.6s ease-out; border-radius: 12px; }
+        @keyframes flash { 0%, 55% { background-color: #f6e3a1; box-shadow: 0 0 0 8px #f6e3a1; } 100% { box-shadow: 0 0 0 8px transparent; } }
+
+        /* الخارطة */
+        .map-box { position: relative; height: 500px; border: 1px solid var(--border); border-radius: 18px; background: #dde9ee; overflow: hidden; }
+        .map-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; border-radius: 18px; }
+        .map-wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-soft); font-size: 16px; }
+        .map-tools { position: absolute; left: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .map-tools button { width: 44px; height: 44px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); box-shadow: 0 2px 8px var(--shadow); font-size: 15px; }
+        .map-tools button:hover { background: var(--surface-alt); }
+        .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14.5px; line-height: 1.9; color: var(--ink-soft); margin-bottom: 10px; }
+        .legend span { display: inline-flex; align-items: center; gap: 8px; }
+        .legend svg { flex: none; }
+        .map-info { margin-top: 10px; min-height: 92px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 12px 18px; font-size: 17px; line-height: 1.85; }
+        .marks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .marks button { min-height: 40px; padding: 2px 13px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 14.5px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+        .marks button:hover { border-color: var(--border-strong); }
+        .marks button[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); color: var(--dep-tx); }
+
+        #toc-open { position: fixed; left: 16px; bottom: 16px; z-index: 45; background: var(--dep-tx); color: #fff; min-height: 48px; padding: 0 18px; border-radius: 24px; font: 700 15.5px 'Tajawal', 'Inter', sans-serif; display: none; align-items: center; gap: 10px; box-shadow: 0 8px 22px rgba(55, 64, 143, .35); }
+        #toc-open.is-on { display: inline-flex; }
+        dialog { border: 0; background: transparent; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; }
+        dialog::backdrop { background: rgba(44, 40, 35, .45); }
+        dialog > div { background: var(--surface); border-radius: 22px 22px 0 0; padding: 14px 14px 22px; max-height: 80vh; overflow-y: auto; }
+        #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink-strong); color: #fff; padding: 9px 20px; border-radius: 14px; font: 700 15px 'Tajawal', 'Inter', sans-serif; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s; }
+        #toast.is-on { opacity: 1; }
+        a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--dep-tx); outline-offset: 2px; }
+        [tabindex="-1"]:focus { outline: none; }
+
+        @media (max-width: 639px) {
+            .box { padding: 22px 18px; border-radius: 20px; }
+            .box > h2 { font-size: 23px; gap: 8px; }
+            .text { font-size: 17.5px; line-height: 1.95; }
+            .text > h3 { font-size: 19.5px; }
+            .battle, .folk article, .story { padding: 15px 16px; }
+            .battle dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+            .battle dt { margin-top: 8px; font-size: 15px; }
+            .map-box { height: 330px; }
+            .nums { grid-template-columns: 1fr 1fr; }
+            .verses .bayt { grid-template-columns: 1fr; margin-bottom: 10px; }
+            .tl .ev { grid-template-columns: minmax(0, 1fr); padding-bottom: 9px; }
+            /* الجدول الطويل النص يصير بطاقات متتابعة */
+            .tbl.is-stack, .tbl.is-stack tbody, .tbl.is-stack tr, .tbl.is-stack th, .tbl.is-stack td { display: block; padding: 0; border: 0; }
+            .tbl.is-stack thead { display: none; }
+            .tbl.is-stack tr { border-top: 1px solid var(--border); padding: 14px 0; }
+            .tbl.is-stack tr:first-child { border-top: 0; padding-top: 0; }
+            .tbl.is-stack tbody th { font-size: 18.5px; }
+            .tbl.is-stack td { margin-top: 5px; }
+            .tbl.is-stack td::before { content: attr(data-l) ": "; font-weight: 700; color: var(--ink-soft); }
+            .tbl.is-stack td br { display: none; }
+            .tbl.is-stack .sep { display: inline; }
+        }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover, .flash { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+        <div id="read-line" aria-hidden="true"><i></i></div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10" id="app-content"></main>
+
+    <button type="button" id="toc-open"><i class="fa-solid fa-list"></i>الأقسام</button>
+    <dialog id="toc-dialog" dir="rtl" lang="ar" aria-label="الأقسام"><div class="ar"></div></dialog>
+    <div id="toast" role="status" dir="rtl" lang="ar"></div>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | In Depth</p>
+        </div>
+    </footer>
+
+    <!-- قائمة المواضيع وشرح بنيتها. أما ملف كل موضوع فيُحمّل عند فتحه أو عند البحث، والخارطة عند الوصول إليها -->
+    <script src="in-depth-topics.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const DATA = window.IN_DEPTH;
+        const PAGE = 'in-depth.html';
+        const $ = (id) => document.getElementById(id);
+        const contentEl = $('app-content');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // توحيد النص للبحث، مع بقاء عدد الحروف كما هو ليُعرف موضع الكلمة في النص الأصلي
+        const DIAC = /[\u064B-\u0652\u0640]/;
+        const fold = (s) => {
+            let out = ''; const at = [];
+            for (let i = 0; i < s.length; i++) {
+                if (DIAC.test(s[i])) continue;
+                out += s[i].toLowerCase().replace(/[أإآٱ]/, 'ا').replace(/[ىئ]/, 'ي').replace('ؤ', 'و').replace('ة', 'ه').replace(/[^\p{L}\p{N}]/u, ' ');
+                at.push(i);
+            }
+            return { text: out, at };
+        };
+        const wordsOf = (q) => fold(q).text.split(/\s+/).filter(w => w.length > 1);
+
+        const load = (src, ready) => load[src] || (load[src] = ready() ? Promise.resolve() : new Promise((ok, no) => {
+            const s = document.createElement('script');
+            s.src = src;
+            s.onload = () => ready() ? ok() : no(new Error(src));
+            s.onerror = () => { delete load[src]; s.remove(); no(new Error(src)); };
+            document.head.append(s);
+        }));
+        const loadTopic = (t) => load(t.file, () => DATA.loaded[t.id]).then(() => DATA.loaded[t.id]);
+
+        /* ------------------------------ ما قُرئ وموضع التوقف ------------------------------ */
+
+        // { safavids: { read: ["wars.3", ...], pct: 40, pos: { s: قسم, i: قطعة, f: موضع فيها } } }
+        const store = {
+            all() { try { return JSON.parse(localStorage.getItem('in-depth') || '{}') || {}; } catch (e) { return {}; } },
+            get(id) { return Object.assign({ read: [], pct: 0, pos: null }, this.all()[id]); },
+            set(id, part) { try { const a = this.all(); a[id] = Object.assign(this.get(id), part); localStorage.setItem('in-depth', JSON.stringify(a)); } catch (e) { } },
+            drop(id) { try { const a = this.all(); delete a[id]; localStorage.setItem('in-depth', JSON.stringify(a)); } catch (e) { } }
+        };
+
+        /* ------------------------------ النصوص والروابط ------------------------------ */
+
+        const slug = (name) => String(name).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        const HREF = {
+            emp: (id) => 'empires.html#' + id, btl: (id) => 'battles.html#' + id, city: (id) => 'cities.html#' + id,
+            ppl: (id) => 'peoples.html#' + id, pope: (id) => 'popes.html#' + id, rev: (id) => 'revolutions.html#' + id,
+            trv: (id) => 'travelers.html#' + id, exp: (id) => 'exploration.html#' + id,
+            land: (name) => 'travel-open.html#' + slug(name),
+            in: (path) => PAGE + '#' + path
+        };
+        const LINKED = /\[\[(\w+):([^|\]]+)\|([^\]]+)\]\]/g;
+        const rich = (s) => esc(s)
+            .replace(LINKED, (_, kind, id, text) => HREF[kind] ? `<a href="${HREF[kind](id)}" class="dep-link">${text}</a>` : text)
+            .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+            .replace(/\n/g, '<br>');
+        const plain = (s) => String(s ?? '').replace(LINKED, '$3').replace(/\*\*/g, '').replace(/\n/g, ' ');
+
+        /* ------------------------------ القطع: أنواعها مشروحة في in-depth-topics.js ------------------------------ */
+
+        // u: علامة القطعة التي يُحفظ عندها الموضع ويُحسب ما قُرئ ويفتحها البحث
+        const UNIT = 'data-u';
+        const BLOCKS = {
+            h: (t) => `<h3>${rich(t)}</h3>`,
+            list: (a) => `<ul class="dots" ${UNIT}>${a.map(t => `<li>${rich(t)}</li>`).join('')}</ul>`,
+            steps: (a) => `<ol class="steps" ${UNIT}>${a.map(([t, x]) => `<li><b>${rich(t)}</b><br>${rich(x)}</li>`).join('')}</ol>`,
+            story: ([t, x]) => `<div class="story" ${UNIT}><h4><i class="fa-solid fa-book-open" aria-hidden="true"></i>${rich(t)}</h4><p>${rich(x)}</p></div>`,
+            note: (t) => `<p class="note" ${UNIT}><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(t)}</p>`,
+            nums: (a) => `<div class="nums" ${UNIT}>${a.map(([n, t]) => `<div><strong>${rich(n)}</strong>${rich(t)}</div>`).join('')}</div>`,
+            bars: (b) => {
+                const top = Math.max(...b.rows.map(r => r[1]));
+                return `<div class="bars" ${UNIT}>${b.title ? `<p class="cap">${rich(b.title)}</p>` : ''}${b.rows.map(([t, n, x]) => `<div><p class="row"><b>${rich(t)}</b><span>${Number(n).toLocaleString('en-US')} ${rich(b.unit || '')}</span></p><div class="bar" style="width:${(n / top * 100).toFixed(1)}%"></div>${x ? `<p class="cap" style="margin:2px 0 0;font-weight:500">${rich(x)}</p>` : ''}</div>`).join('')}</div>`;
+            },
+            table: (t, even) => {
+                const long = t.head.length > 2 && t.rows.some(r => r.some(c => plain(c).length > 34));
+                const cell = (c) => rich(c).replace(/<br>/g, '<span class="sep"> · </span><br>');
+                const cls = (c) => /^[\d\s–\-.,مهـ()\n]+$/.test(plain(c)) && plain(c).length < 30 ? ' class="nw"' : '';
+                return `<div ${UNIT}>${t.title ? `<p class="cap">${rich(t.title)}</p>` : ''}<table class="tbl ${long ? 'is-stack' : ''} ${even ? 'is-even' : ''}">
+                    <thead><tr>${t.head.map(c => `<th scope="col">${rich(c)}</th>`).join('')}</tr></thead>
+                    <tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td${cls(c)} data-l="${esc(plain(t.head[i]))}">${cell(c)}</td>` : `<th scope="row">${cell(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+            },
+            compare: (t) => BLOCKS.table(t, true),
+            battles: (a) => `<div>${a.map(b => {
+                const name = b.link ? `<a href="${linkOf(b.link)}" class="dep-link" style="font-weight:800">${esc(b.ar)}</a>` : esc(b.ar);
+                const row = (t, x) => x ? `<dt>${t}</dt><dd>${rich(x)}</dd>` : '';
+                return `<article class="battle" ${UNIT}><h4>${name}</h4>
+                    <p class="when">${b.when.map(esc).join(' · ')}</p>
+                    <p>${b.sides.map(rich).join(' <span style="color:var(--ink-soft)" aria-label="ضد">×</span> ')}</p>
+                    ${b.win === null || b.win === undefined ? '<span class="won is-none">بلا حسم</span>' : `<span class="won"><i class="fa-solid fa-flag" aria-hidden="true"></i>المنتصر: ${rich(b.sides[b.win])}</span>`}
+                    <dl>${row('القوات', b.force)}${row('السبب', b.why)}${row('ما حدث', b.what)}${row('النتيجة', b.end)}</dl></article>`;
+            }).join('')}</div>`,
+            timeline: (a) => `<div class="tl">${a.map(([y, h, t, era]) => `${era ? `<h4>${rich(era)}</h4>` : ''}<div class="ev" ${UNIT}><span>${rich(y)}${h ? ` <small>${rich(h)}</small>` : ''}</span><span>${rich(t)}</span></div>`).join('')}</div>`,
+            people: (a) => `<div class="folk">${a.map(p => `<article ${UNIT}><h4>${rich(p.ar)}</h4>${p.role ? `<p class="role">${rich(p.role)}</p>` : ''}${p.life ? `<p class="life">${p.life.map(esc).join(' · ')}</p>` : ''}<p style="margin-top:6px">${rich(p.text)}</p>${p.fact ? `<p class="fact">${rich(p.fact)}</p>` : ''}</article>`).join('')}</div>`,
+            quote: (q) => `<blockquote class="quote" ${UNIT}><p>«${rich(q.q)}»</p><p>${[q.by, q.on].filter(Boolean).map(rich).join('، ')}</p></blockquote>`,
+            verses: (v) => `<div class="verses" ${UNIT}>${v.lines.map(([x, y]) => `<p class="bayt"><span>${rich(x)}</span><span>${rich(y)}</span></p>`).join('')}${v.by ? `<p class="by">${[v.by, v.on].filter(Boolean).map(rich).join('، ')}</p>` : ''}</div>`,
+            proverbs: (a) => `<ul class="know" ${UNIT}>${a.map(([p, x]) => `<li><b>«${rich(p)}»</b><p>${rich(x)}</p></li>`).join('')}</ul>`,
+            map: (m) => `<div ${UNIT} data-map>
+                <div class="legend">${mapLegend(m)}</div>
+                <div class="map-box"><canvas tabindex="0" role="application" aria-label="خارطة: كبّر بالأزرار أو بإصبعين، ثم اسحب للتحريك"></canvas><p class="map-wait">تُحمّل الخارطة…</p>
+                    <div class="map-tools"><button type="button" data-zoom="1.6" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button><button type="button" data-zoom="0.625" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button><button type="button" data-zoom="0" aria-label="الخارطة كلها"><i class="fa-solid fa-expand"></i></button></div></div>
+                <div class="map-info" aria-live="polite">${esc(MAP_HINT)}</div>
+                <div class="marks">${(m.marks || []).map((p, i) => `<button type="button" data-mark="${i}" aria-pressed="false">${markIcon(m.kinds[p.k])}${esc(p.ar)}</button>`).join('')}</div>
+                ${m.note ? `<p class="note" style="margin-top:14px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(m.note)}</p>` : ''}</div>`
+        };
+        const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
+        const block = (b) => {
+            if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
+            const key = Object.keys(b).find(k => BLOCKS[k]);
+            return key ? BLOCKS[key](b[key]) : '';
+        };
+
+        // أقسام الموضوع كما تُعرض: الخلاصة، ثم ما تعرفه، ثم أقسامه، ثم باختصار. وما غاب منها لا يظهر
+        const partsOf = (d) => [
+            d.sum && d.sum.length && { id: 'sum', ar: 'الخلاصة', icon: 'fa-align-right', top: true, html: BLOCKS.list(d.sum) },
+            d.know && d.know.length && { id: 'know', ar: 'ما تعرفه، وما لا تعرفه', icon: 'fa-lightbulb', html: `<ul class="know">${d.know.map(([a, b]) => `<li ${UNIT}><p class="said"><i class="fa-solid fa-xmark" style="color:#b02e3c" aria-hidden="true"></i><b style="color:inherit">الشائع:</b> ${rich(a)}</p><p><i class="fa-solid fa-check" style="color:#1f6b42" aria-hidden="true"></i><b>الصحيح:</b> ${rich(b)}</p></li>`).join('')}</ul>` },
+            ...(d.sections || []).map(s => ({ id: s.id, ar: s.ar, icon: s.icon || 'fa-bookmark', html: s.body.map(block).join(''), data: s })),
+            d.brief && d.brief.length && { id: 'brief', ar: 'باختصار', icon: 'fa-list-check', html: `<ol class="brief" ${UNIT}>${d.brief.map(t => `<li><span>${rich(t)}</span></li>`).join('')}</ol>` }
+        ].filter(Boolean);
+
+        /* ------------------------------ المسار أعلى الصفحة ------------------------------ */
+
+        const crumbSep = `<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>`;
+        const setBreadcrumb = (name) => {
+            const el = $('breadcrumb');
+            el.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>`
+                + `${crumbSep} ${name ? `<a href="${PAGE}#" class="hover:text-slate-900 transition font-medium">In Depth</a>` : '<span class="font-medium">In Depth</span>'}`
+                + (name ? `${crumbSep} <span class="text-slate-800">${esc(name)}</span>` : '');
+            el.scrollLeft = el.scrollWidth;
+        };
+
+        /* ------------------------------ الصفحة الرئيسية والبحث ------------------------------ */
+
+        const home = { cat: 'all', query: '', y: 0 };
+        const minutes = (n) => n === 1 ? 'دقيقة' : n === 2 ? 'دقيقتان' : n < 11 ? `${n} دقائق` : `${n} دقيقة`;
+
+        const topicCard = (t) => {
+            const c = DATA.cats[t.cat], s = store.get(t.id);
+            return `
+                <a href="${DATA.link(t.id)}" class="topic card-hover ar" lang="ar">
+                    <div class="flex items-start gap-4">
+                        <div class="topic-icon"><i class="fa-solid ${esc(t.icon || c.icon)}" aria-hidden="true"></i></div>
+                        <div class="min-w-0"><h2 class="ar-name text-2xl font-extrabold text-slate-800 leading-snug">${esc(t.ar)}</h2><p class="text-sm font-semibold text-slate-500" lang="en">${esc(c.en)}</p></div>
+                    </div>
+                    <p class="text-slate-600 leading-loose mt-4 mb-5" style="font-size:17px">${esc(t.hook)}</p>
+                    <div class="mt-auto">
+                        <div class="flex items-center justify-between gap-3 text-sm font-bold text-slate-500 mb-2"><span><i class="fa-regular fa-clock ml-1.5" aria-hidden="true"></i>${minutes(t.min)}</span><span>${s.pct ? `قرأت ${s.pct}%` : 'لم تُقرأ بعد'}</span></div>
+                        <div class="meter"><i style="width:${s.pct}%"></i></div>
+                    </div>
+                </a>`;
+        };
+
+        const paintTopics = () => {
+            const used = Object.keys(DATA.cats).filter(k => DATA.topics.some(t => t.cat === k));
+            if (home.cat !== 'all' && !used.includes(home.cat)) home.cat = 'all';
+            $('cats').innerHTML = used.length > 1 ? [['all', 'All'], ...used.map(k => [k, DATA.cats[k].en])].map(([k, t]) => `<button type="button" class="dep-tab" data-cat="${k}" aria-pressed="${home.cat === k}">${esc(t)}</button>`).join('') : '';
+            $('cats').hidden = used.length < 2;
+            $('results').innerHTML = `<div class="topics" dir="rtl">${DATA.topics.filter(t => home.cat === 'all' || t.cat === home.cat).map(topicCard).join('')}</div>`;
+        };
+
+        // فهرس البحث: كل قطعة من كل موضوع، بنصها كما يظهر
+        const index = {};
+        const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
+            const box = document.createElement('template');
+            box.innerHTML = p.html;
+            // المسافات بين العناصر تمنع التصاق الكلمات
+            box.content.querySelectorAll('br, p, li, td, th, dt, dd, h4, span, strong, button').forEach(e => e.after(' '));
+            return [...box.content.querySelectorAll(`[${UNIT}]`)].map((e, i) => {
+                const text = e.textContent.replace(/\s+/g, ' ').trim();
+                const f = fold(text);
+                return { t, p, i, text, fold: f.text, at: f.at, title: fold(p.ar).text };
+            });
+        }));
+
+        const snippet = (row, words) => {
+            const spots = words.map(w => row.fold.indexOf(w)).filter(i => i >= 0).sort((a, b) => a - b), first = spots[0] || 0;
+            let a = Math.max(0, first - 60), b = Math.min(row.fold.length, first + 130);
+            while (a > 0 && row.fold[a - 1] !== ' ') a--;
+            while (b < row.fold.length && row.fold[b] !== ' ') b++;
+            const hot = new Set();
+            words.forEach(w => { for (let i = row.fold.indexOf(w, a); i >= 0 && i < b; i = row.fold.indexOf(w, i + 1)) for (let k = 0; k < w.length; k++) hot.add(i + k); });
+            let out = a ? '… ' : '', on = false;
+            for (let i = a; i < b; i++) {
+                const h = hot.has(i);
+                if (h !== on) { out += h ? '<mark>' : '</mark>'; on = h; }
+                out += esc(row.text.slice(row.at[i], i + 1 < row.at.length ? row.at[i + 1] : undefined));
+            }
+            return out + (on ? '</mark>' : '') + (b < row.fold.length ? ' …' : '');
+        };
+
+        let asked = 0;
+        const search = async () => {
+            const mine = ++asked, words = wordsOf(home.query);
+            if (!words.length) { paintTopics(); return; }
+            $('cats').hidden = true;
+            const slow = setTimeout(() => { if (mine === asked) $('results').innerHTML = `<p class="ar-name text-center text-slate-500 py-8" lang="ar" dir="rtl">يجري البحث…</p>`; }, 250);
+            const docs = await Promise.all(DATA.topics.map(t => loadTopic(t).then(d => [t, d]).catch(() => [t, null])));
+            clearTimeout(slow);
+            if (mine !== asked || !$('results')) return;
+            const has = (s) => words.every(w => s.includes(w));
+            const named = DATA.topics.filter(t => has(fold(`${t.ar} ${t.en} ${t.hook}`).text));
+            const hits = docs.filter(x => x[1]).flatMap(([t, d]) => indexOf(t, d)).filter(r => has(r.fold));
+            const missed = docs.filter(x => !x[1]).map(x => x[0].ar);
+            // عنوان القسم المطابق أولًا، ثم ما تقاربت فيه الكلمات
+            const span = (r) => { const p = words.map(w => r.fold.indexOf(w)); return Math.max(...p) - Math.min(...p); };
+            hits.sort((a, b) => has(b.title) - has(a.title) || span(a) - span(b));
+            const shown = hits.slice(0, 40);
+            $('results').innerHTML = `<div class="max-w-3xl mx-auto ar" lang="ar">
+                ${named.length ? `<div class="topics mb-8">${named.map(topicCard).join('')}</div>` : ''}
+                ${hits.length ? `<p class="text-slate-500 font-bold mb-3">${hits.length > shown.length ? `أقرب ${shown.length} من ${hits.length} موضعًا` : `المواضع: ${hits.length}`}</p>${shown.map(r => `
+                    <a class="hit" href="${DATA.link(r.t.id, r.p.id)}~${r.i}"><span class="block text-sm font-bold" style="color:var(--dep-tx)">${esc(r.t.ar)} · ${esc(r.p.ar)}</span><span class="block text-slate-700 leading-loose" style="font-size:16.5px">${snippet(r, words)}</span></a>`).join('')}` : ''}
+                ${!hits.length && !named.length ? '<p class="text-center text-slate-500 py-8">لا نتيجة. جرّب كلمة أخرى أو أقصر.</p>' : ''}
+                ${missed.length ? `<p class="text-slate-500 mt-4">تعذر تحميل: ${missed.map(esc).join('، ')}</p>` : ''}</div>`;
+        };
+
+        const renderHome = () => {
+            leaveTopic();
+            document.title = 'In Depth | hejaili.com';
+            setBreadcrumb();
+            contentEl.innerHTML = `
+                <div class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 leading-tight">ملفات معمّقة</h1>
+                    <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">موضوع واحد من جميع جوانبه، في جلسة قراءة واحدة.</p>
+                </div>
+                <div class="max-w-xl mx-auto mb-6 fade-in relative" dir="rtl">
+                    <label class="sr-only" for="find">بحث في كل المواضيع</label>
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                    <input id="find" type="search" autocomplete="off" value="${esc(home.query)}" placeholder="ابحث: جالديران، أصفهان، الحرير..." class="ar w-full bg-white border border-slate-200 rounded-2xl py-3 pr-11 pl-4 font-semibold">
+                </div>
+                <div id="cats" class="flex flex-wrap justify-center gap-1.5 mb-8"></div>
+                <div id="results" aria-live="polite"></div>`;
+            let wait;
+            $('find').addEventListener('input', (ev) => { home.query = ev.target.value; clearTimeout(wait); wait = setTimeout(search, 180); });
+            home.query ? search() : paintTopics();
+        };
+
+        /* ------------------------------ صفحة الموضوع ------------------------------ */
+
+        let now = null;      // { t, parts, units, dwell, read, total }
+
+        const tocHtml = (parts) => `<nav class="toc" aria-label="أقسام الموضوع">${parts.map(p => `<a href="${DATA.link(now.t.id, p.id)}" data-toc="${p.id}"><span>${esc(p.ar)}</span><i class="fa-solid fa-check" aria-label="قُرئ"></i></a>`).join('')}</nav>`;
+
+        const renderTopic = (t, d) => {
+            leaveTopic();
+            const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), c = DATA.cats[t.cat], s = store.get(t.id);
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct };
+            document.title = `${t.ar} · In Depth | hejaili.com`;
+            setBreadcrumb(t.en);
+            const box = (p) => `
+                <section id="s-${p.id}" class="box ar" lang="ar" data-s="${p.id}">
+                    <h2 tabindex="-1"><i class="fa-solid ${esc(p.icon)}" aria-hidden="true"></i><span>${esc(p.ar)}</span><button type="button" class="copy" data-copy="${p.id}" title="نسخ رابط القسم" aria-label="نسخ رابط قسم ${esc(p.ar)}"><i class="fa-solid fa-link"></i></button></h2>
+                    <div class="text">${p.html}</div>
+                </section>`;
+            contentEl.innerHTML = `
+                <header class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">${esc(t.ar)}</h1>
+                    <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed mt-3">${esc(t.hook)}</p>
+                    <div class="flex flex-wrap justify-center gap-2 mt-5">
+                        <span class="dep-chip" lang="en">${esc(c.en)}</span>
+                        <span class="dep-chip is-plain"><i class="fa-regular fa-clock" aria-hidden="true"></i>القراءة ${minutes(t.min)}</span>
+                        <span class="dep-chip is-plain" id="pct"></span>
+                    </div>
+                    <div id="resume" class="mt-5"></div>
+                </header>
+                <div class="layout" dir="rtl">
+                    <aside class="side"><div class="box ar" style="padding:16px" lang="ar">${tocHtml(body)}</div></aside>
+                    <div class="min-w-0">
+                        ${sum ? box(sum) : ''}
+                        <div class="box ar toc-inline" style="padding:18px 16px" lang="ar"><h2 style="margin:0 8px 8px;font-size:21px">الأقسام</h2>${tocHtml(body)}</div>
+                        ${body.map(box).join('')}
+                        <div class="ar flex flex-wrap items-center justify-center gap-3 mt-8" lang="ar"><a href="${PAGE}#" class="dep-btn"><i class="fa-solid fa-layer-group"></i>كل المواضيع</a><button type="button" class="dep-btn" data-reset><i class="fa-solid fa-rotate-left"></i>قراءة من جديد</button></div>
+                    </div>
+                </div>`;
+            $('toc-dialog').firstElementChild.innerHTML = tocHtml(body);
+            $('read-line').style.display = 'block';
+
+            now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
+                el.dataset.u = `${sec.dataset.s}.${i}`;
+                const w = (el.matches('[data-map]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
+            }));
+            now.total = now.units.reduce((n, u) => n + u.w, 0);
+            paintRead();
+            contentEl.querySelectorAll('[data-map]').forEach(el => {
+                const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
+                const maps = sec.body.filter(b => b.map), at = [...el.closest('[data-s]').querySelectorAll('[data-map]')].indexOf(el);
+                const eye = new IntersectionObserver((e) => { if (e.some(x => x.isIntersecting)) { eye.disconnect(); startMap(el, maps[at].map); } }, { rootMargin: '900px' });
+                eye.observe(el); now.eyes = [...(now.eyes || []), eye];
+            });
+            now.timer = setInterval(tick, 1000);
+        };
+
+        const leaveTopic = () => {
+            if (now) { savePos(); clearInterval(now.timer); (now.eyes || []).forEach(e => e.disconnect()); (now.maps || []).forEach(m => m.stop()); }
+            now = null;
+            $('read-line').style.display = 'none';
+            $('toc-open').classList.remove('is-on');
+            if ($('toc-dialog').open) $('toc-dialog').close();
+        };
+
+        // تُعد القطعة مقروءة إذا بقيت ظاهرة ربع المدة التي تحتاجها قراءتها، فالمرور السريع لا يُحسب
+        const TOP = 60;
+        const tick = () => {
+            if (!now || document.visibilityState !== 'visible' || !document.documentElement.classList.contains('auth-ready')) return;
+            const H = innerHeight; let fresh = false;
+            now.units.forEach(u => {
+                if (now.read.has(u.key)) return;
+                const r = u.el.getBoundingClientRect();
+                if (r.bottom < TOP + 20 || r.top > H * .9 || !(r.bottom <= H + 8 || Math.min(r.bottom, H) - Math.max(r.top, TOP) > H * .4)) return;
+                now.dwell[u.key] = (now.dwell[u.key] || 0) + 1;
+                if (now.dwell[u.key] >= Math.min(12, Math.max(1, u.w / 3.2 / 4))) { now.read.add(u.key); fresh = true; }
+            });
+            if (fresh) { paintRead(); store.set(now.t.id, { read: [...now.read], pct: now.pct }); }
+        };
+        const paintRead = () => {
+            const got = now.units.reduce((n, u) => n + (now.read.has(u.key) ? u.w : 0), 0);
+            now.pct = got === now.total ? 100 : Math.min(99, Math.round(got / now.total * 100));
+            $('pct').textContent = `قرأت ${now.pct}%`;
+            const left = new Set(now.units.filter(u => !now.read.has(u.key)).map(u => u.s));
+            document.querySelectorAll('[data-toc]').forEach(a => a.classList.toggle('is-read', !left.has(a.dataset.toc)));
+        };
+
+        /* ------------------------------ الموضع ------------------------------ */
+
+        const here = () => {
+            const u = now.units.find(x => x.el.getBoundingClientRect().bottom > TOP + 12); if (!u) return null;
+            const r = u.el.getBoundingClientRect();
+            return { s: u.s, i: u.i, f: Math.min(1, (TOP + 12 - r.top) / r.height) };
+        };
+        const savePos = () => {
+            if (!now || !now.moved || !now.units[0]) return;
+            const p = here(), first = now.units[0];
+            store.set(now.t.id, { pos: p && !(p.s === first.s && p.i === first.i) ? p : null });
+        };
+        const unitAt = (s, i) => now.units.find(u => u.s === s && u.i === i) || now.units.find(u => u.s === s);
+
+        // يثبت الموضع حتى تكتمل الخطوط والتنسيق، ما لم يتحرك القارئ
+        let hold = 0;
+        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { hold++; if (now) now.moved = true; }, { passive: true }));
+        const settle = (go) => {
+            const mine = ++hold, again = () => { if (mine === hold) go(); };
+            go(); requestAnimationFrame(again); setTimeout(again, 250); setTimeout(again, 900);
+            if (document.fonts) document.fonts.ready.then(again);
+            if (document.readyState !== 'complete') addEventListener('load', again, { once: true });
+        };
+        const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
+        const topOf = (el) => el.getBoundingClientRect().top + scrollY;
+        const toUnit = (u, f) => settle(() => jump(f === undefined ? topOf(u.el) - TOP - 24 : topOf(u.el) + u.el.getBoundingClientRect().height * f - TOP - 12));
+
+        const paintResume = () => {
+            const p = store.get(now.t.id).pos, part = p && now.parts.find(x => x.id === p.s), u = part && unitAt(p.s, p.i);
+            $('resume').innerHTML = u ? `<button type="button" class="dep-btn is-main" data-resume><i class="fa-solid fa-bookmark"></i>تابع من حيث توقفت: ${esc(part.ar)}</button>` : '';
+        };
+        const resume = () => { const p = store.get(now.t.id).pos, u = p && unitAt(p.s, p.i); if (u) toUnit(u, p.i === u.i ? p.f : 0); return !!u; };
+
+        let ticking = false, saving;
+        addEventListener('scroll', () => {
+            if (!now) { home.y = scrollY; return; }
+            clearTimeout(saving); saving = setTimeout(savePos, 250);
+            if (ticking) return; ticking = true;
+            requestAnimationFrame(() => {
+                ticking = false; if (!now) return;
+                const most = document.documentElement.scrollHeight - innerHeight;
+                $('read-line').firstElementChild.style.width = (most > 0 ? Math.min(100, scrollY / most * 100) : 0) + '%';
+                $('toc-open').classList.toggle('is-on', scrollY > 700);
+                const secs = [...contentEl.querySelectorAll('[data-s]')], cur = secs.filter(s => s.getBoundingClientRect().top < innerHeight * .35).pop();
+                document.querySelectorAll('[data-toc]').forEach(a => {
+                    const on = !!cur && a.dataset.toc === cur.dataset.s;
+                    if (on && !a.hasAttribute('aria-current')) { const box = a.closest('.side > div'); if (box) box.scrollTop = Math.max(0, a.offsetTop - box.clientHeight / 2); }
+                    on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+                });
+            });
+        }, { passive: true });
+        addEventListener('pagehide', savePos);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePos(); });
+
+        /* ------------------------------ الروابط المباشرة ------------------------------ */
+
+        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7
+        const parse = () => {
+            let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
+            const m = h.toLowerCase().match(/^([a-z0-9-]*)(?:\/([a-z0-9-]+))?(?:~(\d+))?$/);
+            return m ? { id: m[1], s: m[2], i: m[3] === undefined ? null : +m[3] } : { id: h };
+        };
+        const message = (title, text, retry) => {
+            leaveTopic(); setBreadcrumb(); document.title = 'In Depth | hejaili.com';
+            contentEl.innerHTML = `<div class="box ar text-center fade-in" style="max-width:560px;margin:40px auto;text-align:center" lang="ar"><h1 class="ar-name text-2xl font-bold text-slate-800 mb-3">${esc(title)}</h1><p class="text-slate-600 leading-loose mb-5">${esc(text)}</p><p class="flex justify-center gap-3">${retry ? '<button type="button" class="dep-btn is-main" data-retry>أعد المحاولة</button>' : ''}<a href="${PAGE}#" class="dep-btn">كل المواضيع</a></p></div>`;
+        };
+
+        history.scrollRestoration = 'manual';
+        const entry = performance.getEntriesByType('navigation')[0];
+        let returning = !!entry && (entry.type === 'reload' || entry.type === 'back_forward');   // عودة إلى الصفحة: يُفتح موضع التوقف نفسه
+        let turn = 0;
+
+        const route = async () => {
+            const { id, s, i } = parse(), back = returning, mine = ++turn; returning = false;
+            if (!id) { renderHome(); hold++; jump(home.y); return; }
+            const t = DATA.byId[id];
+            if (!t) { message('لا يوجد موضوع بهذا الاسم', 'قد يكون الرابط قديمًا أو ناقصًا.'); jump(0); return; }
+            const fresh = !now || now.t !== t;
+            if (fresh) {
+                let d;
+                try { d = await loadTopic(t); } catch (e) { if (mine === turn) message(t.ar, 'تعذر تحميل الموضوع. تحقق من الاتصال ثم أعد المحاولة.', true); return; }
+                if (mine !== turn) return;
+                renderTopic(t, d);
+            }
+            if (fresh && back && resume()) return;
+            const part = s && now.parts.find(p => p.id === s);
+            if (!part) { if (fresh) paintResume(); settle(() => jump(0)); return; }
+            const sec = $('s-' + s), u = i !== null && now.units.find(x => x.s === s && x.i === i);
+            if (u) {
+                toUnit(u); u.el.classList.remove('flash'); void u.el.offsetWidth; u.el.classList.add('flash');
+                setTimeout(() => u.el.classList.remove('flash'), 2700);
+            } else if (fresh || calm()) settle(() => jump(topOf(sec) - TOP - 8));
+            else { hold++; sec.scrollIntoView({ behavior: 'smooth' }); }
+            now.moved = true;
+            sec.querySelector('h2').focus({ preventScroll: true });
+        };
+
+        const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('is-on'), 1800); };
+
+        document.addEventListener('click', (ev) => {
+            const a = ev.target.closest('[data-toc]');
+            if (a) { if ($('toc-dialog').open) $('toc-dialog').close(); if (a.hash === location.hash) { ev.preventDefault(); route(); } return; }
+            if (ev.target === $('toc-dialog')) { $('toc-dialog').close(); return; }
+            const b = ev.target.closest('button'); if (!b) return;
+            const d = b.dataset;
+            if (b.id === 'toc-open') $('toc-dialog').showModal();
+            else if (d.cat) { home.cat = d.cat; paintTopics(); }
+            else if ('resume' in d) resume();
+            else if ('retry' in d) route();
+            else if ('reset' in d) { store.drop(now.t.id); now.read.clear(); now.dwell = {}; now.moved = false; paintRead(); paintResume(); jump(0); toast('بدأت القراءة من جديد'); }
+            else if (d.copy) {
+                const url = new URL(DATA.link(now.t.id, d.copy), location.href).href;
+                (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('نُسخ رابط القسم'), () => { location.hash = `${now.t.id}/${d.copy}`; toast('الرابط في شريط العنوان'); });
+            }
+        });
+        addEventListener('hashchange', route);
+
+        /* ------------------------------ الخارطة: ترسم أشكال geography-map.js ------------------------------ */
+
+        const MAP_HINT = 'اضغط علامة على الخارطة أو اسمًا من القائمة لتقرأ عنه.';
+        const shape = (kind, x, y, r) => kind === 'star' ? Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .48 : r * 1.15; return [x + Math.cos(a) * q, y + Math.sin(a) * q]; })
+            : kind === 'diamond' ? [[x, y - r], [x + r, y], [x, y + r], [x - r, y]]
+            : Array.from({ length: 20 }, (_, i) => [x + Math.cos(i * Math.PI / 10) * r * .85, y + Math.sin(i * Math.PI / 10) * r * .85]);
+        const markIcon = ([, color, kind]) => `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon fill="${color}" points="${shape(kind, 7, 7, 5.6).map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/></svg>`;
+        const mapLegend = (m) => [
+            ...(m.areas || []).map((a, i) => `<span><svg width="20" height="14" aria-hidden="true">${a.hatch ? `<defs><pattern id="h${i}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="${a.c}"/></pattern></defs>` : ''}<rect x="1" y="1" width="18" height="12" rx="3" stroke="${a.c}" fill="${a.hatch ? `url(#h${i})` : a.c + '55'}"/></svg>${esc(a.ar)}</span>`),
+            m.border ? `<span><svg width="22" height="14" aria-hidden="true"><path d="M1 7h20" stroke="#8f3a20" stroke-width="3" stroke-dasharray="6 3"/></svg>${esc(m.border.ar)}</span>` : '',
+            ...Object.entries(m.kinds || {}).filter(([k]) => (m.marks || []).some(p => p.k === k)).map(([, k]) => `<span>${markIcon(k)}${esc(k[0])}</span>`)
+        ].join('');
+
+        // تُفك الأشكال مرة واحدة، وتُجمع حلقات الدول القريبة من إطار الخارطة وحدها
+        const ATLAS = () => ATLAS.ready || (ATLAS.ready = (() => {
+            const M = window.GEO_MAP, A64 = {};
+            'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.split('').forEach((c, i) => A64[c] = i);
+            const decode = (t) => {
+                const o = []; let x = 0, y = 0, v = 0, sh = 0, odd = false;
+                for (let i = 0; i < t.length; i++) {
+                    const d = A64[t[i]]; v |= (d & 31) << sh; sh += 5;
+                    if (d & 32) continue;
+                    const n = v & 1 ? -(v >>> 1) : v >>> 1;
+                    if (odd) { y += n; o.push(x, y); } else x += n;
+                    odd = !odd; v = 0; sh = 0;
+                }
+                return o;
+            };
+            // إسقاط Equal Earth كما في geography-map.js
+            const project = ([lon, lat]) => {
+                const S = Math.sqrt(3) / 2, t = Math.asin(S * Math.sin(lat * Math.PI / 180)), t2 = t * t, t6 = t2 * t2 * t2;
+                const x = lon * Math.PI / 180 * Math.cos(t) / (S * (1.340264 + 3 * -0.081106 * t2 + t6 * (7 * 0.000893 + 9 * 0.003796 * t2)));
+                return [x * M.S + M.W / 2, M.H / 2 - t * (1.340264 - 0.081106 * t2 + t6 * (0.000893 + 0.003796 * t2)) * M.S];
+            };
+            const boxOf = (p) => { const b = [Infinity, Infinity, -Infinity, -Infinity]; for (let i = 0; i < p.length; i += 2) { b[0] = Math.min(b[0], p[i]); b[2] = Math.max(b[2], p[i]); b[1] = Math.min(b[1], p[i + 1]); b[3] = Math.max(b[3], p[i + 1]); } return b; };
+            const arcs = M.arcs.split(' ').map(decode);
+            const ring = (ids) => {
+                const o = [];
+                ids.forEach((id, n) => {
+                    const a = arcs[id < 0 ? ~id : id];
+                    if (id >= 0) for (let i = n ? 2 : 0; i < a.length; i++) o.push(a[i]);
+                    else for (let i = a.length - (n ? 4 : 2); i >= 0; i -= 2) o.push(a[i], a[i + 1]);
+                });
+                return o;
+            };
+            const lands = Object.entries(M.countries).map(([iso, c]) => ({ iso, ar: c.ar, l: c.l, parts: c.g.map(poly => { const rings = poly.map(ring); return { rings, box: boxOf(rings[0]) }; }) }));
+            M.zones.filter(z => z.own && z.g).forEach(z => lands.push({ iso: z.id, parts: z.g.map(poly => { const rings = poly.map(ring); return { rings, box: boxOf(rings[0]) }; }) }));
+            const lines = (t) => t.map(decode).map(p => ({ p, box: boxOf(p) }));
+            const relief = new Image(); relief.src = M.relief;
+            const arcsOf = (iso) => new Set(M.countries[iso].g.flat(2).map(i => i < 0 ? ~i : i));
+            return {
+                M, project, boxOf, lands, relief,
+                rivers: lines(Object.values(M.rivers).flat()), streams: lines(M.streams.split(' ')), lakes: lines([...Object.values(M.lakes).flat(), ...M.ponds.split(' ')]),
+                dash: M.dash.map(i => ({ p: arcs[i], box: boxOf(arcs[i]) })),
+                shared: ([a, b]) => { const B = arcsOf(b); return [...arcsOf(a)].filter(i => B.has(i)).map(i => arcs[i]); },
+                seas: M.seas.map(([t, lon, lat, lv]) => ({ t, at: project([lon, lat]), lv }))
+            };
+        })());
+
+        const startMap = async (root, m) => {
+            const box = root.querySelector('.map-box'), wait = root.querySelector('.map-wait'), canvas = box.querySelector('canvas'), info = root.querySelector('.map-info');
+            try { await load('geography-map.js', () => window.GEO_MAP); } catch (e) { wait.textContent = 'تعذر تحميل الخارطة.'; return; }
+            if (!root.isConnected) return;
+            await new Promise(r => setTimeout(r));
+            const W = ATLAS(), ctx = canvas.getContext('2d');
+            const [w0, s0, e0, n0] = m.view, corners = [];
+            for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) corners.push(...W.project([w0 + (e0 - w0) * i / 8, s0 + (n0 - s0) * j / 8]));
+            const F = W.boxOf(corners), pad = Math.max(F[2] - F[0], F[3] - F[1]) * .5, near = [F[0] - pad, F[1] - pad, F[2] + pad, F[3] + pad];
+            const meets = (b, c) => b[2] > c[0] && b[0] < c[2] && b[3] > c[1] && b[1] < c[3];
+            const add = (path, p, close) => { path.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]); if (close) path.closePath(); };
+            const pathOf = (list, close) => { const q = new Path2D(); list.forEach(p => add(q, p, close)); return q; };
+            const pick = (list) => list.filter(x => meets(x.box, near)).map(x => x.p);
+            const lands = W.lands.filter(l => l.parts.some(p => meets(p.box, near)));
+            const land = pathOf(lands.flatMap(l => l.parts.filter(p => meets(p.box, near)).flatMap(p => p.rings)), true);
+            const rivers = pathOf(pick(W.rivers)), streams = pathOf(pick(W.streams)), lakes = pathOf(pick(W.lakes), true), dash = pathOf(pick(W.dash));
+            const border = m.border ? pathOf(m.border.pairs.flatMap(W.shared)) : null;
+            // حد المنطقة خط ناعم يمر بأوساط أضلاعها، والبحر يُقص منها
+            const areas = (m.areas || []).map(a => {
+                const p = a.ring.map(W.project), q = new Path2D(), mid = (i) => { const A = p[i % p.length], B = p[(i + 1) % p.length]; return [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; };
+                q.moveTo(...mid(0)); for (let i = 1; i <= p.length; i++) q.quadraticCurveTo(...p[i % p.length], ...mid(i)); q.closePath();
+                return { ...a, path: q };
+            });
+            const marks = (m.marks || []).map((p, i) => ({ ...p, i, xy: W.project(p.at), kind: m.kinds[p.k] }));
+
+            const v = { w: 0, h: 0, k: 1, x: 0, y: 0 }; let on = -1, queued = false;
+            const base = () => Math.max(Math.min(v.w / (F[2] - F[0]), v.h / (F[3] - F[1])), .0001);
+            const clamp = () => {
+                v.k = Math.max(base(), Math.min(base() * 9, v.k));
+                const fit = (p, a, b, s) => { const lo = s - b * v.k, hi = -a * v.k; return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, p)); };
+                v.x = fit(v.x, F[0], F[2], v.w); v.y = fit(v.y, F[1], F[3], v.h);
+                // قبل التكبير تمرر الإصبع الصفحة، وبعده تحرك الخارطة
+                canvas.style.touchAction = v.k > base() * 1.02 ? 'none' : 'pan-y';
+            };
+            const draw = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; paint(); }); };
+            const zoom = (f, px = v.w / 2, py = v.h / 2) => { if (!f) { v.k = 0; clamp(); draw(); return; } const k = Math.max(base(), Math.min(base() * 9, v.k * f)), r = k / v.k; v.x = px - (px - v.x) * r; v.y = py - (py - v.y) * r; v.k = k; clamp(); draw(); };
+            const to = (p) => [p[0] * v.k + v.x, p[1] * v.k + v.y];
+
+            function paint() {
+                if (!v.w) return;
+                const D = canvas.width / v.w, k = v.k, z = k / base(), small = v.w < 520;
+                const world = () => ctx.setTransform(D * k, 0, 0, D * k, D * v.x, D * v.y), flat = () => ctx.setTransform(D, 0, 0, D, 0, 0);
+                const line = (p, c, px, d) => { ctx.strokeStyle = c; ctx.lineWidth = px / k; ctx.setLineDash(d ? d.map(n => n / k) : []); ctx.stroke(p); ctx.setLineDash([]); };
+                flat(); ctx.fillStyle = '#dde9ee'; ctx.fillRect(0, 0, v.w, v.h);
+                world(); ctx.lineJoin = ctx.lineCap = 'round';
+                ctx.fillStyle = '#f5eedd'; ctx.fill(land, 'evenodd');
+                ctx.save(); ctx.clip(land, 'evenodd');
+                if (W.relief.complete && W.relief.naturalWidth) { ctx.globalAlpha = z > 2 ? .4 : .75; ctx.drawImage(W.relief, 0, 0, W.M.W, W.M.H); ctx.globalAlpha = 1; }
+                areas.forEach(a => {
+                    if (a.hatch) {
+                        ctx.save(); ctx.clip(a.path); flat(); ctx.strokeStyle = a.c + '99'; ctx.lineWidth = 1.6; ctx.beginPath();
+                        for (let i = -v.h; i < v.w; i += 8) { ctx.moveTo(i, v.h); ctx.lineTo(i + v.h, 0); } ctx.stroke(); ctx.restore();
+                    } else { ctx.fillStyle = a.c + '4a'; ctx.fill(a.path); }
+                    line(a.path, a.c, a.hatch ? 1.2 : 2.2);
+                });
+                ctx.restore();
+                line(streams, 'rgba(120,170,196,.6)', .7); line(rivers, 'rgba(84,140,175,.85)', 1.2);
+                ctx.fillStyle = '#c3dbe6'; ctx.fill(lakes);
+                line(land, 'rgba(120,108,84,.55)', .8); line(dash, '#8c7f66', 1, [4, 3]);
+                if (border) { line(border, 'rgba(253,251,246,.85)', 5); line(border, '#8f3a20', 2.6, [7, 5]); }
+                flat();
+                const taken = [], FONT = "'Tajawal','Inter',sans-serif";
+                const label = (t, x, y, size, weight, color, halo, spots = [[0, 0]], force) => {
+                    ctx.font = `${weight} ${size}px ${FONT}`; const w = ctx.measureText(t).width / 2 + 3, h = size * .6;
+                    for (const [dx, dy] of spots) {
+                        const X = x + dx * w + Math.sign(dx) * 11, Y = y + dy, b = [X - w, Y - h, X + w, Y + h];
+                        if (!force && (b[0] < 2 || b[2] > v.w - 2 || b[1] < 2 || b[3] > v.h - 2 || taken.some(o => o[0] < b[2] && o[2] > b[0] && o[1] < b[3] && o[3] > b[1]))) continue;
+                        taken.push(b); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl'; ctx.lineJoin = 'round';
+                        ctx.strokeStyle = halo; ctx.lineWidth = 3.6; ctx.strokeText(t, X, Y); ctx.fillStyle = color; ctx.fillText(t, X, Y); return true;
+                    }
+                    return false;
+                };
+                const seen = marks.map(p => ({ p, at: to(p.xy) })).filter(({ at: [x, y] }) => x > -10 && y > -10 && x < v.w + 10 && y < v.h + 10).sort((a, b) => (b.p.i === on) - (a.p.i === on));
+                [...seen].reverse().forEach(({ p, at: [x, y] }) => {
+                    const r = p.i === on ? 10 : small ? 6 : 7;
+                    ctx.beginPath(); shape(p.kind[2], x, y, r).forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.closePath();
+                    ctx.strokeStyle = '#fdfbf6'; ctx.lineWidth = p.i === on ? 4 : 2.6; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fillStyle = p.kind[1]; ctx.fill();
+                    taken.push([x - r, y - r, x + r, y + r]);
+                });
+                const size = small ? 13 : 15;
+                [...seen].sort((a, b) => (b.p.i === on) - (a.p.i === on) || (b.p.kind[2] === 'star') - (a.p.kind[2] === 'star')).forEach(({ p, at: [x, y] }) =>
+                    label(p.ar, x, y, p.i === on ? size + 1 : size, 700, '#2c2823', 'rgba(253,251,246,.95)', p.i === on ? [[0, 23], [0, -23], [-1.1, 0], [1.1, 0]] : [[0, 17], [-1, 0], [1, 0], [0, -17], [-1, 11], [1, 11], [-1, -11], [1, -11]]));
+                lands.forEach(l => { if (!l.ar || !l.l) return; const big = Math.max(...l.parts.map(p => p.box[2] - p.box[0])) * k; if (big < (small ? 70 : 90)) return; const [x, y] = to(l.l); label(l.ar, x, y, 12.5, 500, '#6b6151', 'rgba(245,238,221,.7)', [[0, 0], [0, 18], [0, -18]]); });
+                W.seas.forEach(s => { if (s.lv > (z > 2.5 ? 3 : 1)) return; const [x, y] = to(s.at); label(s.t, x, y, 12.5, 500, '#4b7a92', 'rgba(221,233,238,.9)'); });
+            }
+
+            const select = (i, move) => {
+                on = i === on && !move ? -1 : i; const p = marks[on];
+                root.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.mark === on));
+                info.innerHTML = p ? `<b>${p.link ? `<a class="dep-link" href="${linkOf(p.link)}">${esc(p.ar)}</a>` : esc(p.ar)}</b> <span style="color:var(--ink-soft);font-size:15.5px">${esc(p.kind[0])}${p.when ? ' · ' + esc(p.when) : ''}</span><br>${rich(p.text)}` : esc(MAP_HINT);
+                if (p && move) { const [x, y] = to(p.xy); if (x < 24 || y < 24 || x > v.w - 24 || y > v.h - 24) { v.x += v.w / 2 - x; v.y += v.h / 2 - y; clamp(); } }
+                draw();
+            };
+            root.addEventListener('click', (ev) => {
+                const b = ev.target.closest('button'); if (!b) return;
+                if (b.dataset.zoom) zoom(+b.dataset.zoom); else if (b.dataset.mark) select(+b.dataset.mark, on !== +b.dataset.mark);
+            });
+
+            const fingers = new Map(); let drag = 0, gap = 0;
+            const spot = (ev) => { const r = canvas.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+            canvas.addEventListener('pointerdown', (ev) => { fingers.set(ev.pointerId, spot(ev)); if (fingers.size === 1) drag = 0; gap = 0; try { canvas.setPointerCapture(ev.pointerId); } catch (e) { } });
+            canvas.addEventListener('pointermove', (ev) => {
+                const p = spot(ev), old = fingers.get(ev.pointerId);
+                if (!old) { canvas.style.cursor = marks.some(q => Math.hypot(to(q.xy)[0] - p[0], to(q.xy)[1] - p[1]) < 14) ? 'pointer' : v.k > base() * 1.02 ? 'grab' : 'default'; return; }
+                fingers.set(ev.pointerId, p); drag += Math.abs(p[0] - old[0]) + Math.abs(p[1] - old[1]);
+                if (fingers.size === 2) { const [a, b] = [...fingers.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(g / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = g; drag = 99; return; }
+                v.x += p[0] - old[0]; v.y += p[1] - old[1]; clamp(); draw();
+            });
+            const up = (ev) => {
+                const p = fingers.get(ev.pointerId); fingers.delete(ev.pointerId); gap = 0;
+                if (ev.type !== 'pointerup' || !p || drag > 8) return;
+                const best = marks.map(q => [Math.hypot(to(q.xy)[0] - p[0], to(q.xy)[1] - p[1]), q.i]).sort((a, b) => a[0] - b[0])[0];
+                if (best && best[0] < (ev.pointerType === 'mouse' ? 16 : 26)) select(best[1]);
+            };
+            canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+            canvas.addEventListener('dblclick', (ev) => { const p = spot(ev); zoom(1.8, p[0], p[1]); });
+            canvas.addEventListener('wheel', (ev) => { if (!ev.ctrlKey && !ev.metaKey) return; ev.preventDefault(); const p = spot(ev); zoom(Math.exp(-ev.deltaY * .01), p[0], p[1]); }, { passive: false });
+            canvas.addEventListener('keydown', (ev) => {
+                const step = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[ev.key];
+                if (ev.key === '+' || ev.key === '=') zoom(1.6); else if (ev.key === '-') zoom(.625);
+                else if (step && v.k > base() * 1.02) { v.x += step[0]; v.y += step[1]; clamp(); draw(); } else return;
+                ev.preventDefault();
+            });
+
+            const size = () => {
+                const r = canvas.getBoundingClientRect(); if (!r.width) return;
+                const cx = v.w ? (v.w / 2 - v.x) / v.k : 0, cy = v.w ? (v.h / 2 - v.y) / v.k : 0, z = v.w ? v.k / base() : 0;
+                v.w = r.width; v.h = r.height; const D = Math.min(devicePixelRatio || 1, 2);
+                canvas.width = Math.round(v.w * D); canvas.height = Math.round(v.h * D);
+                v.k = base() * z; if (z) { v.x = v.w / 2 - cx * v.k; v.y = v.h / 2 - cy * v.k; }
+                clamp(); paint();
+            };
+            const watch = new ResizeObserver(size); watch.observe(canvas);
+            W.relief.addEventListener('load', draw, { once: true });
+            if (document.fonts) document.fonts.load('700 15px Tajawal', 'تبريز').then(draw).catch(() => { });
+            wait.remove(); size();
+            if (now) now.maps = [...(now.maps || []), { root, stop: () => watch.disconnect(), select, to: (i) => to(marks[i].xy) }];
+        };
+
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
