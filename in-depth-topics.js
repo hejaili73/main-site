@@ -140,7 +140,8 @@
         { id: "riba", file: "in-depth-riba.js", cat: "economy", ar: "الربا وخراب العالم", en: "Riba and Ruin", icon: "fa-percent", min: 36, hook: "كيف يكبر الدين بفائدة حتى يُسقط أسرة أو شركة أو دولة؟" },
         { id: "eve", file: "in-depth-eve.js", cat: "culture", ar: "حواء", en: "Eve", icon: "fa-person-dress", min: 49, hook: "المرأة عند الشعوب وفي الأديان والأمثال والشعر" },
         { id: "travel", file: "in-depth-travel.js", cat: "culture", ar: "سيروا في الأرض", en: "On Travel", icon: "fa-route", min: 46, hook: "السفر: تاريخه وفوائده وعيوبه وما قيل فيه" },
-        { id: "table-manners", file: "in-depth-table-manners.js", cat: "culture", ar: "آداب المائدة", en: "Table Manners", icon: "fa-utensils", min: 32, hook: "إمساك الشوكة والسكين، وترتيب المائدة، وآداب المطاعم والدعوات" }
+        { id: "table-manners", file: "in-depth-table-manners.js", cat: "culture", ar: "آداب المائدة", en: "Table Manners", icon: "fa-utensils", min: 32, hook: "إمساك الشوكة والسكين، وترتيب المائدة، وآداب المطاعم والدعوات" },
+        { id: "lands", file: "in-depth-lands.js", cat: "culture", ar: "وصف البلدان", en: "Describing Lands", icon: "fa-tags", min: 38, hook: "ألقاب البلدان والمدن، وأشهر ما قيل في وصفها" }
     ];
 
     const loaded = {};
