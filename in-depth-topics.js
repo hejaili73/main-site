@@ -13,7 +13,7 @@
    حقول السطر:
      id      الرابط المباشر: in-depth.html#safavids ، ولقسم فيه: in-depth.html#safavids/wars
      file    ملف الموضوع
-     cat     التصنيف: history أو muslim أو culture أو science. ولا يظهر تصنيف بلا موضوع
+     cat     التصنيف: history أو muslim أو culture أو science أو economy. ولا يظهر تصنيف بلا موضوع
      ar, en  العنوان، والاسم الإنجليزي في المسار أعلى الصفحة
      icon    رمز من Font Awesome
      hook    سطر يثير الاهتمام
@@ -27,6 +27,8 @@
      know      [ [الشائع, الصحيح] ]       «ما تعرفه، وما لا تعرفه»، من 5 إلى 7
      sections  [ { id, ar, icon, body } ] الأقسام بترتيب القراءة، وid بالإنجليزية للرابط المباشر
      brief     [ 10 معلومات ]             «باختصار»
+     ayah      [ الآية مضبوطة, موضعها ]   آية تُكتب بخط Amiri فوق عنوان الموضوع، بلا القوسين
+     updated   "29 ديسمبر 2026م"         آخر تحديث، لموضوع تتغير أرقامه. يظهر تحت العنوان
      says      { by, items }              الأقوال، لمواضيع «قالوا» وحدها. وشرحها أدناه
    كل جزء منها اختياري، وما لا يُكتب لا يظهر.
 
@@ -38,6 +40,16 @@
      { note }      خلاف مهم أو تنبيه إلى أن الرقم تقدير، في سطر أو سطرين
      { nums }      [ [الرقم, معناه] ]  أرقام بارزة
      { bars }      { title, unit, rows: [ [الاسم, القيمة, ملاحظة] ] }  مقارنة بالأرقام
+     { pairs }     { title, unit, of: ["الأوج", "اليوم"], rows: [ [الاسم, [القيمة, السنة], [القيمة, السنة], ملاحظة] ] }  قيمتان لكل اسم في زمنين
+                   والأشرطة كلها بمقياس واحد، فلا يُجمع في رسم واحد ما تباعدت قيمه كثيرًا
+     { line }      رسم خطي لقيم تتغير مع السنوات، كسعر عملة أو دخل فرد:
+                   { title, unit, series: [ { ar, c: لون, pts: [ [السنة, القيمة], ... ] } ], log, note }
+                     حتى 6 خطوط. وألوانها بهذا الترتيب، وقد فُحصت ليميزها من لا يفرق بين بعض الألوان:
+                       #3f51c4  #d0562f  #1787a8  #b87a00  #8a3f9e  #14865a
+                     pts   السنوات من الأقدم إلى الأحدث، ولا يلزم أن تتساوى المسافات بينها
+                     unit  يُكتب بعد القيمة، مثل "دولار"
+                     log   true إذا تباعدت القيم كثيرًا: كل خط أفقي عشرة أضعاف الذي تحته. ويُشرح ذلك للقارئ في note
+                   ويظهر معه تلقائيًا: قيم كل سنة عند لمس الرسم، وإبراز خط واحد بالضغط على اسمه، وجدول بالأرقام
      { table }     { head: [ ... ], rows: [ [ ... ] ], title }  والعمود الأول عنوان الصف
      { compare }   { head: ["", الأول, الثاني], rows }  كالجدول، بأعمدة متساوية
      { battles }   [ { ar, link, when: [ميلادي, هجري], sides: [طرف, طرف], force, why, what, end, win } ]
@@ -49,6 +61,7 @@
      { proverbs }  [ [المثل, معناه أو قصته] ]
      { map }       { view: [غرب, جنوب, شرق, شمال], areas, border, marks, note }  على خارطة geography-map.js
                      areas   [ { ar, c: لون, ring: [ [طول, عرض] ], hatch, at: موضع الاسم, text } ]  والبحر يُقص منها تلقائيًا
+                     lands   [ { ar, c: لون, iso: ["iq", "ly"] } ]  تلوين دول كاملة بحدودها الحالية، ورموزها كما في geography-map.js
                      border  { ar, pairs: [ ["ir","iq"] ] }  حد بين دولتين حاليتين يُبرز بخط
                      kinds   { مفتاح: [ الاسم, لون, "star" أو "diamond" أو "dot" ] }
                      marks   [ { ar, k: مفتاح من kinds, at: [طول, عرض], when, text, link } ]
@@ -73,6 +86,7 @@
          emp دولة · btl معركة · city مدينة · ppl شعب · pope بابا · rev ثورة · trv رحالة · exp رحلة اكتشاف
          rel دين أو مذهب في Religions
          land دولة حالية في Travel باسمها الإنجليزي، ولا تُربط دولة ليس لها صفحة هناك
+         col  بطاقة الدولة في Colonization باسمها الإنجليزي أيضًا
          in موضع في هذا القسم: [[in:safavids/wars|النص]]
      يُربط الاسم عند أول ذكر له في القسم، وبعد التأكد من وجود بطاقته.
 
@@ -94,7 +108,8 @@
         history: { ar: "تاريخ ودول",       en: "History",      icon: "fa-landmark" },
         muslim:  { ar: "العالم الإسلامي",  en: "Muslim World", icon: "fa-mosque" },
         culture: { ar: "ثقافة",            en: "Culture",      icon: "fa-feather-pointed" },
-        science: { ar: "علوم",             en: "Science",      icon: "fa-atom" }
+        science: { ar: "علوم",             en: "Science",      icon: "fa-atom" },
+        economy: { ar: "اقتصاد",           en: "Economy",      icon: "fa-coins" }
     };
 
     const TOPICS = [
@@ -107,7 +122,8 @@
         { id: "said-of-islam", file: "in-depth-said-of-islam.js", cat: "muslim", ar: "قالوا عن الإسلام", en: "What They Said of Islam", icon: "fa-quote-right", min: 37, hook: "أقوال غير المسلمين في الإسلام والنبي ﷺ، من قريش إلى اليوم." },
         { id: "nations-of-cross", file: "in-depth-nations-of-cross.js", cat: "history", ar: "أمم الصليب", en: "Nations of the Cross", icon: "fa-cross", min: 40, emp: ["byzantine", "holy-roman"], hook: "الكاثوليك والأرثوذكس والبروتستانت: ما فرّقهم، وما جرى بينهم من حروب." },
         { id: "faith-changers", file: "in-depth-faith-changers.js", cat: "history", ar: "البوالس", en: "Faith Changers", icon: "fa-shuffle", min: 40, hook: "الذين غيّروا الأديان والمذاهب" },
-        { id: "renewers", file: "in-depth-renewers.js", cat: "muslim", ar: "المجددون", en: "The Renewers", icon: "fa-seedling", min: 43, hook: "الذين أحيوا الأديان من داخلها" }
+        { id: "renewers", file: "in-depth-renewers.js", cat: "muslim", ar: "المجددون", en: "The Renewers", icon: "fa-seedling", min: 43, hook: "الذين أحيوا الأديان من داخلها" },
+        { id: "fortunes", file: "in-depth-fortunes.js", cat: "economy", ar: "الأيام دول", en: "Fortunes Turn", icon: "fa-scale-unbalanced-flip", min: 43, hook: "دول تبدّل حالها بين الغنى والفقر" }
     ];
 
     const loaded = {};

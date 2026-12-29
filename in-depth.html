@@ -12,7 +12,7 @@
     <meta name="robots" content="noindex, nofollow">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
@@ -289,6 +289,43 @@
         .brief li + li { margin-top: 12px; }
         .brief li::before { content: counter(b); font: 800 19px/2 'Inter', sans-serif; color: var(--dep-tx); text-align: center; }
 
+        /* الآية أعلى الموضوع */
+        .ayah { font: 700 31px/2 'Amiri', serif; color: var(--dep-tx); }
+        .ayah + .by { font-size: 15.5px; font-weight: 500; color: var(--ink-soft); margin-bottom: 18px; }
+
+        /* قيمتان في زمنين */
+        .pairs > .legend { margin-bottom: 12px; }
+        .pairs .pair + .pair { margin-top: 16px; }
+        .pairs .pair p { font-size: 16.5px; line-height: 1.7; }
+        .pairs .duo { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 0 10px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+        .pairs .duo > span:last-child { display: flex; align-items: center; gap: 8px; }
+        .pairs .duo i { display: block; height: 13px; min-width: 3px; border-radius: 4px 0 0 4px; background: var(--dep-tx); }
+        .pairs .duo.is-old i { background: #a3abd9; }
+        .pairs .duo b { font-weight: 700; font-size: 15px; white-space: nowrap; }
+
+        /* الرسم الخطي */
+        .line-key { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+        .line-key button { min-height: 38px; padding: 0 12px; border-radius: 19px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 14.5px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+        .line-key button:hover { border-color: var(--border-strong); }
+        .line-key button[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
+        .line-key i { width: 16px; height: 3px; border-radius: 2px; }
+        .line-box { direction: ltr; height: 330px; }
+        .line-box svg { display: block; width: 100%; height: 100%; touch-action: pan-y; border-radius: 12px; user-select: none; -webkit-user-select: none; }
+        .line-box svg:focus-visible { outline: 2px solid var(--dep-tx); outline-offset: 2px; }
+        .line-box text { font: 500 13px 'Inter', 'Tajawal', sans-serif; fill: var(--ink-soft); }
+        .line-box text.end { font: 700 13.5px 'Tajawal', 'Inter', sans-serif; fill: var(--ink-strong); }
+        .line-read { margin-top: 8px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 10px 16px; font-size: 15.5px; line-height: 1.8; min-height: 64px; }
+        .line-read > b { color: var(--dep-tx); }
+        .line-read ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 18px; }
+        .line-read li { display: flex; align-items: center; gap: 8px; }
+        .line-read li i { width: 14px; height: 3px; border-radius: 2px; flex: none; }
+        .line-read small { font-size: 13px; color: var(--ink-soft); }
+        .line-data { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+        .line-data summary { cursor: pointer; min-height: 36px; font-weight: 700; }
+        .line-data > div { overflow-x: auto; max-height: 320px; }
+        .line-data .tbl { font-size: 14.5px; }
+        .line-data .tbl th, .line-data .tbl td { padding: 5px 8px; white-space: nowrap; }
+
         /* الأقوال: بطاقاتها وتصفيتها ورسم توزيعها */
         .say .say-q { font-size: 20px; font-weight: 600; line-height: 1.9; color: var(--ink-strong); margin: 8px 0 4px; }
         .say .say-q.is-sum { font-size: 18.5px; font-weight: 500; color: var(--ink); }
@@ -360,6 +397,9 @@
             .battle dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
             .battle dt { margin-top: 8px; font-size: 15px; }
             .map-box { height: 330px; }
+            .ayah { font-size: 25px; }
+            .line-box { height: 300px; }
+            .line-read ul { grid-template-columns: minmax(0, 1fr); }
             .nums { grid-template-columns: 1fr 1fr; }
             .verses .bayt { grid-template-columns: 1fr; margin-bottom: 10px; }
             .tl .ev { grid-template-columns: minmax(0, 1fr); padding-bottom: 9px; }
@@ -455,6 +495,7 @@
             trv: (id) => 'travelers.html#' + id, exp: (id) => 'exploration.html#' + id,
             rel: (id) => 'religions.html#' + id,
             land: (name) => 'travel-open.html#' + slug(name),
+            col: (name) => 'colonization.html#' + slug(name),
             in: (path) => PAGE + '#' + path
         };
         const LINKED = /\[\[(\w+):([^|\]]+)\|([^\]]+)\]\]/g;
@@ -479,6 +520,17 @@
                 const top = Math.max(...b.rows.map(r => r[1]));
                 return `<div class="bars" ${UNIT}>${b.title ? `<p class="cap">${rich(b.title)}</p>` : ''}${b.rows.map(([t, n, x]) => `<div><p class="row"><b>${rich(t)}</b><span>${Number(n).toLocaleString('en-US')} ${rich(b.unit || '')}</span></p><div class="bar" style="width:${(n / top * 100).toFixed(1)}%"></div>${x ? `<p class="cap" style="margin:2px 0 0;font-weight:500">${rich(x)}</p>` : ''}</div>`).join('')}</div>`;
             },
+            pairs: (b) => {
+                const top = Math.max(...b.rows.flatMap(r => [r[1][0], r[2][0]])), num = (n) => Number(n).toLocaleString('en-US');
+                const duo = ([n, y], old) => `<div class="duo ${old ? 'is-old' : ''}"><span>${rich(y)}</span><span><i style="width:calc((100% - 78px) * ${(n / top).toFixed(4)})"></i><b>${num(n)}</b></span></div>`;
+                return `<div class="pairs" ${UNIT}>${b.title ? `<p class="cap">${rich(b.title)}</p>` : ''}<div class="legend">${b.of.map((t, i) => `<span><svg width="18" height="12" aria-hidden="true"><rect y="1" width="18" height="10" rx="3" fill="${i ? '#37408F' : '#a3abd9'}"/></svg>${esc(t)}</span>`).join('')}${b.unit ? `<span>${esc(b.unit)}</span>` : ''}</div>${b.rows.map(([t, x, y, more]) => `<div class="pair"><p><b>${rich(t)}</b>${more ? ` <span style="color:var(--ink-soft);font-size:15px">${rich(more)}</span>` : ''}</p>${duo(x, true)}${duo(y)}</div>`).join('')}</div>`;
+            },
+            line: (m) => `<div ${UNIT} data-line>${m.title ? `<p class="cap">${rich(m.title)}</p>` : ''}
+                <div class="line-key" role="group" aria-label="الخطوط: اضغط اسمًا لإبرازه">${m.series.map((s, i) => `<button type="button" data-line-key="${i}" aria-pressed="false"><i style="background:${s.c}" aria-hidden="true"></i>${esc(s.ar)}</button>`).join('')}</div>
+                <div class="line-box"></div>
+                <div class="line-read" aria-live="polite">${lineRead(m, Infinity)}</div>
+                <details class="line-data"><summary>الأرقام في جدول</summary><div></div></details>
+                ${m.note ? `<p class="note" style="margin-top:12px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(m.note)}</p>` : ''}</div>`,
             table: (t, even) => {
                 const long = t.head.length > 2 && t.rows.some(r => r.some(c => plain(c).length > 34));
                 const cell = (c) => rich(c).replace(/<br>/g, '<span class="sep"> · </span><br>');
@@ -509,6 +561,14 @@
                 <div class="map-info" aria-live="polite">${esc(MAP_HINT)}</div>
                 <div class="marks">${(m.marks || []).map((p, i) => `<button type="button" data-mark="${i}" aria-pressed="false">${markIcon(m.kinds[p.k])}${esc(p.ar)}</button>`).join('')}</div>
                 ${m.note ? `<p class="note" style="margin-top:14px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(m.note)}</p>` : ''}</div>`
+        };
+
+        /* الرسم الخطي: قراءة سنة من سنواته. وما لم تُسجل قيمته فيها يُذكر أقرب ما قبلها مع سنته */
+        const lineNum = (n) => n >= 1e6 ? `${+(n / 1e6).toFixed(1)} مليون` : n >= 100 ? Math.round(n).toLocaleString('en-US') : String(+n.toFixed(1));
+        const lineAt = (s, year) => { let hit = null; for (const p of s.pts) if (p[0] <= year) hit = p; return hit; };
+        const lineRead = (m, year) => {
+            const last = Math.max(...m.series.map(s => s.pts[s.pts.length - 1][0])), y = Math.min(year, last);
+            return `<b>${y}م</b><ul>${m.series.map(s => [s, lineAt(s, y)]).filter(([, p]) => p).map(([s, p]) => `<li><i style="background:${s.c}" aria-hidden="true"></i><span>${esc(s.ar)}: <b>${lineNum(p[1])}</b> ${esc(m.unit || '')}${p[0] === y ? '' : ` <small>(${p[0]}م)</small>`}</span></li>`).join('')}</ul>`;
         };
 
         /* الأقوال: تُكتب مرة واحدة في says من ملف الموضوع، ثم تُعرض بثلاث قطع: says بطاقاتها، وsift تصفيتها، وspread رسم توزيعها */
@@ -714,12 +774,14 @@
                 </section>`;
             contentEl.innerHTML = `
                 <header class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
+                    ${d.ayah ? `<p class="ayah">﴿${esc(d.ayah[0])}﴾</p><p class="by">${esc(d.ayah[1])}</p>` : ''}
                     <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">${esc(t.ar)}</h1>
                     <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed mt-3">${esc(t.hook)}</p>
                     <div class="flex flex-wrap justify-center gap-2 mt-5">
                         <span class="dep-chip" lang="en">${esc(c.en)}</span>
                         <span class="dep-chip is-plain"><i class="fa-regular fa-clock" aria-hidden="true"></i>القراءة ${minutes(t.min)}</span>
                         <span class="dep-chip is-plain" id="pct"></span>
+                        ${d.updated ? `<span class="dep-chip is-plain"><i class="fa-regular fa-calendar" aria-hidden="true"></i>آخر تحديث: ${esc(d.updated)}</span>` : ''}
                     </div>
                     <div id="resume" class="mt-5"></div>
                 </header>
@@ -748,6 +810,11 @@
                 const maps = sec.body.filter(b => b.map), at = [...el.closest('[data-s]').querySelectorAll('[data-map]')].indexOf(el);
                 const eye = new IntersectionObserver((e) => { if (e.some(x => x.isIntersecting)) { eye.disconnect(); startMap(el, maps[at].map); } }, { rootMargin: '900px' });
                 eye.observe(el); now.eyes = [...(now.eyes || []), eye];
+            });
+            contentEl.querySelectorAll('[data-s]').forEach(sec => {
+                const boxes = sec.querySelectorAll('[data-line]'); if (!boxes.length) return;
+                const lines = d.sections.find(x => x.id === sec.dataset.s).body.filter(b => b.line);
+                boxes.forEach((el, i) => startLine(el, lines[i].line));
             });
             now.timer = setInterval(tick, 1000);
         };
@@ -905,6 +972,56 @@
         });
         addEventListener('hashchange', route);
 
+        /* ------------------------------ الرسم الخطي ------------------------------ */
+
+        const startLine = (root, m) => {
+            const box = root.querySelector('.line-box'), read = root.querySelector('.line-read'), data = root.querySelector('.line-data');
+            const all = m.series.flatMap(s => s.pts), years = [...new Set(all.map(p => p[0]))].sort((a, b) => a - b), y0 = years[0], y1 = years[years.length - 1];
+            const val = m.log ? Math.log10 : (n) => n, big = Math.max(...all.map(p => val(p[1])));
+            const step = m.log ? 1 : [1, 2, 2.5, 5, 10].map(k => k * 10 ** Math.floor(Math.log10(big / 4))).find(k => big / k <= 5.5);
+            const low = m.log ? Math.floor(Math.min(...all.map(p => val(p[1])))) : 0, high = Math.ceil(big / step) * step;
+            const tag = (n) => n >= 1e6 ? `${n / 1e6} مليون` : n >= 1e4 ? `${n / 1e3} ألف` : n.toLocaleString('en-US');
+            let on = -1, at = null, g = null;
+            const NS = 'http://www.w3.org/2000/svg';
+            const draw = () => {
+                const W = box.clientWidth, H = box.clientHeight; if (!W) return;
+                const L = (m.log ? 10 ** high : high) >= 1e7 ? 74 : 58, R = 74, T = 12, B = 28, X = (y) => L + (y - y0) / (y1 - y0) * (W - L - R), Y = (n) => T + (high - val(n)) / (high - low) * (H - T - B);
+                g = { W, L, R, X };
+                let out = '';
+                for (let k = low; k <= high + 1e-9; k += step) { const n = m.log ? 10 ** k : k, y = Y(n || 0); if (m.log && high - low > 6 && k % 2 && k !== low) { out += `<path d="M${L} ${y}H${W - R}" stroke="#e7e0d3" opacity=".6"/>`; continue; } out += `<path d="M${L} ${y}H${W - R}" stroke="#e7e0d3"/><text x="${L - 7}" y="${y + 4.5}" text-anchor="end" direction="rtl" style="text-anchor:start">${tag(n)}</text>`; }
+                const gap = [5, 10, 20, 25, 50, 100].find(k => (y1 - y0) / k * 46 < W - L - R) || 100;
+                for (let y = Math.ceil(y0 / gap) * gap; y <= y1; y += gap) out += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+                if (at !== null) out += `<path d="M${X(at)} ${T}V${H - B}" stroke="#6b645a" stroke-width="1"/>`;
+                const order = m.series.map((s, i) => i).sort((a, b) => (a === on) - (b === on));
+                order.forEach(i => { const s = m.series[i], dim = on >= 0 && on !== i; out += `<path d="M${s.pts.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${s.c}" stroke-width="${i === on ? 3.4 : 2.2}" stroke-linejoin="round" stroke-linecap="round" opacity="${dim ? .22 : 1}"/>`; });
+                order.forEach(i => { const s = m.series[i], p = lineAt(s, at === null ? y1 : at); if (p) out += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="${s.c}" stroke="#fdfbf6" stroke-width="2" opacity="${on >= 0 && on !== i ? .22 : 1}"/>`; });
+                // الأسماء عند نهايات الخطوط، وتُباعد إذا تقاربت
+                const ends = m.series.map((s, i) => ({ i, t: s.ar, y: Y(s.pts[s.pts.length - 1][1]) })).sort((a, b) => a.y - b.y);
+                for (let r = 0; r < 40; r++) ends.forEach((e, k) => { const n = ends[k + 1]; if (n && n.y - e.y < 17) { const d = (17 - n.y + e.y) / 2; e.y -= d; n.y += d; } e.y = Math.max(T + 4, Math.min(H - B, e.y)); });
+                ends.forEach(e => { out += `<text class="end" x="${W - R + 9}" y="${e.y + 4.5}" direction="rtl" style="text-anchor:end" opacity="${on >= 0 && on !== e.i ? .35 : 1}">${esc(e.t)}</text>`; });
+                let svg = box.firstElementChild;
+                if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('role', 'img'); svg.setAttribute('tabindex', '0'); svg.setAttribute('aria-label', `رسم خطي: ${plain(m.title)}. حرك السنة بالسهمين، والأرقام في الجدول تحته`); box.append(svg); }
+                svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = out;
+            };
+            const go = (y) => { if (y === at) return; at = y; read.innerHTML = lineRead(m, y === null ? Infinity : y); draw(); };
+            const near = (ev) => { const r = box.getBoundingClientRect(), y = y0 + (ev.clientX - r.left - g.L) / (g.W - g.L - g.R) * (y1 - y0); return years.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a); };
+            box.addEventListener('pointermove', (ev) => { if (g) go(near(ev)); });
+            box.addEventListener('pointerdown', (ev) => { if (g) go(near(ev)); });
+            box.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') go(null); });
+            box.addEventListener('keydown', (ev) => {
+                const k = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (!k) return;
+                ev.preventDefault(); go(years[Math.max(0, Math.min(years.length - 1, (at === null ? years.length : years.indexOf(at)) + k))]);
+            });
+            root.querySelector('.line-key').addEventListener('click', (ev) => {
+                const b = ev.target.closest('button'); if (!b) return;
+                on = on === +b.dataset.lineKey ? -1 : +b.dataset.lineKey;
+                root.querySelectorAll('[data-line-key]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.lineKey === on)); draw();
+            });
+            // الجدول يُبنى عند فتحه
+            data.addEventListener('toggle', () => { const t = data.lastElementChild; if (t.firstChild) return; t.innerHTML = `<table class="tbl"><thead><tr><th scope="col">السنة</th>${m.series.map(s => `<th scope="col">${esc(s.ar)}</th>`).join('')}</tr></thead><tbody>${years.map(y => `<tr><th scope="row">${y}</th>${m.series.map(s => { const p = s.pts.find(p => p[0] === y); return `<td>${p ? lineNum(p[1]) : '–'}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`; });
+            const watch = new ResizeObserver(draw); watch.observe(box); now.eyes = [...(now.eyes || []), watch];
+        };
+
         /* ------------------------------ الخارطة: ترسم أشكال geography-map.js ------------------------------ */
 
         const MAP_HINT = 'اضغط علامة على الخارطة أو اسمًا من القائمة لتقرأ عنه.';
@@ -914,6 +1031,7 @@
         const markIcon = ([, color, kind]) => `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon fill="${color}" points="${shape(kind, 7, 7, 5.6).map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/></svg>`;
         let legends = 0;   // رقم لكل خارطة، فلا تتشابه معرّفات النقوش بين خرائط الموضوع الواحد
         const mapLegend = (m) => { const n = ++legends; return [
+            ...(m.lands || []).map(a => `<span><svg width="20" height="14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="3" stroke="${a.c}" fill="${a.c}99"/></svg>${esc(a.ar)}</span>`),
             ...(m.areas || []).map((a, i) => `<span><svg width="20" height="14" aria-hidden="true">${a.hatch ? `<defs><pattern id="h${n}-${i}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="${a.c}"/></pattern></defs>` : ''}<rect x="1" y="1" width="18" height="12" rx="3" stroke="${a.c}" fill="${a.hatch ? `url(#h${n}-${i})` : a.c + '55'}"/></svg>${esc(a.ar)}</span>`),
             m.border ? `<span><svg width="22" height="14" aria-hidden="true"><path d="M1 7h20" stroke="#8f3a20" stroke-width="3" stroke-dasharray="6 3"/></svg>${esc(m.border.ar)}</span>` : '',
             ...Object.entries(m.kinds || {}).filter(([k]) => (m.marks || []).some(p => p.k === k)).map(([, k]) => `<span>${markIcon(k)}${esc(k[0])}</span>`)
@@ -982,6 +1100,7 @@
             const land = pathOf(lands.flatMap(l => l.parts.filter(p => meets(p.box, near)).flatMap(p => p.rings)), true);
             const rivers = pathOf(pick(W.rivers)), streams = pathOf(pick(W.streams)), lakes = pathOf(pick(W.lakes), true), dash = pathOf(pick(W.dash));
             const border = m.border ? pathOf(m.border.pairs.flatMap(W.shared)) : null;
+            const painted = (m.lands || []).map(a => ({ c: a.c, path: pathOf(lands.filter(l => a.iso.includes(l.iso)).flatMap(l => l.parts.flatMap(p => p.rings)), true) }));
             // حد المنطقة خط ناعم يمر بأوساط أضلاعها، والبحر يُقص منها
             const areas = (m.areas || []).map(a => {
                 const p = a.ring.map(W.project), q = new Path2D(), mid = (i) => { const A = p[i % p.length], B = p[(i + 1) % p.length]; return [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; };
@@ -1013,6 +1132,7 @@
                 ctx.fillStyle = '#f5eedd'; ctx.fill(land, 'evenodd');
                 ctx.save(); ctx.clip(land, 'evenodd');
                 if (W.relief.complete && W.relief.naturalWidth) { ctx.globalAlpha = z > 2 ? .4 : .75; ctx.drawImage(W.relief, 0, 0, W.M.W, W.M.H); ctx.globalAlpha = 1; }
+                painted.forEach(a => { ctx.fillStyle = a.c + '99'; ctx.fill(a.path, 'evenodd'); });
                 areas.forEach(a => {
                     if (a.hatch) {
                         ctx.save(); ctx.clip(a.path); flat(); ctx.strokeStyle = a.c + '99'; ctx.lineWidth = 1.6; ctx.beginPath();
