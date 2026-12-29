@@ -27,6 +27,7 @@
      know      [ [الشائع, الصحيح] ]       «ما تعرفه، وما لا تعرفه»، من 5 إلى 7
      sections  [ { id, ar, icon, body } ] الأقسام بترتيب القراءة، وid بالإنجليزية للرابط المباشر
      brief     [ 10 معلومات ]             «باختصار»
+     says      { by, items }              الأقوال، لمواضيع «قالوا» وحدها. وشرحها أدناه
    كل جزء منها اختياري، وما لا يُكتب لا يظهر.
 
    body قائمة قطع تُعرض بترتيبها. النص المجرد فقرة، وغيره كائن فيه مفتاح واحد مما يلي:
@@ -51,6 +52,20 @@
                      border  { ar, pairs: [ ["ir","iq"] ] }  حد بين دولتين حاليتين يُبرز بخط
                      kinds   { مفتاح: [ الاسم, لون, "star" أو "diamond" أو "dot" ] }
                      marks   [ { ar, k: مفتاح من kinds, at: [طول, عرض], when, text, link } ]
+
+   الأقوال: لموضوع كثير الأقوال يحتاج القارئ إلى تصفيتها، مثل in-depth-said-of-islam.js. يُكتب كل قول مرة واحدة في says:
+     by      المعايير، وعددها وأسماؤها حسب الموضوع:
+               { era: { ar: "العصر", of: { early: ["القرون الأولى"], ... } },
+                 view: { ar: "الموقف", of: { fair: ["منصف", لون, رمز], ... } } }
+             ما له لون يظهر شارة على البطاقة، ويصلح للرسم. وما ليس له لون يظهر كلمة، إلا إذا كُتب معه quiet: true
+     items   [ { id, q, by, who, when: [ميلادي, هجري], src, on, all, ... } ]  ومع كل قول قيمته من كل معيار: era: "early", about: ["quran", "peace"]
+               q نص القول · by قائله · who من هو · src أين ورد · on مناسبته · all موقفه العام
+               واختياري: ctx سياقه وما انتقده أو مدحه مع ذلك · rank درجة الرواية · later ما حدث بعده
+               sum: true  إذا كان q تلخيصًا لكلامه لا نصًا منه، فيُعرض بلا علامتي تنصيص
+     ثم تُوضع في body بثلاث قطع:
+       { says }      [ "id", "id" ]   بطاقات الأقوال في موضعها. ويُعرض كل قول في موضع واحد
+       { sift }      { pick: [ "id", ... ] }   التصفية بكل المعايير، وتبدأ بالمختارة في pick. ومرة واحدة في الموضوع
+       { spread }    { of: ["era", "view"], title }   أشرطة: صف لكل قيمة من الأول، مقسم بألوان الثاني. وتُحسب من الأقوال نفسها
 
    داخل النصوص:
      **نص**                 إبراز
@@ -87,7 +102,8 @@
         { id: "minorities", file: "in-depth-minorities.js", cat: "muslim", ar: "الأقليات الإسلامية", en: "Muslim Minorities", icon: "fa-earth-asia", min: 42, hook: "كيف وصل الإسلام إلى بلاد لم يصبح أغلب أهلها مسلمين، وكيف حافظ المسلمون فيها على دينهم؟" },
         { id: "lost-lands", file: "in-depth-lost-lands.js", cat: "muslim", ar: "بلاد الإسلام المنسية", en: "Lost Lands of Islam", icon: "fa-monument", min: 39, emp: ["cordoba", "nasrid"], hook: "كيف زال الإسلام أو حكمه عن بلاد عاش فيها قرونًا، وماذا بقي منه؟" },
         { id: "missed-chance", file: "in-depth-missed-chance.js", cat: "muslim", ar: "الفرصة الضائعة", en: "The Missed Chance", icon: "fa-hourglass-half", min: 28, emp: ["aksum", "ethiopia"], hook: "بلاد اقتربت من الإسلام ولم تدخله." },
-        { id: "apostates", file: "in-depth-apostates.js", cat: "muslim", ar: "المرتدون", en: "Apostates", icon: "fa-person-walking-arrow-right", min: 31, hook: "من أشهر الذين تركوا الإسلام وماتوا على ذلك، وما الذي دفعهم؟" }
+        { id: "apostates", file: "in-depth-apostates.js", cat: "muslim", ar: "المرتدون", en: "Apostates", icon: "fa-person-walking-arrow-right", min: 31, hook: "من أشهر الذين تركوا الإسلام وماتوا على ذلك، وما الذي دفعهم؟" },
+        { id: "said-of-islam", file: "in-depth-said-of-islam.js", cat: "muslim", ar: "قالوا عن الإسلام", en: "What They Said of Islam", icon: "fa-quote-right", min: 37, hook: "أقوال غير المسلمين في الإسلام والنبي ﷺ، من قريش إلى اليوم." }
     ];
 
     const loaded = {};

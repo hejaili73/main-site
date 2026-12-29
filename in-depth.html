@@ -288,6 +288,40 @@
         .brief li { counter-increment: b; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
         .brief li + li { margin-top: 12px; }
         .brief li::before { content: counter(b); font: 800 19px/2 'Inter', sans-serif; color: var(--dep-tx); text-align: center; }
+
+        /* الأقوال: بطاقاتها وتصفيتها ورسم توزيعها */
+        .say .say-q { font-size: 20px; font-weight: 600; line-height: 1.9; color: var(--ink-strong); margin: 8px 0 4px; }
+        .say .say-q.is-sum { font-size: 18.5px; font-weight: 500; color: var(--ink); }
+        .say .say-q small { font-size: 14.5px; font-weight: 700; color: var(--ink-soft); margin-left: 8px; }
+        .say .say-by { font-size: 17px; line-height: 1.8; color: var(--ink-soft); }
+        .say .say-by b { font-size: 18.5px; }
+        .say-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 14.5px; line-height: 1.8; color: var(--ink-soft); }
+        .tone { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; line-height: 1.8; color: var(--ink-strong); white-space: nowrap; }
+        .tone i, .tone svg { flex: none; font-size: 13px; }
+        .sift-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .sift-row + .sift-row { margin-top: 12px; }
+        .sift-row > span { flex: 0 0 62px; font: 700 15.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .sift button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+        .sift button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
+        .sift button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
+        .sift button.opt[aria-pressed="true"], .sift button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
+        .sift button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
+        .sift button.opt:disabled { opacity: .45; cursor: default; }
+        .sift-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); font: 800 18.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .sift .hit { line-height: 1.85; }
+        .sift .hit .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+        .sift .hit b { font-size: 17.5px; }
+        .sift .hit .q { display: block; font-size: 17.5px; color: var(--ink); }
+        .sift .hit small { font-size: 14.5px; color: var(--ink-soft); }
+        .spread .row { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.7; }
+        .spread > div + div { margin-top: 10px; }
+        .spread .stack { display: flex; gap: 2px; height: 34px; }
+        .spread .stack button { flex: none; min-width: 26px; height: 100%; font: 700 15px 'Inter', sans-serif; color: #fff; border-radius: 0; }
+        .spread .stack button:first-child { border-radius: 0 6px 6px 0; }
+        .spread .stack button:last-child { border-radius: 6px 0 0 6px; }
+        .spread .stack button:only-child { border-radius: 6px; }
+        .spread .stack button:hover { filter: brightness(.92); }
+        .spread .legend { margin-bottom: 12px; }
         .flash { animation: flash 2.6s ease-out; border-radius: 12px; }
         @keyframes flash { 0%, 55% { background-color: #f6e3a1; box-shadow: 0 0 0 8px #f6e3a1; } 100% { box-shadow: 0 0 0 8px transparent; } }
 
@@ -329,6 +363,8 @@
             .nums { grid-template-columns: 1fr 1fr; }
             .verses .bayt { grid-template-columns: 1fr; margin-bottom: 10px; }
             .tl .ev { grid-template-columns: minmax(0, 1fr); padding-bottom: 9px; }
+            .sift-row > span { flex-basis: 100%; }
+            .say .say-q { font-size: 18.5px; } .say .say-q.is-sum { font-size: 17.5px; }
             /* الجدول الطويل النص يصير بطاقات متتابعة */
             .tbl.is-stack, .tbl.is-stack tbody, .tbl.is-stack tr, .tbl.is-stack th, .tbl.is-stack td { display: block; padding: 0; border: 0; }
             .tbl.is-stack thead { display: none; }
@@ -473,6 +509,60 @@
                 <div class="marks">${(m.marks || []).map((p, i) => `<button type="button" data-mark="${i}" aria-pressed="false">${markIcon(m.kinds[p.k])}${esc(p.ar)}</button>`).join('')}</div>
                 ${m.note ? `<p class="note" style="margin-top:14px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(m.note)}</p>` : ''}</div>`
         };
+
+        /* الأقوال: تُكتب مرة واحدة في says من ملف الموضوع، ثم تُعرض بثلاث قطع: says بطاقاتها، وsift تصفيتها، وspread رسم توزيعها */
+        let said = null;     // أقوال الموضوع الذي تُبنى أقسامه الآن
+        const sayTags = (x, k) => [].concat(x[k] || []);
+        const sayCount = (n) => n === 1 ? 'قول واحد' : n === 2 ? 'قولان' : n > 2 && n < 11 ? `${n} أقوال` : `${n} قولًا`;
+        const tone = ([ar, color, icon]) => `<span class="tone">${color ? `<i class="fa-solid ${esc(icon || 'fa-circle')}" style="color:${color}" aria-hidden="true"></i>` : ''}${esc(ar)}</span>`;
+        // المعايير ذات اللون (كالموقف) شارات، وغيرها كلمات بجانبها
+        const tonesOf = (S, x) => Object.entries(S.by).flatMap(([k, d]) => sayTags(x, k).filter(v => d.of[v][1]).map(v => tone(d.of[v]))).join('');
+        const SAY_ROWS = [['when', 'متى'], ['src', 'أين ورد'], ['on', 'المناسبة'], ['ctx', 'السياق'], ['rank', 'درجة الرواية'], ['all', 'موقفه العام'], ['later', 'وبعد ذلك']];
+        const sayText = (x) => x.sum ? `<small>المضمون:</small> ${rich(x.q)}` : `«${rich(x.q)}»`;
+        Object.assign(BLOCKS, {
+            says: (ids) => `<div>${ids.map(id => said.items.find(x => x.id === id)).map(x => `<article class="battle say" ${UNIT} data-say="${esc(x.id)}">
+                <div class="say-tags">${tonesOf(said, x)}<span>${Object.entries(said.by).flatMap(([k, d]) => d.quiet ? [] : sayTags(x, k).filter(v => !d.of[v][1]).map(v => esc(d.of[v][0]))).join(' · ')}</span></div>
+                <p class="say-q ${x.sum ? 'is-sum' : ''}">${sayText(x)}</p>
+                <p class="say-by"><b>${rich(x.by)}</b>${x.who ? '، ' + rich(x.who) : ''}</p>
+                <dl>${SAY_ROWS.filter(([k]) => x[k]).map(([k, t]) => `<dt>${t}</dt><dd>${rich([].concat(x[k]).filter(Boolean).join(' · '))}</dd>`).join('')}</dl></article>`).join('')}</div>`,
+            sift: (o) => `<div class="sift" data-pick="${esc((o.pick || []).join(' '))}"></div>`,
+            spread: (o) => {
+                const [A, B] = o.of, a = said.by[A], b = said.by[B], keys = Object.keys(b.of);
+                const count = (i, j) => said.items.filter(x => sayTags(x, A).includes(i) && (!j || sayTags(x, B).includes(j))).length;
+                const top = Math.max(...Object.keys(a.of).map(i => count(i)));
+                return `<div class="spread" ${UNIT}>${o.title ? `<p class="cap">${rich(o.title)}</p>` : ''}<div class="legend">${keys.map(j => tone(b.of[j])).join('')}</div>${Object.keys(a.of).filter(i => count(i)).map(i => `<div><p class="row"><b>${esc(a.of[i][0])}</b><span>${sayCount(count(i))}</span></p><div class="stack">${keys.filter(j => count(i, j)).map(j => { const n = count(i, j), t = `${a.of[i][0]}، ${b.of[j][0]}: ${sayCount(n)}`; return `<button type="button" data-by="${A}:${i} ${B}:${j}" title="${esc(t)}" aria-label="${esc(t)}. اعرضها" style="width:calc(${(n / top * 100).toFixed(2)}% - 2px);background:${b.of[j][1]}">${n}</button>`; }).join('')}</div></div>`).join('')}</div>`;
+            }
+        });
+
+        const SAY_PAGE = 12;
+        const paintSift = () => {
+            const box = contentEl.querySelector('.sift'); if (!box) return;
+            const S = now.says, by = now.sift.by, fits = (x, sel) => Object.entries(sel).every(([k, v]) => sayTags(x, k).includes(v));
+            const pick = box.dataset.pick.split(' ').filter(Boolean), free = !Object.keys(by).length, picked = free && !now.sift.every && pick.length > 0;
+            const list = picked ? pick.map(id => S.items.find(x => x.id === id)) : S.items.filter(x => fits(x, by));
+            const shown = now.sift.more ? list : list.slice(0, SAY_PAGE);
+            const opt = (key, on, text, n) => `<button type="button" class="opt" data-by="${key}" aria-pressed="${on}" ${n === 0 && !on ? 'disabled' : ''}>${text}${n === undefined ? '' : `<small>${n}</small>`}</button>`;
+            box.innerHTML = `
+                <div class="sift-row" role="group" aria-label="العرض"><span>العرض</span>${pick.length ? opt('pick', picked, 'المختارة', pick.length) : ''}${opt('every', free && !picked, 'كل الأقوال', S.items.length)}</div>
+                ${Object.entries(S.by).map(([k, d]) => `<div class="sift-row" role="group" aria-label="${esc(d.ar)}"><span>${esc(d.ar)}</span>${Object.entries(d.of).map(([v, o]) => { const { [k]: _, ...rest } = by; return opt(`${k}:${v}`, by[k] === v, o[1] ? tone(o) : esc(o[0]), S.items.filter(x => fits(x, { ...rest, [k]: v })).length); }).join('')}</div>`).join('')}
+                <p class="sift-head" role="status">${picked ? `${sayCount(list.length)} مختارة` : list.length ? sayCount(list.length) : 'لا قول يجمع هذه الاختيارات'}</p>
+                ${shown.map(x => { const u = now.units.find(u => u.el.dataset.say === x.id); return `<a class="hit" href="${DATA.link(now.t.id, u.s)}~${u.i}"><span class="top"><b>${esc(plain(x.by))}</b><small>${esc([].concat(x.when)[0])}</small></span><span class="q">${sayText(x).replace(/<\/?a\b[^>]*>/g, '')}</span>${tonesOf(S, x)}</a>`; }).join('')}
+                ${list.length > shown.length ? `<p style="text-align:center;margin-top:14px"><button type="button" class="dep-btn" data-by="more">أظهر الباقي (${list.length - shown.length})</button></p>` : ''}`;
+        };
+        // مفتاح الزر: pick أو every أو more، أو معيار:قيمة، أو أكثر من معيار من الرسم
+        const sift = (key, jumpTo) => {
+            const box = contentEl.querySelector('.sift'), st = now.sift, from = shownCount();
+            if (key === 'more') st.more = true;
+            else if (key === 'pick' || key === 'every') now.sift = { by: {}, every: key === 'every' };
+            else if (jumpTo) now.sift = { by: Object.fromEntries(key.split(' ').map(p => p.split(':'))) };
+            else { const [k, v] = key.split(':'), by = { ...st.by }; by[k] === v ? delete by[k] : by[k] = v; now.sift = { by, every: true }; }
+            paintSift();
+            if (key === 'more') { const next = box.querySelectorAll('.hit')[from]; if (next) next.focus({ preventScroll: true }); return; }
+            if (jumpTo) { now.moved = true; now.sift.at = '.sift-head'; const id = box.closest('[data-s]').dataset.s; if (location.hash === `#${now.t.id}/${id}`) route(); else location.hash = `${now.t.id}/${id}`; return; }
+            const same = [...box.querySelectorAll('.opt')].find(b => b.dataset.by === key); if (same) same.focus({ preventScroll: true });
+        };
+        const shownCount = () => contentEl.querySelectorAll('.sift .hit').length;
+
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -481,12 +571,12 @@
         };
 
         // أقسام الموضوع كما تُعرض: الخلاصة، ثم ما تعرفه، ثم أقسامه، ثم باختصار. وما غاب منها لا يظهر
-        const partsOf = (d) => [
+        const partsOf = (d) => (said = d.says || null, [
             d.sum && d.sum.length && { id: 'sum', ar: 'الخلاصة', icon: 'fa-align-right', top: true, html: BLOCKS.list(d.sum) },
             d.know && d.know.length && { id: 'know', ar: 'ما تعرفه، وما لا تعرفه', icon: 'fa-lightbulb', html: `<ul class="know">${d.know.map(([a, b]) => `<li ${UNIT}><p class="said"><i class="fa-solid fa-xmark" style="color:#b02e3c" aria-hidden="true"></i><b style="color:inherit">الشائع:</b> ${rich(a)}</p><p><i class="fa-solid fa-check" style="color:#1f6b42" aria-hidden="true"></i><b>الصحيح:</b> ${rich(b)}</p></li>`).join('')}</ul>` },
             ...(d.sections || []).map(s => ({ id: s.id, ar: s.ar, icon: s.icon || 'fa-bookmark', html: s.body.map(block).join(''), data: s })),
             d.brief && d.brief.length && { id: 'brief', ar: 'باختصار', icon: 'fa-list-check', html: `<ol class="brief" ${UNIT}>${d.brief.map(t => `<li><span>${rich(t)}</span></li>`).join('')}</ol>` }
-        ].filter(Boolean);
+        ].filter(Boolean));
 
         /* ------------------------------ المسار أعلى الصفحة ------------------------------ */
 
@@ -613,7 +703,7 @@
         const renderTopic = (t, d) => {
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), c = DATA.cats[t.cat], s = store.get(t.id);
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -650,6 +740,7 @@
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
+            paintSift();
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
                 const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
@@ -778,10 +869,12 @@
             const part = s && now.parts.find(p => p.id === s);
             if (!part) { if (fresh) paintResume(); settle(() => jump(0)); return; }
             const sec = $('s-' + s), u = i !== null && now.units.find(x => x.s === s && x.i === i);
+            const spot = !u && now.sift.at && sec.querySelector(now.sift.at);   // موضع القارئ في التصفية
             if (u) {
                 toUnit(u); u.el.classList.remove('flash'); void u.el.offsetWidth; u.el.classList.add('flash');
                 setTimeout(() => u.el.classList.remove('flash'), 2700);
-            } else if (fresh || calm()) settle(() => jump(topOf(sec) - TOP - 8));
+            } else if (spot) { now.sift.at = null; settle(() => jump(topOf(spot) - TOP - 24)); }
+            else if (fresh || calm()) settle(() => jump(topOf(sec) - TOP - 8));
             else { hold++; sec.scrollIntoView({ behavior: 'smooth' }); }
             now.moved = true;
             sec.querySelector('h2').focus({ preventScroll: true });
@@ -793,8 +886,12 @@
             const a = ev.target.closest('[data-toc]');
             if (a) { if ($('toc-dialog').open) $('toc-dialog').close(); if (a.hash === location.hash) { ev.preventDefault(); route(); } return; }
             if (ev.target === $('toc-dialog')) { $('toc-dialog').close(); return; }
+            // الرجوع من القول يعيد القارئ إلى التصفية كما تركها
+            const hit = ev.target.closest('.sift .hit');
+            if (hit && !ev.ctrlKey && !ev.metaKey) { now.sift.at = `.hit[href="${hit.getAttribute('href')}"]`; history.replaceState(null, '', DATA.link(now.t.id, hit.closest('[data-s]').dataset.s)); return; }
             const b = ev.target.closest('button'); if (!b) return;
             const d = b.dataset;
+            if (d.by) { sift(d.by, !b.closest('.sift')); return; }
             if (b.id === 'toc-open') $('toc-dialog').showModal();
             else if (d.cat) { home.cat = d.cat; paintTopics(); }
             else if ('resume' in d) resume();
