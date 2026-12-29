@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Civilizations | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== Civilizations ===== */
+        :root { --civ-bg: #F0F1DC; --civ-bd: #DADDB5; --civ-tx: #666B1F; }
+        .ar { font-family: 'Inter', 'Tajawal', sans-serif; direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .civ-tab { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; }
+        .civ-tab[aria-current="page"] { background: var(--civ-bg); border-color: var(--civ-bd); color: #585c1a; }
+        .civ-link { color: #585c1a; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #b9bd84; }
+        .civ-link:hover { text-decoration-color: currentColor; }
+        .civ-btn { background: var(--surface); border: 1px solid var(--border); color: var(--ink); min-height: 40px; border-radius: 12px; padding: 0 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+        .civ-btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-alt); }
+        .civ-btn[aria-pressed="true"] { background: var(--civ-bg); border-color: var(--civ-bd); color: #585c1a; }
+        .civ-btn.is-main { background: #585c1a; border-color: #585c1a; color: #fff; }
+        .civ-btn.is-main:hover { background: #44480f; }
+        .civ-select, .civ-input { background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 700; max-width: 100%; }
+        .civ-select { width: 100%; }
+        .scroll-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+        .scroll-row::-webkit-scrollbar { display: none; }
+        .panel { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+
+        .stage-grid { display: grid; gap: 16px; }
+        .stage-grid > * { min-width: 0; }
+        @media (min-width: 1024px) { .stage-grid { grid-template-columns: minmax(0, 1fr) 372px; align-items: start; } }
+        .map-box { position: relative; height: min(55vh, 560px); min-height: 370px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); overflow: hidden; }
+        .map-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; border-radius: 20px; }
+        .map-box canvas.is-over { cursor: pointer; }
+        .map-box canvas.is-drag { cursor: grabbing; }
+        .map-tools { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+        .map-tools button { width: 44px; height: 44px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); box-shadow: 0 2px 8px var(--shadow); }
+        .map-tools button:hover { background: var(--surface-alt); }
+        .map-tip { position: absolute; top: 0; left: 0; background: var(--ink-strong); color: #fff; border-radius: 8px; padding: 3px 9px; font: 700 13px 'Tajawal', 'Inter', sans-serif; pointer-events: none; white-space: nowrap; }
+        .map-tip:empty { display: none; }
+        .map-note { font-size: 13px; line-height: 1.7; color: var(--ink-soft); margin-top: 8px; }
+        .time-bar { margin-top: 10px; padding: 12px 14px; }
+        .time-bar:not([hidden]) { display: grid; grid-template: 'head form' 'range range' 'marks marks' / minmax(0, 1fr) auto; gap: 0 12px; }
+        @media (max-width: 639px) { .time-bar:not([hidden]) { grid-template: 'head' 'range' 'marks' 'form' / minmax(0, 1fr); } .time-marks span:nth-child(even) { display: none; } .time-bar form { margin-top: 8px; } }
+        .time-bar input[type=range] { width: 100%; height: 36px; accent-color: #666B1F; direction: rtl; display: block; touch-action: pan-y; }
+        .time-marks { position: relative; height: 18px; font-size: 12px; color: var(--ink-soft); margin: 0 8px; }
+        .time-marks span { position: absolute; transform: translateX(50%); white-space: nowrap; }
+        .time-marks span:first-child { transform: none; }
+        #play { width: 48px; height: 48px; padding: 0; border-radius: 14px; font-size: 17px; }
+        .year-now { font-size: 26px; font-weight: 800; color: var(--ink-strong); font-variant-numeric: tabular-nums; line-height: 1.2; }
+        @media (min-width: 1024px) { .side { max-height: min(78vh, 760px); overflow-y: auto; } }
+        .dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: var(--c); flex: none; }
+        .civ-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 2px 12px; border-radius: 19px; border: 1px solid var(--border); background: var(--surface-alt); font-weight: 700; font-size: 14px; color: var(--ink); }
+        .civ-chip:hover { border-color: var(--c, var(--border-strong)); background: var(--surface); }
+        .row { padding: 10px 0; border-top: 1px solid var(--border); }
+        .row:first-child { border-top: 0; }
+        .hits { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 40; max-height: 400px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: 0 12px 30px var(--shadow); }
+        .hits:empty { display: none; }
+        .hits a { display: block; padding: 10px 16px; min-height: 46px; }
+        .hits a + a { border-top: 1px solid var(--border); }
+        .hits a:hover, .hits a:focus { background: var(--surface-alt); }
+
+        .sect { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); padding: 18px 20px; scroll-margin-top: 70px; break-inside: avoid; }
+        .sect h2 { font-family: 'Tajawal', 'Inter', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink-strong); display: flex; align-items: center; gap: 10px; }
+        .sect h2 i { color: var(--c); font-size: 16px; width: 20px; text-align: center; }
+        .sect p, .sect li { line-height: 1.85; overflow-wrap: anywhere; }
+        .sect ul { margin-top: 8px; display: grid; gap: 6px; }
+        .sect ul.list > li { position: relative; padding-right: 16px; }
+        .sect ul.list > li::before { content: ""; position: absolute; right: 0; top: .82em; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+        .cols { display: grid; gap: 14px; }
+        @media (min-width: 900px) { .cols { display: block; column-count: 2; column-gap: 14px; } .cols > .sect { margin-bottom: 14px; } }
+        .aya { font-size: 19px; line-height: 2; font-weight: 700; color: var(--ink-strong); }
+
+        .big-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+        .big-table th, .big-table td { padding: 12px 14px; text-align: right; vertical-align: top; border-top: 1px solid var(--border); line-height: 1.75; }
+        .big-table thead th { border-top: 0; position: sticky; top: 0; background: var(--surface-alt); font-size: 14px; color: var(--ink-soft); z-index: 2; }
+        .big-table tbody tr:hover { background: var(--surface-alt); }
+        @media (max-width: 767px) {
+            .firsts thead { display: none; } .firsts, .firsts tbody, .firsts tr, .firsts td, .firsts th { display: block; }
+            .firsts tr { border-top: 1px solid var(--border); padding: 14px 16px; } .firsts tr:first-child { border-top: 0; } .firsts th, .firsts td { border: 0; padding: 2px 0; }
+            .firsts td[data-t]::before { content: attr(data-t) ": "; font-weight: 700; color: var(--ink-soft); }
+        }
+        .matrix th, .matrix td { padding: 9px 8px; text-align: center; border-top: 1px solid var(--border); font-size: 14px; }
+        .matrix thead th { vertical-align: bottom; font-weight: 700; color: var(--ink-soft); min-width: 82px; line-height: 1.4; background: var(--surface-alt); border-top: 0; }
+        .matrix th:first-child { text-align: right; position: sticky; right: 0; background: var(--surface); min-width: 130px; z-index: 1; }
+        .matrix thead th:first-child { background: var(--surface-alt); }
+        .mark { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #8f3a20; vertical-align: middle; }
+        .mark.m2 { background: #8f3a20; } .mark.m1 { background: linear-gradient(to left, #8f3a20 50%, transparent 50%); } .mark.m0 { border-style: dashed; border-color: #a08c74; }
+        .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+        .cmp > h2, .cmp > h3 { grid-column: 1 / -1; }
+        .cmp li { line-height: 1.75; overflow-wrap: anywhere; }
+        .glyphs { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; padding: 14px; border-radius: 14px; background: #f3ead6; min-height: 92px; }
+        .glyphs figure { text-align: center; } .glyphs svg { height: 44px; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+        .glyphs figcaption { font-size: 12.5px; color: #5b5143; margin-top: 6px; min-height: 18px; }
+
+        .tl-scroll { overflow-x: auto; direction: rtl; cursor: crosshair; overscroll-behavior-x: contain; }
+        .tl-scroll::-webkit-scrollbar { height: 10px; }
+        .tl-track { position: relative; }
+        .tl-row { position: relative; height: 34px; border-top: 1px solid var(--border); }
+        .tl-row a.nm { position: sticky; right: 0; z-index: 3; display: inline-block; width: 176px; height: 33px; line-height: 33px; padding: 0 10px; background: var(--surface); font-family: 'Tajawal', 'Inter', sans-serif; font-weight: 700; font-size: 14px; border-left: 1px solid var(--border-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tl-row a.nm:hover { background: var(--surface-alt); }
+        .tl-bar, .tl-peak { position: absolute; top: 8px; height: 18px; border-radius: 6px; }
+        .tl-bar { background: color-mix(in srgb, var(--c) 34%, #fdfbf6); border: 1px solid var(--c); }
+        .tl-bar.is-open { border-left-style: dashed; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+        .tl-peak { background: var(--c); top: 9px; height: 16px; border-radius: 4px; }
+        .tl-row.is-off .tl-bar, .tl-row.is-off .tl-peak { opacity: .25; } .tl-row.is-off a.nm { color: var(--ink-soft); }
+        .tl-axis { position: relative; height: 30px; background: var(--surface-alt); }
+        .tl-axis span { position: absolute; top: 6px; transform: translateX(50%); font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+        .tl-axis b { position: sticky; right: 0; display: block; width: 176px; height: 30px; background: var(--surface-alt); z-index: 3; border-left: 1px solid var(--border-strong); }
+        .tl-grid { position: absolute; top: 30px; bottom: 0; width: 1px; background: var(--border); }
+        .tl-cursor { position: absolute; top: 0; bottom: 0; width: 2px; margin-right: -1px; background: #8f3a20; z-index: 2; pointer-events: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid var(--civ-tx); outline-offset: 2px; }
+        @media (max-width: 639px) { .map-box { height: 50vh; min-height: 310px; border-radius: 16px; } .sect { padding: 16px; } .year-now { font-size: 23px; } .tl-row a.nm, .tl-axis b { width: 124px; } .tl-row a.nm { font-size: 13px; padding: 0 8px; } .cmp { gap: 0 12px; } .cmp li { font-size: 14.5px; } }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8" id="app-content">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4 sm:mb-5">
+            <div class="flex items-baseline gap-3">
+                <p id="big" role="heading" aria-level="1" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Civilizations</p>
+                <p class="ar-name text-lg text-slate-600" lang="ar">الحضارات</p>
+            </div>
+            <div class="relative w-full md:w-96" dir="rtl">
+                <label class="sr-only" for="find">بحث باسم الحضارة أو المدينة أو الاختراع</label>
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                <input id="find" type="search" autocomplete="off" placeholder="ابحث: سومر، البتراء، الورق..." class="ar w-full bg-white border border-slate-200 rounded-2xl py-3 pr-11 pl-4 font-semibold">
+                <div id="hits" class="hits ar" lang="ar"></div>
+            </div>
+        </div>
+        <div id="tabs" class="scroll-row mb-4" role="navigation" aria-label="Civilizations"></div>
+
+        <section id="hero" class="ar mb-4" lang="ar" hidden></section>
+        <section id="stage" lang="ar" style="scroll-margin-top:60px">
+            <div id="controls" class="grid gap-2 mb-3" dir="rtl"></div>
+            <div class="stage-grid">
+                <div>
+                    <div class="map-box">
+                        <canvas id="map" tabindex="0" role="application" aria-label="خارطة الحضارات: اسحب للتحريك، وكبّر بالعجلة أو بإصبعين أو بمفتاحي + و -"></canvas>
+                        <div id="tip" class="map-tip" dir="rtl"></div>
+                        <div class="map-tools">
+                            <button data-zoom="1.7" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button>
+                            <button data-zoom="0.588" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button>
+                            <button data-zoom="0" aria-label="الخارطة كلها"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div id="time" class="panel time-bar ar" hidden>
+                        <div class="flex items-center gap-3" style="grid-area:head">
+                            <button id="play" class="civ-btn is-main" data-play aria-label="تشغيل الزمن"><i class="fa-solid fa-play"></i></button>
+                            <div class="flex-1 min-w-0"><div id="year-now" class="year-now ar-name"></div><div id="year-count" class="text-sm text-slate-500"></div></div>
+                        </div>
+                            <form data-year-form class="flex gap-1.5 items-center" style="grid-area:form"><label class="sr-only" for="year-in">السنة</label><input id="year-in" class="civ-input" style="width:84px" inputmode="numeric" placeholder="سنة"><select id="year-cal" class="civ-input" aria-label="قبل الميلاد أو بعده"><option value="1">م</option><option value="-1">ق.م</option></select><button class="civ-btn" aria-label="اذهب إلى السنة">اذهب</button></form>
+                        <input id="range" type="range" step="10" style="grid-area:range" aria-label="السنة، الأقدم يمينًا">
+                        <div id="marks" class="time-marks" style="grid-area:marks" aria-hidden="true"></div>
+                    </div>
+                    <p class="map-note ar">الحدود تقريبية. فالحضارة نطاق ثقافي لا دولة، لذلك تتدرج أطرافها ولا تنتهي بخط. وحدود الدول المرسومة هي حدود اليوم للاستدلال.</p>
+                </div>
+                <div id="panel" class="panel side ar p-5" aria-live="polite"></div>
+            </div>
+        </section>
+        <section id="below" class="ar mt-6" lang="ar"></section>
+        <p class="ar text-sm text-slate-500 mt-8 leading-relaxed" lang="ar">التواريخ القديمة تقريبية. و«أقدم» و«أول» في هذا القسم بحسب ما عُرف من الأدلة إلى اليوم.</p>
+    </main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | History · Civilizations</p>
+        </div>
+    </footer>
+
+    <!-- أشكال الخارطة مشتركة مع قسم Geography، وبيانات الحضارات في ملفها -->
+    <script src="geography-map.js"></script>
+    <script src="civilizations-data.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const D = window.CIVILIZATIONS, MAP = window.GEO_MAP, CIVS = D.civs, NOW = D.NOW;
+        const $ = (id) => document.getElementById(id);
+        const canvas = $('map'), ctx = canvas.getContext('2d');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0653-\u0655]/g, '')
+            .replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const yearText = (y) => y < 0 ? `${-y} ق.م` : `${y}م`;
+        const rangeText = (a, b) => (a < 0) === (b < 0) ? `${Math.abs(a)} – ${yearText(b)}` : `${yearText(a)} – ${yearText(b)}`;
+        const spanText = (c) => c.to === null ? `منذ نحو ${yearText(c.from)}` : `نحو ${rangeText(c.from, c.to)}`;
+        const landName = (iso) => MAP.countries[iso] ? MAP.countries[iso].ar : '';
+        const landLink = (iso) => { const c = MAP.countries[iso]; return !c ? '' : c.t ? `<a class="civ-link" href="travel-open.html#${c.t}">${esc(c.ar)}</a>` : esc(c.ar); };
+        const FIRST = Math.min(...CIVS.map(c => c.from));
+        CIVS.forEach(c => { c.landList = c.lands.split(' '); c.end_ = D.endOf(c); });
+        const MEET = ['#2f6fb5', '#d9792b', '#3a9a57'];           // ألوان المقارنة
+
+        const TABS = [['map', 'Map', 'fa-map'], ['browse', 'Browse', 'fa-table-cells-large'], ['timeline', 'Timeline', 'fa-chart-gantt'], ['firsts', 'Firsts', 'fa-lightbulb'], ['scripts', 'Scripts', 'fa-language'],
+            ['compare', 'Compare', 'fa-code-compare'], ['decline', 'Why They Ended', 'fa-hourglass-end'], ['sites', 'Sites', 'fa-landmark']];
+        const PAGE_AR = { map: 'خارطة الحضارات', browse: 'كل الحضارات', timeline: 'الخط الزمني المتوازي', firsts: 'من سبق؟ أوائل الأشياء', scripts: 'الكتابات القديمة', compare: 'مقارنة حضارتين', decline: 'لماذا تزول الحضارات؟', sites: 'الآثار التي تُزار اليوم' };
+
+        /* ------------------------------ الحالة ------------------------------ */
+
+        const ui = { tab: 'map', mode: 'year', year: -1300, one: 'sumer', meet: ['egypt', 'hittites'], land: '', pair: ['egypt', 'babylon'], tlYear: null, group: '', cont: '', era: '', firsts: '', scripts: '', country: '' };
+        try { const k = JSON.parse(sessionStorage.getItem('civilizations') || '{}'); Object.keys(ui).forEach(x => { if (k[x] !== undefined && (ui[x] === null || typeof k[x] === typeof ui[x])) ui[x] = k[x]; }); } catch (e) { }
+        ui.meet = Array.isArray(ui.meet) ? ui.meet.filter(id => D.byId[id]).slice(0, 3) : []; if (ui.meet.length < 2) ui.meet = ['egypt', 'hittites'];
+        if (!Array.isArray(ui.pair) || !D.byId[ui.pair[0]] || !D.byId[ui.pair[1]]) ui.pair = ['egypt', 'babylon'];
+        if (!Number.isFinite(ui.year)) ui.year = -1300; if (!Number.isFinite(ui.tlYear)) ui.tlYear = null; if (!D.byId[ui.one]) ui.one = 'sumer';
+        const save = () => { try { sessionStorage.setItem('civilizations', JSON.stringify(ui)); } catch (e) { } };
+        let spot = null;                                            // موضع آخر ضغطة، لمعرفة من كان هناك في السنة المختارة
+
+        /* ------------------------------ أشكال الخارطة: كما في geography.html ------------------------------ */
+
+        const A64 = {}; 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.split('').forEach((c, i) => A64[c] = i);
+        const decode = (t) => {
+            const o = []; let x = 0, y = 0, v = 0, sh = 0, odd = false;
+            for (let i = 0; i < t.length; i++) {
+                const d = A64[t[i]]; v |= (d & 31) << sh; sh += 5;
+                if (d & 32) continue;
+                const n = v & 1 ? -(v >>> 1) : v >>> 1;
+                if (odd) { y += n; o.push(x, y); } else x += n;
+                odd = !odd; v = 0; sh = 0;
+            }
+            return o;
+        };
+        // إسقاط Equal Earth كما في geography-map.js
+        const project = (lon, lat) => {
+            const M = Math.sqrt(3) / 2, t = Math.asin(M * Math.sin(lat * Math.PI / 180)), t2 = t * t, t6 = t2 * t2 * t2;
+            const x = lon * Math.PI / 180 * Math.cos(t) / (M * (1.340264 + 3 * -0.081106 * t2 + t6 * (7 * 0.000893 + 9 * 0.003796 * t2)));
+            const y = t * (1.340264 - 0.081106 * t2 + t6 * (0.000893 + 0.003796 * t2));
+            return [x * MAP.S + MAP.W / 2, MAP.H / 2 - y * MAP.S];
+        };
+        const boxOf = (lines) => {
+            const b = [Infinity, Infinity, -Infinity, -Infinity];
+            lines.forEach(p => { for (let i = 0; i < p.length; i += 2) { if (p[i] < b[0]) b[0] = p[i]; if (p[i] > b[2]) b[2] = p[i]; if (p[i + 1] < b[1]) b[1] = p[i + 1]; if (p[i + 1] > b[3]) b[3] = p[i + 1]; } });
+            return b;
+        };
+        const thin = (p, d) => {
+            const o = [p[0], p[1]]; let x = p[0], y = p[1]; const n = p.length;
+            for (let i = 2; i < n - 2; i += 2) if (Math.abs(p[i] - x) + Math.abs(p[i + 1] - y) > d) { x = p[i]; y = p[i + 1]; o.push(x, y); }
+            o.push(p[n - 2], p[n - 1]); return o;
+        };
+        const trace = (path, p) => { path.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]); };
+        const pathOf = (lines, close) => { const q = new Path2D(); lines.forEach(p => { trace(q, p); if (close) q.closePath(); }); return q; };
+        const inRings = (rings, x, y) => {
+            let c = false;
+            for (const r of rings) for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2)
+                if ((r[i + 1] > y) !== (r[j + 1] > y) && x < (r[j] - r[i]) * (y - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) c = !c;
+            return c;
+        };
+        const areaOf = (r) => { let s = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) s += (r[j] - r[i]) * (r[j + 1] + r[i + 1]); return Math.abs(s / 2); };
+        const ARC = (() => { const full = MAP.arcs.split(' ').map(decode); return { full, low: full.map(a => thin(a, 170)) }; })();
+        const ringOf = (ids, set) => {
+            const o = [];
+            ids.forEach((id, n) => {
+                const a = set[id < 0 ? ~id : id];
+                if (id >= 0) for (let i = n ? 2 : 0; i < a.length; i++) o.push(a[i]);
+                else for (let i = a.length - (n ? 4 : 2); i >= 0; i -= 2) o.push(a[i], a[i + 1]);
+            });
+            return o;
+        };
+        const partsOf = (g) => g.map(poly => {
+            const rings = poly.map(r => ringOf(r, ARC.full));
+            return { rings, box: boxOf([rings[0]]), get path() { const p = pathOf(rings, true); Object.defineProperty(this, 'path', { value: p }); return p; } };
+        });
+        const LANDS = Object.entries(MAP.countries).map(([iso, c]) => {
+            const parts = partsOf(c.g); let big = parts[0], s = -1;
+            parts.forEach(p => { const a = areaOf(p.rings[0]); if (a > s) { s = a; big = p; } });
+            return { iso, ...c, parts, big, size: s, box: boxOf(parts.map(p => p.rings[0])) };
+        });
+        const landOf = Object.fromEntries(LANDS.map(l => [l.iso, l]));
+        const ZONES = MAP.zones.map(z => ({ ...z, parts: z.g ? partsOf(z.g) : [] }));
+        const lowLand = (() => {
+            const q = new Path2D();
+            [...LANDS.map(l => l.g), ...ZONES.filter(z => z.own).map(z => z.g)].forEach(g => g.forEach(poly => poly.forEach(r => { const p = ringOf(r, ARC.low); if (p.length > 6) { trace(q, p); q.closePath(); } })));
+            return q;
+        })();
+        const dashSet = new Set(MAP.dash);
+        const lowEdges = pathOf(ARC.low.filter((a, i) => !dashSet.has(i)));
+        const EDGES = ARC.full.map((p, i) => ({ p, box: boxOf([p]), dash: dashSet.has(i) })).filter(e => !e.dash);
+        const DASH = pathOf(MAP.dash.map(i => ARC.full[i]));
+        const riverPath = pathOf(Object.values(MAP.rivers).flat().map(decode));
+        const lakePath = pathOf([...Object.values(MAP.lakes).flat().map(decode), ...MAP.ponds.split(' ').map(decode)], true);
+        const streamPath = pathOf(MAP.streams.split(' ').map(decode));
+        const SEAS = MAP.seas.map(([t, lon, lat, lv]) => ({ t, at: project(lon, lat), lv }));
+        const globe = (() => { const l = []; for (let a = -90; a <= 90; a += 2) l.push(...project(-180, a)); for (let a = 90; a >= -90; a -= 2) l.push(...project(180, a)); return pathOf([l], true); })();
+        const relief = new Image(); relief.onload = () => view.fresh(); relief.src = MAP.relief;
+
+        /* ------------------------------ نطاق الحضارات ------------------------------ */
+
+        // حلقة مرسومة بمنحنى يمر بنقاطها، فلا تظهر أضلاع مستقيمة
+        const curve = (flat) => {
+            const p = []; for (let i = 0; i < flat.length; i += 2) p.push(project(flat[i], flat[i + 1]));
+            const o = [], n = p.length;
+            for (let i = 0; i < n; i++) {
+                const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n], d = p[(i + 2) % n];
+                for (let s = 0; s < 6; s++) {
+                    const t = s / 6, t2 = t * t, t3 = t2 * t;
+                    for (const k of [0, 1]) o.push(.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t3));
+                }
+            }
+            return o;
+        };
+        CIVS.forEach(c => {
+            const seen = new Map();
+            c.keys = c.ext.map(([y, rings]) => ({ y, rings: rings.map(r => { const k = r.join(); if (!seen.has(k)) { const q = curve(r); seen.set(k, { q, size: areaOf(q), art: {} }); } return seen.get(k); }) }));
+            c.keys.forEach(k => { k.size = k.rings.reduce((n, r) => n + r.size, 0); });
+            c.home_ = c.keys[0];
+            c.max_ = c.keys.find(k => k.y === c.max) || c.keys.reduce((a, b) => b.size > a.size ? b : a);
+        });
+
+        // صورة صغيرة لكل قطعة بأطراف متدرجة: تُحسب مرة وتُرسم بعدها بسرعة. ring: الحد وحده بلا تلوين
+        const pad = document.createElement('canvas');
+        const blur = (a, w, h, r) => {
+            const t = new Float32Array(a.length), n = 2 * r + 1;
+            for (let y = 0; y < h; y++) { let s = 0; for (let x = -r; x < w; x++) { if (x + r < w) s += a[y * w + x + r]; if (x - r - 1 >= 0) s -= a[y * w + x - r - 1]; if (x >= 0) t[y * w + x] = s / n; } }
+            for (let x = 0; x < w; x++) { let s = 0; for (let y = -r; y < h; y++) { if (y + r < h) s += t[(y + r) * w + x]; if (y - r - 1 >= 0) s -= t[(y - r - 1) * w + x]; if (y >= 0) a[y * w + x] = s / n; } }
+        };
+        const artOf = (r, color, ring) => {
+            const key = color + (ring ? '-' : ''); if (r.art[key]) return r.art[key];
+            const b = boxOf([r.q]), W = b[2] - b[0], H = b[3] - b[1], k = (ring ? 520 : 170) / Math.max(W, H);
+            let len = 0; for (let i = 2; i < r.q.length; i += 2) len += Math.hypot(r.q[i] - r.q[i - 2], r.q[i + 1] - r.q[i - 1]);
+            const R = Math.max(1, Math.min(ring ? 3 : 5, Math.round(r.size / len * 2 * k * .17))), m = R * 3 + 2, w = Math.ceil(W * k) + m * 2, h = Math.ceil(H * k) + m * 2;
+            pad.width = w; pad.height = h; const g = pad.getContext('2d', { willReadFrequently: true });
+            g.setTransform(k, 0, 0, k, m - b[0] * k, m - b[1] * k); g.fillStyle = '#fff';
+            const shape = pathOf([r.q], true);
+            if (ring) { g.save(); g.clip(shape); g.fill(lowLand, 'evenodd'); g.restore(); } else g.fill(shape);
+            const im = g.getImageData(0, 0, w, h), a = new Float32Array(w * h); for (let i = 0; i < a.length; i++) a[i] = im.data[i * 4 + 3] / 255;
+            for (let i = 0; i < (ring ? 2 : 3); i++) blur(a, w, h, R);
+            const c = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
+            for (let i = 0; i < a.length; i++) { const v = ring ? Math.pow(4 * a[i] * (1 - a[i]), 2.2) : a[i]; im.data[i * 4] = c[0]; im.data[i * 4 + 1] = c[1]; im.data[i * 4 + 2] = c[2]; im.data[i * 4 + 3] = v * 255; }
+            const o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').putImageData(im, 0, 0);
+            return r.art[key] = { o, x: b[0] - m / k, y: b[1] - m / k, w: w / k, h: h / k };
+        };
+        // نطاق الحضارة في سنة: [قطعة, شدتها]، مع انتقال متدرج إلى النطاق التالي
+        const extentAt = (c, y) => {
+            if (y < c.from || y > c.end_) return [];
+            let i = c.keys.length - 1; while (i > 0 && c.keys[i].y > y) i--;
+            const a = c.keys[i], b = c.keys[i + 1], span = b ? Math.min(playing ? 90 : 10, (b.y - a.y) * .6) : 0, t = b ? Math.max(0, (y - b.y + span) / span) : 0;
+            const life = Math.min(1, .55 + (y - c.from) / 80, c.to === null ? 1 : .55 + (c.end_ - y) / 80);
+            const out = a.rings.map(r => [r, (t && !b.rings.includes(r) ? 1 - t : 1) * life]);
+            if (t) b.rings.forEach(r => { if (!a.rings.includes(r)) out.push([r, t * life]); });
+            return out;
+        };
+        const isAt = (c, y, x0, y0) => extentAt(c, y).some(([r, s]) => s > .4 && inRings([r.q], x0, y0));
+        // أوسع موضع داخل القطعة على خط أفقي قرب وسطها، ليوضع عليه الاسم
+        const middle = (r) => {
+            if (r.mid) return r.mid;
+            const q = r.q, b = boxOf([q]); let best = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], w = -1;
+            for (const f of [.5, .42, .58, .34, .66]) {
+                const y = b[1] + (b[3] - b[1]) * f, xs = [];
+                for (let i = 0, j = q.length - 2; i < q.length; j = i, i += 2) if ((q[i + 1] > y) !== (q[j + 1] > y)) xs.push((q[j] - q[i]) * (y - q[i + 1]) / (q[j + 1] - q[i + 1]) + q[i]);
+                xs.sort((p, s) => p - s);
+                for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] - xs[i] > w) { w = xs[i + 1] - xs[i]; best = [(xs[i] + xs[i + 1]) / 2, y]; }
+            }
+            return r.mid = best;
+        };
+        const labelAt = (c, rings) => { const p = c.at_ || (c.at_ = project(c.at[1], c.at[0])); if (rings.some(r => inRings([r.q], p[0], p[1]))) return p; return middle(rings.reduce((a, b) => b.size > a.size ? b : a)); };
+
+        /* ------------------------------ الخارطة ------------------------------ */
+
+        const FONT = "'Tajawal', 'Inter', sans-serif";
+        const layer = () => { const c = document.createElement('canvas'); return { c, g: c.getContext('2d') }; };
+        const under = layer(), over = layer();                      // اليابسة تحت النطاقات، والبحر والأنهار والحدود فوقها
+        const view = {
+            w: 0, h: 0, k: 1, x: 0, y: 0, dpr: 1, queued: false, cost: 0, snap: null, late: 0, slow: false, last: 0, full: 0, base: '',
+            min() { return Math.min(this.w / MAP.W, this.h / MAP.H) * .98; },
+            max() { return this.min() * 160; },
+            resize() {
+                const r = canvas.getBoundingClientRect(); if (!r.width || r.width === this.w && r.height === this.h) return;
+                const cx = this.w ? (this.w / 2 - this.x) / this.k : 0, cy = this.w ? (this.h / 2 - this.y) / this.k : 0, first = !this.w;
+                this.w = r.width; this.h = r.height; this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+                [canvas, under.c, over.c].forEach(c => { c.width = Math.round(r.width * this.dpr); c.height = Math.round(r.height * this.dpr); });
+                if (first) this.home(true); else { this.x = this.w / 2 - cx * this.k; this.y = this.h / 2 - cy * this.k; this.clamp(); }
+                this.fresh();
+            },
+            clamp() {
+                this.k = Math.max(this.min(), Math.min(this.max(), this.k));
+                const fit = (p, s, v) => s <= v ? (v - s) / 2 : Math.max(v - s - v * .15, Math.min(v * .15, p));
+                this.x = fit(this.x, MAP.W * this.k, this.w); this.y = fit(this.y, MAP.H * this.k, this.h);
+            },
+            frame(box, gap = 40, high = 40) {
+                const bw = Math.max(box[2] - box[0], 1), bh = Math.max(box[3] - box[1], 1);
+                const k = Math.max(this.min(), Math.min(this.min() * high, (this.w - gap * 2) / bw, (this.h - gap * 2) / bh));
+                return [k, this.w / 2 - (box[0] + box[2]) / 2 * k, this.h / 2 - (box[1] + box[3]) / 2 * k];
+            },
+            go(t, now) {
+                cancelAnimationFrame(this.fly);
+                const end = { k: t[0], x: t[1], y: t[2] }, a = { k: this.k, x: this.x, y: this.y };
+                Object.assign(this, end); this.clamp(); const z = { k: this.k, x: this.x, y: this.y };
+                if (now || calm() || !this.w || document.hidden) return this.redraw();
+                const c = (v) => [(this.w / 2 - v.x) / v.k, (this.h / 2 - v.y) / v.k], A = c(a), B = c(z), t0 = performance.now();
+                const step = (t1) => {
+                    const p = Math.min(1, Math.max(0, (t1 - t0) / 500)), e = p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+                    const k = a.k * (z.k / a.k) ** e, f = Math.abs(z.k - a.k) < 1e-9 ? e : (1 / k - 1 / a.k) / (1 / z.k - 1 / a.k);
+                    this.k = k; this.x = this.w / 2 - (A[0] + (B[0] - A[0]) * f) * k; this.y = this.h / 2 - (A[1] + (B[1] - A[1]) * f) * k;
+                    this.paint(p < 1); if (p < 1) this.fly = requestAnimationFrame(step);
+                };
+                this.fly = requestAnimationFrame(step);
+            },
+            // البداية: العالم القديم في الجوال، والعالم كله في الحاسوب
+            home(now) {
+                if (this.w < 640) return this.region([-8, -4, 104, 50], now);
+                const k = this.min() * 1.42, c = project(8, 24); this.go([k, this.w / 2 - c[0] * k, this.h / 2 - c[1] * k], now);
+            },
+            whole(now) { const k = this.min(); this.go([k, (this.w - MAP.W * k) / 2, (this.h - MAP.H * k) / 2], now); },
+            zoom(f, px = this.w / 2, py = this.h / 2, fast) {
+                const k = Math.max(this.min(), Math.min(this.max(), this.k * f)), r = k / this.k;
+                const t = [k, px - (px - this.x) * r, py - (py - this.y) * r];
+                if (fast) { cancelAnimationFrame(this.fly); [this.k, this.x, this.y] = t; this.clamp(); this.move(); } else this.go(t);
+            },
+            region(b, now) { const pts = []; for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) pts.push(...project(b[0] + (b[2] - b[0]) * i / 12, b[1] + (b[3] - b[1]) * j / 12)); this.go(this.frame(boxOf([pts]), 6), now); },
+            fresh() { this.base = ''; this.redraw(); },
+            redraw() { if (this.queued) return; this.queued = true; requestAnimationFrame(() => { this.queued = false; this.paint(false); }); },
+            move() { if (this.queued) return; this.queued = true; requestAnimationFrame(() => { this.queued = false; this.paint(true); }); },
+            // في أثناء السحب: إن كان الرسم الكامل بطيئًا على الجهاز نحرك آخر صورة، ثم نرسم عند التوقف
+            paint(moving) {
+                if (!this.w) return;
+                clearTimeout(this.rest);
+                const now = performance.now(), wait = now - this.last; this.last = now;
+                if (moving && wait < 300) { this.late = wait > 42 ? this.late + 1 : Math.max(0, this.late - .5); if (this.late > 3 || this.cost > 22) this.slow = true; }
+                if (moving && this.slow && this.snap && now - this.full < 400) {
+                    const s = this.snap, r = this.k / s.k;
+                    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#dde9ee'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(s.c, (this.x - s.x * r) * this.dpr, (this.y - s.y * r) * this.dpr, s.c.width * r, s.c.height * r);
+                    this.rest = setTimeout(() => this.paint(false), 90); return;
+                }
+                const t = performance.now(), key = [this.k, this.x, this.y].join();
+                if (key !== this.base) { drawBase(); this.base = key; this.cost = this.cost ? this.cost * .6 + (performance.now() - t) * .4 : performance.now() - t; }
+                drawCivs(); this.full = performance.now();
+                if (this.slow && !playing || !moving && !playing) {
+                    const c = this.snap && this.snap.c || document.createElement('canvas'); if (c.width !== canvas.width || c.height !== canvas.height) { c.width = canvas.width; c.height = canvas.height; }
+                    const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0); this.snap = { c, k: this.k, x: this.x, y: this.y };
+                }
+            },
+            at(px, py) { return [(px - this.x) / this.k, (py - this.y) / this.k]; },
+            to(p) { return [p[0] * this.k + this.x, p[1] * this.k + this.y]; }
+        };
+        const enter = (g) => { g.setTransform(view.dpr * view.k, 0, 0, view.dpr * view.k, view.dpr * view.x, view.dpr * view.y); g.lineJoin = g.lineCap = 'round'; };
+        const leave = (g) => g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+        const stroke = (g, path, color, px) => { g.strokeStyle = color; g.lineWidth = px / view.k; g.stroke(path); };
+        const seen = (b) => { const k = view.k; return b[2] * k + view.x > 0 && b[0] * k + view.x < view.w && b[3] * k + view.y > 0 && b[1] * k + view.y < view.h; };
+        const wide = (b) => Math.max(b[2] - b[0], b[3] - b[1]) * view.k;
+
+        // الأسماء: يوضع الأهم أولًا، وما يتداخل معه يُترك
+        const labels = {
+            list: [], start() { this.list = []; },
+            put(text, x, y, { size = 13, weight = 700, color = '#2c2823', halo = 'rgba(253,251,246,.92)', force = false, dy = 0 } = {}) {
+                if (x < -40 || y < -20 || x > view.w + 40 || y > view.h + 20) return false;
+                ctx.font = `${weight} ${size}px ${FONT}`; const w = ctx.measureText(text).width / 2 + 4, h = size * .62; y += dy;
+                if (force) { x = Math.max(w + 2, Math.min(view.w - w - 2, x)); y = Math.max(h + 2, Math.min(view.h - h - 2, y)); }
+                const b = [x - w, y - h, x + w, y + h];
+                if (!force && this.list.some(o => o[0] < b[2] && o[2] > b[0] && o[1] < b[3] && o[3] > b[1])) return false;
+                this.list.push(b);
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = halo; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y); return true;
+            }
+        };
+        const shade = (hex, f = .62) => `rgb(${[1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * f))})`;
+
+        const fillLand = (g, near) => {
+            if (!near) return g.fill(lowLand, 'evenodd');
+            LANDS.forEach(l => { if (seen(l.box)) l.parts.forEach(p => { if (seen(p.box) && wide(p.box) > .8) g.fill(p.path, 'evenodd'); }); });
+            ZONES.forEach(q => { if (q.own) q.parts.forEach(p => { if (seen(p.box)) g.fill(p.path, 'evenodd'); }); });
+        };
+        function drawBase() {
+            const k = view.k, z = k / view.min(), near = z > 3.6; let g = under.g;
+            leave(g); g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, view.w, view.h);
+            enter(g); g.fillStyle = '#f5eedd'; fillLand(g, near);
+            if (relief.complete && relief.naturalWidth) { g.globalAlpha = z < 8 ? .8 : Math.max(.3, .8 - (z - 8) * .03); g.drawImage(relief, 0, 0, MAP.W, MAP.H); g.globalAlpha = 1; }
+
+            // البحر يُرسم فوق النطاقات بعد قص اليابسة منه، فلا يخرج لون إلى الماء
+            g = over.g; leave(g); g.clearRect(0, 0, view.w, view.h); enter(g);
+            g.fillStyle = '#dde9ee'; g.fill(globe);
+            g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; fillLand(g, near); g.globalCompositeOperation = 'source-over';
+            if (z > 2.2) stroke(g, streamPath, 'rgba(120,170,196,.5)', .8);
+            stroke(g, riverPath, 'rgba(98,152,184,.7)', z > 3 ? 1.2 : .8);
+            g.fillStyle = '#c3dbe6'; g.fill(lakePath);
+            if (near) EDGES.forEach(e => { if (seen(e.box) && wide(e.box) > 1) stroke(g, e.path || (e.path = pathOf([e.p])), 'rgba(120,108,86,.6)', .8); });
+            else stroke(g, lowEdges, 'rgba(140,128,104,.6)', .6);
+            g.setLineDash([5 / k, 4 / k]); stroke(g, DASH, '#8c7f66', near ? 1.1 : .6); g.setLineDash([]);
+        }
+        const flat = (l) => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(l.c, 0, 0); };
+        const paintRing = (r, alpha, color, ring) => { const b = r.box || (r.box = boxOf([r.q])); if (!seen(b)) return; const a = artOf(r, color, ring); ctx.globalAlpha = alpha; ctx.drawImage(a.o, a.x, a.y, a.w, a.h); };
+
+        const placeOf = (s) => s.p || (s.p = project(s[2], s[1]));
+        function drawCivs() {
+            const z = view.k / view.min(), big = view.w > 640, mode = ui.tab === 'civ' ? 'one' : ui.land ? 'land' : ui.mode, names = [];
+            ctx.globalAlpha = 1; flat(under); enter(ctx);
+            if (mode === 'land') { const l = landOf[ui.land]; if (l) { ctx.fillStyle = 'rgba(102,107,31,.42)'; l.parts.forEach(p => ctx.fill(p.path, 'evenodd')); } }
+            if (mode === 'year') CIVS.forEach(c => {
+                const e = extentAt(c, ui.year); if (!e.length) return;
+                e.forEach(([r, s]) => paintRing(r, s * .62, c.color));
+                const main = e.filter(x => x[1] > .4).map(x => x[0]);
+                names.push([c, labelAt(c, main.length ? main : [e[0][0]]), e.reduce((n, x) => n + x[0].size, 0)]);
+            });
+            if (mode === 'one') { const c = D.byId[ui.one]; if (c.max_ !== c.home_) c.max_.rings.forEach(r => paintRing(r, .5, c.color)); c.home_.rings.forEach(r => paintRing(r, c.max_ === c.home_ ? .62 : .72, c.color)); }
+            if (mode === 'meet') { ctx.globalCompositeOperation = 'multiply'; ui.meet.forEach((id, i) => D.byId[id].max_.rings.forEach(r => paintRing(r, .55, MEET[i]))); ctx.globalCompositeOperation = 'source-over'; }
+            ctx.globalAlpha = 1; flat(over); enter(ctx);
+            if (mode === 'all') CIVS.forEach(c => { c.max_.rings.forEach(r => paintRing(r, .9, c.color, true)); names.push([c, labelAt(c, c.max_.rings), c.max_.size]); });
+            if (mode === 'land') { const l = landOf[ui.land]; if (l) l.parts.forEach(p => stroke(ctx, p.path, '#585c1a', 1.8)); }
+            ctx.globalAlpha = 1; leave(ctx); labels.start();
+
+            if (mode === 'one') {
+                const c = D.byId[ui.one], dots = [...c.sites.map(s => [s[0], placeOf(s), true]), ...c.towns.map(t => [t[0], placeOf(t), false])], force = z > 5;
+                dots.forEach(([, p, site]) => {
+                    const [x, y] = view.to(p); if (x < -9 || y < -9 || x > view.w + 9 || y > view.h + 9) return;
+                    ctx.beginPath(); if (site) { ctx.moveTo(x, y - 7); ctx.lineTo(x + 6.5, y + 4.5); ctx.lineTo(x - 6.5, y + 4.5); ctx.closePath(); } else ctx.arc(x, y, 4, 0, 7);
+                    ctx.strokeStyle = '#fdfbf6'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fillStyle = shade(c.color); ctx.fill(); labels.list.push([x - 6, y - 6, x + 6, y + 6]);
+                });
+                dots.forEach(([t, p]) => { const [x, y] = view.to(p); labels.put(t, x, y, { size: big ? 13.5 : 12.5, dy: 16 }) || labels.put(t, x, y, { size: big ? 13.5 : 12.5, dy: -17 }) || force && labels.put(t, x, y, { size: 12, dy: 30 }); });
+            }
+            if (mode === 'meet') ui.meet.forEach((id, i) => { const c = D.byId[id], [x, y] = view.to(labelAt(c, c.max_.rings)); [0, -20, 20, -40, 40].some(dy => labels.put(c.ar, x, y, { size: 15, weight: 800, color: shade(MEET[i]), dy })); });
+            if (mode === 'land' && landOf[ui.land]) { const [x, y] = view.to(landOf[ui.land].l || middle({ q: landOf[ui.land].big.rings[0] })); labels.put(landName(ui.land), x, y, { size: 16, weight: 800, color: '#44480f', force: true }); }
+            // الأوسع نطاقًا أولًا، ثم الأصغر حيث يتسع المكان
+            names.sort((a, b) => b[2] - a[2]).forEach(([c, p]) => { const [x, y] = view.to(p), size = big ? 14 : 12.5; [0, -17, 17, -32, 32, 46].some(dy => labels.put(c.ar, x, y, { size, weight: 800, color: shade(c.color, .6), dy })); });
+            if (playing) return;
+            SEAS.forEach(s => { if (s.lv && z < [0, big ? 1.8 : 3, 3.6, 6.5][s.lv]) return; const [x, y] = view.to(s.at); labels.put(s.t, x, y, { size: s.lv ? 12 : big ? 14 : 12, weight: 500, color: '#4b7a92', halo: 'rgba(221,233,238,.9)' }); });
+            [...LANDS].sort((a, b) => b.size - a.size).forEach(c => {
+                if (!c.l || c.iso === ui.land && mode === 'land' || !seen(c.box) || c.iso === 'aq') return;
+                const w = (c.big.box[2] - c.big.box[0]) * view.k; if (w < (z > 25 ? 8 : 40)) return;
+                const [x, y] = view.to(c.l); labels.put(c.ar, x, y, { size: w > 90 ? 12.5 : 11.5, weight: 500, color: '#6e6555', halo: 'rgba(245,238,221,.8)' });
+            });
+        }
+
+        /* ------------------------------ الضغط والسحب: كما في geography.html ------------------------------ */
+
+        const landAt = (x, y) => {
+            for (const l of LANDS) if (x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3] && l.parts.some(p => x >= p.box[0] && x <= p.box[2] && y >= p.box[1] && y <= p.box[3] && inRings(p.rings, x, y))) return l.iso;
+            let best = '', m = 10 / view.k;                         // الدول الصغيرة: أقربها إن كانت على بعد إصبع
+            LANDS.forEach(l => { if (l.size * view.k * view.k > 420) return; const b = l.big.box, d = Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3])); if (d < m) { m = d; best = l.iso; } });
+            return best;
+        };
+        const tap = (px, py) => {
+            const [x, y] = view.at(px, py), iso = landAt(x, y); if (!iso) return;
+            stop(); spot = { iso, x, y, year: !ui.land && ui.mode === 'year' && ui.tab === 'map' ? ui.year : spot && spot.year };
+            go(`country-${iso}`); showPanel();
+        };
+        const showPanel = () => { if (innerWidth < 1024) setTimeout(() => { const r = $('panel').getBoundingClientRect(); if (r.top > innerHeight - 150) window.scrollBy({ top: r.top - innerHeight + 280, behavior: calm() ? 'auto' : 'smooth' }); }, 60); };
+        const hashNow = () => { let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { } return h.toLowerCase(); };
+        const go = (h) => { if (hashNow() !== h) location.hash = h; else route(); };
+
+        const fingers = new Map(); let grip = null;
+        const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+        canvas.addEventListener('pointerdown', (e) => {
+            if (e.button) return; canvas.setPointerCapture(e.pointerId); cancelAnimationFrame(view.fly);
+            fingers.set(e.pointerId, local(e)); const p = [...fingers.values()];
+            grip = { moved: p.length > 1 || (grip && grip.moved && fingers.size > 1), at: local(e), gap: p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0 };
+            $('tip').textContent = '';
+        });
+        canvas.addEventListener('pointermove', (e) => {
+            if (!fingers.has(e.pointerId)) return hover(e);
+            const old = fingers.get(e.pointerId), now = local(e); fingers.set(e.pointerId, now); const p = [...fingers.values()];
+            if (p.length === 1) {
+                if (!grip.moved && Math.hypot(now[0] - grip.at[0], now[1] - grip.at[1]) < 6) return;
+                if (!grip.moved) { grip.moved = true; canvas.classList.add('is-drag'); view.x += now[0] - grip.at[0]; view.y += now[1] - grip.at[1]; }
+                else { view.x += now[0] - old[0]; view.y += now[1] - old[1]; }
+                view.clamp(); view.move();
+            } else if (p.length === 2) {
+                const g = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); view.x += (now[0] - old[0]) / 2; view.y += (now[1] - old[1]) / 2;
+                if (grip.gap > 0) view.zoom(g / grip.gap, (p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2, true); grip.gap = g;
+            }
+        });
+        const lift = (e) => {
+            if (!fingers.delete(e.pointerId)) return; canvas.classList.remove('is-drag');
+            if (fingers.size) { grip.gap = 0; return; }
+            if (grip.moved) view.redraw(); else if (e.type === 'pointerup') tap(...local(e));
+        };
+        canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+        canvas.addEventListener('wheel', (e) => { e.preventDefault(); view.zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaMode ? e.deltaY * 20 : e.deltaY)) * (e.ctrlKey ? .012 : .0045)), ...local(e), true); }, { passive: false });
+        canvas.addEventListener('pointerleave', () => { $('tip').textContent = ''; });
+        canvas.addEventListener('keydown', (e) => {
+            const s = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key];
+            if (s) { e.preventDefault(); view.go([view.k, view.x + s[0], view.y + s[1]], true); }
+            else if (e.key === '+' || e.key === '=') view.zoom(1.5); else if (e.key === '-') view.zoom(1 / 1.5); else if (e.key === '0') view.whole();
+        });
+        let hoverAt = 0;
+        const hover = (e) => {
+            if (e.pointerType !== 'mouse' || playing || performance.now() - hoverAt < 40) return; hoverAt = performance.now();
+            const p = local(e), [x, y] = view.at(...p), iso = landAt(x, y), t = $('tip'); canvas.classList.toggle('is-over', !!iso);
+            const here = ui.tab === 'map' && !ui.land && ui.mode === 'year' && iso ? CIVS.filter(c => isAt(c, ui.year, x, y)).map(c => c.ar) : [];
+            t.textContent = [landName(iso), here.join('، ')].filter(Boolean).join(' · ');
+            if (t.textContent) { const w = t.offsetWidth; t.style.transform = `translate(${Math.min(view.w - w - 6, Math.max(6, p[0] - w / 2))}px, ${p[1] > 46 ? p[1] - 38 : p[1] + 20}px)`; }
+        };
+
+        /* ------------------------------ شريط الزمن ------------------------------ */
+
+        let playing = 0, shownYear = '';
+        const clampYear = (y) => { y = Math.max(FIRST, Math.min(NOW, Math.round(y))); return y === 0 ? 1 : y; };
+        const paintYear = (light) => {
+            $('year-now').textContent = `سنة ${yearText(ui.year)}`; $('range').value = ui.year; $('range').setAttribute('aria-valuetext', yearText(ui.year));
+            const on = D.standing(ui.year), key = on.map(c => c.id).join();
+            if (key !== shownYear || !light) { shownYear = key; $('year-count').textContent = `الحضارات القائمة فيها: ${on.length}`; if (!playing || light) paintPanel(); }
+        };
+        const setYear = (y) => { ui.year = clampYear(y); paintYear(true); playing ? view.paint(false) : view.redraw(); };
+        const stop = () => { if (!playing) return; cancelAnimationFrame(playing); playing = 0; $('play').innerHTML = '<i class="fa-solid fa-play"></i>'; $('play').setAttribute('aria-label', 'تشغيل الزمن'); save(); paintYear(); view.redraw(); };
+        const play = () => {
+            if (playing) return stop();
+            if (ui.year >= NOW - 5) ui.year = FIRST;
+            $('play').innerHTML = '<i class="fa-solid fa-pause"></i>'; $('play').setAttribute('aria-label', 'إيقاف الزمن');
+            let last = performance.now(), exact = ui.year;
+            const step = (t) => {
+                // القديم أسرع قليلًا لطول مدته وقلة حضاراته
+                exact += Math.min(100, Math.max(0, t - last)) / 1000 * (exact < -1000 ? 170 : 95); last = t;
+                playing = requestAnimationFrame(step); setYear(exact); if (exact >= NOW) stop();
+            };
+            playing = requestAnimationFrame(step);
+        };
+        $('range').min = FIRST; $('range').max = NOW;
+        $('range').addEventListener('input', () => { const y = Number($('range').value); if (playing) stop(); setYear(y); });
+        $('range').addEventListener('change', save);
+        $('marks').innerHTML = [-4000, -3000, -2000, -1000, 1, 1000, 2000].map(y => `<span style="right:${(y - FIRST) / (NOW - FIRST) * 100}%">${yearText(y)}</span>`).join('');
+        document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+        // السنة المكتوبة: تقبل الأرقام العربية
+        const readYear = (input, cal) => { const n = parseInt(input.value.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/\D/g, ''), 10); return n ? clampYear(n * Number(cal.value)) : null; };
+
+        /* ------------------------------ أزرار الخارطة ولوحتها ------------------------------ */
+
+        const chip = (c, extra = '') => `<a class="civ-chip" style="--c:${c.color}" href="#${c.id}"><span class="dot"></span>${esc(c.ar)}${extra}</a>`;
+        const chips = (list) => `<div class="flex flex-wrap gap-2">${list.map(c => chip(c)).join('')}</div>`;
+        const options = (v, none) => (none ? `<option value="">${none}</option>` : '') + [['gone', 'بائدة'], ['living', 'قائمة']].map(([g, t]) => `<optgroup label="${t}">${CIVS.filter(c => c.group === g).map(c => `<option value="${c.id}" ${c.id === v ? 'selected' : ''}>${esc(c.ar)}</option>`).join('')}</optgroup>`).join('');
+        const MODES = [['year', 'في سنة', 'fa-clock'], ['one', 'حضارة واحدة', 'fa-location-dot'], ['meet', 'مقارنة', 'fa-circle-half-stroke'], ['all', 'الكل', 'fa-draw-polygon'], ['land', 'من بلد اليوم', 'fa-flag']];
+        const REGIONS = [['world', 'العالم'], ['old', 'الشرق القديم'], ['africa', 'أفريقيا'], ['asia', 'آسيا'], ['europe', 'أوروبا'], ['north-america', 'أمريكا الشمالية'], ['south-america', 'أمريكا الجنوبية']];
+        const modeNow = () => ui.tab === 'civ' ? 'one' : ui.pickLand || ui.land ? 'land' : ui.mode;
+        const paintControls = () => {
+            const m = modeNow(), el = $('controls'), keep = [...el.querySelectorAll('.scroll-row')].map(r => r.scrollLeft);
+            const sel = (id, v, label, none, color) => `<label class="flex items-center gap-2 flex-1 min-w-0" style="min-width:150px;max-width:420px">${color ? `<span class="dot" style="--c:${color}"></span>` : ''}<span class="sr-only">${label}</span><select class="civ-select" id="${id}">${options(v, none)}</select></label>`;
+            el.innerHTML = `<div class="grid gap-2 xl:flex xl:justify-between"><div class="scroll-row">${MODES.map(([id, t, i]) => `<button class="civ-btn" data-mode="${id}" aria-pressed="${m === id}"><i class="fa-solid ${i}" aria-hidden="true"></i>${t}</button>`).join('')}</div><div class="scroll-row">${REGIONS.map(([id, ar]) => `<button class="civ-btn" data-region="${id}">${ar}</button>`).join('')}</div></div>`
+                + (m === 'one' ? `<div class="flex">${sel('pick-one', ui.one, 'الحضارة')}</div>` : m === 'meet' ? `<div class="flex flex-wrap gap-2">${[0, 1, 2].map(i => sel(`meet-${i}`, ui.meet[i] || '', `الحضارة ${i + 1}`, i === 2 ? 'ثالثة: بلا' : '', MEET[i])).join('')}</div>`
+                    : m === 'land' ? `<div class="flex"><label class="sr-only" for="pick-land">البلد</label><select class="civ-select" id="pick-land" style="max-width:420px"><option value="">اختر بلدًا، أو اضغط عليه في الخارطة</option>${LAND_LIST.map(l => `<option value="${l.iso}" ${l.iso === ui.land ? 'selected' : ''}>${esc(l.ar)}</option>`).join('')}</select></div>` : '');
+            [...el.querySelectorAll('.scroll-row')].forEach((r, i) => { if (keep[i]) r.scrollLeft = keep[i]; });
+            $('time').hidden = m !== 'year';
+        };
+        const onLand = (iso) => CIVS.filter(c => c.landList.includes(iso)).sort((a, b) => a.from - b.from);
+        const LAND_LIST = LANDS.filter(l => CIVS.some(c => c.landList.includes(l.iso))).sort((a, b) => a.ar.localeCompare(b.ar, 'ar'));
+
+        const yearPanel = () => {
+            const on = D.standing(ui.year);
+            return `<h2 class="ar-name text-xl font-extrabold text-slate-900">الحضارات القائمة</h2>
+                <p class="text-sm text-slate-500 mt-1 mb-2 leading-relaxed">اضغط على اسم لفتح بطاقته، أو على دولة في الخارطة لترى من مرّ بأرضها.</p>
+                ${on.map(c => { const p = D.phaseAt(c, ui.year); return `<div class="row"><a href="#${c.id}" class="ar-name font-bold inline-flex items-center gap-2 hover:underline" style="--c:${c.color}"><span class="dot"></span>${esc(c.ar)}</a>${p && !playing ? `<p class="text-sm text-slate-600 leading-relaxed mt-0.5">${esc(p[2])}</p>` : ''}</div>`; }).join('') || '<p class="text-slate-500">لا حضارة من هذا القسم قائمة فيها.</p>'}`;
+        };
+        const placeList = (c) => {
+            const by = {}; c.sites.forEach(s => (by[s[3]] = by[s[3]] || []).push(s));
+            return `<h3 class="font-bold text-slate-700 mt-4 mb-1">أهم مواقع آثارها</h3>${c.sites.map(s => `<div class="row"><b class="ar-name">${esc(s[0])}</b> <span class="text-sm text-slate-500">${esc(landName(s[3]))}</span></div>`).join('')}
+                ${c.towns.length ? `<h3 class="font-bold text-slate-700 mt-4 mb-1">مدن أخرى على الخارطة</h3><p class="leading-loose">${c.towns.map(t => esc(t[0])).join('، ')}</p>` : ''}`;
+        };
+        const onePanel = () => {
+            const c = D.byId[ui.one], two = c.max_ !== c.home_, sw = (a, t) => `<p class="flex items-center gap-2 text-sm mt-1"><span class="dot" style="--c:${c.color};opacity:${a}"></span>${t}</p>`;
+            return `<h2 class="ar-name text-xl font-extrabold text-slate-900">${esc(c.ar)} على الخارطة</h2>
+                ${two ? sw(1, 'موطن النشأة') + sw(.45, `أقصى امتداد، ${c.group === 'living' ? 'تاريخيًا ' : ''}نحو ${yearText(c.max_.y)}`) : sw(.7, 'نطاقها')}
+                <p class="text-sm text-slate-500 mt-1">المثلث موقع أثري، والدائرة مدينة.</p>
+                <button class="civ-btn mt-3" data-see="${c.id}"><i class="fa-solid fa-clock" aria-hidden="true"></i>في أوجها على خارطة الزمن</button>${placeList(c)}`;
+        };
+        const meetPanel = () => {
+            const list = ui.meet.map(id => D.byId[id]), out = [];
+            for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+                const a = list[i], b = list[j], o = D.overlap(a, b), both = a.landList.filter(x => b.landList.includes(x)), gap = Math.max(a.from, b.from) - Math.min(a.end_, b.end_);
+                out.push(`<div class="row"><h3 class="ar-name font-bold text-slate-900">${esc(a.ar)} و${esc(b.ar)}</h3>
+                    <p class="leading-relaxed mt-1"><b>في الزمن:</b> ${o ? `تعاصرتا نحو ${rangeText(o[0], Math.min(o[1], NOW))}${o[1] >= NOW ? '، إلى اليوم' : ''}` : `لم تتعاصرا، وبينهما نحو ${Math.max(gap, 1)} سنة`}.</p>
+                    <p class="leading-relaxed mt-1"><b>في الأرض:</b> ${both.length ? `مرّتا كلتاهما بأرض ${both.map(x => `<a class="civ-link" href="#country-${x}">${esc(landName(x))}</a>`).join('، ')}${o ? '' : ' في زمنين مختلفين'}.` : 'لا بلد مشترك بينهما.'}</p></div>`);
+            }
+            return `<h2 class="ar-name text-xl font-extrabold text-slate-900">أين التقت؟</h2><p class="text-sm text-slate-500 leading-relaxed mt-1 mb-2">الألوان أقصى امتداد لكل حضارة، وحيث تتراكب يغمق اللون.</p>
+                <div class="grid gap-1 mb-2">${list.map((c, i) => `<p class="flex items-center gap-2 font-bold"><span class="dot" style="--c:${MEET[i]}"></span><a href="#${c.id}" class="hover:underline">${esc(c.ar)}</a><span class="text-sm font-medium text-slate-500">${spanText(c)}</span></p>`).join('')}</div>
+                ${out.join('')}<a class="civ-btn mt-3" href="#compare-${ui.meet[0]}-${ui.meet[1]}"><i class="fa-solid fa-code-compare" aria-hidden="true"></i>قارن بطاقتيهما بندًا بندًا</a>`;
+        };
+        const allPanel = () => `<h2 class="ar-name text-xl font-extrabold text-slate-900">كل الحضارات</h2><p class="text-sm text-slate-500 leading-relaxed mt-1 mb-3">الحد التقريبي لأقصى امتداد كل منها، ولم تكن كلها في زمن واحد.</p>
+            <h3 class="font-bold text-slate-700 mb-2">البائدة</h3>${chips(CIVS.filter(c => c.group === 'gone'))}<h3 class="font-bold text-slate-700 mt-4 mb-2">القائمة</h3>${chips(CIVS.filter(c => c.group === 'living'))}`;
+        const landPanel = () => {
+            if (!ui.land) return `<h2 class="ar-name text-xl font-extrabold text-slate-900">من مرّ بهذه الأرض؟</h2><p class="leading-relaxed mt-1 text-slate-600">اضغط على أي دولة في الخارطة، أو اخترها من القائمة، فتظهر الحضارات التي مرّت بأرضها مرتبة من الأقدم.</p>`;
+            const c = MAP.countries[ui.land], list = onLand(ui.land), lent = CIVS.filter(x => (x.lent || '').split(' ').includes(ui.land));
+            const here = spot && spot.iso === ui.land && spot.year ? CIVS.filter(x => isAt(x, spot.year, spot.x, spot.y)) : [];
+            return `<div class="flex items-start justify-between gap-3"><div><h2 class="ar-name text-2xl font-extrabold text-slate-900">${esc(c.ar)}</h2><p class="text-slate-500 font-semibold" dir="ltr" lang="en" style="text-align:right">${esc(c.en)}</p></div><button class="civ-btn" data-back style="padding:0;width:44px" aria-label="رجوع إلى الخارطة"><i class="fa-solid fa-arrow-right"></i></button></div>
+                ${c.t ? `<p class="mt-3"><a class="civ-btn is-main" href="travel-open.html#${c.t}"><i class="fa-solid fa-plane" aria-hidden="true"></i>صفحتها في Travel</a></p>` : ''}
+                ${here.length ? `<p class="mt-3 mb-1 text-sm font-bold text-slate-600">في الموضع الذي ضغطته سنة ${yearText(spot.year)}:</p>${chips(here)}` : ''}
+                <h3 class="font-bold text-slate-700 mt-4 mb-1">${list.length ? `الحضارات التي مرّت بأرضها (${list.length})` : 'لا حضارة من حضارات هذا القسم امتدت إلى أرضها'}</h3>
+                ${list.map(x => { const s = x.sites.filter(q => q[3] === ui.land); return `<div class="row"><a href="#${x.id}" class="ar-name font-bold inline-flex items-center gap-2 hover:underline" style="--c:${x.color}"><span class="dot"></span>${esc(x.ar)}</a> <span class="text-sm text-slate-500">${spanText(x)}</span>${s.length ? `<p class="text-sm text-slate-600 leading-relaxed">آثارها فيها: ${s.map(q => esc(q[0])).join('، ')}</p>` : ''}</div>`; }).join('')}
+                ${lent.length ? `<p class="text-sm text-slate-600 leading-relaxed mt-3">وبلغها أثر ثقافي من: ${lent.map(x => `<a class="civ-link" href="#${x.id}">${esc(x.ar)}</a>`).join('، ')}.</p>` : ''}`;
+        };
+        const paintPanel = () => { const m = modeNow(); $('panel').innerHTML = { year: yearPanel, one: onePanel, meet: meetPanel, all: allPanel, land: landPanel }[m](); if (!playing) $('panel').scrollTop = 0; };
+
+        /* ------------------------------ بطاقة الحضارة ------------------------------ */
+
+        const list = (a) => `<ul class="list">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+        const heroHtml = (c) => `
+            <div class="panel p-5 sm:p-6 fade-in" style="border-top:5px solid ${c.color}">
+                <h1 class="ar-name text-3xl sm:text-4xl font-extrabold text-slate-900 leading-snug">${esc(c.ar)}</h1>
+                <p class="text-slate-500 font-semibold" dir="ltr" lang="en" style="text-align:right">${esc(c.en)}</p>
+                <p class="mt-3 text-lg leading-loose">${esc(c.sum)}</p>
+                <dl class="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                    ${[['الموطن', c.home], ['النشأة', c.when[0]], ['الأوج', c.when[1]], [c.to === null ? 'الحال' : 'النهاية', c.when[2]]].map(([t, v]) => `<div class="leading-relaxed"><dt class="inline font-bold text-slate-900">${t}: </dt><dd class="inline">${esc(v)}</dd></div>`).join('')}
+                </dl>
+                ${c.note ? `<p class="mt-3 text-sm text-slate-600 leading-relaxed">${esc(c.note)}</p>` : ''}
+            </div>`;
+        const sect = (c, icon, title, body) => `<section class="sect" style="--c:${c.color}"><h2><i class="fa-solid ${icon}" aria-hidden="true"></i>${title}</h2>${body}</section>`;
+        const siteLine = (s) => `<li class="row"><b class="ar-name text-base">${s[5] ? `<a class="civ-link" href="${D.cityLink(s[5])}">${esc(s[0])}</a>` : esc(s[0])}</b> <span class="text-sm">(${landLink(s[3])})</span> <a class="text-sm text-slate-500 hover:underline whitespace-nowrap" href="${D.mapLink(s[1], s[2])}" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> الموقع</a><br><span class="text-slate-600">${esc(s[4])}</span></li>`;
+        const EMP = { rashidun: 'الخلافة الراشدة', umayyad: 'الدولة الأموية', abbasid: 'الدولة العباسية', cordoba: 'الأموية في الأندلس', samanid: 'الدولة السامانية', fatimid: 'الدولة الفاطمية', seljuk: 'السلاجقة', ayyubid: 'الدولة الأيوبية', delhi: 'سلطنة دلهي', mamluk: 'المماليك', ottoman: 'الدولة العثمانية', safavid: 'الدولة الصفوية', mughal: 'مغول الهند', qajar: 'القاجارية', mali: 'إمبراطورية مالي', egypt: 'مصر القديمة', akkad: 'أكد', assyria: 'آشور', babylon: 'بابل', hittite: 'المملكة الحيثية', carthage: 'قرطاج', 'saba-himyar': 'سبأ وحِمير', achaemenid: 'الأخمينيون', nabataean: 'مملكة الأنباط', parthian: 'الفرثيون', sasanian: 'الساسانيون', kush: 'مملكة كوش', aksum: 'مملكة أكسوم', maya: 'المايا', aztec: 'الأزتك', inca: 'الإنكا', macedon: 'مقدونيا والإسكندر', roman: 'الدولة الرومانية', byzantine: 'البيزنطيون', carolingian: 'الكارولنجيون', 'holy-roman': 'الرومانية المقدسة', portuguese: 'البرتغالية', spanish: 'الإسبانية', french: 'الفرنسية', british: 'البريطانية', maurya: 'الماوريون', gupta: 'غوبتا', han: 'تشين وهان', tang: 'تانغ', song: 'سونغ', yuan: 'يوان', ming: 'مينغ', qing: 'تشينغ', japan: 'الإمبراطورية اليابانية' };
+        const cardHtml = (c) => {
+            const mates = CIVS.filter(o => o !== c && D.overlap(c, o)).sort((a, b) => a.from - b.from), i = CIVS.indexOf(c), prev = CIVS[(i + CIVS.length - 1) % CIVS.length], next = CIVS[(i + 1) % CIVS.length];
+            const firsts = D.firsts.filter(f => f.civ === c.id);
+            const blocks = [
+                sect(c, 'fa-timeline', 'مراحلها', `<ul>${c.phases.map(([a, b, t]) => `<li><b class="whitespace-nowrap">${b >= 2100 ? `منذ ${yearText(a)}` : rangeText(a, b)}:</b> ${esc(t)}</li>`).join('')}</ul>`),
+                ...D.fields.filter(([k]) => c[k]).map(([k, gone, live, icon]) => sect(c, icon, c.to === null && live ? live : gone, list(c[k]))),
+                sect(c, 'fa-landmark', 'ماذا بقي من آثارها وأين تُزار', `<ul>${c.sites.map(siteLine).join('')}</ul><h3 class="font-bold text-slate-900 mt-4">أهم ما في المتاحف</h3><ul class="list">${c.museums.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul>`),
+                sect(c, 'fa-circle-exclamation', 'أخطاء شائعة عنها', `<ul>${c.myths.map(([a, b]) => `<li class="row"><p class="font-bold">الشائع: ${esc(a)}.</p><p>الصواب: ${esc(b)}</p></li>`).join('')}</ul>`),
+                c.quran ? sect(c, 'fa-book-quran', 'في القرآن الكريم', `<ul>${c.quran.map(([a, r, t]) => `<li class="row"><p class="aya">${esc(a)}</p><p class="text-sm font-bold text-slate-600">(${esc(r)})</p><p class="mt-1">${esc(t)}</p></li>`).join('')}</ul>`) : '',
+                firsts.length ? sect(c, 'fa-lightbulb', 'مما ظهر فيها مبكرًا', `<ul class="list">${firsts.map(f => `<li><a class="civ-link" href="#firsts">${esc(f.t)}</a>: ${esc(f.when)}</li>`).join('')}</ul><p class="text-sm text-slate-500 mt-2">بحسب ما عُرف من الأدلة.</p>`) : ''
+            ];
+            return `<div class="flex flex-wrap gap-2 mb-4"><a class="civ-btn" href="#compare-${c.id}-${c.id === ui.pair[1] ? ui.pair[0] : ui.pair[1]}"><i class="fa-solid fa-code-compare" aria-hidden="true"></i>قارنها بغيرها</a><a class="civ-btn" href="#timeline"><i class="fa-solid fa-chart-gantt" aria-hidden="true"></i>على الخط الزمني</a></div>
+                <div class="cols">${blocks.join('')}</div>
+                ${c.empires.length ? `<h2 class="ar-name text-xl font-extrabold text-slate-900 mt-6 mb-2">دولها في Empires</h2><p class="text-sm text-slate-500 mb-2">حكامها وحروبها وقيامها وسقوطها هناك.</p><div class="flex flex-wrap gap-2">${c.empires.map(e => `<a class="civ-chip" style="--c:${c.color}" href="${D.empireLink(e)}"><i class="fa-solid fa-crown text-sm" style="color:${c.color}" aria-hidden="true"></i>${esc(EMP[e] || e)}</a>`).join('')}</div>` : ''}
+                <h2 class="ar-name text-xl font-extrabold text-slate-900 mt-6 mb-2">البلاد الحالية على أرضها</h2><p class="leading-loose">${c.landList.map(landLink).join('، ')}</p>
+                <h2 class="ar-name text-xl font-extrabold text-slate-900 mt-6 mb-2">من عاصرها</h2>${chips(mates)}
+                <div class="flex justify-between gap-3 mt-8 flex-wrap"><a class="civ-btn" href="#${prev.id}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>${esc(prev.ar)}</a><a class="civ-btn" href="#${next.id}">${esc(next.ar)}<i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a></div>`;
+        };
+
+        /* ------------------------------ الصفحات الجامعة ------------------------------ */
+
+        const title = (t, note) => `<h2 class="ar-name text-2xl font-extrabold text-slate-900">${t}</h2>${note ? `<p class="text-slate-600 leading-relaxed mt-1 mb-4">${note}</p>` : '<div class="mb-4"></div>'}`;
+        const filterRow = (key, items) => `<div class="scroll-row mb-3">${items.map(([v, t]) => `<button class="civ-btn" data-filter="${key}" data-value="${v}" aria-pressed="${ui[key] === v}">${t}</button>`).join('')}</div>`;
+
+        const PAGES = {
+            browse() {
+                const on = CIVS.filter(c => (!ui.group || c.group === ui.group) && (!ui.cont || c.cont === ui.cont) && (!ui.era || D.erasOf(c).some(e => e.id === ui.era)));
+                return title(PAGE_AR.browse) + filterRow('group', [['', 'الكل'], ['gone', 'بائدة'], ['living', 'قائمة']]) + filterRow('cont', [['', 'كل القارات'], ...Object.entries(D.continents).map(([k, v]) => [k, v.ar])]) + filterRow('era', [['', 'كل العصور'], ...D.eras.map(e => [e.id, e.ar])])
+                    + `<p class="text-sm text-slate-500 mb-3">العدد ${on.length}. تُنسب الحضارة إلى قارة نشأتها.</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${[...on].sort((a, b) => a.from - b.from).map(c => `<a href="#${c.id}" class="card-hover bg-white border border-slate-200 rounded-2xl p-4 shadow-sm block" style="border-top:4px solid ${c.color} !important"><h3 class="ar-name text-lg font-bold text-slate-800 leading-snug">${esc(c.ar)}</h3><p class="text-xs font-semibold text-slate-500" dir="ltr" lang="en" style="text-align:right">${esc(c.en)}</p><p class="text-sm font-bold mt-2" style="color:${shade(c.color, .7)}">${spanText(c)}${c.to === null ? ' · قائمة' : ''}</p><p class="text-sm text-slate-600 mt-1 leading-relaxed">${esc(c.home)}</p></a>`).join('') || '<p class="text-slate-500">لا حضارة بهذه الشروط.</p>'}</div>`;
+            },
+            timeline() {
+                return title(PAGE_AR.timeline, 'الأقدم يمينًا، واللون الغامق زمن الأوج. اكتب سنة أو اضغط على الخط لترى حال كل حضارة قائمة فيها.')
+                    + `<form data-tl-form class="flex flex-wrap items-center gap-2 mb-3"><label for="tl-in" class="font-bold">السنة</label><input id="tl-in" class="civ-input" style="width:100px" inputmode="numeric" placeholder="مثل 750" value="${ui.tlYear ? Math.abs(ui.tlYear) : ''}"><select id="tl-cal" class="civ-input" aria-label="قبل الميلاد أو بعده"><option value="1">م</option><option value="-1" ${ui.tlYear < 0 ? 'selected' : ''}>ق.م</option></select><button class="civ-btn is-main" style="min-height:44px">اعرض</button>${ui.tlYear ? '<button type="button" class="civ-btn" style="min-height:44px" data-tl-clear>إلغاء</button>' : ''}</form>
+                    <div class="panel overflow-hidden"><div id="tl" class="tl-scroll" tabindex="0" role="region" aria-label="الخط الزمني، صف لكل حضارة"></div></div><div id="tl-state" class="mt-5"></div>`;
+            },
+            firsts() {
+                const on = D.firsts.filter(f => !ui.firsts || f.group === ui.firsts);
+                return title(PAGE_AR.firsts, 'كل سطر هنا بحسب ما عُرف من الأدلة إلى اليوم، وقد يغيّره كشف جديد. و«مستقلًا» تعني أنه ظهر في أكثر من مكان دون أن ينقله أحد عن أحد.')
+                    + filterRow('firsts', [['', 'الكل'], ...Object.entries(D.firstGroups)])
+                    + `<div class="panel overflow-hidden"><table class="big-table firsts"><thead><tr><th>الشيء</th><th>أين ظهر</th><th>متى</th><th>الدليل</th><th>هل ظهر مستقلًا في غيره؟</th></tr></thead><tbody>${on.map(f => `<tr><th scope="row" class="ar-name"><h3 class="text-base font-extrabold text-slate-900">${esc(f.t)}</h3></th><td data-t="أين">${f.civ ? `<a class="civ-link" href="#${f.civ}">${esc(f.where)}</a>` : esc(f.where)}</td><td data-t="متى">${esc(f.when)}</td><td data-t="الدليل">${esc(f.proof)}</td><td data-t="مستقلًا"><b>${['لا يُعرف', 'نعم', 'مختلف فيه'][f.own]}</b>${f.ownText ? `. ${esc(f.ownText)}` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+            },
+            scripts() {
+                const S = { yes: ['فُكت', '#1f6b42', '#dcefe0'], part: ['جزئيًا', '#92400e', '#f9eccf'], no: ['لم تُفك', '#9f1239', '#fbe1e1'] }, on = D.scripts.filter(s => !ui.scripts || s.state === ui.scripts);
+                return title(PAGE_AR.scripts, 'نماذج من أشكالها، واتجاهها، وعدد رموزها، ومن فكها.') + filterRow('scripts', [['', 'الكل'], ['yes', 'فُكت'], ['part', 'فُكت جزئيًا'], ['no', 'لم تُفك إلى اليوم']])
+                    + `<div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 items-start">${on.map(s => `<section class="sect" style="--c:#666B1F"><div class="flex items-start justify-between gap-2"><h3 class="ar-name text-lg font-extrabold text-slate-900">${esc(s.ar)}</h3><span class="text-sm font-bold rounded-full px-3 py-1 whitespace-nowrap" style="color:${S[s.state][1]};background:${S[s.state][2]}">${S[s.state][0]}</span></div>
+                        ${s.id ? `<div class="glyphs mt-3" dir="${/^من اليسار|^أزواج/.test(s.dir) || s.id === 'etr' ? 'ltr' : 'rtl'}">${D.glyphs[s.id].map(([t, w, h, d, line]) => `<figure><svg viewBox="-3 -3 ${w + 6} ${h + 6}" style="height:${s.id === 'kipu' ? 86 : Math.round(Math.min(44, 66 * h / w))}px" aria-hidden="true"><path d="${d}" ${line ? 'fill="none" stroke="#3f3a33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"' : 'fill="#3f3a33"'}/></svg>${t ? `<figcaption>${esc(t)}</figcaption>` : ''}</figure>`).join('')}</div>${s.from ? `<p class="text-sm text-slate-500 mt-1">${esc(s.from)}.</p>` : ''}` : ''}
+                        <dl class="mt-3 leading-relaxed">${[['زمنها', s.when], ['اتجاهها', s.dir], ['عدد رموزها', s.count], ['نوعها', s.type], [s.state === 'part' ? 'ما قُرئ منها' : 'من فكها', s.who]].filter(x => x[1]).map(([t, v]) => `<div><dt class="inline font-bold text-slate-900">${t}: </dt><dd class="inline">${esc(v)}</dd></div>`).join('')}</dl>
+                        ${s.note ? `<p class="mt-2">${esc(s.note)}</p>` : ''}${s.civ ? `<p class="mt-2"><a class="civ-link font-bold" href="#${s.civ}">${esc(D.byId[s.civ].ar)}</a></p>` : ''}</section>`).join('')}</div>`;
+            },
+            compare() {
+                const [a, b] = ui.pair.map(id => D.byId[id]), o = D.overlap(a, b), two = (f) => `<div>${f(a)}</div><div>${f(b)}</div>`, li = (x) => x ? list(x) : '<p class="text-slate-500">لا شيء موثق في هذا البند.</p>';
+                const head = (t) => `<h3 class="ar-name text-lg font-extrabold text-slate-900 rounded-xl px-3 py-2 mt-5 mb-2" style="background:var(--civ-bg)">${t}</h3>`;
+                return title(PAGE_AR.compare) + `<div class="cmp mb-2">${[0, 1].map(i => `<div><label class="sr-only" for="pair-${i}">الحضارة ${i + 1}</label><select class="civ-select" id="pair-${i}">${options(ui.pair[i])}</select></div>`).join('')}</div>
+                    <p class="mb-1 leading-relaxed">${o ? `تعاصرتا نحو ${rangeText(o[0], Math.min(o[1], NOW))}${o[1] >= NOW ? '، إلى اليوم' : ''}.` : 'لم تتعاصرا.'} <a class="civ-link font-bold" href="#map-${a.id}-${b.id}">اعرضهما على الخارطة</a></p>
+                    <div class="panel p-4 sm:p-6 sect"><div class="cmp" style="--c:#666B1F">${two(c => `<p class="ar-name text-xl font-extrabold" style="color:${shade(c.color, .75)}"><a href="#${c.id}" class="hover:underline">${esc(c.ar)}</a></p>`)}
+                    ${head('الموطن والزمن')}${two(c => list([c.home, `النشأة: ${c.when[0]}`, `الأوج: ${c.when[1]}`, c.to === null ? 'مستمرة إلى اليوم' : `النهاية: ${c.when[2]}`]))}
+                    ${head('خلاصة')}${two(c => `<p>${esc(c.sum)}</p>`)}
+                    ${D.fields.filter(([k]) => a[k] || b[k]).map(([k, t, live]) => head(k === 'end' && (a.to === null || b.to === null) ? a.to === null && b.to === null ? live : 'لماذا زالت، أو كيف بقيت' : t) + two(c => li(c[k]))).join('')}
+                    ${head('أهم الآثار')}${two(c => list(c.sites.map(s => `${s[0]} (${landName(s[3])})`)))}
+                    ${head('أهم ما في المتاحف')}${two(c => list(c.museums.map(m => `${m[0]}: ${m[1]}`)))}
+                    ${head('أخطاء شائعة')}${two(c => list(c.myths.map(m => `«${m[0]}». ${m[1]}`)))}</div></div>`;
+            },
+            decline() {
+                const gone = CIVS.filter(c => c.group === 'gone'), ks = Object.keys(D.causes), word = ['مختلف فيه', 'سبب مساعد', 'سبب رئيس'];
+                const count = (k) => gone.filter(c => c.why[k] && c.why[k][0] > 0).length, order = [...ks].sort((a, b) => count(b) - count(a));
+                return title(PAGE_AR.decline, 'الأسباب المتكررة في الحضارات البائدة. ولم تزل واحدة منها تقريبًا بسبب وحيد.')
+                    + `<p class="flex flex-wrap gap-x-5 gap-y-1 text-sm mb-3">${[2, 1, 0].map(n => `<span><span class="mark m${n}"></span> ${word[n]}</span>`).join('')}</p>
+                    <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="جدول أسباب الزوال"><table class="matrix w-full"><thead><tr><th>الحضارة</th>${order.map(k => `<th scope="col">${D.causes[k]}</th>`).join('')}</tr></thead><tbody>${gone.map(c => `<tr><th scope="row"><a class="civ-link font-bold" href="#${c.id}">${esc(c.ar)}</a></th>${order.map(k => c.why[k] ? `<td title="${esc(c.why[k][1])}"><span class="mark m${c.why[k][0]}" role="img" aria-label="${word[c.why[k][0]]}"></span></td>` : '<td></td>').join('')}</tr>`).join('')}</tbody></table></div>
+                    <h2 class="ar-name text-xl font-extrabold text-slate-900 mt-8 mb-3">تفصيل كل سبب</h2><div class="cols">${order.map(k => { const l = gone.filter(c => c.why[k]).sort((a, b) => b.why[k][0] - a.why[k][0]); return `<section class="sect" style="--c:#8f3a20"><h3 class="ar-name text-lg font-extrabold text-slate-900">${D.causes[k]} <span class="text-sm font-semibold text-slate-500">(${count(k)} من ${gone.length})</span></h3><ul>${l.map(c => `<li><span class="mark m${c.why[k][0]}" role="img" aria-label="${word[c.why[k][0]]}"></span> <a class="civ-link font-bold" href="#${c.id}">${esc(c.ar)}</a>: ${esc(c.why[k][1])}</li>`).join('')}</ul></section>`; }).join('')}</div>
+                    <h2 class="ar-name text-xl font-extrabold text-slate-900 mt-8 mb-3">وكيف بقيت القائمة؟</h2><div class="cols">${CIVS.filter(c => c.group === 'living').map(c => `<section class="sect" style="--c:${c.color}"><h3 class="ar-name text-lg font-extrabold"><a class="civ-link" href="#${c.id}">${esc(c.ar)}</a></h3>${list(c.end)}</section>`).join('')}</div>`;
+            },
+            sites() {
+                const by = {}; CIVS.forEach(c => c.sites.forEach(s => (by[s[3]] = by[s[3]] || []).push([c, s])));
+                const keys = Object.keys(by).sort((a, b) => landName(a).localeCompare(landName(b), 'ar')), on = by[ui.country] ? [ui.country] : keys;
+                return title(PAGE_AR.sites, `${keys.reduce((n, k) => n + by[k].length, 0)} موقعًا في ${keys.length} بلدًا. تأكد من الوضع الأمني ومواعيد الفتح قبل السفر.`)
+                    + `<label class="sr-only" for="pick-country">البلد</label><select id="pick-country" class="civ-select mb-4" style="max-width:360px"><option value="">كل البلدان</option>${keys.map(k => `<option value="${k}" ${k === ui.country ? 'selected' : ''}>${esc(landName(k))} (${by[k].length})</option>`).join('')}</select>
+                    <div class="cols">${on.map(k => `<section class="sect" style="--c:#666B1F"><h3 class="ar-name text-lg font-extrabold text-slate-900">${landLink(k)}</h3><ul>${by[k].map(([c, s]) => `<li class="row"><b class="ar-name text-base">${s[5] ? `<a class="civ-link" href="${D.cityLink(s[5])}">${esc(s[0])}</a>` : esc(s[0])}</b> <a class="text-sm text-slate-500 hover:underline whitespace-nowrap" href="${D.mapLink(s[1], s[2])}" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> الموقع</a><br><span class="text-slate-600">${esc(s[4])}</span><br><a class="inline-flex items-center gap-2 text-sm font-bold hover:underline" style="--c:${c.color}" href="#${c.id}"><span class="dot"></span>${esc(c.ar)}</a></li>`).join('')}</ul></section>`).join('')}</div>`;
+            }
+        };
+
+        /* ------------------------------ الخط الزمني ------------------------------ */
+
+        const tl = { get name() { return innerWidth < 640 ? 124 : 176; }, px: .2, x(y) { return this.name + 26 + (y - FIRST) * this.px; } };
+        const paintTimeline = () => {
+            const box = $('tl'); if (!box) return;
+            tl.px = Math.max(innerWidth < 640 ? .17 : .16, (box.clientWidth - tl.name - 60) / (NOW - FIRST));
+            const width = tl.x(NOW) + 34, marks = []; for (let y = -4000; y <= 2000; y += 500) marks.push(y || 1);
+            const y = ui.tlYear, on = new Set(y ? D.standing(y).map(c => c.id) : []);
+            box.innerHTML = `<div class="tl-track" style="width:${width}px"><div class="tl-axis"><b></b>${marks.map(m => `<span style="right:${tl.x(m)}px">${yearText(m)}</span>`).join('')}</div>${marks.map(m => `<div class="tl-grid" style="right:${tl.x(m)}px"></div>`).join('')}
+                ${[...CIVS].sort((a, b) => a.from - b.from).map(c => { const f = tl.x(c.from), p = c.peak; return `<div class="tl-row ${y && !on.has(c.id) ? 'is-off' : ''}" style="--c:${c.color}"><a class="nm" href="#${c.id}">${esc(c.ar)}</a><div class="tl-bar ${c.to === null ? 'is-open' : ''}" style="right:${f}px;width:${Math.max(5, tl.x(c.end_) - f)}px" title="${esc(c.ar)}: ${spanText(c)}"></div><div class="tl-peak" style="right:${tl.x(p[0])}px;width:${Math.max(3, tl.x(p[1]) - tl.x(p[0]))}px"></div></div>`; }).join('')}
+                ${y ? `<div class="tl-cursor" style="right:${tl.x(y)}px"></div>` : ''}</div>`;
+        };
+        const paintState = () => {
+            const y = ui.tlYear, el = $('tl-state'); if (!el) return; if (!y) { el.innerHTML = ''; return; }
+            const on = D.standing(y).sort((a, b) => a.from - b.from);
+            el.innerHTML = `<h2 class="ar-name text-xl font-extrabold text-slate-900 mb-1">سنة ${yearText(y)}: الحضارات القائمة ${on.length}</h2><p class="mb-3"><a class="civ-link font-bold" href="#year-${Math.abs(y)}${y < 0 ? 'bc' : ''}">اعرضها على الخارطة</a></p><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${on.map(c => { const p = D.phaseAt(c, y), top = c.peak[0] <= y && c.peak[1] >= y; return `<a href="#${c.id}" class="panel p-4 block card-hover" style="border-right:5px solid ${c.color}"><h3 class="ar-name font-extrabold text-slate-900">${esc(c.ar)}${top ? ' <span class="text-sm font-bold" style="color:#8f3a20">في أوجها</span>' : ''}</h3><p class="leading-relaxed mt-1">${p ? esc(p[2]) : ''}</p></a>`; }).join('') || '<p class="text-slate-500">لا حضارة من هذا القسم قائمة فيها.</p>'}</div>`;
+        };
+        const setTl = (y, scroll) => {
+            ui.tlYear = y; save(); const x = $('tl').scrollLeft; $('below').innerHTML = PAGES.timeline(); paintTimeline(); paintState(); $('tl').scrollLeft = x;
+            if (y && scroll) $('tl').scrollLeft = -(tl.x(y) - $('tl').clientWidth / 2 - tl.name / 2);
+        };
+
+        /* ------------------------------ البحث ------------------------------ */
+
+        const INDEX = [];
+        const index = () => {
+            if (INDEX.length) return;
+            const add = (rank, name, en, kind, href, text) => INDEX.push({ rank, name, kind, href, n: norm(name), e: norm(en), text: norm(text), raw: text });
+            CIVS.forEach(c => {
+                add(0, c.ar, `${c.en} ${c.id}`, c.to === null ? 'حضارة قائمة' : 'حضارة بائدة', c.id, '');
+                c.sites.forEach(s => add(1, s[0], s[5] || '', `موقع أثري · ${c.ar}`, c.id, s[4])); c.towns.forEach(t => add(1, t[0], '', `مدينة · ${c.ar}`, c.id, ''));
+                D.fields.forEach(([k, t]) => (c[k] || []).forEach(x => add(4, c.ar, '', t, c.id, x)));
+                c.museums.forEach(m => add(3, m[0], '', `متحف · ${c.ar}`, c.id, m[1])); c.empires.forEach(e => add(2, EMP[e] || e, e, `دولة · ${c.ar}`, c.id, ''));
+            });
+            D.firsts.forEach(f => add(1, f.t, '', 'أوائل الأشياء', 'firsts', `${f.where}، ${f.when}`)); D.scripts.forEach(s => add(1, s.ar, '', 'كتابة قديمة', 'scripts', s.note));
+            LAND_LIST.forEach(l => add(2, l.ar, l.en, 'بلد اليوم', `country-${l.iso}`, ''));
+        };
+        const search = () => {
+            const q = norm($('find').value), el = $('hits'); if (q.length < 2) { el.innerHTML = ''; return; } index();
+            const near = (t) => !t ? 9 : t === q || t === 'ال' + q ? 0 : t.startsWith(q) || t.startsWith('ال' + q) ? 1 : t.split(' ').some(w => w.startsWith(q) || w.startsWith('ال' + q) || /^[وبل]/.test(w) && w.slice(1).startsWith(q)) ? 2 : t.includes(q) ? 3 : 9;
+            const hits = INDEX.map(x => { const a = Math.min(near(x.n), near(x.e)), b = x.rank === 4 ? 9 : a; const t = near(x.text); return { x, s: Math.min(b * 2 + x.rank * .3, t < 9 ? 9 + t : 99) }; }).filter(h => h.s < 18).sort((a, b) => a.s - b.s).slice(0, 26);
+            el.innerHTML = hits.length ? hits.map(({ x }) => `<a href="#${x.href}"><span class="flex justify-between gap-3"><b class="ar-name">${esc(x.name)}</b><span class="text-sm text-slate-500 shrink-0">${esc(x.kind)}</span></span>${x.raw ? `<span class="block text-sm text-slate-600 leading-relaxed">${esc(x.raw.length > 110 ? cut(x.raw, $('find').value) : x.raw)}</span>` : ''}</a>`).join('') : '<p class="p-4 text-slate-500">لا نتيجة.</p>';
+        };
+        const cut = (t, q) => { const i = Math.max(0, t.indexOf(q.trim()) - 40), s = i ? t.indexOf(' ', i) + 1 : 0; return (s ? '… ' : '') + t.slice(s, s + 105).replace(/\s\S*$/, '') + ' …'; };
+        $('find').addEventListener('input', search);
+        $('find').addEventListener('focus', () => { if ($('find').value) search(); });
+        $('find').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { const a = $('hits').querySelector('a'); if (a) a.click(); } else if (e.key === 'Escape') $('hits').innerHTML = '';
+            else if (e.key === 'ArrowDown') { const a = $('hits').querySelector('a'); if (a) { e.preventDefault(); a.focus(); } }
+        });
+        $('hits').addEventListener('keydown', (e) => { const a = document.activeElement, n = e.key === 'ArrowDown' ? a.nextElementSibling : e.key === 'ArrowUp' ? a.previousElementSibling || $('find') : null; if (n) { e.preventDefault(); n.focus(); } });
+        document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#hits, #find')) $('hits').innerHTML = ''; });
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const crumb = (name) => {
+            const sep = '<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>', el = $('breadcrumb');
+            el.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>${sep}<a href="history.html" class="hover:text-slate-900 transition font-medium">History</a>${sep}<a href="civilizations.html#map" class="hover:text-slate-900 transition">Civilizations</a>${sep}<span class="text-slate-800">${esc(name)}</span>`;
+            el.scrollLeft = el.scrollWidth;
+        };
+        const paintTabs = () => {
+            const cur = ui.tab === 'civ' ? 'browse' : ui.tab;
+            $('tabs').innerHTML = TABS.map(([k, t, i]) => `<a href="#${k}" class="civ-tab inline-flex items-center gap-2 px-4 rounded-xl font-bold text-sm whitespace-nowrap" ${cur === k ? 'aria-current="page"' : ''}><i class="fa-solid ${i}" aria-hidden="true"></i>${t}</a>`).join('');
+            const row = $('tabs'), on = row.querySelector('[aria-current]'); if (on) row.scrollLeft = on.offsetLeft - 60;
+        };
+        const zoomTo = (rings) => { const b = boxOf(rings.map(r => r.q)); view.go(view.frame(b, Math.min(46, view.w * .08), 34)); };
+        const civFrame = (c) => { const pts = [...c.sites, ...c.towns].map(placeOf); return [...c.max_.rings, ...(pts.length ? [{ q: pts.flat() }] : [])]; };
+
+        let turn = '';
+        const route = () => {
+            stop(); $('hits').innerHTML = ''; $('tip').textContent = '';
+            const h = hashNow(), before = `${ui.tab}/${ui.tab === 'civ' ? ui.one : ''}`; let m; ui.pickLand = false;
+            const old = ui.land; ui.land = '';
+            if (D.byId[h]) { ui.tab = 'civ'; ui.one = h; }
+            else if (h.startsWith('country-') && landOf[h.slice(8)]) { ui.tab = 'map'; ui.land = h.slice(8); }
+            else if (m = h.match(/^year-(\d{1,4})(bc)?$/)) { ui.tab = 'map'; ui.mode = 'year'; ui.year = clampYear(m[2] ? -m[1] : +m[1]); }
+            else if (h === 'all') { ui.tab = 'map'; ui.mode = 'all'; }
+            else if (h === 'countries') { ui.tab = 'map'; ui.pickLand = true; }
+            else if (/^map-./.test(h) && h.slice(4).split('-').filter(x => D.byId[x]).length > 1) { ui.tab = 'map'; ui.mode = 'meet'; ui.meet = [...new Set(h.slice(4).split('-').filter(x => D.byId[x]))].slice(0, 3); if (ui.meet.length < 2) ui.meet = ['egypt', 'hittites']; }
+            else if (/^compare-./.test(h) && h.slice(8).split('-').filter(x => D.byId[x]).length > 1) { ui.tab = 'compare'; ui.pair = h.slice(8).split('-').filter(x => D.byId[x]).slice(0, 2); }
+            else if (/^sites-./.test(h) && MAP.countries[h.slice(6)]) { ui.tab = 'sites'; ui.country = h.slice(6); }
+            else ui.tab = TABS.some(t => t[0] === h) ? h : 'map';
+            if (ui.tab === 'map' && ui.mode === 'one') ui.mode = 'year';
+
+            const civ = ui.tab === 'civ' ? D.byId[ui.one] : null, stage = ui.tab === 'map' || civ, now = `${ui.tab}/${civ ? ui.one : ''}`;
+            const name = civ ? civ.ar : ui.land ? landName(ui.land) : PAGE_AR[ui.tab], en = civ ? civ.en : ui.land ? MAP.countries[ui.land].en : TABS.find(t => t[0] === ui.tab)[1];
+            document.title = `${name} | Civilizations | hejaili.com`; crumb(en); paintTabs();
+            civ ? $('big').removeAttribute('role') : $('big').setAttribute('role', 'heading');
+            $('hero').hidden = !civ; $('hero').innerHTML = civ ? heroHtml(civ) : ''; $('stage').hidden = !stage;
+            if (before !== now && turn) window.scrollTo(0, 0);
+            if (stage) {
+                paintControls(); shownYear = ''; if (modeNow() === 'year') paintYear(); else paintPanel();
+                const first = !view.w; view.resize(); view.fresh();
+                if (civ) zoomTo(civFrame(civ));
+                else if (ui.land) { const l = landOf[ui.land]; if (ui.land !== old && (wide(l.big.box) < 60 || !seen(l.big.box) || !spot || spot.iso !== ui.land)) view.go(view.frame(l.big.box, view.w * .2, 26)); }
+                else if (ui.mode === 'meet') zoomTo(ui.meet.flatMap(id => D.byId[id].max_.rings));
+                else if (!first && before !== now) view.home();
+            }
+            $('below').innerHTML = civ ? cardHtml(civ) : PAGES[ui.tab] ? PAGES[ui.tab]() : '';
+            if (ui.tab === 'timeline') { paintTimeline(); paintState(); const box = $('tl'); box.scrollLeft = ui.tlYear ? -(tl.x(ui.tlYear) - box.clientWidth / 2 - tl.name / 2) : 0; }
+            turn = now; save();
+        };
+
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('a[href^="#"]');
+            if (a) { if (a.closest('#hits')) { $('find').value = ''; $('find').blur(); $('hits').innerHTML = ''; } if (a.getAttribute('href') === location.hash) { e.preventDefault(); route(); window.scrollTo(0, 0); } return; }
+            const line = e.target.closest('#tl');
+            if (line) { const t = line.querySelector('.tl-track').getBoundingClientRect(), y = FIRST + (t.right - e.clientX - tl.x(FIRST)) / tl.px; if (y > FIRST - 60 && y < NOW + 60) setTl(clampYear(Math.round(y / 10) * 10)); return; }
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.zoom) +d.zoom ? view.zoom(+d.zoom) : view.whole();
+            else if ('play' in d) play();
+            else if (d.region) d.region === 'world' ? view.whole() : view.region(d.region === 'old' ? [12, 10, 80, 44] : MAP.views[d.region]);
+            else if (d.mode) { spot = null; if (d.mode === 'year') { ui.mode = 'year'; go('map'); } else if (d.mode === 'one') go(ui.one); else if (d.mode === 'meet') go(`map-${ui.meet.join('-')}`); else go(d.mode === 'all' ? 'all' : 'countries'); }
+            else if ('back' in d) { if (spot && spot.year) { ui.mode = 'year'; ui.year = spot.year; } spot = null; go('map'); }
+            else if (d.see) { const c = D.byId[d.see], y = clampYear(Math.round((c.peak[0] + c.peak[1]) / 2)); go(`year-${Math.abs(y)}${y < 0 ? 'bc' : ''}`); }
+            else if (d.filter) { ui[d.filter] = d.value; const keep = [...$('below').querySelectorAll('.scroll-row')].map(r => r.scrollLeft); save(); $('below').innerHTML = PAGES[ui.tab](); $('below').querySelectorAll('.scroll-row').forEach((r, i) => { r.scrollLeft = keep[i]; }); const n = $('below').querySelector(`[data-filter="${d.filter}"][data-value="${d.value}"]`); if (n) n.focus({ preventScroll: true }); }
+            else if ('tlClear' in d) setTl(null);
+        });
+        document.addEventListener('submit', (e) => {
+            e.preventDefault(); const f = e.target;
+            if ('yearForm' in f.dataset) { const y = readYear($('year-in'), $('year-cal')); if (y) { stop(); setYear(y); paintYear(); save(); $('year-in').blur(); } }
+            if ('tlForm' in f.dataset) { const y = readYear($('tl-in'), $('tl-cal')); if (y) setTl(y, true); }
+        });
+        document.addEventListener('change', (e) => {
+            const id = e.target.id, v = e.target.value;
+            if (id === 'pick-one') go(v); else if (id === 'pick-land') { spot = null; go(v ? `country-${v}` : 'countries'); }
+            else if (/^meet-/.test(id)) { const m = [0, 1, 2].map(i => i === +id.slice(5) ? v : ui.meet[i]).filter(Boolean); ui.meet = [...new Set(m)]; if (ui.meet.length < 2) ui.meet.push(CIVS.find(c => c.id !== ui.meet[0]).id); go(`map-${ui.meet.join('-')}`); }
+            else if (/^pair-/.test(id)) { ui.pair[+id.slice(5)] = v; go(`compare-${ui.pair.join('-')}`); }
+            else if (id === 'pick-country') go(v ? `sites-${v}` : 'sites');
+        });
+        $('range').addEventListener('keydown', () => { if (playing) stop(); });
+
+        new ResizeObserver(() => { if (!$('stage').hidden) view.resize(); }).observe(canvas);
+        let wideWas = innerWidth; addEventListener('resize', () => { if (innerWidth !== wideWas) { wideWas = innerWidth; if (ui.tab === 'timeline') paintTimeline(); } });
+        if (document.fonts) Promise.all(['500 13px Tajawal', '700 13px Tajawal', '800 13px Tajawal'].map(f => document.fonts.load(f, 'النيل'))).then(() => view.redraw()).catch(() => { });
+        window.addEventListener('hashchange', route);
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
