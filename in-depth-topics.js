@@ -65,6 +65,19 @@
                      border  { ar, pairs: [ ["ir","iq"] ] }  حد بين دولتين حاليتين يُبرز بخط
                      kinds   { مفتاح: [ الاسم, لون, "star" أو "diamond" أو "dot" ] }
                      marks   [ { ar, k: مفتاح من kinds, at: [طول, عرض], when, text, link } ]
+     { fig }       رسم توضيحي بصيغة SVG، بإحدى صورتين. ومثاله in-depth-table-manners.js:
+                     title, note   العنوان، وسطر يشرح الرسم. ولا يُترك رسم بلا الاثنين
+                   رسم واحد:
+                     svg     نص الرسم كاملًا، وفيه viewBox بلا width ولا height
+                     max     أقصى عرض له بالبكسل (اختياري)
+                     parts   [ [المعرّف, الاسم, الاسم بالإنجليزية, الشرح] ]  لرسم تُضغط قطعه فيظهر اسمها وشرحها (اختياري)
+                             وكل قطعة في svg:  <g data-p="المعرّف"><rect class="spot" .../> شكلها </g>
+                             وspot مستطيل خلفها يوسّع موضع اللمس، ويظهر لونه عند اختيارها
+                   لوحات متتابعة، لخطوات أو مقارنة:
+                     frames  [ { ar: عنوان اللوحة, svg, text } ]
+                     w       أصغر عرض للوحة: 138 تجعلها اثنتين في صف الجوال، و200 فأكثر واحدة
+                   الكتابة داخل الرسم قليلة وكبيرة وtext-anchor="middle"، وأي id فيه لا يتكرر في الموضوع. والشرح في text ليصله البحث و«قُطوف»
+     { pocket }    { figs: [ { ar, svg } ], rules: [ قاعدة ] }  بطاقة تسعها شاشة الجوال: رسمان و12 سطرًا قصيرًا، نحو 40 حرفًا للسطر
 
    الأقوال: لموضوع كثير الأقوال يحتاج القارئ إلى تصفيتها، مثل in-depth-said-of-islam.js. يُكتب كل قول مرة واحدة في says:
      by      المعايير، وعددها وأسماؤها حسب الموضوع:
@@ -126,7 +139,8 @@
         { id: "fortunes", file: "in-depth-fortunes.js", cat: "economy", ar: "الأيام دول", en: "Fortunes Turn", icon: "fa-scale-unbalanced-flip", min: 43, hook: "دول تبدّل حالها بين الغنى والفقر" },
         { id: "riba", file: "in-depth-riba.js", cat: "economy", ar: "الربا وخراب العالم", en: "Riba and Ruin", icon: "fa-percent", min: 36, hook: "كيف يكبر الدين بفائدة حتى يُسقط أسرة أو شركة أو دولة؟" },
         { id: "eve", file: "in-depth-eve.js", cat: "culture", ar: "حواء", en: "Eve", icon: "fa-person-dress", min: 49, hook: "المرأة عند الشعوب وفي الأديان والأمثال والشعر" },
-        { id: "travel", file: "in-depth-travel.js", cat: "culture", ar: "سيروا في الأرض", en: "On Travel", icon: "fa-route", min: 46, hook: "السفر: تاريخه وفوائده وعيوبه وما قيل فيه" }
+        { id: "travel", file: "in-depth-travel.js", cat: "culture", ar: "سيروا في الأرض", en: "On Travel", icon: "fa-route", min: 46, hook: "السفر: تاريخه وفوائده وعيوبه وما قيل فيه" },
+        { id: "table-manners", file: "in-depth-table-manners.js", cat: "culture", ar: "آداب المائدة", en: "Table Manners", icon: "fa-utensils", min: 32, hook: "إمساك الشوكة والسكين، وترتيب المائدة، وآداب المطاعم والدعوات" }
     ];
 
     const loaded = {};

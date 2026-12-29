@@ -378,6 +378,38 @@
         .marks button:hover { border-color: var(--border-strong); }
         .marks button[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); color: var(--dep-tx); }
 
+        /* الرسوم التوضيحية */
+        .fig { border: 1px solid var(--border); border-radius: 20px; background: var(--surface-alt); padding: 18px; }
+        .fig > figcaption { margin-bottom: 14px; font-size: 16.5px; line-height: 1.8; color: var(--ink-soft); }
+        .fig > figcaption b { display: block; font: 800 19px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .fig svg { display: block; width: 100%; height: auto; }
+        .fig svg text, .pocket svg text { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .fig .art { margin: 0 auto; }
+        .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--w)), 1fr)); gap: 18px 14px; }
+        .frames > div { font-size: 16px; line-height: 1.75; }
+        .frames svg { background: var(--surface); border-radius: 16px; margin-bottom: 8px; }
+        .frames b.name { display: block; font: 700 17px/1.5 'Tajawal', 'Inter', sans-serif; }
+        .fig [data-p] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .fig .spot { fill: transparent; stroke: transparent; stroke-width: 2.5; }
+        .fig .is-on > .spot { fill: var(--dep-bd); stroke: var(--dep-tx); }
+        .fig .has-on [data-p]:not(.is-on) { opacity: .42; }
+        .fig .map-info { background: var(--surface); }
+        .fig .marks button:not([aria-pressed="true"]) { background: var(--surface); }
+        .fig details { margin-top: 12px; font-size: 15.5px; color: var(--ink-soft); }
+        .fig summary { cursor: pointer; min-height: 36px; font-weight: 700; }
+        .fig dl { line-height: 1.8; }
+        .fig dt { font-weight: 700; color: var(--ink-strong); margin-top: 8px; }
+
+        /* بطاقة الجيب: تسعها شاشة الجوال كلها */
+        .pocket { max-width: 430px; margin: 0 auto; }
+        .pocket-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .pocket-figs p { text-align: center; font: 800 16px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
+        .pocket-figs svg { display: block; width: auto; height: 94px; margin: 0 auto; }
+        .pocket ol { counter-reset: k; margin-top: 4px; font-size: 16px; line-height: 1.5; }
+        .pocket li { counter-increment: k; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; padding: 2px 0; }
+        .pocket li + li { border-top: 1px solid var(--border); }
+        .pocket li::before { content: counter(k); font: 800 14px/24px 'Inter', sans-serif; color: var(--dep-tx); text-align: center; }
+
         #toc-open { position: fixed; left: 16px; bottom: 16px; z-index: 45; background: var(--dep-tx); color: #fff; min-height: 48px; padding: 0 18px; border-radius: 24px; font: 700 15.5px 'Tajawal', 'Inter', sans-serif; display: none; align-items: center; gap: 10px; box-shadow: 0 8px 22px rgba(55, 64, 143, .35); }
         #toc-open.is-on { display: inline-flex; }
         dialog { border: 0; background: transparent; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; }
@@ -399,6 +431,7 @@
             .map-box { height: 330px; }
             .ayah { font-size: 25px; }
             .line-box { height: 300px; }
+            .fig { padding: 14px 12px; }
             .line-read ul { grid-template-columns: minmax(0, 1fr); }
             .nums { grid-template-columns: 1fr 1fr; }
             .verses .bayt { grid-template-columns: 1fr; margin-bottom: 10px; }
@@ -563,6 +596,18 @@
                 ${m.note ? `<p class="note" style="margin-top:14px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(m.note)}</p>` : ''}</div>`
         };
 
+        /* الرسوم التوضيحية: رسم واحد، أو لوحات متتابعة. وما له parts تُضغط قطعه فيظهر اسمها وشرحها */
+        const FIG_HINT = 'اضغط قطعة في الرسم، أو اسمًا من القائمة تحته.';
+        const drawn = (code, name) => code.replace('<svg ', `<svg role="img" aria-label="${esc(plain(name))}" `);
+        Object.assign(BLOCKS, {
+            fig: (f) => `<figure class="fig" ${UNIT} ${f.parts ? 'data-fig' : ''}><figcaption><b>${rich(f.title)}</b>${f.note ? rich(f.note) : ''}</figcaption>
+                ${f.frames ? `<div class="frames" style="--w:${+f.w || 220}px">${f.frames.map(x => `<div>${drawn(x.svg, x.ar)}<b class="name">${rich(x.ar)}</b>${x.text ? `<p>${rich(x.text)}</p>` : ''}</div>`).join('')}</div>` : `<div class="art" style="max-width:${+f.max || 760}px">${drawn(f.svg, f.title)}</div>`}
+                ${f.parts ? `<div class="map-info" aria-live="polite">${FIG_HINT}</div>
+                <div class="marks">${f.parts.map(([id, ar]) => `<button type="button" data-part="${esc(id)}" aria-pressed="false">${esc(ar)}</button>`).join('')}</div>
+                <details><summary>القطع كلها في قائمة</summary><dl>${f.parts.map(([, ar, en, t]) => `<dt>${esc(ar)} <span lang="en" dir="ltr">${esc(en)}</span></dt><dd>${rich(t)}</dd>`).join('')}</dl></details>` : ''}</figure>`,
+            pocket: (c) => `<div class="pocket" ${UNIT}>${c.figs ? `<div class="pocket-figs">${c.figs.map(x => `<div>${drawn(x.svg, x.ar)}<p>${esc(x.ar)}</p></div>`).join('')}</div>` : ''}<ol>${c.rules.map(t => `<li><span>${rich(t)}</span></li>`).join('')}</ol></div>`
+        });
+
         /* الرسم الخطي: قراءة سنة من سنواته. وما لم تُسجل قيمته فيها يُذكر أقرب ما قبلها مع سنته */
         const lineNum = (n) => n >= 1e6 ? `${+(n / 1e6).toFixed(1)} مليون` : n >= 100 ? Math.round(n).toLocaleString('en-US') : String(+n.toFixed(1));
         const lineAt = (s, year) => { let hit = null; for (const p of s.pts) if (p[0] <= year) hit = p; return hit; };
@@ -684,8 +729,9 @@
         const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
             const box = document.createElement('template');
             box.innerHTML = p.html;
+            box.content.querySelectorAll('.fig svg, .pocket svg, .fig .map-info, .fig .marks').forEach(e => e.remove());
             // المسافات بين العناصر تمنع التصاق الكلمات
-            box.content.querySelectorAll('br, p, li, td, th, dt, dd, h4, span, strong, button').forEach(e => e.after(' '));
+            box.content.querySelectorAll('br, p, li, td, th, dt, dd, h4, span, strong, button, .fig b, summary').forEach(e => e.after(' '));
             return [...box.content.querySelectorAll(`[${UNIT}]`)].map((e, i) => {
                 const text = e.textContent.replace(/\s+/g, ' ').trim();
                 const f = fold(text);
@@ -815,6 +861,10 @@
                 const boxes = sec.querySelectorAll('[data-line]'); if (!boxes.length) return;
                 const lines = d.sections.find(x => x.id === sec.dataset.s).body.filter(b => b.line);
                 boxes.forEach((el, i) => startLine(el, lines[i].line));
+            });
+            contentEl.querySelectorAll('[data-fig]').forEach(el => {
+                const sec = el.closest('[data-s]');
+                startFig(el, d.sections.find(x => x.id === sec.dataset.s).body.filter(b => b.fig && b.fig.parts)[[...sec.querySelectorAll('[data-fig]')].indexOf(el)].fig);
             });
             now.timer = setInterval(tick, 1000);
         };
@@ -971,6 +1021,27 @@
             }
         });
         addEventListener('hashchange', route);
+
+        /* ------------------------------ الرسم الذي تُضغط قطعه ------------------------------ */
+
+        const startFig = (root, f) => {
+            const art = root.querySelector('.art svg'), info = root.querySelector('.map-info'); let on = null;
+            const select = (id) => {
+                on = id === on ? null : id; const p = f.parts.find(x => x[0] === on);
+                art.classList.toggle('has-on', !!p);
+                art.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('is-on', g.dataset.p === on));
+                root.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === on));
+                info.innerHTML = p ? `<b>${esc(p[1])}</b> <span lang="en" dir="ltr" style="color:var(--ink-soft)">${esc(p[2])}</span><br>${rich(p[3])}` : FIG_HINT;
+            };
+            art.addEventListener('click', (ev) => {
+                const hit = ev.target.closest('[data-p]'); if (hit) { select(hit.dataset.p); return; }
+                // ضغطة قريبة من قطعة صغيرة تُحسب لها
+                const far = (g) => { const r = g.querySelector('.spot').getBoundingClientRect(); return Math.hypot(Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom)); };
+                const near = [...art.querySelectorAll('[data-p]')].map(g => [far(g), g.dataset.p]).sort((a, b) => a[0] - b[0])[0];
+                if (near && near[0] < 14) select(near[1]);
+            });
+            root.querySelector('.marks').addEventListener('click', (ev) => { const b = ev.target.closest('[data-part]'); if (b) select(b.dataset.part); });
+        };
 
         /* ------------------------------ الرسم الخطي ------------------------------ */
 
