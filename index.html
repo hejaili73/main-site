@@ -133,6 +133,18 @@
         .card h3 { font-family: var(--display); font-weight: 600; font-size: 1.18rem; color: var(--ink); line-height: 1.1; }
         .card p { font-size: .82rem; color: var(--ink-soft); margin-top: 4px; line-height: 1.35; }
 
+        /* شريط قطوف */
+        .quote-strip { display: flex; align-items: center; gap: 6px; margin: 16px 0 12px; padding: 6px 16px 6px 8px; background: var(--card); border: 1px solid var(--card-edge); border-radius: 16px; }
+        .quote-strip[hidden] { display: none; }
+        .quote-strip a { flex: 1; min-width: 0; text-decoration: none; color: inherit; border-radius: 10px; }
+        .quote-strip span { font-family: var(--arabic); font-size: 1.22rem; line-height: 1.8; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+        .quote-strip small { display: block; font-family: var(--arabic); font-size: .95rem; line-height: 1.6; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .quote-strip small:empty { display: none; }
+        .quote-strip button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #7d5a1c; display: grid; place-items: center; cursor: pointer; }
+        .quote-strip button:hover { background: var(--paper-2); }
+        .quote-strip button svg { width: 20px; height: 20px; }
+        .quote-strip a:focus-visible, .quote-strip button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
         .no-results { display: none; text-align: center; color: var(--ink-soft); font-size: .95rem; padding: 30px 0; grid-column: 1 / -1; }
 
         @keyframes rise { to { opacity: 1; transform: translateY(0); } }
@@ -180,6 +192,12 @@
 
         <div class="divider"><span></span><span class="star">✦</span><span></span></div>
 
+
+        <!-- عبارة عشوائية من قطوف (notebook.html)، ولا يظهر الشريط إن كانت فارغة -->
+        <div class="quote-strip" id="quoteStrip" data-notebook dir="rtl" lang="ar" hidden>
+            <a id="quoteLink"><span id="quoteText"></span><small id="quoteFrom"></small></a>
+            <button type="button" id="quoteNext" aria-label="عبارة أخرى" title="عبارة أخرى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/></svg></button>
+        </div>
 
         <div class="grid" id="sectionsGrid">
 
@@ -238,6 +256,11 @@
                 <div><h3>In Depth</h3><p>One topic, fully explored</p></div>
             </a>
 
+            <a href="notebook.html" class="card" data-name="notebook قطوف اقتباسات ملاحظات مفكرة حافظة" style="animation-delay:.35s">
+                <div class="ico" aria-hidden="true">🔖</div>
+                <div><h3>Notebook</h3><p>Quotes and notes I saved</p></div>
+            </a>
+
             <a href="sociology.html" class="card" data-name="library مكتبة كتب books reading مراجع" style="animation-delay:.36s">
                 <div class="ico" aria-hidden="true">📚</div>
                 <div><h3>Library</h3><p>Books, references, and reading</p></div>
@@ -267,6 +290,26 @@
             <p dir="rtl"></p>
         </div>
     </footer>
+
+    <!-- شريط قطوف: يقرأ ما في الجهاز، ثم يتحدث بعد المزامنة. والبيانات مشروحة في notebook-clip.js -->
+    <script>
+        (() => {
+            const $ = (id) => document.getElementById(id);
+            let now = null;
+            const read = () => { try { return Object.entries(JSON.parse(localStorage.getItem('notebook_v1')) || {}).filter(([, c]) => c && c.t && !(c.x >= (c.c || 0))); } catch (e) { return []; } };
+            const show = (next) => {
+                const all = read(); $('quoteStrip').hidden = !all.length; if (!all.length) { now = null; return; }
+                let pick = !next && all.find(([id]) => id === now);
+                if (!pick) { const rest = all.filter(([id]) => id !== now), from = rest.length ? rest : all; pick = from[Math.floor(Math.random() * from.length)]; }
+                const [id, c] = pick; now = id;
+                $('quoteText').textContent = c.t.replace(/\s*\n\s*/g, ' · '); $('quoteFrom').textContent = c.b || c.m || c.r || c.s || '';
+                $('quoteLink').href = 'notebook.html#c-' + encodeURIComponent(id); $('quoteNext').hidden = all.length < 2;
+            };
+            $('quoteNext').addEventListener('click', () => show(true));
+            addEventListener('notebook:change', () => show()); addEventListener('pageshow', () => show());
+            show();
+        })();
+    </script>
 
     <!-- (2) حارس الدخول المشترك -->
     <script type="module" src="auth-guard.js"></script>

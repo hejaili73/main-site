@@ -53,3 +53,6 @@ window.hejailiFS = {
     setDoc:    (ref, data)  => setDoc(ref, data),
     onSnapshot:(ref, cb)    => onSnapshot(ref, cb)
 };
+
+// قُطوف: زر حفظ العبارات في كل صفحة محمية. وإن تعذر تحميله فلا أثر على الدخول ولا على الصفحة
+import("./notebook-clip.js").catch(() => {});
