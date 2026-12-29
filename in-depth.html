@@ -385,6 +385,48 @@
         .lex-card dd { display: inline; }
         .lex-card .say-tags { margin-top: 6px; }
 
+        /* التقويم: دائرة السنة، ثم أعياد الشهر المختار. وأزراره وبطاقاته بشكل المعجم */
+        .cal-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        .cal-wheel { width: 100%; max-width: 380px; margin: 0 auto; direction: ltr; }
+        .cal-wheel svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+        .cal-wheel [data-cal-m] { cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+        .cal-wheel path { fill: var(--surface-alt); stroke: var(--surface); stroke-width: 3; }
+        .cal-wheel [data-cal-m]:hover path { fill: var(--border); }
+        .cal-wheel [aria-pressed="true"] path { fill: var(--dep-bg); stroke: var(--dep-tx); stroke-width: 2.5; }
+        .cal-wheel [data-cal-m]:focus-visible path, .cal-wheel [data-cal-m]:focus-visible > .hub { stroke: var(--dep-tx); stroke-width: 4; }
+        .cal-wheel .is-none text { opacity: .45; }
+        .cal-wheel .hub { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+        .cal-wheel text { font: 700 15px 'Tajawal', 'Inter', sans-serif; fill: var(--ink-strong); text-anchor: middle; }
+        .cal-wheel [aria-pressed="true"] text { fill: var(--dep-tx); font-weight: 800; }
+        .cal-wheel text.big { font: 800 24px 'Tajawal', 'Inter', sans-serif; fill: var(--dep-tx); }
+        .cal-wheel text.sub { font: 500 14px 'Tajawal', 'Inter', sans-serif; fill: var(--ink-soft); }
+        .cal-rows { display: none; margin-top: 12px; }
+        .cal-rows.is-open { display: block; }
+        .cal .sift-head { margin-top: 16px; }
+        .cal-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+        .cal-list > .cap { margin: 10px 0 0; }
+        .cal-row { display: grid; grid-template-columns: 86px minmax(0, 1fr) 16px; align-items: center; gap: 4px 12px; width: 100%; min-height: 60px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-alt); text-align: right; line-height: 1.55; }
+        .cal-row:hover { border-color: var(--dep-bd); background: var(--surface); }
+        .cal-row .day { font-size: 14.5px; font-weight: 700; color: var(--dep-tx); }
+        .cal-row b { display: block; font: 800 18px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .cal-row small { font-size: 14.5px; color: var(--ink-soft); }
+        .cal-row > i { font-size: 13px; color: var(--ink-soft); }
+        .cal-card { border-color: var(--dep-bd); background: var(--surface); scroll-margin-top: 80px; }
+        .cal-card header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .cal-card h4 { font-size: 23px; }
+        .cal-card .who { color: var(--ink-soft); font-weight: 600; }
+        .cal-card .shut { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink-soft); }
+        .cal-card .days { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 2px; }
+        .cal-card .days span { background: var(--dep-bg); border: 1px solid var(--dep-bd); color: var(--dep-tx); border-radius: 10px; padding: 1px 10px; font-weight: 700; font-size: 15px; }
+        .cal-card dl { display: grid; gap: 7px; font-size: 16.5px; line-height: 1.85; }
+        @media (min-width: 760px) {
+            .cal-top { grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: center; }
+            .cal-rows { display: block; }
+            .cal button.cal-sift { display: none; }
+            .cal-list { grid-template-columns: 1fr 1fr; }
+            .cal-list > .cal-card, .cal-list > .cap { grid-column: 1 / -1; }
+        }
+
         /* الخارطة */
         .map-box { position: relative; height: 500px; border: 1px solid var(--border); border-radius: 18px; background: #dde9ee; overflow: hidden; }
         .map-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; border-radius: 18px; }
@@ -758,6 +800,82 @@
             const same = [...box.querySelectorAll('[data-lex-by],[data-lex-menu]')].find(b => b.dataset.lexBy === key || b.dataset.lexMenu === k); if (same) same.focus({ preventScroll: true });
         };
 
+        /* التقويم: أعياده في cal من ملف الموضوع، وتُعرض بقطعة calendar. دائرة من 12 شهرًا، والمعايير التي تُصفّى بها كما في المعجم.
+           لا تُعرض البطاقات كلها: يظهر سطر لكل عيد في الشهر المختار، وتُفتح بطاقة واحدة بالضغط عليه */
+        const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        const WEEK = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const CAL_PAGE = () => innerWidth < 640 ? 8 : 16;
+        const calOn = (x, y) => Array.isArray(x.on) ? x.on : (x.on || {})[y];
+        // المدة التي تعبر من شهر إلى شهر تظهر فيهما، والتي تعبر إلى السنة التالية تظهر في شهر بدايتها
+        const calIn = (x, y, m) => { const d = calOn(x, y); return !!d && (d[2] > d[0] ? m >= d[0] && m <= d[2] : m === d[0]); };
+        const calDay = ([m, d, m2, d2]) => !m2 ? `${d} ${MONTHS[m - 1]}` : m2 === m ? `${d} – ${d2} ${MONTHS[m - 1]}` : `${d} ${MONTHS[m - 1]} – ${d2} ${MONTHS[m2 - 1]}`;
+        const calWeek = (y, [m, d]) => WEEK[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+        const calCount = (C, n) => n ? lexCount(C, n) : 'لا شيء';
+        const calStart = (C) => { const d = new Date(), y = d.getFullYear(); return C.years.includes(y) ? { y, m: d.getMonth() + 1 } : { y: C.years[0], m: 1 }; };
+        const calState = (C) => ({ ...calStart(C), by: {}, open: null, n: CAL_PAGE() });
+        const calRow = (t, h) => h ? `<div><dt>${t}:</dt> <dd>${h}</dd></div>` : '';
+        const calCard = (C, x) => `<article class="lex-card cal-card" data-cal-id="${esc(x.id)}">
+                <header><div><h4 tabindex="-1">${rich(x.ar)}</h4><p class="who">${rich(x.who || '')}</p></div><button type="button" class="shut" data-cal-open="${esc(x.id)}" aria-expanded="true" aria-label="إغلاق بطاقة ${esc(plain(x.ar))}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header>
+                <p class="days">${Array.isArray(x.on) ? `<span>${calDay(x.on)} كل سنة</span>` : C.years.filter(y => x.on[y]).map(y => `<span>${y}م: ${calWeek(y, x.on[y])} ${calDay(x.on[y])}</span>`).join('')}</p>
+                <div class="say-tags">${tonesOf(C, x)}<span>${Object.entries(C.by).flatMap(([k, d]) => sayTags(x, k).filter(v => !d.of[v][1]).map(v => esc(d.of[v][0]))).join(' · ')}</span></div>
+                <dl>${calRow('الموعد', x.when && rich(x.when))}${calRow('أصله', x.from && rich(x.from))}${calRow('ويروي أهله', x.tale && rich(x.tale))}${calRow('ماذا يفعلون', x.do && rich(x.do))}${calRow('الطعام', x.eat && rich(x.eat))}${calRow('اللباس', x.wear && rich(x.wear))}${calRow('التحية', x.hi && x.hi.map(([t, say, mean]) => `<b>${foreign(esc(t))}</b>${say ? ` (${rich(say)})` : ''}${mean ? `، أي: ${rich(mean)}` : ''}`).join('. '))}${calRow('أفضل مكان لرؤيته', x.see && rich(x.see))}${calRow('للمسافر', x.trip && rich(x.trip))}</dl></article>`;
+        BLOCKS.calendar = () => `<div class="lex cal" ${UNIT} data-cal></div>`;
+        const calWheel = (C, st, all) => {
+            const at = (deg, r) => { const a = deg * Math.PI / 180; return `${(190 + r * Math.cos(a)).toFixed(1)} ${(190 + r * Math.sin(a)).toFixed(1)}`; };
+            // لون النقطة من أول معيار له ألوان
+            const key = Object.keys(C.by).find(k => Object.values(C.by[k].of).some(o => o[1]));
+            const wedge = MONTHS.map((name, i) => {
+                const mid = i * 30 - 90, a = mid - 14.6, b = mid + 14.6, list = all.filter(x => calIn(x, st.y, i + 1));
+                const dots = list.map((x, k) => { const row = Math.floor(k / 4), n = Math.min(4, list.length - row * 4), [cx, cy] = at(mid + (k % 4 - (n - 1) / 2) * 5.8, 130 - row * 12).split(' '); return `<circle cx="${cx}" cy="${cy}" r="4" fill="${key ? C.by[key].of[sayTags(x, key)[0]][1] : '#37408F'}"/>`; }).join('');
+                const [tx, ty] = at(mid, 160).split(' ');
+                return `<g role="button" tabindex="0" data-cal-m="${i + 1}" aria-pressed="${st.m === i + 1}" aria-label="${name}: ${calCount(C, list.length)}" ${list.length ? '' : 'class="is-none"'}><path d="M${at(a, 186)}A186 186 0 0 1 ${at(b, 186)}L${at(b, 94)}A94 94 0 0 0 ${at(a, 94)}Z"/><text x="${tx}" y="${+ty + 5}">${name}</text>${dots}</g>`;
+            }).join('');
+            const n = st.m ? all.filter(x => calIn(x, st.y, st.m)).length : all.length;
+            return `<svg viewBox="0 0 380 380" role="group" aria-label="شهور السنة. اضغط شهرًا لترى ما فيه">${wedge}<g role="button" tabindex="0" data-cal-m="0" aria-pressed="${!st.m}" aria-label="السنة كلها"><circle class="hub" cx="190" cy="190" r="86"/><text class="big" x="190" y="184">${st.m ? MONTHS[st.m - 1] : 'السنة كلها'}</text><text class="sub" x="190" y="208" direction="rtl">${calCount(C, n)}</text>${st.m ? '<text class="sub" x="190" y="236" direction="rtl" style="text-decoration:underline">السنة كلها</text>' : ''}</g></svg>`;
+        };
+        const paintCal = () => {
+            const box = contentEl.querySelector('[data-cal]'); if (!box) return;
+            const C = now.cal, st = now.day, fits = (x, sel) => Object.entries(sel).every(([k, v]) => sayTags(x, k).includes(v)), year = C.items.filter(x => calOn(x, st.y));
+            const order = (x) => { const d = calOn(x, st.y); return d[0] * 100 + d[1]; };
+            const all = year.filter(x => fits(x, st.by)), list = (st.m ? all.filter(x => calIn(x, st.y, st.m)) : all).sort((a, b) => order(a) - order(b));
+            const spot = list.findIndex(x => x.id === st.open); if (spot >= st.n) st.n = spot + 1;
+            const some = list.slice(0, st.n), left = (k, v) => { const { [k]: _, ...rest } = st.by; return year.filter(x => fits(x, { ...rest, [k]: v })).length; };
+            if (!box.firstChild) box.innerHTML = '<div class="cal-top"><div class="cal-side"></div><div class="cal-wheel"></div></div><p class="sift-head"></p><div class="cal-list"></div><p class="lex-more" style="text-align:center;margin-top:14px"></p>';
+            const part = (c) => box.querySelector(c), chips = Object.entries(C.by).filter(([, d]) => !d.menu), menus = Object.entries(C.by).filter(([, d]) => d.menu);
+            const picked = Object.keys(st.by).length;
+            part('.cal-side').innerHTML = `<div class="sift-row" role="group" aria-label="السنة"><span>السنة</span>${C.years.map(y => `<button type="button" class="opt" data-cal-by="year:${y}" aria-pressed="${st.y === y}">${y}م</button>`).join('')}<button type="button" class="opt cal-sift" data-cal-by="sift" aria-expanded="${!!st.sift}"><i class="fa-solid fa-sliders" aria-hidden="true"></i>تصفية${picked ? `<small>${picked}</small>` : ''}</button></div>
+                <div class="cal-rows ${st.sift ? 'is-open' : ''}">${chips.map(([k, d]) => `<div class="sift-row" role="group" aria-label="${esc(d.ar)}"><span>${esc(d.ar)}</span>${Object.entries(d.of).map(([v, o]) => { const n = left(k, v), on = st.by[k] === v; return `<button type="button" class="opt" data-cal-by="${k}:${v}" aria-pressed="${on}" ${n || on ? '' : 'disabled'}>${o[1] ? tone(o) : esc(o[0])}<small>${n}</small></button>`; }).join('')}</div>`).join('')}
+                ${menus.length ? `<div class="lex-menus">${menus.map(([k, d]) => `<label><span>${esc(d.ar)}</span><select data-cal-menu="${k}" class="${st.by[k] ? 'is-on' : ''}"><option value="">الكل</option>${Object.entries(d.of).map(([v, o]) => [v, o, left(k, v)]).filter(([v, , n]) => n || st.by[k] === v).map(([v, o, n]) => `<option value="${v}" ${st.by[k] === v ? 'selected' : ''}>${esc(o[0])} (${n})</option>`).join('')}</select></label>`).join('')}</div>` : ''}</div>`;
+            part('.cal-wheel').innerHTML = calWheel(C, st, all);
+            part('.sift-head').innerHTML = `<span role="status">${st.m ? MONTHS[st.m - 1] + ' ' : 'سنة '}${st.y}م: ${list.length ? calCount(C, list.length) : 'لا شيء بهذه الاختيارات'}</span>${Object.keys(st.by).length ? '<button type="button" class="dep-btn" data-cal-by="clear" style="min-height:40px">ألغِ التصفية</button>' : ''}`;
+            let shown = 0;
+            part('.cal-list').innerHTML = some.map(x => {
+                const d = calOn(x, st.y), head = !st.m && d[0] !== shown ? `<p class="cap">${MONTHS[(shown = d[0]) - 1]}</p>` : '';
+                return head + (x.id === st.open ? calCard(C, x) : `<button type="button" class="cal-row" data-cal-open="${esc(x.id)}" aria-expanded="false"><span class="day">${calDay(d)}</span><span><b>${esc(plain(x.ar))}</b><small>${esc(plain(x.who || ''))}</small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>`);
+            }).join('');
+            part('.lex-more').innerHTML = list.length > some.length ? `<button type="button" class="dep-btn" data-cal-by="more">أظهر المزيد (بقي ${list.length - some.length})</button>` : '';
+        };
+        const calAct = (key, id) => {
+            const st = now.day, box = contentEl.querySelector('[data-cal]'), find = (q) => box.querySelector(q); now.moved = true;
+            if (key === 'open') {
+                // تبقى البطاقة في موضع الضغط، وإن أُغلقت أخرى فوقها
+                const old = [...box.querySelectorAll('[data-cal-open]')].find(b => b.dataset.calOpen === id), y = old ? old.getBoundingClientRect().top : 0, shut = st.open === id;
+                st.open = shut ? null : id; paintCal();
+                const el = shut ? [...box.querySelectorAll('.cal-row')].find(b => b.dataset.calOpen === id) : find('.cal-card'); if (!el) return;
+                scrollBy({ top: Math.max(el.getBoundingClientRect().top - y, el.getBoundingClientRect().top - innerHeight + 120) - (shut ? 0 : 14), behavior: 'instant' });
+                (shut ? el : el.querySelector('h4')).focus({ preventScroll: true });
+                if (shut && location.hash.includes('=')) history.replaceState(null, '', DATA.link(now.t.id, box.closest('[data-s]').dataset.s));
+                return;
+            }
+            if (key === 'month') { st.m = +id; st.open = null; st.n = CAL_PAGE(); paintCal(); const g = find(`[data-cal-m="${id}"]`); if (g) g.focus({ preventScroll: true }); return; }
+            if (key === 'more') { const from = st.n; st.n += CAL_PAGE(); paintCal(); const next = box.querySelectorAll('.cal-row, .cal-card')[from]; if (next && next.matches('button')) next.focus({ preventScroll: true }); return; }
+            if (key === 'sift') { st.sift = !st.sift; paintCal(); find('.cal-sift').focus({ preventScroll: true }); return; }
+            st.n = CAL_PAGE();
+            const [k, v] = key.split(':');
+            if (key === 'clear') st.by = {}; else if (k === 'year') { st.y = +v; } else if (!v || st.by[k] === v) delete st.by[k]; else st.by[k] = v;
+            paintCal();
+            const same = [...box.querySelectorAll('[data-cal-by],[data-cal-menu]')].find(b => b.dataset.calBy === key || b.dataset.calMenu === k); if (same) same.focus({ preventScroll: true });
+        };
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -819,6 +937,10 @@
             const text = plain([x.w, x.say, x.now, x.from, x.fsay, x.mean, x.note].filter(Boolean).join(' · ')), f = fold(text);
             return { t, p, at: f.at, text, fold: f.text, title: '', q: plain(x.w) };
         }) : [];
+        const calRows = (t, d, p) => d.cal && p.data && p.data.body.some(b => b.calendar) ? d.cal.items.map(x => {
+            const text = plain([x.ar, x.en, x.who, x.when, x.from, x.tale, x.do, x.eat, x.wear, ...(x.hi || []).flat(), x.see, x.trip].filter(Boolean).join(' · ')), f = fold(text);
+            return { t, p, at: f.at, text, fold: f.text, title: '', q: x.id };
+        }) : [];
         const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
             const box = document.createElement('template');
             box.innerHTML = p.html;
@@ -829,7 +951,7 @@
                 const text = e.textContent.replace(/\s+/g, ' ').trim();
                 const f = fold(text);
                 return { t, p, i, text, fold: f.text, at: f.at, title: fold(p.ar).text };
-            }).concat(lexRows(t, d, p));
+            }).concat(lexRows(t, d, p), calRows(t, d, p));
         }));
 
         const snippet = (row, words) => {
@@ -903,7 +1025,7 @@
         const renderTopic = (t, d) => {
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), c = DATA.cats[t.cat], s = store.get(t.id);
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex, look: { q: '', by: {}, n: LEX_PAGE() } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex, look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal) };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -938,12 +1060,13 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
             paintSift();
             paintLex();
+            paintCal();
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
                 const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
@@ -1049,7 +1172,7 @@
 
         /* ------------------------------ الروابط المباشرة ------------------------------ */
 
-        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر
+        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر  ·  وبطاقة في التقويم #festivals/calendar=nowruz
         const parse = () => {
             let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
             const m = h.toLowerCase().match(/^([a-z0-9-]*)(?:\/([a-z0-9-]+))?(?:~(\d+)|=(.+))?$/);
@@ -1082,8 +1205,13 @@
             if (!part) { if (fresh) paintResume(); settle(() => jump(0)); return; }
             const sec = $('s-' + s), u = i !== null && now.units.find(x => x.s === s && x.i === i);
             const spot = !u && now.sift.at && sec.querySelector(now.sift.at);   // موضع القارئ في التصفية
-            const lex = q && sec.querySelector('[data-lex]');
+            const lex = q && sec.querySelector('[data-lex]'), cal = q && sec.querySelector('[data-cal]'), day = cal && now.cal.items.find(x => x.id === q);
             if (lex) { now.look = { q, by: {}, n: LEX_PAGE() }; paintLex(); settle(() => jump(topOf(lex) - TOP - 24)); }
+            else if (day) {
+                const y = calOn(day, now.day.y) ? now.day.y : now.cal.years.find(y => calOn(day, y));
+                now.day = { ...now.day, y, m: calOn(day, y)[0], by: {}, open: day.id, n: CAL_PAGE() }; paintCal();
+                const card = cal.querySelector('.cal-card'); settle(() => jump(topOf(card) - TOP - 24)); now.moved = true; card.querySelector('h4').focus({ preventScroll: true }); return;
+            }
             else if (u) {
                 toUnit(u); u.el.classList.remove('flash'); void u.el.offsetWidth; u.el.classList.add('flash');
                 setTimeout(() => u.el.classList.remove('flash'), 2700);
@@ -1103,8 +1231,11 @@
             // الرجوع من القول يعيد القارئ إلى التصفية كما تركها
             const hit = ev.target.closest('.sift .hit');
             if (hit && !ev.ctrlKey && !ev.metaKey) { now.sift.at = `.hit[href="${hit.getAttribute('href')}"]`; history.replaceState(null, '', DATA.link(now.t.id, hit.closest('[data-s]').dataset.s)); return; }
+            const month = ev.target.closest('[data-cal-m]'); if (month) { calAct('month', month.dataset.calM); return; }
             const b = ev.target.closest('button'); if (!b) return;
             const d = b.dataset;
+            if (d.calOpen) { calAct('open', d.calOpen); return; }
+            if (d.calBy) { calAct(d.calBy); return; }
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
             if (d.lexBy) { lexAct(d.lexBy); return; }
             if (b.id === 'toc-open') $('toc-dialog').showModal();
@@ -1117,15 +1248,24 @@
                 (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('نُسخ رابط القسم'), () => { location.hash = `${now.t.id}/${d.copy}`; toast('الرابط في شريط العنوان'); });
             }
         });
+        // شهور الدائرة رسم لا أزرار، فتعمل بلوحة المفاتيح من هنا
+        document.addEventListener('keydown', (ev) => {
+            const g = (ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('[data-cal-m]'); if (!g) return;
+            ev.preventDefault(); calAct('month', g.dataset.calM);
+        });
         addEventListener('hashchange', route);
         let typing;
         document.addEventListener('input', (ev) => {
+            if (now && ev.target.matches('[data-cal-menu]')) { calAct(`${ev.target.dataset.calMenu}:${ev.target.value}`); return; }
             if (!now || !ev.target.closest('[data-lex]')) return;
             if (ev.target.matches('select')) { lexAct(`${ev.target.dataset.lexMenu}:${ev.target.value}`); return; }
             now.moved = true; now.look.q = ev.target.value; now.look.n = LEX_PAGE(); clearTimeout(typing); typing = setTimeout(() => { if (now) paintLex(); }, 90);
         });
         // ما يُحفظ من بطاقة في «قُطوف» يحمل رابط كلمتها، فيعود إليها وإن لم تكن من أول ما يُعرض
-        contentEl.addEventListener('pointerdown', (ev) => { const c = ev.target.closest('.lex-card'); if (c && !ev.target.closest('a')) history.replaceState(null, '', `${DATA.link(now.t.id, c.closest('[data-s]').dataset.s)}=${encodeURIComponent(c.dataset.w)}`); });
+        contentEl.addEventListener('pointerdown', (ev) => {
+            const e = ev.target.closest('.cal-card'); if (e) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, e.closest('[data-s]').dataset.s)}=${e.dataset.calId}`); return; }
+            const c = ev.target.closest('.lex-card'); if (c && !ev.target.closest('a')) history.replaceState(null, '', `${DATA.link(now.t.id, c.closest('[data-s]').dataset.s)}=${encodeURIComponent(c.dataset.w)}`);
+        });
 
         /* ------------------------------ الرسم الذي تُضغط قطعه ------------------------------ */
 
