@@ -124,7 +124,8 @@
         { id: "faith-changers", file: "in-depth-faith-changers.js", cat: "history", ar: "البوالس", en: "Faith Changers", icon: "fa-shuffle", min: 40, hook: "الذين غيّروا الأديان والمذاهب" },
         { id: "renewers", file: "in-depth-renewers.js", cat: "muslim", ar: "المجددون", en: "The Renewers", icon: "fa-seedling", min: 43, hook: "الذين أحيوا الأديان من داخلها" },
         { id: "fortunes", file: "in-depth-fortunes.js", cat: "economy", ar: "الأيام دول", en: "Fortunes Turn", icon: "fa-scale-unbalanced-flip", min: 43, hook: "دول تبدّل حالها بين الغنى والفقر" },
-        { id: "riba", file: "in-depth-riba.js", cat: "economy", ar: "الربا وخراب العالم", en: "Riba and Ruin", icon: "fa-percent", min: 36, hook: "كيف يكبر الدين بفائدة حتى يُسقط أسرة أو شركة أو دولة؟" }
+        { id: "riba", file: "in-depth-riba.js", cat: "economy", ar: "الربا وخراب العالم", en: "Riba and Ruin", icon: "fa-percent", min: 36, hook: "كيف يكبر الدين بفائدة حتى يُسقط أسرة أو شركة أو دولة؟" },
+        { id: "eve", file: "in-depth-eve.js", cat: "culture", ar: "حواء", en: "Eve", icon: "fa-person-dress", min: 49, hook: "المرأة عند الشعوب وفي الأديان والأمثال والشعر" }
     ];
 
     const loaded = {};
