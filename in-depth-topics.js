@@ -103,7 +103,8 @@
         { id: "lost-lands", file: "in-depth-lost-lands.js", cat: "muslim", ar: "بلاد الإسلام المنسية", en: "Lost Lands of Islam", icon: "fa-monument", min: 39, emp: ["cordoba", "nasrid"], hook: "كيف زال الإسلام أو حكمه عن بلاد عاش فيها قرونًا، وماذا بقي منه؟" },
         { id: "missed-chance", file: "in-depth-missed-chance.js", cat: "muslim", ar: "الفرصة الضائعة", en: "The Missed Chance", icon: "fa-hourglass-half", min: 28, emp: ["aksum", "ethiopia"], hook: "بلاد اقتربت من الإسلام ولم تدخله." },
         { id: "apostates", file: "in-depth-apostates.js", cat: "muslim", ar: "المرتدون", en: "Apostates", icon: "fa-person-walking-arrow-right", min: 31, hook: "من أشهر الذين تركوا الإسلام وماتوا على ذلك، وما الذي دفعهم؟" },
-        { id: "said-of-islam", file: "in-depth-said-of-islam.js", cat: "muslim", ar: "قالوا عن الإسلام", en: "What They Said of Islam", icon: "fa-quote-right", min: 37, hook: "أقوال غير المسلمين في الإسلام والنبي ﷺ، من قريش إلى اليوم." }
+        { id: "said-of-islam", file: "in-depth-said-of-islam.js", cat: "muslim", ar: "قالوا عن الإسلام", en: "What They Said of Islam", icon: "fa-quote-right", min: 37, hook: "أقوال غير المسلمين في الإسلام والنبي ﷺ، من قريش إلى اليوم." },
+        { id: "nations-of-cross", file: "in-depth-nations-of-cross.js", cat: "history", ar: "أمم الصليب", en: "Nations of the Cross", icon: "fa-cross", min: 40, emp: ["byzantine", "holy-roman"], hook: "الكاثوليك والأرثوذكس والبروتستانت: ما فرّقهم، وما جرى بينهم من حروب." }
     ];
 
     const loaded = {};
