@@ -161,7 +161,7 @@
         { id: "table-manners", file: "in-depth-table-manners.js", cat: "culture", ar: "آداب المائدة", en: "Table Manners", icon: "fa-utensils", min: 32, hook: "إمساك الشوكة والسكين، وترتيب المائدة، وآداب المطاعم والدعوات" },
         { id: "lands", file: "in-depth-lands.js", cat: "culture", ar: "وصف البلدان", en: "Describing Lands", icon: "fa-tags", min: 38, hook: "ألقاب البلدان والمدن، وأشهر ما قيل في وصفها" },
         { id: "words", file: "in-depth-words.js", cat: "culture", ar: "الكلمات المهاجرة", en: "Migrating Words", icon: "fa-language", min: 28, hook: "كلمات عربية في لغات العالم، وكلمات أجنبية في العربية" },
-        { id: "appearance", file: "in-depth-appearance.js", cat: "culture", ar: "خذوا زينتكم", en: "Good Appearance", icon: "fa-shirt", min: 22, hook: "اللباس والعناية بالمظهر، وما يناسب كل مناسبة" }
+        { id: "appearance", file: "in-depth-appearance.js", cat: "culture", ar: "خذوا زينتكم", en: "Good Appearance", icon: "fa-shirt", min: 42, hook: "أثر اللباس والزينة في الإنسان، ودليل عملي لحسن المظهر" }
     ];
 
     const loaded = {};
