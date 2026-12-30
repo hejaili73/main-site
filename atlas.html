@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Islamic Atlas | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== Islamic Atlas ===== */
+        :root { --at-bg: #E2F0E6; --at-bd: #BBDAC7; --at-tx: #1B5E43; --known: #9a5b16; }
+        .ar { font-family: 'Inter', 'Tajawal', sans-serif; direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .at-tab { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; }
+        .at-tab[aria-current="page"] { background: var(--at-bg); border-color: var(--at-bd); color: var(--at-tx); }
+        .at-link { color: var(--at-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--at-bd); }
+        .at-link:hover { text-decoration-color: currentColor; }
+        .at-btn { background: var(--surface); border: 1px solid var(--border); color: var(--ink); min-height: 42px; border-radius: 12px; padding: 0 14px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+        .at-btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-alt); }
+        .at-btn[aria-pressed="true"], .at-btn[aria-current="true"] { background: var(--at-bg); border-color: var(--at-bd); color: var(--at-tx); }
+        .at-btn.is-main { background: var(--at-tx); border-color: var(--at-tx); color: #fff; }
+        .at-btn.is-main:hover { background: #134632; }
+        .at-select { background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 700; width: 100%; max-width: 420px; }
+        .at-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 2px 12px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface-alt); font-family: 'Tajawal', 'Inter', sans-serif; font-weight: 700; font-size: 14.5px; color: var(--ink); }
+        .at-chip:hover { border-color: var(--at-tx); background: var(--surface); }
+        .at-chip.is-soft { border-style: dashed; border-color: #cdb48d; }
+        .at-chip[aria-current="true"] { background: var(--at-bg); border-color: var(--at-tx); color: var(--at-tx); }
+        .at-chip small { color: var(--ink-soft); font-weight: 600; }
+        .pick-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+        .scroll-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+        .scroll-row::-webkit-scrollbar { display: none; }
+        .panel { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+        .notice { border: 1px solid var(--at-bd); background: var(--at-bg); color: #1d4a37; border-radius: 16px; padding: 12px 16px; line-height: 1.95; max-width: 58rem; }
+        .tag { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 8px; padding: 1px 8px; background: #d4e9db; color: #17543b; border: 1px solid #acd2bb; line-height: 1.6; }
+        .tag.is-soft { background: #f8ecd6; color: #7c4a10; border: 1px dashed #cfa869; }
+        .tag.is-none { background: #ece6da; color: #5b5143; border-color: #d3c8b4; }
+
+        .stage-grid { display: grid; gap: 16px; }
+        .stage-grid > * { min-width: 0; }
+        @media (min-width: 1024px) { .stage-grid { grid-template-columns: minmax(0, 1fr) 372px; align-items: start; } }
+        .map-box { position: relative; height: min(66vh, 640px); min-height: 390px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); overflow: hidden; }
+        .map-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; border-radius: 20px; }
+        .map-box canvas.is-over { cursor: pointer; }
+        .map-box canvas.is-drag { cursor: grabbing; }
+        .map-tools { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+        .map-tools button { width: 44px; height: 44px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); box-shadow: 0 2px 8px var(--shadow); }
+        .map-tools button:hover { background: var(--surface-alt); }
+        .map-tip { position: absolute; top: 0; left: 0; background: var(--ink-strong); color: #fff; border-radius: 8px; padding: 3px 9px; font: 700 13px 'Tajawal', 'Inter', sans-serif; pointer-events: none; white-space: nowrap; max-width: 92%; overflow: hidden; text-overflow: ellipsis; }
+        .map-tip:empty { display: none; }
+        .map-note { font-size: 13px; line-height: 1.75; color: var(--ink-soft); margin-top: 8px; }
+        .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+        .legend span { display: inline-flex; align-items: center; gap: 7px; }
+        .time-bar { margin-top: 10px; padding: 10px 14px; }
+        .time-bar input { width: 100%; height: 36px; direction: rtl; accent-color: var(--at-tx); display: block; touch-action: pan-y; }
+        .time-marks { position: relative; height: 18px; font-size: 12px; color: var(--ink-soft); margin: 0 8px; }
+        .time-marks span { position: absolute; transform: translateX(50%); white-space: nowrap; }
+        @media (min-width: 1024px) { .side { max-height: min(78vh, 760px); overflow-y: auto; } }
+        .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
+        .row { padding: 12px 0; border-top: 1px solid var(--border); }
+        .row:first-child { border-top: 0; }
+        .hits { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 40; max-height: 400px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: 0 12px 30px var(--shadow); }
+        .hits:empty { display: none; }
+        .hits a { display: block; padding: 10px 16px; min-height: 46px; }
+        .hits a + a { border-top: 1px solid var(--border); }
+        .hits a:hover, .hits a:focus { background: var(--surface-alt); }
+
+        /* الآية والحديث */
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.17em; line-height: 2.15; color: #17503a; font-weight: 400; }
+        .ref { font-size: .82em; color: var(--ink-soft); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+        .ref:hover { color: var(--at-tx); }
+        .hadith { border-right: 3px solid var(--at-bd); padding: 4px 14px 4px 0; margin-top: 12px; }
+        .hadith p { font-family: 'Amiri', 'Tajawal', serif; font-size: 1.14em; line-height: 2 !important; color: var(--ink-strong); }
+        .hadith footer { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+        .hadith footer b { color: var(--ink); }
+
+        .sect { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); padding: 18px 20px; scroll-margin-top: 70px; break-inside: avoid; }
+        .sect h2 { font-family: 'Tajawal', 'Inter', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink-strong); display: flex; align-items: center; gap: 10px; }
+        .sect h2 i { color: var(--at-tx); font-size: 16px; width: 20px; text-align: center; }
+        .sect p, .sect li { line-height: 1.95; overflow-wrap: anywhere; }
+        .sect ul.list { margin-top: 8px; display: grid; gap: 8px; }
+        .sect ul.list > li { position: relative; padding-right: 16px; }
+        .sect ul.list > li::before { content: ""; position: absolute; right: 0; top: .86em; width: 6px; height: 6px; border-radius: 50%; background: var(--at-tx); }
+        .sect.is-weak { background: #faeae1; border: 1px dashed #cf9a7d; }
+        .sect.is-weak h2, .sect.is-weak h2 i { color: #8a3c1c; }
+        .sect.is-weak .row { border-color: #e6c6b4; }
+        .sect.is-weak ul.list > li::before { background: #8a3c1c; }
+        .cols { display: grid; gap: 14px; }
+        @media (min-width: 960px) { .cols { display: block; column-count: 2; column-gap: 14px; } .cols > .sect { margin-bottom: 14px; } .cols > .sect:only-child { column-span: all; } }
+        @media (min-width: 960px) { .cols > .sect.is-long { break-inside: auto; } }
+        .facts { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
+        @media (min-width: 700px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .facts > div { background: var(--surface); padding: 12px 18px; }
+        .facts dt { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+        .facts dd { line-height: 1.85; overflow-wrap: anywhere; }
+        .where { display: grid; gap: 8px; margin-top: 10px; }
+        .where li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+        .where span { display: flex; flex-wrap: wrap; gap: 5px; }
+        a.num { min-width: 32px; min-height: 30px; padding: 0 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt); display: inline-flex; align-items: center; justify-content: center; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+        a.num:hover { border-color: var(--at-tx); color: var(--at-tx); }
+
+        .group-h { font-family: 'Tajawal', 'Inter', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink-strong); border-right: 4px solid var(--c); padding-right: 10px; margin-bottom: 6px; }
+        .item-card { display: block; border: 1px solid var(--border); border-right: 4px solid var(--c); border-radius: 14px; background: var(--surface); padding: 14px 16px; }
+        .item-card:hover { border-color: var(--c); background: var(--surface-alt); }
+        .big-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+        .big-table th, .big-table td { padding: 12px 14px; text-align: right; vertical-align: top; border-top: 1px solid var(--border); line-height: 1.85; }
+        .big-table thead th { border-top: 0; background: var(--surface-alt); font-size: 14px; color: var(--ink-soft); }
+        .big-table tbody tr { scroll-margin-top: 70px; }
+        .big-table tr.is-on, .faq.is-on { background: #fbf4dd; }
+        .big-table.stack th { min-width: 130px; } .big-table.stack td:nth-child(4) { min-width: 290px; } .big-table.stack td:nth-child(5) { min-width: 210px; }
+        .big-table summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--at-tx); min-height: 32px; }
+        @media (max-width: 899px) {
+            .stack thead { display: none; } .stack, .stack tbody, .stack tr, .stack td, .stack th { display: block; }
+            .stack tr { border-top: 1px solid var(--border); padding: 14px 16px; } .stack tr:first-child { border-top: 0; } .stack th, .stack td { border: 0; padding: 3px 0; min-width: 0 !important; }
+            .stack td[data-t]::before { content: attr(data-t) ": "; font-weight: 700; color: var(--ink-soft); }
+        }
+        .tree, .tree ul { list-style: none; }
+        .tree ul { margin-right: 14px; padding-right: 16px; border-right: 2px solid var(--border-strong); }
+        .tree li { position: relative; padding: 5px 0; }
+        .tree ul > li::before { content: ""; position: absolute; right: -16px; top: 26px; width: 12px; border-top: 2px solid var(--border-strong); }
+        .leaf { display: inline-block; border: 1px solid var(--at-bd); background: var(--at-bg); border-radius: 12px; padding: 5px 12px; max-width: 38rem; }
+        .leaf > a { color: var(--at-tx); text-decoration: underline; text-decoration-color: var(--at-bd); text-underline-offset: 3px; font-size: 17px; }
+        .leaf > span { display: block; font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; }
+        .leaf.is-known { border: 1.5px dashed #c79a5a; background: #fbf3e3; } .leaf.is-plain { background: var(--surface-alt); border-color: var(--border-strong); }
+        .sky { margin-top: 10px; display: grid; gap: 6px; }
+        .sky li { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 12px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
+        .count { border-top: 1px solid var(--border); padding: 2px 4px; } .count:first-child { border-top: 0; }
+        .count > summary { display: grid; grid-template-columns: 82px minmax(0, 1fr) 38px 74px; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
+        .count > summary::-webkit-details-marker { display: none; }
+        .count[open] { padding-bottom: 14px; }
+        .bar i { display: block; height: 14px; border-radius: 4px 0 0 4px; background: #4d9674; }
+        .faq { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 0 18px; scroll-margin-top: 70px; }
+        .faq > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; cursor: pointer; list-style: none; }
+        .faq > summary::-webkit-details-marker { display: none; } .faq h3 { font-size: 17px; font-weight: 800; }
+        .faq[open] { padding-bottom: 14px; } .faq[open] .fa-chevron-down { transform: rotate(180deg); }
+        .faq p { line-height: 1.95; margin-top: 8px; }
+        .quiz-q { font-size: 20px; line-height: 2; font-weight: 700; margin: 10px 0 16px; color: var(--ink-strong); } .quiz-q .aya { font-size: 1.2em; }
+        .answer { width: 100%; min-height: 50px; font-family: 'Tajawal', 'Inter', sans-serif; font-size: 16px; white-space: normal; }
+        .answer.is-right { background: #d9efe2 !important; border-color: #57b27a !important; color: #1f6b42 !important; }
+        .answer.is-wrong { background: #fbe1e1 !important; border-color: #dd9a9a !important; color: #9f1239 !important; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, canvas:focus-visible { outline: 2px solid var(--at-tx); outline-offset: 2px; }
+        @media (max-width: 639px) { .map-box { height: 54vh; min-height: 320px; border-radius: 16px; } .sect { padding: 16px; } .where li { grid-template-columns: 78px minmax(0, 1fr); } .count > summary { grid-template-columns: 70px minmax(0, 1fr) 34px 66px; gap: 8px; } .tree ul { margin-right: 4px; padding-right: 10px; } .tree ul > li::before { right: -10px; width: 8px; } .leaf { padding: 5px 9px; } .pick-wrap { gap: 6px; } }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8" id="app-content">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4 sm:mb-5">
+            <div class="flex items-baseline gap-3">
+                <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Islamic Atlas</p>
+                <p class="ar-name text-lg text-slate-600" lang="ar">الأطلس الإسلامي</p>
+            </div>
+            <div class="relative w-full md:w-96" dir="rtl">
+                <label class="sr-only" for="find">بحث في الأطلس</label>
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                <input id="find" type="search" autocomplete="off" class="ar w-full bg-white border border-slate-200 rounded-2xl py-3 pr-11 pl-4 font-semibold">
+                <div id="hits" class="hits ar" lang="ar"></div>
+            </div>
+        </div>
+        <div id="layers" class="scroll-row mb-2" role="navigation" aria-label="Layers" hidden></div>
+        <div id="tabs" class="scroll-row mb-4" role="navigation" aria-label="Islamic Atlas"></div>
+
+        <section id="hero" class="ar mb-4" lang="ar"></section>
+        <section id="stage" lang="ar" style="scroll-margin-top:60px">
+            <div id="controls" class="grid gap-2 mb-3 ar"></div>
+            <div class="stage-grid">
+                <div>
+                    <div class="map-box">
+                        <canvas id="map" tabindex="0" role="application" aria-label="خارطة الأطلس: اسحب للتحريك، وكبّر بالعجلة أو بإصبعين أو بمفتاحي + و -"></canvas>
+                        <div id="tip" class="map-tip" dir="rtl"></div>
+                        <div class="map-tools">
+                            <button data-zoom="1.7" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button>
+                            <button data-zoom="0.588" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button>
+                            <button data-zoom="0" aria-label="موضع البداية"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div id="time" class="panel time-bar ar" hidden>
+                        <div class="flex items-baseline justify-between gap-3"><b id="time-now" class="ar-name text-2xl" aria-live="polite"></b><span class="text-sm text-slate-500">حرّك الشريط</span></div>
+                        <input id="range" type="range" aria-label="الزمن، الأقدم يمينًا">
+                        <div id="marks" class="time-marks" aria-hidden="true"></div>
+                    </div>
+                    <div id="legend" class="legend ar"></div>
+                    <p id="map-note" class="map-note ar"></p>
+                </div>
+                <div id="panel" class="panel side ar p-5" aria-live="polite"></div>
+            </div>
+        </section>
+        <section id="below" class="ar mt-6" lang="ar"></section>
+    </main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | Islamic · Atlas</p>
+        </div>
+    </footer>
+
+    <!-- أشكال الخارطة، وهي نفسها خارطة Geography. وملفات الطبقات تُحمّل عند فتحها -->
+    <script src="geography-map.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        /* طبقات الأطلس. لإضافة طبقة: اكتب ملفها على مثال atlas-prophets.js، والشرح في أوله، ثم أضف سطرًا هنا. ولا يُكتب سطر لطبقة لم تُبنَ. */
+        const LAYERS = [
+            { key: 'prophets', file: 'atlas-prophets.js', en: 'Prophets', ar: 'أطلس الأنبياء', icon: 'fa-book-quran' }
+        ];
+
+        const MAP = window.GEO_MAP;
+        const $ = (id) => document.getElementById(id);
+        const canvas = $('map'), ctx = canvas.getContext('2d');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0653-\u0655]/g, '')
+            .replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const SURAHS = "الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس".split('،');
+        const DEG = { sure: ['ثابت', ''], known: ['مشهور', 'is-soft'], none: ['لا يُعرف', 'is-none'] };
+
+        /* ------------------------------ الحالة ------------------------------ */
+
+        // tab: map أو معرّف صفحة أو card. على الخارطة: at موضع مختار، land دولة مختارة. off: الأنواع المخفية
+        const ui = { layer: LAYERS[0].key, more: [], tab: 'map', item: '', sub: '', at: '', land: '', off: [], year: {} };
+        try { const k = JSON.parse(sessionStorage.getItem('atlas') || '{}'); if (Array.isArray(k.off)) ui.off = k.off; } catch (e) { }
+        const save = () => { try { sessionStorage.setItem('atlas', JSON.stringify({ off: ui.off })); } catch (e) { } };
+        const READY = {};
+        const main = () => READY[ui.layer], shown = () => [ui.layer, ...ui.more].map(k => READY[k]).filter(Boolean);
+        const root = () => [ui.layer, ...ui.more].join('+');
+
+        /* ------------------------------ أشكال الخارطة: كما في geography.html ------------------------------ */
+        const A64 = {}; 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.split('').forEach((c, i) => A64[c] = i);
+        const decode = (t) => {
+            const o = []; let x = 0, y = 0, v = 0, sh = 0, odd = false;
+            for (let i = 0; i < t.length; i++) {
+                const d = A64[t[i]]; v |= (d & 31) << sh; sh += 5;
+                if (d & 32) continue;
+                const n = v & 1 ? -(v >>> 1) : v >>> 1;
+                if (odd) { y += n; o.push(x, y); } else x += n;
+                odd = !odd; v = 0; sh = 0;
+            }
+            return o;
+        };
+        // إسقاط Equal Earth كما في geography-map.js
+        const project = (lon, lat) => {
+            const M = Math.sqrt(3) / 2, t = Math.asin(M * Math.sin(lat * Math.PI / 180)), t2 = t * t, t6 = t2 * t2 * t2;
+            const x = lon * Math.PI / 180 * Math.cos(t) / (M * (1.340264 + 3 * -0.081106 * t2 + t6 * (7 * 0.000893 + 9 * 0.003796 * t2)));
+            const y = t * (1.340264 - 0.081106 * t2 + t6 * (0.000893 + 0.003796 * t2));
+            return [x * MAP.S + MAP.W / 2, MAP.H / 2 - y * MAP.S];
+        };
+        const boxOf = (lines) => {
+            const b = [Infinity, Infinity, -Infinity, -Infinity];
+            lines.forEach(p => { for (let i = 0; i < p.length; i += 2) { if (p[i] < b[0]) b[0] = p[i]; if (p[i] > b[2]) b[2] = p[i]; if (p[i + 1] < b[1]) b[1] = p[i + 1]; if (p[i + 1] > b[3]) b[3] = p[i + 1]; } });
+            return b;
+        };
+        const thin = (p, d) => {
+            const o = [p[0], p[1]]; let x = p[0], y = p[1]; const n = p.length;
+            for (let i = 2; i < n - 2; i += 2) if (Math.abs(p[i] - x) + Math.abs(p[i + 1] - y) > d) { x = p[i]; y = p[i + 1]; o.push(x, y); }
+            o.push(p[n - 2], p[n - 1]); return o;
+        };
+        const trace = (path, p) => { path.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]); };
+        const pathOf = (lines, close) => { const q = new Path2D(); lines.forEach(p => { trace(q, p); if (close) q.closePath(); }); return q; };
+        const inRings = (rings, x, y) => {
+            let c = false;
+            for (const r of rings) for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2)
+                if ((r[i + 1] > y) !== (r[j + 1] > y) && x < (r[j] - r[i]) * (y - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) c = !c;
+            return c;
+        };
+        const areaOf = (r) => { let s = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) s += (r[j] - r[i]) * (r[j + 1] + r[i + 1]); return Math.abs(s / 2); };
+        const ARC = (() => { const full = MAP.arcs.split(' ').map(decode); return { full, low: full.map(a => thin(a, 170)) }; })();
+        const ringOf = (ids, set) => {
+            const o = [];
+            ids.forEach((id, n) => {
+                const a = set[id < 0 ? ~id : id];
+                if (id >= 0) for (let i = n ? 2 : 0; i < a.length; i++) o.push(a[i]);
+                else for (let i = a.length - (n ? 4 : 2); i >= 0; i -= 2) o.push(a[i], a[i + 1]);
+            });
+            return o;
+        };
+        const partsOf = (g) => g.map(poly => {
+            const rings = poly.map(r => ringOf(r, ARC.full));
+            return { rings, box: boxOf([rings[0]]), get path() { const p = pathOf(rings, true); Object.defineProperty(this, 'path', { value: p }); return p; } };
+        });
+        const LANDS = Object.entries(MAP.countries).map(([iso, c]) => {
+            const parts = partsOf(c.g); let big = parts[0], s = -1;
+            parts.forEach(p => { const a = areaOf(p.rings[0]); if (a > s) { s = a; big = p; } });
+            return { iso, ...c, parts, big, size: s, box: boxOf(parts.map(p => p.rings[0])) };
+        });
+        const landOf = Object.fromEntries(LANDS.map(l => [l.iso, l]));
+        const ZONES = MAP.zones.map(z => ({ ...z, parts: z.g ? partsOf(z.g) : [] }));
+        const lowLand = (() => {
+            const q = new Path2D();
+            [...LANDS.map(l => l.g), ...ZONES.filter(z => z.own).map(z => z.g)].forEach(g => g.forEach(poly => poly.forEach(r => { const p = ringOf(r, ARC.low); if (p.length > 6) { trace(q, p); q.closePath(); } })));
+            return q;
+        })();
+        const dashSet = new Set(MAP.dash);
+        const lowEdges = pathOf(ARC.low.filter((a, i) => !dashSet.has(i)));
+        const EDGES = ARC.full.map((p, i) => ({ p, box: boxOf([p]), dash: dashSet.has(i) })).filter(e => !e.dash);
+        const DASH = pathOf(MAP.dash.map(i => ARC.full[i]));
+        const riverPath = pathOf(Object.values(MAP.rivers).flat().map(decode));
+        const lakePath = pathOf([...Object.values(MAP.lakes).flat().map(decode), ...MAP.ponds.split(' ').map(decode)], true);
+        const streamPath = pathOf(MAP.streams.split(' ').map(decode));
+        const SEAS = MAP.seas.map(([t, lon, lat, lv]) => ({ t, at: project(lon, lat), lv }));
+        const globe = (() => { const l = []; for (let a = -90; a <= 90; a += 2) l.push(...project(-180, a)); for (let a = 90; a >= -90; a -= 2) l.push(...project(180, a)); return pathOf([l], true); })();
+        const relief = new Image(); relief.onload = () => view.fresh(); relief.src = MAP.relief;
+
+        // خط يمر بنقاطه بانحناء لطيف
+        const smooth = (pts, close) => {
+            const p = pts.map(a => project(a[0], a[1])), n = p.length, o = [], at = (i) => close ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+            if (n < 3) return p.flat();
+            for (let i = 0; i < (close ? n : n - 1); i++) {
+                const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
+                for (let s = 0; s < 8; s++) { const t = s / 8, t2 = t * t, t3 = t2 * t; for (const k of [0, 1]) o.push(.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t3)); }
+            }
+            if (!close) o.push(...p[n - 1]); return o;
+        };
+
+        /* ------------------------------ الطبقات ------------------------------ */
+
+        window.ATLAS = {
+            add(l) {
+                l.byId = Object.fromEntries(l.items.map(i => [i.id, i])); l.places = l.places || []; l.routes = l.routes || []; l.areas = l.areas || []; l.pages = l.pages || []; l.kinds = l.kinds || { place: { ar: 'موضع', shape: 'circle' } };
+                l.nameOf = (id) => { const i = l.byId[id]; return i ? (l.name ? l.name(i) : i.ar) : ''; };
+                l.colorOf = (id) => (l.tints || {})[id] || ((l.groups || []).find(g => g.id === (l.byId[id] || {}).g) || {}).color || l.color;
+                l.places.forEach(p => { p.p = project(p.at[0], p.at[1]); p.of = l; }); l.placeBy = Object.fromEntries(l.places.map(p => [p.id, p]));
+                l.routes.forEach(r => { r.q = smooth(r.pts); r.box = boxOf([r.q]); r.path = pathOf([r.q]); r.of = l; });
+                l.areas.forEach(a => { a.q = smooth(a.ring, true); a.box = boxOf([a.q]); a.path = pathOf([a.q], true); a.of = l; });
+                if (l.time && ui.year[l.key] === undefined) ui.year[l.key] = l.time.start ?? l.time.from;
+                l.kit = kitOf(l); READY[l.key] = l;
+            }
+        };
+        const coming = {};
+        const load = (key) => READY[key] ? Promise.resolve() : coming[key] = coming[key] || new Promise((ok, no) => {
+            const s = document.createElement('script'); s.src = LAYERS.find(l => l.key === key).file;
+            s.onload = ok; s.onerror = () => { delete coming[key]; s.remove(); no(new Error(key)); }; document.body.append(s);
+        });
+
+        /* ------------------------------ النص ------------------------------ */
+
+        const refText = (s, a, b) => `${SURAHS[s - 1].length < 2 ? 'سورة ' : ''}${SURAHS[s - 1]}: ${a}${b ? '–' + b : ''}`;
+        const depth = { city: 'cities.html#', civ: 'civilizations.html#', land: 'travel-open.html#', depth: 'in-depth.html#', geo: 'geography.html#' };
+        const kitOf = (l) => {
+            const href = (path) => `#${l.key}/${path}`;
+            const rich = (text, { bare } = {}) => esc(text)
+                .replace(/\{\{(\d+):(\d+)(?:-(\d+))?\|([^}]*)\}\}/g, (m, s, a, b, t) => `<span class="aya">﴿${t.replace(/^۞ ?/, '')}﴾</span>${bare ? '' : `&nbsp;<a class="ref" href="saah.html#surah-${s}-${a}">(${refText(s, a, b)})</a>`}`)
+                .replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, type, id, t) => `<a class="at-link" href="${type === 'nabi' ? '#prophets/' + id : type === 'layer' ? '#' + id : (depth[type] || '#') + id}">${t}</a>`);
+            return {
+                esc, rich, href, item: (id) => l.byId[id], name: (id) => esc(l.nameOf(id)), surah: (n) => SURAHS[n - 1],
+                chip: (id) => `<a class="at-chip" href="${href(id)}"><span class="dot" style="--c:${l.colorOf(id)}"></span>${esc((l.byId[id] || {}).short || (l.byId[id] || {}).ar)}</a>`,
+                deg: (d) => `<span class="tag ${DEG[d][1]}">${DEG[d][0]}</span>`
+            };
+        };
+
+        /* ------------------------------ الخارطة ------------------------------ */
+
+        const FONT = "'Tajawal', 'Inter', sans-serif", HOME = [27, 12, 56, 39.5];
+        const under = document.createElement('canvas'), ug = under.getContext('2d');
+        const view = {
+            w: 0, h: 0, k: 1, x: 0, y: 0, dpr: 1, queued: false, cost: 0, snap: null, late: 0, slow: false, last: 0, full: 0, base: '',
+            min() { return Math.min(this.w / MAP.W, this.h / MAP.H) * .98; },
+            max() { return this.min() * 1600; },
+            resize() {
+                const r = canvas.getBoundingClientRect(); if (!r.width || r.width === this.w && r.height === this.h) return;
+                const cx = this.w ? (this.w / 2 - this.x) / this.k : 0, cy = this.w ? (this.h / 2 - this.y) / this.k : 0, first = !this.w;
+                this.w = r.width; this.h = r.height; this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+                [canvas, under].forEach(c => { c.width = Math.round(r.width * this.dpr); c.height = Math.round(r.height * this.dpr); });
+                if (first) this.home(true); else { this.x = this.w / 2 - cx * this.k; this.y = this.h / 2 - cy * this.k; this.clamp(); }
+                this.fresh();
+            },
+            clamp() {
+                this.k = Math.max(this.min(), Math.min(this.max(), this.k));
+                const fit = (p, s, v) => s <= v ? (v - s) / 2 : Math.max(v - s - v * .15, Math.min(v * .15, p));
+                this.x = fit(this.x, MAP.W * this.k, this.w); this.y = fit(this.y, MAP.H * this.k, this.h);
+            },
+            frame(box, gap = 40, high = 60) {
+                const bw = Math.max(box[2] - box[0], 1), bh = Math.max(box[3] - box[1], 1);
+                const k = Math.max(this.min(), Math.min(this.min() * high, (this.w - gap * 2) / bw, (this.h - gap * 2) / bh));
+                return [k, this.w / 2 - (box[0] + box[2]) / 2 * k, this.h / 2 - (box[1] + box[3]) / 2 * k];
+            },
+            go(t, now) {
+                cancelAnimationFrame(this.fly);
+                const end = { k: t[0], x: t[1], y: t[2] }, a = { k: this.k, x: this.x, y: this.y };
+                Object.assign(this, end); this.clamp(); const z = { k: this.k, x: this.x, y: this.y };
+                if (now || calm() || !this.w || document.hidden) return this.redraw();
+                const c = (v) => [(this.w / 2 - v.x) / v.k, (this.h / 2 - v.y) / v.k], A = c(a), B = c(z), t0 = performance.now();
+                const step = (t1) => {
+                    const p = Math.min(1, Math.max(0, (t1 - t0) / 500)), e = p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+                    const k = a.k * (z.k / a.k) ** e, f = Math.abs(z.k - a.k) < 1e-9 ? e : (1 / k - 1 / a.k) / (1 / z.k - 1 / a.k);
+                    this.k = k; this.x = this.w / 2 - (A[0] + (B[0] - A[0]) * f) * k; this.y = this.h / 2 - (A[1] + (B[1] - A[1]) * f) * k;
+                    this.paint(p < 1); if (p < 1) this.fly = requestAnimationFrame(step);
+                };
+                this.fly = requestAnimationFrame(step);
+            },
+            home(now) { const l = main(); this.region(l && l.home || HOME, now); },
+            zoom(f, px = this.w / 2, py = this.h / 2, fast) {
+                const k = Math.max(this.min(), Math.min(this.max(), this.k * f)), r = k / this.k;
+                const t = [k, px - (px - this.x) * r, py - (py - this.y) * r];
+                if (fast) { cancelAnimationFrame(this.fly); [this.k, this.x, this.y] = t; this.clamp(); this.move(); } else this.go(t);
+            },
+            region(b, now) { const pts = []; for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) pts.push(...project(b[0] + (b[2] - b[0]) * i / 12, b[1] + (b[3] - b[1]) * j / 12)); this.go(this.frame(boxOf([pts]), 6), now); },
+            fresh() { this.base = ''; this.redraw(); },
+            redraw() { if (this.queued) return; this.queued = true; requestAnimationFrame(() => { this.queued = false; this.paint(false); }); },
+            move() { if (this.queued) return; this.queued = true; requestAnimationFrame(() => { this.queued = false; this.paint(true); }); },
+            // في أثناء السحب: إن كان الرسم الكامل بطيئًا على الجهاز نحرك آخر صورة، ثم نرسم عند التوقف
+            paint(moving) {
+                if (!this.w) return;
+                clearTimeout(this.rest);
+                const now = performance.now(), wait = now - this.last; this.last = now;
+                if (moving && wait < 300) { this.late = wait > 42 ? this.late + 1 : Math.max(0, this.late - .5); if (this.late > 3 || this.cost > 22) this.slow = true; }
+                if (moving && this.slow && this.snap && now - this.full < 400) {
+                    const s = this.snap, r = this.k / s.k;
+                    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#dde9ee'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(s.c, (this.x - s.x * r) * this.dpr, (this.y - s.y * r) * this.dpr, s.c.width * r, s.c.height * r);
+                    this.rest = setTimeout(() => this.paint(false), 90); return;
+                }
+                const t = performance.now(), key = [this.k, this.x, this.y].join();
+                if (key !== this.base) { drawBase(); this.base = key; this.cost = this.cost ? this.cost * .6 + (performance.now() - t) * .4 : performance.now() - t; }
+                drawLayers(); this.full = performance.now();
+                const c = this.snap && this.snap.c || document.createElement('canvas'); if (c.width !== canvas.width || c.height !== canvas.height) { c.width = canvas.width; c.height = canvas.height; }
+                const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0); this.snap = { c, k: this.k, x: this.x, y: this.y };
+            },
+            at(px, py) { return [(px - this.x) / this.k, (py - this.y) / this.k]; },
+            to(p) { return [p[0] * this.k + this.x, p[1] * this.k + this.y]; }
+        };
+        const enter = (g) => { g.setTransform(view.dpr * view.k, 0, 0, view.dpr * view.k, view.dpr * view.x, view.dpr * view.y); g.lineJoin = g.lineCap = 'round'; };
+        const leave = (g) => g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+        const stroke = (g, path, color, px) => { g.strokeStyle = color; g.lineWidth = px / view.k; g.stroke(path); };
+        const seen = (b) => { const k = view.k; return b[2] * k + view.x > 0 && b[0] * k + view.x < view.w && b[3] * k + view.y > 0 && b[1] * k + view.y < view.h; };
+        const wide = (b) => Math.max(b[2] - b[0], b[3] - b[1]) * view.k;
+
+        // الأسماء: يوضع الأهم أولًا، وما يتداخل معه يُترك
+        const labels = {
+            list: [], start() { this.list = []; },
+            put(text, x, y, { size = 13, weight = 700, color = '#2c2823', halo = 'rgba(253,251,246,.94)', align = 'center' } = {}) {
+                ctx.font = `${weight} ${size}px ${FONT}`; const w = ctx.measureText(text).width, h = size * .6, x0 = align === 'center' ? x - w / 2 : align === 'left' ? x : x - w, b = [x0 - 3, y - h, x0 + w + 3, y + h];
+                if (b[0] < 0 || b[1] < 0 || b[2] > view.w || b[3] > view.h) return false;
+                if (this.list.some(o => o[0] < b[2] && o[2] > b[0] && o[1] < b[3] && o[3] > b[1])) return false;
+                this.list.push(b);
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = halo; ctx.strokeText(text, x0 + w / 2, y); ctx.fillStyle = color; ctx.fillText(text, x0 + w / 2, y); return true;
+            }
+        };
+
+        const fillLand = (g, near) => {
+            if (!near) return g.fill(lowLand, 'evenodd');
+            LANDS.forEach(l => { if (seen(l.box)) l.parts.forEach(p => { if (seen(p.box) && wide(p.box) > .8) g.fill(p.path, 'evenodd'); }); });
+            ZONES.forEach(q => { if (q.own) q.parts.forEach(p => { if (seen(p.box)) g.fill(p.path, 'evenodd'); }); });
+        };
+        function drawBase() {
+            const k = view.k, z = k / view.min(), near = z > 3.6, g = ug;
+            leave(g); g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, view.w, view.h); enter(g);
+            g.fillStyle = '#dde9ee'; g.fill(globe); g.fillStyle = '#f5eedd'; fillLand(g, near);
+            if (relief.complete && relief.naturalWidth) { g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = z < 8 ? .55 : Math.max(.12, .55 - (z - 8) * .02); g.drawImage(relief, 0, 0, MAP.W, MAP.H); g.restore(); }
+            if (z > 2.2) stroke(g, streamPath, 'rgba(120,170,196,.4)', .7);
+            stroke(g, riverPath, 'rgba(98,152,184,.65)', z > 3 ? 1.2 : .8);
+            g.fillStyle = '#c3dbe6'; g.fill(lakePath);
+            if (near) EDGES.forEach(e => { if (seen(e.box) && wide(e.box) > 1) stroke(g, e.path || (e.path = pathOf([e.p])), 'rgba(120,108,86,.5)', .8); });
+            else stroke(g, lowEdges, 'rgba(140,128,104,.6)', .6);
+            g.setLineDash([5 / k, 4 / k]); stroke(g, DASH, 'rgba(140,127,102,.8)', near ? 1 : .6); g.setLineDash([]);
+        }
+
+        // ما يظهر من كل طبقة: عند فتح بطاقة تظهر مواضعها ورحلاتها وحدها
+        const inYear = (x, l) => !l.time || !x.y || (x.y[0] <= ui.year[l.key] && x.y[1] >= ui.year[l.key]);
+        const picked = () => ui.tab === 'card' ? ui.item : '';
+        const placesOf = (l) => { const it = l === main() ? picked() : ''; return l.places.filter(p => inYear(p, l) && (it ? p.who.includes(it) : p.id === ui.at && l === main() || !ui.off.includes(`${l.key}:${p.kind}`) && (!(l.kinds[p.kind] || {}).less || view.k / view.min() > 34))); };
+        const routesOf = (l) => { const it = l === main() ? picked() : ''; return l.routes.filter(r => inYear(r, l) && (it ? r.item === it || (r.also || []).includes(it) : !ui.off.includes(`${l.key}:routes`))); };
+        const areasOf = (l) => { const it = l === main() ? picked() : ''; return l.areas.filter(a => inYear(a, l) && (it ? a.item === it : !ui.off.includes(`${l.key}:areas`))); };
+        const tintOf = (p) => p.color || (p.of.kinds[p.kind] || {}).color || p.of.color;
+
+        const mark = (g, shape, x, y, r, fill, line) => {
+            g.beginPath();
+            if (shape === 'diamond') { g.moveTo(x, y - r * 1.3); g.lineTo(x + r * 1.3, y); g.lineTo(x, y + r * 1.3); g.lineTo(x - r * 1.3, y); g.closePath(); }
+            else if (shape === 'square') g.rect(x - r * .92, y - r * .92, r * 1.84, r * 1.84); else g.arc(x, y, r, 0, 7);
+            g.lineJoin = 'round'; g.strokeStyle = '#fdfbf6'; g.lineWidth = 5; g.stroke(); g.fillStyle = fill; g.fill(); g.strokeStyle = line; g.lineWidth = 2.4; g.stroke();
+        };
+        let spots = [];                                             // مواضع العلامات على الشاشة، للضغط
+        function drawLayers() {
+            const z = view.k / view.min(), big = view.w > 640, one = picked();
+            ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(under, 0, 0); labels.start(); spots = [];
+            enter(ctx);
+            if (ui.land && landOf[ui.land]) landOf[ui.land].parts.forEach(p => { ctx.fillStyle = 'rgba(27,94,67,.16)'; ctx.fill(p.path, 'evenodd'); stroke(ctx, p.path, '#1B5E43', 1.6); });
+            shown().forEach(l => areasOf(l).forEach(a => { if (!seen(a.box)) return; ctx.globalAlpha = .32; ctx.fillStyle = a.color || l.color; ctx.fill(a.path); ctx.globalAlpha = 1; ctx.setLineDash(a.deg === 'known' ? [7 / view.k, 6 / view.k] : []); stroke(ctx, a.path, a.color || l.color, 1.6); ctx.setLineDash([]); }));
+            shown().forEach(l => routesOf(l).forEach(r => {
+                if (!seen(r.box)) return; const c = l.colorOf(r.item), strong = one || l !== main();
+                ctx.globalAlpha = strong ? .9 : .7; stroke(ctx, r.path, '#fdfbf6', strong ? 6 : 4.4);
+                ctx.globalAlpha = strong ? 1 : .72; ctx.setLineDash(r.deg === 'known' ? [8 / view.k, 7 / view.k] : []); stroke(ctx, r.path, c, strong ? 3 : 2); ctx.setLineDash([]);
+            }));
+            leave(ctx); ctx.globalAlpha = 1;
+            // سهم الاتجاه
+            shown().forEach(l => routesOf(l).forEach(r => {
+                if (wide(r.box) < 34) return; const n = r.q.length / 2, i = Math.max(1, Math.round(n * .58)) * 2, [x, y] = view.to([r.q[i], r.q[i + 1]]), [u, v] = view.to([r.q[i - 2], r.q[i - 1]]), t = Math.atan2(y - v, x - u), s = one ? 8 : 6;
+                ctx.save(); ctx.translate(x, y); ctx.rotate(t); ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s * .8, s * .8); ctx.lineTo(-s * .8, -s * .8); ctx.closePath(); ctx.strokeStyle = '#fdfbf6'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = l.colorOf(r.item); ctx.fill(); ctx.restore();
+            }));
+            const all = shown().flatMap(l => placesOf(l).map(p => ({ p, l }))).map(o => { const [x, y] = view.to(o.p.p); return { ...o, x, y }; }).filter(o => o.x > -12 && o.y > -12 && o.x < view.w + 12 && o.y < view.h + 12);
+            all.sort((a, b) => (b.p.id === ui.at) - (a.p.id === ui.at) || b.p.who.length - a.p.who.length);
+            [...all].reverse().forEach(({ p, l, x, y }) => {
+                const c = one && p.kind !== 'nation' ? l.colorOf(ui.item) : tintOf(p), on = p.id === ui.at, r = (big ? 6 : 5.2) + (on ? 2.5 : 0);
+                mark(ctx, (l.kinds[p.kind] || {}).shape, x, y, r, p.deg === 'sure' ? c : '#fdfbf6', c); spots.push({ p, l, x, y }); labels.list.push([x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
+            });
+            // الاسم حول العلامة حيث يتسع، وتحته من فيه
+            all.forEach(({ p, l, x, y }) => {
+                const size = big ? 14 : 12.5, who = p.who.filter(w => !one || w !== one).map(w => (l.byId[w] || {}).short || (l.byId[w] || {}).ar).filter(Boolean), sub = one ? '' : who.slice(0, 3).join('، ') + (who.length > 3 ? '…' : '');
+                const at = [[x, y + 17, 'center'], [x + 12, y, 'left'], [x - 12, y, 'right'], [x, y - 17, 'center'], [x + 10, y + 15, 'left'], [x - 10, y + 15, 'right'], [x + 10, y - 15, 'left'], [x - 10, y - 15, 'right']].find(([a, b, c]) => labels.put(p.ar, a, b, { size, weight: 800, align: c }));
+                if (at && sub && z > (big ? 6.5 : 8)) labels.put(sub, at[0], at[1] + (at[1] < y - 8 ? -1 : 1) * (big ? 17 : 16), { size: 12, weight: 700, color: '#17503a', align: at[2] });
+            });
+            SEAS.forEach(s => { if (s.lv && z < [0, big ? 1.8 : 3, 3.6, 6.5][s.lv]) return; const [x, y] = view.to(s.at); labels.put(s.t, x, y, { size: s.lv ? 12 : 13, weight: 500, color: '#4b7a92', halo: 'rgba(221,233,238,.9)' }); });
+            [...LANDS].sort((a, b) => b.size - a.size).forEach(c => {
+                if (!c.l || !seen(c.box) || c.iso === 'aq') return; const w = (c.big.box[2] - c.big.box[0]) * view.k; if (w < (z > 25 ? 8 : 40)) return;
+                const [x, y] = view.to(c.l); labels.put(c.ar, x, y, { size: w > 90 ? 12.5 : 11.5, weight: 500, color: '#7a705f', halo: 'rgba(245,238,221,.8)' });
+            });
+        }
+
+        /* ------------------------------ الضغط والسحب: كما في geography.html ------------------------------ */
+
+        const landAt = (x, y) => {
+            for (const l of LANDS) if (x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3] && l.parts.some(p => x >= p.box[0] && x <= p.box[2] && y >= p.box[1] && y <= p.box[3] && inRings(p.rings, x, y))) return l.iso;
+            return '';
+        };
+        const spotAt = (px, py, r) => spots.map(s => [Math.hypot(s.x - px, s.y - py), s]).filter(s => s[0] < r).sort((a, b) => a[0] - b[0]).map(s => s[1])[0];
+        const showPanel = () => { if (innerWidth < 1024) setTimeout(() => { const r = $('panel').getBoundingClientRect(); if (r.top > innerHeight - 170) window.scrollBy({ top: r.top - innerHeight + 300, behavior: calm() ? 'auto' : 'smooth' }); }, 60); };
+        const hashNow = () => { let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { } return h; };
+        const go = (h) => { if (hashNow() !== h) location.hash = h; else route(); };
+        const tap = (px, py) => {
+            const s = spotAt(px, py, 24);
+            if (s) { stay = true; if (s.l !== main()) { ui.more = [main().key, ...ui.more].filter(k => k !== s.l.key); ui.layer = s.l.key; } go(`${root()}/at=${s.p.id}`); return showPanel(); }
+            const [x, y] = view.at(px, py), a = shown().flatMap(areasOf).find(a => inRings([a.q], x, y));
+            if (a && a.item) { stay = true; go(`${a.of.key}/${a.item}`); return showPanel(); }
+            const iso = landAt(x, y); if (iso) { stay = true; go(`${root()}/land=${iso}`); showPanel(); }
+        };
+        let stay = false;                                           // الضغط على الخارطة لا يحرّكها
+
+        const fingers = new Map(); let grip = null;
+        const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+        canvas.addEventListener('pointerdown', (e) => {
+            if (e.button) return; canvas.setPointerCapture(e.pointerId); cancelAnimationFrame(view.fly);
+            fingers.set(e.pointerId, local(e)); const p = [...fingers.values()];
+            grip = { moved: p.length > 1 || (grip && grip.moved && fingers.size > 1), at: local(e), gap: p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0 };
+            $('tip').textContent = '';
+        });
+        canvas.addEventListener('pointermove', (e) => {
+            if (!fingers.has(e.pointerId)) return hover(e);
+            const old = fingers.get(e.pointerId), now = local(e); fingers.set(e.pointerId, now); const p = [...fingers.values()];
+            if (p.length === 1) {
+                if (!grip.moved && Math.hypot(now[0] - grip.at[0], now[1] - grip.at[1]) < 6) return;
+                if (!grip.moved) { grip.moved = true; canvas.classList.add('is-drag'); view.x += now[0] - grip.at[0]; view.y += now[1] - grip.at[1]; }
+                else { view.x += now[0] - old[0]; view.y += now[1] - old[1]; }
+                view.clamp(); view.move();
+            } else if (p.length === 2) {
+                const g = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); view.x += (now[0] - old[0]) / 2; view.y += (now[1] - old[1]) / 2;
+                if (grip.gap > 0) view.zoom(g / grip.gap, (p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2, true); grip.gap = g;
+            }
+        });
+        const lift = (e) => {
+            if (!fingers.delete(e.pointerId)) return; canvas.classList.remove('is-drag');
+            if (fingers.size) { grip.gap = 0; return; }
+            if (grip.moved) view.redraw(); else if (e.type === 'pointerup') tap(...local(e));
+        };
+        canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+        canvas.addEventListener('wheel', (e) => { e.preventDefault(); view.zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaMode ? e.deltaY * 20 : e.deltaY)) * (e.ctrlKey ? .012 : .0045)), ...local(e), true); }, { passive: false });
+        canvas.addEventListener('pointerleave', () => { $('tip').textContent = ''; });
+        canvas.addEventListener('keydown', (e) => {
+            const s = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key];
+            if (s) { e.preventDefault(); view.go([view.k, view.x + s[0], view.y + s[1]], true); }
+            else if (e.key === '+' || e.key === '=') view.zoom(1.5); else if (e.key === '-') view.zoom(1 / 1.5); else if (e.key === '0') view.home();
+        });
+        let hoverAt = 0;
+        const hover = (e) => {
+            if (e.pointerType !== 'mouse' || performance.now() - hoverAt < 40) return; hoverAt = performance.now();
+            const p = local(e), s = spotAt(...p, 16), iso = s ? '' : landAt(...view.at(...p)), t = $('tip'); canvas.classList.toggle('is-over', !!(s || iso));
+            t.textContent = s ? [s.p.ar, s.p.who.map(w => s.l.byId[w].short || s.l.byId[w].ar).join('، ')].filter(Boolean).join(' · ') : iso ? MAP.countries[iso].ar : '';
+            if (t.textContent) { const w = t.offsetWidth; t.style.transform = `translate(${Math.min(view.w - w - 6, Math.max(6, p[0] - w / 2))}px, ${p[1] > 46 ? p[1] - 40 : p[1] + 20}px)`; }
+        };
+
+        /* ------------------------------ أزرار الخارطة ولوحتها ------------------------------ */
+
+        const shapeSvg = (shape, c, full) => `<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><${shape === 'diamond' ? 'path d="M7.5 1.4 13.6 7.5 7.5 13.6 1.4 7.5Z"' : shape === 'square' ? 'rect x="2.4" y="2.4" width="10.2" height="10.2"' : 'circle cx="7.5" cy="7.5" r="5.3"'} fill="${full ? c : '#fdfbf6'}" stroke="${c}" stroke-width="2"/></svg>`;
+        const lineSvg = (dash) => `<svg width="30" height="8" viewBox="0 0 30 8" aria-hidden="true"><path d="M1 4H29" stroke="#5b5143" stroke-width="2.6" ${dash ? 'stroke-dasharray="6 5"' : ''}/></svg>`;
+        const paintControls = () => {
+            const l = main(), one = ui.tab === 'card', keep = ($('controls').querySelector('.scroll-row') || {}).scrollLeft || 0;
+            const kinds = shown().flatMap(x => [...Object.entries(x.kinds).filter(([k]) => x.places.some(p => p.kind === k)).map(([k, v]) => [`${x.key}:${k}`, v.many || v.ar, v.shape, v.color || x.color]), ...(x.routes.length ? [[`${x.key}:routes`, x.routesAr || 'الرحلات', 'line', x.color]] : []), ...(x.areas.length ? [[`${x.key}:areas`, x.areasAr || 'المساحات', 'square', x.color]] : [])].map(k => [...k, x]));
+            $('controls').innerHTML = `<div class="grid gap-2 xl:flex xl:justify-between xl:items-center"><label class="block w-full" style="max-width:420px"><span class="sr-only">اختر</span><select class="at-select" id="pick">${`<option value="">${esc(l.pick || 'اختر بطاقة لترى مواضعها')}</option>` + (l.groups || [{ id: undefined, ar: l.ar }]).map(g => `<optgroup label="${esc(g.ar)}">${l.items.filter(i => i.g === g.id).map(i => `<option value="${i.id}" ${one && i.id === ui.item ? 'selected' : ''}>${esc(l.nameOf(i.id))}</option>`).join('')}</optgroup>`).join('')}</select></label>
+                ${one ? '' : `<div class="scroll-row">${kinds.map(([id, ar, shape, c, x]) => `<button class="at-btn" data-kind="${id}" aria-pressed="${!ui.off.includes(id)}">${shape === 'line' ? lineSvg() : shapeSvg(shape, c, true)}${esc(ar)}${ui.more.length ? ` <small>${esc(x.en)}</small>` : ''}</button>`).join('')}</div>`}</div>`;
+            const row = $('controls').querySelector('.scroll-row'); if (row) row.scrollLeft = keep;
+            const some = shown().flatMap(placesOf), used = [...new Set(some.map(p => p.kind))];
+            $('legend').innerHTML = `<span>${lineSvg()}رحلة ثابتة</span><span>${lineSvg(true)}رحلة مشهورة</span><span>${shapeSvg('circle', '#5b5143', true)}موضع ثابت</span><span>${shapeSvg('circle', '#5b5143')}موضع مشهور</span>` + (one ? '' : used.length ? `<span aria-hidden="true">·</span>` : '') + (one ? '' : shown().flatMap(x => used.filter(k => x.kinds[k]).map(k => `<span>${shapeSvg(x.kinds[k].shape, x.kinds[k].color || x.color, true)}${esc(x.kinds[k].ar)}</span>`)).join(''));
+            $('map-note').textContent = l.note || '';
+        };
+        const landLink = (iso) => { const c = MAP.countries[iso]; return !c ? '' : c.t ? `<a class="at-link" href="travel-open.html#${c.t}">${esc(c.ar)}</a>` : esc(c.ar); };
+        const backBtn = () => `<a class="at-btn mt-4" href="#${root()}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>كل المواضع</a>`;
+        const placeRow = (p) => `<li class="row"><a class="at-link ar-name font-extrabold" href="#${root()}/at=${p.id}">${esc(p.ar)}</a> ${p.of.kit.deg(p.deg)}<p class="leading-relaxed text-[15px]">${p.of.kit.rich(p.text)}</p></li>`;
+        const paintPanel = () => {
+            const l = main(), kit = l.kit, el = $('panel');
+            if (ui.tab === 'card') {
+                const p = placesOf(l), r = routesOf(l);
+                el.innerHTML = `${r.length ? `<h2 class="ar-name text-lg font-extrabold">${esc(l.routesAr || 'الرحلات')}</h2><ul>${r.map(x => `<li class="row"><b class="ar-name">${esc(x.ar)}</b> ${kit.deg(x.deg)}<p class="leading-relaxed text-[15px]">${kit.rich(x.text)}</p></li>`).join('')}</ul>` : ''}<h2 class="ar-name text-lg font-extrabold ${r.length ? 'mt-3' : ''}">المواضع</h2><ul>${p.map(placeRow).join('')}</ul>`;
+            } else if (ui.at) {
+                const p = l.placeBy[ui.at], nation = p.nation ? `<a class="at-btn mt-3" href="${kit.href('nations=' + p.nation)}">القوم وعاقبتهم</a>` : '';
+                el.innerHTML = `<h2 class="ar-name text-2xl font-extrabold">${esc(p.ar)}</h2><p class="mt-1">${kit.deg(p.deg)}${p.c ? ` <span class="text-slate-500">في</span> ${landLink(p.c)}` : ''}</p><p class="leading-loose mt-3">${kit.rich(p.text)}</p>${p.who.length ? `<div class="flex flex-wrap gap-2 mt-3">${p.who.map(kit.chip).join('')}</div>` : ''}<div class="flex flex-wrap gap-2">${nation}${backBtn()}</div>`;
+            } else if (ui.land) {
+                const here = shown().flatMap(x => x.places.filter(p => p.c === ui.land));
+                el.innerHTML = `<h2 class="ar-name text-2xl font-extrabold">${landLink(ui.land)}</h2>${here.length ? `<ul class="mt-2">${here.map(placeRow).join('')}</ul>` : '<p class="mt-2 leading-relaxed">ليس فيه موضع في هذا الأطلس.</p>'}${backBtn()}`;
+            } else {
+                const placed = new Set([...l.places.flatMap(p => p.who), ...l.routes.map(r => r.item), ...l.areas.map(a => a.item)]), off = l.items.filter(i => !placed.has(i.id));
+                el.innerHTML = `<h1 class="ar-name text-2xl font-extrabold">${esc(l.ar)}</h1><p class="text-slate-600 leading-relaxed mt-1">اضغط علامة على الخارطة، أو اختر من القائمة.</p>${(l.groups || [{ id: undefined, ar: l.ar }]).map(g => { const x = l.items.filter(i => i.g === g.id && placed.has(i.id)); return x.length ? `<h3 class="ar-name font-extrabold mt-4 mb-2">${esc(g.ar)}</h3><div class="flex flex-wrap gap-2">${x.map(i => kit.chip(i.id)).join('')}</div>` : ''; }).join('')}
+                    ${off.length ? `<h3 class="ar-name font-extrabold mt-5 mb-1">${esc(l.absent || 'ليس لهم موضع على الخارطة')}</h3><div class="flex flex-wrap gap-2 mt-2">${off.map(i => kit.chip(i.id)).join('')}</div>` : ''}`;
+            }
+            el.scrollTop = 0;
+        };
+
+        /* ------------------------------ الشريط الزمني لمن له شريط ------------------------------ */
+
+        const timed = () => shown().find(l => l.time);
+        const yearLabel = (l) => l.time.label ? l.time.label(ui.year[l.key]) : String(ui.year[l.key]);
+        const paintTime = () => {
+            const l = timed(); $('time').hidden = !l || ui.tab === 'card'; if (!l) return; const t = l.time, r = $('range');
+            r.min = t.from; r.max = t.to; r.step = t.step || 1; r.value = ui.year[l.key]; r.setAttribute('aria-valuetext', yearLabel(l)); $('time-now').textContent = yearLabel(l);
+            $('marks').innerHTML = (t.marks || []).map(y => `<span style="right:${(y - t.from) / (t.to - t.from) * 100}%">${esc(t.label ? t.label(y) : y)}</span>`).join('');
+        };
+        $('range').addEventListener('input', () => { const l = timed(); if (!l) return; ui.year[l.key] = Number($('range').value); $('time-now').textContent = yearLabel(l); $('range').setAttribute('aria-valuetext', yearLabel(l)); view.redraw(); });
+
+        /* ------------------------------ البحث ------------------------------ */
+
+        let INDEX = null;
+        const index = () => {
+            const list = []; const add = (l, ar, kind, href, text = '', also = '', rank = 1) => list.push({ ar, kind, href: `${l.key}/${href}`, text, rank, n: norm(ar), e: norm(also), t: norm(text) });
+            LAYERS.map(x => READY[x.key]).filter(Boolean).forEach(l => {
+                l.items.forEach(i => add(l, l.nameOf(i.id), ((l.groups || []).find(g => g.id === i.g) || {}).short || l.en, i.id, i.sum || '', [i.ar, i.en, ...(i.aka || [])].join(' '), 0));
+                l.places.forEach(p => add(l, p.ar, 'موضع', `at=${p.id}`, p.who.map(w => l.byId[w].ar).join('، ')));
+                l.pages.forEach(p => add(l, p.ar, 'صفحة', p.id, '', p.en)); if (l.search) l.search(l.kit).forEach(x => add(l, x.ar, x.kind, x.href, x.text, x.also));
+            });
+            return list;
+        };
+        const search = async () => {
+            const el = $('hits'), q = norm($('find').value); if (q.length < 2) { el.innerHTML = ''; return; }
+            await Promise.all(LAYERS.map(l => load(l.key).catch(() => { }))); if (q !== norm($('find').value)) return;
+            INDEX = INDEX && INDEX.size === Object.keys(READY).length ? INDEX : Object.assign(index(), { size: Object.keys(READY).length });
+            const near = (t) => !t ? 9 : t === q || t === 'ال' + q ? 0 : t.startsWith(q) || t.startsWith('ال' + q) ? 1 : t.split(' ').some(w => w.startsWith(q) || w.startsWith('ال' + q)) ? 2 : t.includes(q) ? 3 : 9;
+            const hits = INDEX.map(x => ({ x, s: Math.min(near(x.n), near(x.e)) * 2 + x.rank * .3, d: near(x.t) })).map(h => ({ x: h.x, s: Math.min(h.s, h.d < 9 ? 8 + h.d : 99) })).filter(h => h.s < 17).sort((a, b) => a.s - b.s).slice(0, 24);
+            el.innerHTML = hits.length ? hits.map(({ x }) => `<a href="#${esc(x.href)}"><span class="flex justify-between gap-3"><b class="ar-name">${esc(x.ar)}</b><span class="text-sm text-slate-500 shrink-0">${esc(x.kind)}</span></span>${x.text ? `<span class="block text-sm text-slate-600 leading-relaxed">${esc(x.text.length > 110 ? x.text.slice(0, 105).replace(/\s\S*$/, '') + '…' : x.text)}</span>` : ''}</a>`).join('') : '<p class="p-4 text-slate-500">لا نتيجة.</p>';
+        };
+        $('find').addEventListener('input', search);
+        $('find').addEventListener('focus', () => { if ($('find').value) search(); });
+        $('find').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { const a = $('hits').querySelector('a'); if (a) a.click(); } else if (e.key === 'Escape') $('hits').innerHTML = '';
+            else if (e.key === 'ArrowDown') { const a = $('hits').querySelector('a'); if (a) { e.preventDefault(); a.focus(); } }
+        });
+        $('hits').addEventListener('keydown', (e) => { const a = document.activeElement, n = e.key === 'ArrowDown' ? a.nextElementSibling : e.key === 'ArrowUp' ? a.previousElementSibling || $('find') : null; if (n) { e.preventDefault(); n.focus(); } });
+        document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#hits, #find')) $('hits').innerHTML = ''; });
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        // رابط Islamic يعمل حين تكون صفحته مرفوعة
+        let islamic = false; fetch('islamic.html', { method: 'HEAD' }).then(r => { if (r.ok) { islamic = true; crumb(); } }).catch(() => { });
+        let crumbName = '';
+        const crumb = (name = crumbName) => {
+            crumbName = name; const sep = '<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>', el = $('breadcrumb'), l = main();
+            el.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>${sep}${islamic ? '<a href="islamic.html" class="hover:text-slate-900 transition font-medium">Islamic</a>' : '<span class="font-medium">Islamic</span>'}${sep}<a href="atlas.html#${ui.layer}" class="hover:text-slate-900 transition">Islamic Atlas</a>${l ? `${sep}<a href="#${l.key}" class="hover:text-slate-900 transition">${esc(l.en)}</a>` : ''}${name ? `${sep}<span class="text-slate-800">${esc(name)}</span>` : ''}`;
+            el.scrollLeft = el.scrollWidth;
+        };
+        const paintTabs = () => {
+            const l = main(), cur = ui.tab === 'card' ? (l.pages.find(p => p.id === 'cards') ? 'cards' : 'map') : ui.tab;
+            // أزرار الطبقات تظهر حين تكون أكثر من طبقة
+            $('layers').hidden = LAYERS.length < 2;
+            $('layers').innerHTML = LAYERS.length < 2 ? '' : LAYERS.map(x => `<a class="at-btn" href="#${x.key}" ${x.key === ui.layer ? 'aria-current="true"' : ''}><i class="fa-solid ${x.icon}" aria-hidden="true"></i>${x.en}</a>`).join('') + LAYERS.filter(x => x.key !== ui.layer).map(x => `<button class="at-btn" data-more="${x.key}" aria-pressed="${ui.more.includes(x.key)}"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>+ ${x.en}</button>`).join('');
+            const tabs = [['map', 'Map', 'fa-map', `#${root()}`], ...l.pages.map(p => [p.id, p.en, p.icon, `#${l.key}/${p.id}`])];
+            $('tabs').innerHTML = tabs.map(([k, t, i, h]) => `<a href="${h}" class="at-tab inline-flex items-center gap-2 px-4 rounded-xl font-bold text-sm whitespace-nowrap" ${cur === k ? 'aria-current="page"' : ''}><i class="fa-solid ${i}" aria-hidden="true"></i>${t}</a>`).join('');
+            const row = $('tabs'), on = row.querySelector('[aria-current]'); if (on) row.scrollLeft = on.offsetLeft - 60;
+        };
+        const frameOf = (l, id) => { const p = l.places.filter(p => p.who.includes(id) && (id !== 'muhammad' || !(l.kinds[p.kind] || {}).less || true)), r = l.routes.filter(r => r.item === id || (r.also || []).includes(id)), a = l.areas.filter(a => a.item === id), q = [...p.map(x => x.p), ...r.map(x => x.q), ...a.map(x => x.q)]; return q.length ? boxOf(q) : null; };
+
+        let turn = '';
+        const route = async () => {
+            $('hits').innerHTML = ''; $('tip').textContent = '';
+            const h = hashNow(), cut = h.indexOf('/'), keys = (cut < 0 ? h : h.slice(0, cut)).toLowerCase().split('+').filter(k => LAYERS.some(l => l.key === k)), path = cut < 0 ? '' : h.slice(cut + 1);
+            const want = keys.length ? keys : [LAYERS[0].key];
+            try { await Promise.all(want.map(load)); } catch (e) { $('below').innerHTML = '<p class="p-4">تعذر تحميل الطبقة. أعد تحميل الصفحة.</p>'; return; }
+            if (h !== hashNow()) return;
+            const before = `${ui.layer}/${ui.tab}/${ui.tab === 'card' ? ui.item : ''}`, eq = path.indexOf('='), head = (eq < 0 ? path : path.slice(0, eq)).toLowerCase(), tail = eq < 0 ? '' : path.slice(eq + 1).toLowerCase();
+            ui.layer = want[0]; ui.more = want.slice(1); ui.at = ui.land = ui.sub = ''; const l = main();
+            if (l.byId[head]) { ui.tab = 'card'; ui.item = head; }
+            else if (l.pages.some(p => p.id === head)) { ui.tab = head; ui.sub = tail; }
+            else { ui.tab = 'map'; if (head === 'at' && l.placeBy[tail]) ui.at = tail; else if (head === 'land' && landOf[tail]) ui.land = tail; }
+
+            const now = `${ui.layer}/${ui.tab}/${ui.tab === 'card' ? ui.item : ''}`, it = ui.tab === 'card' ? l.byId[ui.item] : null, page = l.pages.find(p => p.id === ui.tab), box = it ? frameOf(l, it.id) : null, stage = ui.tab === 'map' || !!box, moved = before !== now || !turn;
+            const name = it ? l.nameOf(it.id) : page ? page.ar : ui.at ? l.placeBy[ui.at].ar : ui.land ? MAP.countries[ui.land].ar : l.ar;
+            document.title = `${name} · ${l.en} · Islamic Atlas | hejaili.com`; crumb(it ? it.en : page ? page.en : ui.land ? MAP.countries[ui.land].en : 'Map'); paintTabs();
+            const g = it && (l.groups || []).find(x => x.id === it.g);
+            $('hero').innerHTML = it ? `<div class="panel p-5 sm:p-6" style="border-right:5px solid ${g ? g.color : l.color}"><p class="text-sm font-bold" style="color:${g ? g.color : l.color}">${g ? esc(g.ar) : ''}</p><h1 class="ar-name text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">${esc(l.nameOf(it.id))}</h1><div class="mt-3 max-w-4xl">${l.side ? l.side(it, l.kit) : `<p class="leading-relaxed">${esc(it.sum || '')}</p>`}</div></div>${box ? '' : `<p class="notice mt-3">لا يوضع على الخارطة. ${it.place ? l.kit.rich(it.place[1]) : ''}</p>`}` : '';
+            $('stage').hidden = !stage;
+            if (moved && turn) window.scrollTo(0, 0);
+            if (stage) {
+                paintControls(); paintTime(); paintPanel();
+                const first = !view.w; view.resize(); view.fresh();
+                if (stay) stay = false;
+                else if (box) view.go(view.frame(box, Math.min(70, view.w * .14), 46), first);
+                else if (ui.at) { const p = l.placeBy[ui.at].p, k = Math.max(view.k, view.min() * 14); view.go([k, view.w / 2 - p[0] * k, view.h / 2 - p[1] * k], first); }
+                else if (ui.land) view.go(view.frame(landOf[ui.land].big.box, view.w * .14, 30), first);
+                else if (moved && !first) view.home();
+            }
+            stay = false;
+            $('below').innerHTML = it ? l.card(it, l.kit) : page ? page.html(l.kit, ui.sub) : '';
+            if (page && page.run) page.run($('below'), l.kit, ui.sub);
+            if (page && ui.sub) {
+                const row = $('below').querySelector(`#row-${CSS.escape(ui.sub)}`), pick = $('below').querySelector('#pick');
+                if (row) { row.classList.add('is-on'); row.scrollIntoView({ block: 'start' }); }
+                else if (pick && !moved && pick.getBoundingClientRect().top > innerHeight * .75) pick.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+            }
+            $('find').placeholder = l.find || 'ابحث في الأطلس'; turn = now;
+        };
+
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('a[href^="#"]');
+            if (a) { if (a.closest('#hits')) { $('find').value = ''; $('find').blur(); $('hits').innerHTML = ''; } if (a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } return; }
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.zoom) +d.zoom ? view.zoom(+d.zoom) : view.home();
+            else if (d.kind) { ui.off = ui.off.includes(d.kind) ? ui.off.filter(k => k !== d.kind) : [...ui.off, d.kind]; save(); paintControls(); view.redraw(); const n = $('controls').querySelector(`[data-kind="${d.kind}"]`); if (n) n.focus({ preventScroll: true }); }
+            else if (d.more) { const more = ui.more.includes(d.more) ? ui.more.filter(k => k !== d.more) : [...ui.more, d.more]; stay = true; go([ui.layer, ...more].join('+')); }
+        });
+        document.addEventListener('change', (e) => { if (e.target.id === 'pick') go(e.target.value ? `${ui.layer}/${e.target.value}` : root()); });
+
+        new ResizeObserver(() => { if (!$('stage').hidden) view.resize(); }).observe(canvas);
+        if (document.fonts) Promise.all(['500 13px Tajawal', '700 13px Tajawal', '800 13px Tajawal'].map(f => document.fonts.load(f, 'مكة'))).then(() => view.redraw()).catch(() => { });
+        window.addEventListener('hashchange', route);
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
