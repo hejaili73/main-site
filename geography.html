@@ -255,6 +255,7 @@
         .pick[aria-current] { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); color: var(--ink-strong); }
         @media (min-width: 1024px) { .pick-row { flex-wrap: wrap; gap: 6px; } .pick-row .pick { min-height: 36px; padding: 0 10px; font-size: 13.5px; } }
         .legend { align-items: center; } .legend svg { display: inline-block; margin-left: 6px; vertical-align: -2px; }
+        .year-row { display: flex; align-items: center; gap: 8px; } .year-row input { flex: 1 1 auto; min-width: 0; height: 40px; accent-color: var(--geo-tx); } .year-row output { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; color: var(--ink-strong); } .year-row .geo-btn { width: 44px; padding: 0; flex: none; }
         .bars { display: grid; gap: 6px; margin-top: 6px; }
         .bar-row { display: grid; grid-template-columns: 34% minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; line-height: 1.5; }
         .bar-row small, .bar-title span, .riches small { color: var(--ink-soft); font-size: 12px; font-weight: 500; }
@@ -339,6 +340,7 @@
              paint تلوين الدول عند اختيار عنصر، only ما يظهر معه من المواضع، country بطاقة الدولة، below ما تحت الخارطة
              views أوضاع للخارطة كلها، وworld(الوضع) تلوينها حين لا يُختار عنصر، layer.menu قائمة منسدلة بعناصر الطبقة بدل الأزرار، layer.quiet طبقة تبدأ مخفية، fit الدول التي تُقرّب إليها الخارطة عند اختيار عنصر (مثالها geography-languages.js)
              it.page صفحة بلا خارطة، فإن كان معها it.map بقيت الخارطة، it.zoom دولة تُقرّب إليها، it.shut علامة مفرغة
+             layer.views الأوضاع التي تظهر فيها الطبقة، viewOf وضع العنصر عند فتحه، panel قائمة لكل وضع، slider شريط سنين لوضع، show ما يظهر في السنة، yearFor سنة العنصر، extra أسئلة للاختبار وحده، layer.kind نوع سؤال الطبقة، quiz.solo وquiz.blind إخفاء المواضع أو الجواب (مثالها geography-names.js)
            ومزايا فرع له خارطة مستقلة (مثالها geography-uk.js):
              كل طبقة ليست off مقاطعاتها مرسومة. it.xy نقطة على خارطته، it.world عنصر يُعرض على خارطة العالم لا على خارطته
              map.inset إطار جانبي مكبّر، map.frames أطر لما نُقل من موضعه، colorBy.set ألوان غير regions، quiz.skip متى لا يصلح السؤال
@@ -349,7 +351,8 @@
             { key: 'us',    file: 'geography-us.js',    label: 'US States', ar: 'الولايات المتحدة', icon: 'fa-flag-usa',        land: 'us' },
             { key: 'uk',    file: 'geography-uk.js',    label: 'United Kingdom', ar: 'المملكة المتحدة', icon: 'fa-crown',         land: 'gb' },
             { key: 'minerals', file: 'geography-minerals.js', label: 'Minerals', ar: 'المعادن والثروات', icon: 'fa-gem', lands: 'riches-' },
-            { key: 'languages', file: 'geography-languages.js', label: 'Languages', ar: 'اللغات', icon: 'fa-language', lands: 'speaks-' }
+            { key: 'languages', file: 'geography-languages.js', label: 'Languages', ar: 'اللغات', icon: 'fa-language', lands: 'speaks-' },
+            { key: 'names', file: 'geography-names.js', label: 'Names & Borders', ar: 'الأسماء والحدود', icon: 'fa-signature', lands: 'named-' }
         ];
         const EXTRA = [{ key: 'records', label: 'Records', icon: 'fa-trophy' }, { key: 'quiz', label: 'Quiz', icon: 'fa-circle-question' }];
 
@@ -395,6 +398,7 @@
                     it.branch = b; it.layer = b.layerOf[it.k]; it.lands = (it.c || '').split(' ').filter(Boolean);
                     it.find = norm([it.ar, it.en, it.ab].filter(Boolean).join(' ')); it.layer.items.push(it); byId[it.id] = it;
                 });
+                (b.extra || []).forEach(l => { l.branch = b; l.key = `${b.key}.${l.id}`; l.items.forEach(it => { it.branch = b; it.layer = l; it.k = l.id; it.lands = []; }); });
                 loaded[b.key] = b;
             }
         };
@@ -570,10 +574,10 @@
 
         /* ------------------------------ الحالة ------------------------------ */
 
-        const ui = { tab: 'water', both: false, hidden: [], set: [], lines: [], world: 'family', color: '', below: 'table', a: '', b: '', sort: ['ar', 1], mode: 'p', picked: '', item: null, land: '', spot: null, hover: null };
-        try { const k = JSON.parse(sessionStorage.getItem('geography') || '{}'); ['both', 'hidden', 'set', 'lines', 'world', 'color', 'below', 'a', 'b', 'sort', 'mode'].forEach(x => { if (typeof k[x] === typeof ui[x]) ui[x] = k[x]; }); } catch (e) { }
+        const ui = { tab: 'water', both: false, hidden: [], set: [], lines: [], world: 'family', year: 1960, color: '', below: 'table', a: '', b: '', sort: ['ar', 1], mode: 'p', picked: '', item: null, land: '', spot: null, hover: null };
+        try { const k = JSON.parse(sessionStorage.getItem('geography') || '{}'); ['both', 'hidden', 'set', 'lines', 'world', 'year', 'color', 'below', 'a', 'b', 'sort', 'mode'].forEach(x => { if (typeof k[x] === typeof ui[x]) ui[x] = k[x]; }); } catch (e) { }
         if (!Array.isArray(ui.hidden)) ui.hidden = []; if (!Array.isArray(ui.set)) ui.set = []; if (!Array.isArray(ui.lines)) ui.lines = []; if (!Array.isArray(ui.sort)) ui.sort = ['ar', 1];
-        const save = () => { try { const { both, hidden, set, lines, world, color, below, a, b, sort, mode } = ui; sessionStorage.setItem('geography', JSON.stringify({ both, hidden, set, lines, world, color, below, a, b, sort, mode })); } catch (e) { } };
+        const save = () => { try { const { both, hidden, set, lines, world, year, color, below, a, b, sort, mode } = ui; sessionStorage.setItem('geography', JSON.stringify({ both, hidden, set, lines, world, year, color, below, a, b, sort, mode })); } catch (e) { } };
 
         let quiz = null;
         const metaOf = (key) => BRANCHES.find(b => b.key === key);
@@ -585,16 +589,17 @@
             const mate = ui.both && b.meta.pair && BRANCHES.find(x => x.pair === b.meta.pair && x.key !== b.key && loaded[x.key]);
             return mate ? [b, loaded[mate.key]] : [b];
         };
-        const layersOn = () => shown().flatMap(b => b.layers).filter(l => !l.off && (ui.tab === 'quiz' || !ui.hidden.includes(l.key)));
+        const layersOn = () => shown().flatMap(b => b.layers).filter(l => !l.off && inView(l) && (ui.tab === 'quiz' || !ui.hidden.includes(l.key)));
+        const inView = (l) => !l.views || ui.tab === 'quiz' || l.views.includes(ui.world);
 
         // عنصر يلوّن الخارطة، ويبقى تلوينه عند فتح بطاقة دولة. والمواضع التي تظهر معه
         const picked = () => ui.tab !== 'quiz' && ui.picked && byId[ui.picked] || null;
-        const painted = () => { const it = picked(), b = current(); return it ? it.branch.paint ? it.branch.paint(it, ui.mode) : null : b && b.world && ui.tab !== 'quiz' && !(ui.item && ui.item.page) ? b.world(ui.world) : null; };
+        const painted = () => { const it = picked(), b = current(); return it ? it.branch.paint ? it.branch.paint(it, ui.mode) : null : b && b.world && ui.tab !== 'quiz' && !(ui.item && ui.item.page) ? b.world(ui.world, ui.year) : null; };
         // منظر العالم بألوان كل الدول: مسار واحد مخفف لكل لون
         const lowWash = (w) => w.low || (w.low = Object.entries(w.color).reduce((m, [iso, c]) => { const l = landOf[iso], q = m[c] || (m[c] = new Path2D()); if (l) l.g.forEach(poly => poly.forEach(r => { const p = ARC.ring(r, ARC.low); if (p.length > 6) { trace(q, p); q.closePath(); } })); return m; }, {}));
         const itemsOn = () => {
             const it = picked() || (ui.tab !== 'quiz' && ui.item && (ui.item.page || ui.item.world) ? ui.item : null), only = it && it.branch.only && it.branch.only(it);
-            return only ? it.branch.items.filter(s => only(s) && !ui.hidden.includes(s.layer.key)) : layersOn().flatMap(l => l.items);
+            return only ? it.branch.items.filter(s => only(s) && !ui.hidden.includes(s.layer.key)) : layersOn().flatMap(l => l.branch.show && ui.tab !== 'quiz' ? l.items.filter(i => l.branch.show(i, ui.world, ui.year)) : l.items);
         };
 
         /* ------------------------------ الخارطة ------------------------------ */
@@ -984,7 +989,7 @@
             const btn = (l) => `<button class="geo-btn layer-btn" style="--c:${l.color}" data-layer="${l.key}" aria-pressed="${!ui.hidden.includes(l.key)}"><span class="dot ${l.shape ? `is-${l.shape}` : ''}"></span>${l.ar}</button>`;
             const layers = shown().map(x => {
                 const seenGroups = new Set();
-                return x.layers.filter(l => !l.off).map(l => {
+                return x.layers.filter(l => !l.off && inView(l)).map(l => {
                     const g = l.group && x.groups[l.group]; let pre = '';
                     if (g && !seenGroups.has(l.group)) { seenGroups.add(l.group); const all = x.layers.filter(q => q.group === l.group); pre = `<button class="geo-btn" data-group="${x.key}.${l.group}" aria-pressed="${all.some(q => !ui.hidden.includes(q.key))}">${g.ar}</button>`; }
                     return pre + btn(l);
@@ -993,7 +998,9 @@
             const bothBtn = mate ? `<button class="geo-btn" data-both aria-pressed="${ui.both}"><i class="fa-solid ${mate.icon}"></i>أظهر معها ${mate.ar}</button>` : '';
             const linesBtn = `<button class="geo-btn" data-lines aria-expanded="${!!ui.openLines}" aria-pressed="${!!ui.openLines || ui.lines.length > 0}"><i class="fa-solid fa-globe"></i>الخطوط</button>`;
             const views = b.views ? `<div class="flex flex-wrap items-center gap-2" style="padding:2px">${b.views.map(v => `<button class="geo-btn" data-world="${v.id}" aria-pressed="${v.go ? !!(ui.picked && !byId[ui.picked].page) : !ui.picked && !(ui.item && ui.item.page) && ui.world === v.id}"><i class="fa-solid ${v.icon}" aria-hidden="true"></i>${v.ar}</button>`).join('')}${b.layers.filter(l => l.menu).map(l => `<label class="sr-only" for="menu-${l.id}">${l.ar}</label><select id="menu-${l.id}" class="geo-select" data-menu style="width:auto;flex:1 1 190px;max-width:420px;min-height:40px"><option value="">اختر ${l.one}...</option>${l.menu().map(([g, its]) => `<optgroup label="${esc(g)}">${its.map(it => `<option value="${it.id}" ${ui.picked === it.id ? 'selected' : ''}>${esc(it.ar)}</option>`).join('')}</optgroup>`).join('')}</select>`).join('')}</div>` : '';
-            const strip = views + b.layers.filter(l => l.chips).map(l => `<div class="scroll-row pick-row items-center"><span class="text-sm font-bold text-slate-500 shrink-0">${l.ar}</span>${l.items.map(it => `<a class="pick" style="--c:${it.hue || l.color}" href="#${it.id}" ${ui.picked === it.id ? 'aria-current="true"' : ''}>${esc(it.short || it.ar)}</a>`).join('')}</div>`).join('');
+            const s = b.slider && b.slider.view === ui.world && !(ui.item && ui.item.page) ? b.slider : null;
+            const slide = s ? `<div class="year-row"><button class="geo-btn is-main" data-play aria-label="تشغيل الشريط الزمني"><i class="fa-solid fa-play"></i></button><button class="geo-btn" data-step="1" aria-label="السنة التالية"><i class="fa-solid fa-chevron-right"></i></button><input type="range" id="year" data-year min="${s.from}" max="${s.to}" value="${ui.year}" aria-label="${s.label}" dir="ltr"><button class="geo-btn" data-step="-1" aria-label="السنة السابقة"><i class="fa-solid fa-chevron-left"></i></button><output for="year" id="year-now">${ui.year}</output></div>` : '';
+            const strip = views + slide + b.layers.filter(l => l.chips).map(l => `<div class="scroll-row pick-row items-center"><span class="text-sm font-bold text-slate-500 shrink-0">${l.ar}</span>${l.items.map(it => `<a class="pick" style="--c:${it.hue || l.color}" href="#${it.id}" ${ui.picked === it.id ? 'aria-current="true"' : ''}>${esc(it.short || it.ar)}</a>`).join('')}</div>`).join('');
             el.innerHTML = strip + (b.map && ui.item && ui.item.world
                 ? `<div class="scroll-row"><a class="geo-btn" href="#${b.key}"><i class="fa-solid ${b.meta.icon}" aria-hidden="true"></i>خارطة ${b.meta.ar}</a>${REGIONS.map(([id, ar]) => `<button class="geo-btn" data-region="${id}">${ar}</button>`).join('')}</div>`
                 : b.map
@@ -1005,6 +1012,20 @@
             const chip = el.querySelector('.pick[aria-current]');
             if (chip) { const c = chip.getBoundingClientRect(), r = chip.parentNode.getBoundingClientRect(); if (c.left < r.left || c.right > r.right) chip.parentNode.scrollBy({ left: c.left - r.left - (r.width - c.width) / 2 }); }
             paintLegend();
+        };
+        // شريط السنين: يغيّر الخارطة والقائمة ولا يعيد بناء الأزرار، كي يستمر السحب
+        const setYear = (y) => {
+            const s = loaded[ui.tab] && loaded[ui.tab].slider; if (!s) return stopYears();
+            ui.year = Math.max(s.from, Math.min(s.to, y)); if ($('year')) $('year').value = ui.year; if ($('year-now')) $('year-now').textContent = ui.year;
+            if (ui.item || ui.land) { history.replaceState(null, '', '#' + ui.tab); ui.item = null; ui.land = ''; ui.picked = ''; crumb(''); paintBelow(); }
+            save(); paintLegend(); paintPanel(); view.redraw();
+        };
+        let years = 0;
+        const stopYears = () => { clearInterval(years); years = 0; const i = document.querySelector('[data-play] i'); if (i) i.className = 'fa-solid fa-play'; };
+        const playYears = () => {
+            if (years) return stopYears(); const s = loaded[ui.tab].slider; if (ui.year >= s.to) setYear(s.from);
+            years = setInterval(() => { if (!$('year') || ui.year >= s.to) return stopYears(); setYear(ui.year + 1); }, 700);
+            document.querySelector('[data-play] i').className = 'fa-solid fa-pause';
         };
         const paintLegend = () => {
             const b = loaded[ui.tab], el = $('legend'); if (!b || !b.map) {
@@ -1061,6 +1082,7 @@
         }).join('');
         const listCard = () => {
             const b = loaded[ui.tab], own = b.meta.land;
+            if (b.panel) return linesCard() + b.panel(ui.world, h, ui.year, b.layers.filter(l => l.views && l.views.includes(ui.world)));
             return (own ? landCard(own) + '<hr class="my-4 border-slate-200">' : '') + linesCard()
                 + b.layers.filter(l => l.lead).concat(layersOn(), b.layers.filter(l => l.off && !l.lead)).map((l, i) => `<details ${!own && i === 0 && !ui.lines.length ? 'open' : ''} class="fact"><summary><span class="kind" style="--c:${l.color}">${l.ar} (${l.items.length})</span><i class="fa-solid fa-chevron-down text-slate-400 transition-transform" aria-hidden="true"></i></summary><div class="pt-2">${chips([...l.items].sort((p, q) => own ? p.ar.localeCompare(q.ar, 'ar') : 0))}</div></details>`).join('')
                 + (own ? '' : '<p class="fact text-slate-500 leading-7">اضغط على أي موضع في الخارطة أو اختر من القائمة.</p>');
@@ -1069,7 +1091,7 @@
             const own = current(); $('credit').innerHTML = own && own.credit && view.map ? own.credit : '';
             if (ui.tab === 'quiz') return quizPanel();
             const b = loaded[ui.tab]; if (!b) return;
-            const el = $('panel'); el.innerHTML = ui.item ? itemCard(ui.item) : ui.land ? landCard(ui.land, ui.zone) + linesCard() : listCard(); el.scrollTop = 0;
+            const el = $('panel'); el.innerHTML = ui.item ? itemCard(ui.item) : ui.land ? landCard(ui.land, ui.zone) + linesCard() : listCard(); if (!years) el.scrollTop = 0;
             $('note').textContent = '';
         };
 
@@ -1100,18 +1122,18 @@
         const best = { get all() { try { return JSON.parse(localStorage.getItem('geography-best') || '{}') || {}; } catch (e) { return {}; } }, set(k, v) { try { const a = this.all; if (!(a[k] >= v)) { a[k] = v; localStorage.setItem('geography-best', JSON.stringify(a)); } } catch (e) { } } };
         const mix = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
         const startQuiz = (key) => {
-            const b = loaded[key], all = b.layers.filter(l => !l.off).flatMap(l => l.items), kinds = ['where', 'name', ...(b.quiz || []).map(q => q.id)];
+            const b = loaded[key], kinds = ['where', 'name', ...(b.quiz || []).map(q => q.id)];
             // عناصر متنوعة: نأخذ من كل طبقة بالدور
-            const piles = mix(b.layers.filter(l => !l.off)).map(l => mix(l.items)), picks = [];
+            const piles = mix([...b.layers.filter(l => !l.off), ...(b.extra || [])]).map(l => mix(l.items)), picks = [];
             while (picks.length < 10) piles.forEach(p => { if (p.length && picks.length < 10) picks.push(p.pop()); });
-            const Q = quiz = { branch: key, n: 0, right: 0, wrong: [], done: false, pick: null, list: mix(picks).map((it, i) => { const kind = kinds[i % kinds.length], x = (b.quiz || []).find(q => q.id === kind); return { it, kind: x && x.skip && x.skip(it) ? 'name' : kind }; }),
+            const Q = quiz = { branch: key, n: 0, right: 0, wrong: [], done: false, pick: null, list: mix(picks).map((it, i) => { const kind = it.layer.kind || kinds[i % kinds.length], x = (b.quiz || []).find(q => q.id === kind); return { it, kind: x && x.skip && x.skip(it) ? 'name' : kind }; }),
                 get q() { return this.list[this.n]; },
-                pool() { return this.q ? this.q.kind === 'name' ? [] : this.q.it.layer.items : []; },
+                pool() { const x = this.q && (b.quiz || []).find(z => z.id === this.q.kind); return this.q ? this.q.kind === 'name' || x && x.solo ? [] : this.q.it.layer.items : []; },
                 ask() {
                     const { it, kind } = this.q, peers = mix(it.layer.items.filter(x => x !== it)); this.done = false; this.pick = null; this.spot = null;
                     ui.item = kind === 'name' ? it : null;
                     const extra = (b.quiz || []).find(x => x.id === kind);
-                    if (extra) { ui.item = it; this.answer = extra.answer(it); this.options = mix([this.answer, ...[...new Set(peers.map(extra.answer))].filter(x => x !== this.answer).slice(0, 3)]); this.text = extra.ask(it); }
+                    if (extra) { ui.item = extra.blind ? null : it; this.answer = extra.answer(it); this.options = mix([this.answer, ...[...new Set(peers.map(extra.answer))].filter(x => x !== this.answer).slice(0, 3)]); this.text = extra.ask(it); }
                     else if (kind === 'name') { this.answer = it.ar; this.options = mix([it.ar, ...peers.slice(0, 3).map(x => x.ar)]); this.text = it.layer.ask || 'ما اسم هذا الموضع؟'; }
                     else { this.options = null; this.text = `أين ${it.ar}؟`; }
                     view.use(b.map || null);
@@ -1199,6 +1221,9 @@
                 const changed = ui.tab !== tab, before = ui.item, away = $('stage').hidden; ui.tab = tab; ui.item = byId[id] || null; ui.land = land && (landOf[land] || ZONES.some(z => z.id === land)) ? land : ''; if (!ui.land) ui.zone = null;
                 if (tab !== 'quiz') quiz = null; else { ui.item = quiz && quiz.q && (quiz.done || quiz.q.kind !== 'where') ? quiz.q.it : null; }
                 ui.picked = ui.item && tab !== 'quiz' ? ui.item.branch.paint && ui.item.branch.paint(ui.item, ui.mode) ? ui.item.id : '' : home && !changed ? ui.picked : ''; if (ui.item && ui.picked && ui.item.branch.views && !ui.item.page) ui.tongue = ui.picked;
+                const own = loaded[tab] && loaded[tab].views ? loaded[tab] : null;
+                if (own) { const at = ui.item && own.viewOf && own.viewOf(ui.item); if (at) ui.world = at; else if (!own.views.some(v => !v.go && v.id === ui.world)) ui.world = own.views.find(v => !v.go).id; if (ui.item && own.yearFor) ui.year = own.yearFor(ui.item, ui.year); }
+                stopYears();
                 if (ui.item && ui.item.branch.only && before !== ui.item) { const only = ui.item.branch.only(ui.item); if (only) { const need = ui.item.branch.items.filter(only).map(s => s.layer.key); ui.hidden = ui.hidden.filter(k => !need.includes(k)); } }
                 if (ui.item && ui.hidden.includes(ui.item.layer.key)) ui.hidden = ui.hidden.filter(k => k !== ui.item.layer.key);
                 const alone = ui.item && tab !== 'quiz' && ui.item.page; $('stage').hidden = tab === 'records' || alone && !ui.item.map;
@@ -1229,7 +1254,9 @@
             else if ('lines' in d) { ui.openLines = !(ui.openLines || ui.lines.length); if (!ui.openLines) ui.lines = []; refresh(); }
             else if (d.line) { const on = ui.lines.includes(d.line); ui.lines = on ? ui.lines.filter(x => x !== d.line) : [...ui.lines, d.line]; ui.openLines = true; if (ui.item || ui.land) go(ui.tab); refresh(); if (!on && !view.map) view.whole(); }
             else if (d.color) { ui.color = d.color; refresh(); }
-            else if (d.world) { const v = loaded[ui.tab].views.find(x => x.id === d.world); if (v.go) return ui.picked && !byId[ui.picked].page ? null : go(ui.tongue || v.go); ui.world = d.world; ui.picked = ''; if (ui.item) go(ui.tab); refresh(); }
+            else if (d.world) { const v = loaded[ui.tab].views.find(x => x.id === d.world); if (v.go) return ui.picked && !byId[ui.picked].page ? null : go(ui.tongue || v.go); ui.world = d.world; ui.picked = ''; if (ui.item || ui.land && loaded[ui.tab].panel) go(ui.tab); refresh(); }
+            else if ('play' in d) playYears();
+            else if (d.step) { stopYears(); setYear(ui.year + +d.step); }
             else if (d.mode) { ui.mode = d.mode; save(); paintLegend(); view.redraw(); $('legend').querySelector(`[data-mode="${d.mode}"]`).focus({ preventScroll: true }); }
             else if ('back' in d) go(ui.land && ui.picked || ui.tab);
             else if (d.below) { ui.below = d.below; save(); paintBelow(); }
@@ -1241,6 +1268,7 @@
             else if ('retry' in d) route();
         });
         document.addEventListener('change', (e) => { if (e.target.dataset && 'menu' in e.target.dataset) { if (e.target.value) { ui.tongue = e.target.value; go(e.target.value); } return; } const k = e.target.dataset && e.target.dataset.cmp; if (!k) return; ui[k] = e.target.value; save(); paintBelow(); $(`cmp-${k}`).focus({ preventScroll: true }); });
+        document.addEventListener('input', (e) => { if (e.target.dataset && 'year' in e.target.dataset) { stopYears(); setYear(+e.target.value); } });
         const refresh = () => { save(); paintControls(); paintPanel(); view.redraw(); };
 
         new ResizeObserver(() => { view.resize(); if (loaded[ui.tab]) paintLegend(); }).observe(canvas);
