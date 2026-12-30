@@ -260,6 +260,7 @@
         .tbl .nw { white-space: nowrap; }
         .tbl .sep { display: none; }
         .tbl.is-even { table-layout: fixed; }
+        @media (max-width: 379px) { #s-dates .tbl :is(th, td) { padding-inline: 6px; } }   /* جدول مواعيد بخمسة أعمدة (الكون) في أضيق الهواتف */
         .battle { border: 1px solid var(--border); border-radius: 18px; padding: 18px 22px; background: var(--surface-alt); }
         .battle + .battle { margin-top: 14px; }
         .battle h4 { font: 800 21px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
@@ -292,6 +293,7 @@
         /* الآية أعلى الموضوع */
         .ayah { font: 700 31px/2 'Amiri', serif; color: var(--dep-tx); }
         .ayah + .by { font-size: 15.5px; font-weight: 500; color: var(--ink-soft); margin-bottom: 18px; }
+        .praise { font: 400 23px/1.9 'Amiri', serif; color: var(--ink-soft); margin-top: 6px; }
 
         /* قيمتان في زمنين */
         .pairs > .legend { margin-bottom: 12px; }
@@ -459,6 +461,28 @@
         .reck-out h4 { font: 700 15px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
         .reck-out strong { display: block; font: 800 22px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
 
+        /* رحلة المقاييس: شريط يُسحب من الأصغر إلى الأكبر، فتبتعد الصورة وتتبدل البطاقة */
+        .scales-view { position: relative; height: 340px; border-radius: 16px; background: #141a38; overflow: hidden; direction: ltr; touch-action: pan-y; }
+        .scales-view .lay { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform, opacity; }
+        .scales-view .lay svg { display: block; width: 100%; height: 100%; }
+        .scales-view svg text { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .scales-mag { position: absolute; left: 12px; bottom: 10px; padding: 1px 12px; border-radius: 12px; background: rgba(20, 26, 56, .82); color: #ffdc8a; font: 700 15px/1.9 'Inter', 'Tajawal', sans-serif; }
+        .scales-mag sup { font-size: 11px; line-height: 0; }
+        .scales-range { display: block; width: 100%; height: 44px; margin: 8px 0 2px; accent-color: var(--dep-tx); cursor: pointer; touch-action: pan-y; }
+        .scales-stops { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px; }
+        .scales-card h4 { font: 800 21px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .reck .scales-card dl { display: grid; gap: 6px; font-size: 16.5px; line-height: 1.85; }
+
+        /* احسب البعد والوزن. الوزن لا يُحفظ ولا يُرسل */
+        .gauge h4 { font: 700 15px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .gauge h4.lead { font: 800 19px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); margin-bottom: 10px; }
+        .gauge-kg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 4px; }
+        .gauge-kg input { width: 130px; min-height: 48px; padding: 2px 14px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); color: var(--ink); font: 700 18px 'Inter', 'Tajawal', sans-serif; }
+        .gauge hr { border: 0; border-top: 1px solid var(--dep-bd); margin: 22px 0 18px; }
+        .reck-out .gauge-worlds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+        .gauge-worlds article { padding: 10px 14px; line-height: 1.6; font-size: 15px; }
+        @media (max-width: 639px) { .scales-view { height: 290px; } .reck-out .gauge-worlds { grid-template-columns: 1fr 1fr; } }
+
         /* الخارطة */
         .map-box { position: relative; height: 500px; border: 1px solid var(--border); border-radius: 18px; background: #dde9ee; overflow: hidden; }
         .map-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; border-radius: 18px; }
@@ -527,6 +551,7 @@
             .battle dt { margin-top: 8px; font-size: 15px; }
             .map-box { height: 330px; }
             .ayah { font-size: 25px; }
+            .praise { font-size: 20px; }
             .line-box { height: 300px; }
             .fig { padding: 14px 12px; }
             .line-read ul { grid-template-columns: minmax(0, 1fr); }
@@ -1014,6 +1039,84 @@
             paintReckon(); back('[data-reck="go"]');
         };
 
+        /* رحلة المقاييس: بياناتها في scales من ملف الموضوع. تُرسم المحطات طبقات، وتكبر الطبقة أو تصغر بحسب بعدها عن موضع الشريط */
+        BLOCKS.scales = () => `<div class="reck" ${UNIT} data-scales></div>`;
+        const scalesView = () => {
+            const box = contentEl.querySelector('[data-scales]'), { p } = now.step, a = now.scales.items, flat = calm();
+            box.querySelectorAll('.lay').forEach((el, i) => {
+                const d = i - p, near = Math.max(0, 1 - Math.abs(d) * 1.35);
+                el.style.visibility = near ? 'visible' : 'hidden'; el.style.opacity = flat ? +(Math.round(p) === i) : near;
+                el.style.transform = flat ? 'none' : `scale(${Math.pow(6, d).toFixed(4)})`;
+            });
+            const lo = Math.floor(p), hi = Math.min(a.length - 1, lo + 1);
+            box.querySelector('.scales-mag').innerHTML = `10<sup>${Math.round(a[lo].exp + (a[hi].exp - a[lo].exp) * (p - lo))}</sup> متر`;
+        };
+        const scalesCard = () => {
+            const box = contentEl.querySelector('[data-scales]'), x = now.scales.items[now.step.i], row = (t, v) => v ? `<div><dt>${t}</dt> <dd>${rich(v)}</dd></div>` : '', card = box.querySelector('.scales-card');
+            card.dataset.at = x.id;
+            card.innerHTML = `<h4 tabindex="-1">${rich(x.ar)}</h4><dl>${row('الحجم:', x.size)}${row('المسافة:', x.far)}${row('المقارنة:', x.like)}</dl>`;
+            box.querySelectorAll('[data-stop]').forEach((b, i) => b.setAttribute('aria-pressed', i === now.step.i));
+            box.querySelector('input').setAttribute('aria-valuetext', plain(x.ar));
+        };
+        const scalesTo = (p, snap) => {
+            const st = now.step, box = contentEl.querySelector('[data-scales]'), range = box.querySelector('input'); now.moved = true;
+            cancelAnimationFrame(st.raf);
+            const put = (v) => { st.p = v; const i = Math.round(v); scalesView(); if (i !== st.i) { st.i = i; scalesCard(); if (location.hash.includes('=')) history.replaceState(null, '', DATA.link(now.t.id, box.closest('[data-s]').dataset.s)); } };
+            if (!snap) { st.raf = requestAnimationFrame(() => now && put(p)); return; }
+            const from = st.p, t0 = performance.now(), long = calm() ? 0 : Math.min(900, 180 + Math.abs(p - from) * 320);
+            const run = (t) => { if (!now || now.step !== st) return; const k = long ? Math.min(1, Math.max(0, (t - t0) / long)) : 1; put(from + (p - from) * (1 - (1 - k) ** 3)); range.value = st.p; if (k < 1) st.raf = requestAnimationFrame(run); };
+            run(t0);
+        };
+        const paintScales = () => {
+            const box = contentEl.querySelector('[data-scales]'); if (!box) return;
+            const a = now.scales.items;
+            box.innerHTML = `<div class="scales-view" aria-hidden="true">${a.map(x => `<div class="lay">${x.svg}</div>`).join('')}<span class="scales-mag" dir="rtl"></span></div>
+                <input type="range" class="scales-range" dir="rtl" min="0" max="${a.length - 1}" step="0.01" value="${now.step.p}" autocomplete="off" aria-label="${esc(now.scales.label || 'من الأصغر إلى الأكبر')}">
+                <div class="scales-stops" role="group" aria-label="المحطات">${a.map((x, i) => `<button type="button" class="opt" data-stop="${i}" aria-pressed="false">${esc(x.tag || plain(x.ar))}</button>`).join('')}</div>
+                <article class="lex-card scales-card" aria-live="polite"></article>`;
+            scalesView(); scalesCard();
+        };
+
+        /* احسب البعد والوزن: بياناته في gauge من ملف الموضوع. الوزن في الذاكرة وحدها: لا يُحفظ ولا يُرسل ولا يظهر في الرابط */
+        const LY = 9460730472580.8, LIGHT = 299792.458;      // السنة الضوئية بالكيلومتر، وسرعة الضوء بالكيلومتر في الثانية
+        const tally = (n, [one, two, few, many, frac]) => { const v = n < 10 ? Math.round(n * 10) / 10 : Math.round(n); return v === 1 ? one : v === 2 ? two : v % 1 ? `${v} ${frac || many}` : v < 11 ? `${v} ${few}` : `${v.toLocaleString('en-US')} ${v % 100 > 2 && v % 100 < 11 ? few : v % 100 > 10 ? many : frac || many}`; };
+        const YEARS = ['سنة', 'سنتان', 'سنوات', 'سنة', 'سنة'], big = (n) => n >= 1e12 ? `${+(n / 1e12).toPrecision(3)} تريليون` : n >= 1e9 ? `${+(n / 1e9).toPrecision(3)} مليار` : n >= 1e6 ? `${+(n / 1e6).toPrecision(3)} مليون` : n >= 1e4 ? `${Math.round(n / 1e3).toLocaleString('en-US')} ألف` : Math.round(n).toLocaleString('en-US');
+        const lasts = (sec) => {
+            const min = ['دقيقة', 'دقيقتان', 'دقائق', 'دقيقة', 'دقيقة'], hour = ['ساعة', 'ساعتان', 'ساعات', 'ساعة', 'ساعة'], day = ['يوم', 'يومان', 'أيام', 'يومًا', 'يوم'], and = (a, b, B) => b ? `${a} و${tally(b, B)}` : a;
+            if (sec < 60) return tally(sec, ['ثانية', 'ثانيتان', 'ثوانٍ', 'ثانية', 'ثانية']);
+            if (sec < 3600) { const s = Math.round(sec); return and(tally(Math.floor(s / 60), min), s % 60, ['ثانية', 'ثانيتان', 'ثوانٍ', 'ثانية', 'ثانية']); }
+            if (sec < 86400) { const m = Math.round(sec / 60); return and(tally(Math.floor(m / 60), hour), m % 60, min); }
+            const d = sec / 86400; return d < 365.25 ? tally(Math.round(d), day) : d / 365.25 < 1e4 ? tally(d / 365.25, YEARS) : `${big(d / 365.25)} سنة`;
+        };
+        const gaugeAt = (G, x) => { const km = x.km || x.ly * LY; return { km, light: km / LIGHT, air: km / G.air * 3600, craft: km / G.craft * 3600, year: x.ly && x.ly < 3000 ? Math.round(new Date().getFullYear() - x.ly) : null }; };
+        const kgOf = (s) => { const v = parseFloat(String(s).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[٫,،]/g, '.')); return v >= 1 && v <= 400 ? v : null; };
+        BLOCKS.gauge = () => `<div class="reck gauge" ${UNIT} data-gauge></div>`;
+        const gaugeHtml = (G) => {
+            const x = G.items.find(i => i.id === now.take.id), r = gaugeAt(G, x), ah = r.year > 622 ? ` (${Math.round((r.year - 621.57) * 1.030684)}هـ)` : '';
+            const past = r.year && G.past.reduce((a, b) => Math.abs(b[0] - r.year) < Math.abs(a[0] - r.year) ? b : a);
+            const far = x.never ? '<strong>لا تبلغه أبدًا</strong>' : '', cell = (h, big, t) => `<article><h4>${h}</h4>${big}${t || ''}</article>`;
+            return `<div data-at="${esc(x.id)}">${cell('البعد عنا', `<strong>${rich(x.say)}</strong>`, rich(x.note || ''))}
+                ${cell('يصل ضوؤه إلينا في', `<strong>${x.ly < 10 ? `${x.ly} سنة` : lasts(r.light)}</strong>`, 'بسرعة الضوء، 300 ألف كيلومتر في الثانية.')}
+                ${cell('وتبلغه الطائرة في', far || `<strong>${lasts(r.air)}</strong>`, x.never ? '' : `بسرعة ${G.air} كيلومتر في الساعة، لو كان في الفضاء هواء تطير فيه.`)}
+                ${cell('والمركبة في', far || `<strong>${lasts(r.craft)}</strong>`, x.never ? 'يبتعد عنا مع توسع الكون أسرع مما تلحقه أي مركبة.' : `بسرعة فوياجر 1، نحو ${(G.craft / 1000)} ألف كيلومتر في الساعة.`)}
+                ${cell('حين خرج هذا الضوء', `<strong>${r.year ? `نحو سنة ${r.year}م${ah}` : `قبل ${lasts(r.light).replace('يومان', 'يومين').replace('سنتان', 'سنتين').replace('دقيقتان', 'دقيقتين').replace('ساعتان', 'ساعتين')}`}</strong>`, x.then ? rich(x.then) : past ? rich(`ومن أحداث ذلك الزمن: ${past[1]} (${past[0]}م).`) : '')}</div>`;
+        };
+        const worldsHtml = (G) => { const kg = kgOf(now.take.kg); return kg ? `<div class="gauge-worlds">${G.worlds.map(([ar, g, t]) => `<article><h4>${esc(ar)}</h4><strong>${(kg * g).toFixed(1).replace(/\.0$/, '')} كجم</strong>${esc(t || '')}</article>`).join('')}</div>` : now.take.kg ? '<p class="bad">اكتب وزنًا بين 1 و400 كيلوغرام.</p>' : ''; };
+        const paintGauge = () => {
+            const box = contentEl.querySelector('[data-gauge]'); if (!box) return;
+            const G = now.gauge;
+            box.innerHTML = `<h4 class="lead">كم يبعد؟</h4>${Object.entries(G.kinds).map(([k, t]) => `<div class="sift-row" role="group" aria-label="${esc(t)}"><span>${esc(t)}</span>${G.items.filter(x => x.kind === k).map(x => `<button type="button" class="opt" data-take="${esc(x.id)}" aria-pressed="${x.id === now.take.id}">${esc(x.ar)}</button>`).join('')}</div>`).join('')}
+                <div class="reck-out gauge-out" aria-live="polite">${gaugeHtml(G)}</div><hr>
+                <h4 class="lead">كم تزن هناك؟</h4><div class="gauge-kg"><label for="gauge-kg" style="font-weight:700">وزنك على الأرض بالكيلوغرام</label><input id="gauge-kg" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="70" value="${esc(now.take.kg)}"><span style="font-size:14.5px;color:var(--ink-soft)"><i class="fa-solid fa-lock" aria-hidden="true"></i> لا يُحفظ ولا يُرسل</span></div>
+                <div class="reck-out worlds-out" aria-live="polite">${worldsHtml(G)}</div>`;
+        };
+        const takeBody = (id, focus) => {
+            const box = contentEl.querySelector('[data-gauge]'); now.moved = true; now.take.id = id;
+            box.querySelectorAll('[data-take]').forEach(b => b.setAttribute('aria-pressed', b.dataset.take === id));
+            box.querySelector('.gauge-out').innerHTML = gaugeHtml(now.gauge);
+            if (!focus && location.hash.includes('=')) history.replaceState(null, '', DATA.link(now.t.id, box.closest('[data-s]').dataset.s));
+        };
+
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -1083,6 +1186,10 @@
             const text = plain([x.ar, x.en, x.when, x.from, x.mean, x.tale, x.stars, x.see, x.good, x.bad].filter(Boolean).join(' · ')), f = fold(text);
             return { t, p, at: f.at, text, fold: f.text, title: '', q: x.id };
         }) : [];
+        const toolRows = (t, d, p) => [['scales', x => [x.ar, x.size, x.far, x.like]], ['gauge', x => [x.ar, x.say, x.then, x.note]]].filter(([k]) => d[k] && p.data && p.data.body.some(b => b[k])).flatMap(([k, of]) => d[k].items.map(x => {
+            const text = plain(of(x).filter(Boolean).join(' · ')), f = fold(text);
+            return { t, p, at: f.at, text, fold: f.text, title: '', q: x.id };
+        }));
         const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
             const box = document.createElement('template');
             box.innerHTML = p.html;
@@ -1093,7 +1200,7 @@
                 const text = e.textContent.replace(/\s+/g, ' ').trim();
                 const f = fold(text);
                 return { t, p, i, text, fold: f.text, at: f.at, title: fold(p.ar).text };
-            }).concat(lexRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p));
+            }).concat(lexRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p), toolRows(t, d, p));
         }));
 
         const snippet = (row, words) => {
@@ -1167,7 +1274,7 @@
         const renderTopic = (t, d) => {
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), c = DATA.cats[t.cat], s = store.get(t.id);
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex, look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex, look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -1179,6 +1286,7 @@
                 <header class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
                     ${d.ayah ? `<p class="ayah">﴿${esc(d.ayah[0])}﴾</p><p class="by">${esc(d.ayah[1])}</p>` : ''}
                     <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">${esc(t.ar)}</h1>
+                    ${d.praise ? `<p class="praise">${esc(d.praise)}</p>` : ''}
                     <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed mt-3">${esc(t.hook)}</p>
                     <div class="flex flex-wrap justify-center gap-2 mt-5">
                         <span class="dep-chip" lang="en">${esc(c.en)}</span>
@@ -1202,7 +1310,7 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
@@ -1211,6 +1319,8 @@
             paintCal();
             paintWheel();
             paintReckon();
+            paintScales();
+            paintGauge();
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
                 const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
@@ -1316,7 +1426,7 @@
 
         /* ------------------------------ الروابط المباشرة ------------------------------ */
 
-        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر  ·  وبطاقة في التقويم #festivals/calendar=nowruz  ·  وبرج في الدائرة #zodiac/signs=leo
+        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر  ·  وبطاقة في التقويم #festivals/calendar=nowruz  ·  وبرج في الدائرة #zodiac/signs=leo  ·  ومحطة أو جرم #universe/scales=sun و#universe/measure=sirius
         const parse = () => {
             let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
             const m = h.toLowerCase().match(/^([a-z0-9-]*)(?:\/([a-z0-9-]+))?(?:~(\d+)|=(.+))?$/);
@@ -1350,8 +1460,13 @@
             const sec = $('s-' + s), u = i !== null && now.units.find(x => x.s === s && x.i === i);
             const spot = !u && now.sift.at && sec.querySelector(now.sift.at);   // موضع القارئ في التصفية
             const lex = q && sec.querySelector('[data-lex]'), cal = q && sec.querySelector('[data-cal]'), sign = q && sec.querySelector('[data-wheel]') && now.wheel.items.find(x => x.id === q), day = cal && now.cal.items.find(x => x.id === q);
+            const step = q && sec.querySelector('[data-scales]') ? now.scales.items.findIndex(x => x.id === q) : -1, body = q && sec.querySelector('[data-gauge]') && now.gauge.items.find(x => x.id === q);
             if (lex) { now.look = { q, by: {}, n: LEX_PAGE() }; paintLex(); settle(() => jump(topOf(lex) - TOP - 24)); }
             else if (sign) { now.sign = sign.id; paintWheel(); const card = sec.querySelector('.zod-card'); settle(() => jump(topOf(card) - TOP - 24)); now.moved = true; card.querySelector('h4').focus({ preventScroll: true }); return; }
+            else if (step >= 0 || body) {
+                if (body) takeBody(body.id, true); else { now.step.p = now.step.i = step; paintScales(); }
+                const el = sec.querySelector(body ? '[data-gauge]' : '[data-scales]'); settle(() => jump(topOf(el) - TOP - 24)); now.moved = true; return;
+            }
             else if (day) {
                 const y = calOn(day, now.day.y) ? now.day.y : now.cal.years.find(y => calOn(day, y));
                 now.day = { ...now.day, y, m: calOn(day, y)[0], by: {}, open: day.id, n: CAL_PAGE() }; paintCal();
@@ -1382,6 +1497,8 @@
             const d = b.dataset;
             if (d.zodGo) { pickSign(d.zodGo, 'card'); return; }
             if (d.reck) { reckAct(d.reck); return; }
+            if (d.stop) { scalesTo(+d.stop, true); return; }
+            if (d.take) { takeBody(d.take); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
             if (d.calBy) { calAct(d.calBy); return; }
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
@@ -1400,6 +1517,8 @@
         document.addEventListener('keydown', (ev) => {
             const g = (ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('[data-cal-m],[data-zod]');
             if (ev.key === 'Enter' && now && ev.target.matches && ev.target.matches('[data-reckon] input')) { now.reck.y = digits(ev.target.value); reckAct('go'); return; }
+            // في الشريط: السهم ينقل محطة كاملة، واليسار إلى الأكبر
+            if (now && ev.target.matches && ev.target.matches('.scales-range')) { const n = now.scales.items.length - 1, to = { ArrowLeft: now.step.i + 1, ArrowUp: now.step.i + 1, ArrowRight: now.step.i - 1, ArrowDown: now.step.i - 1, Home: 0, End: n }[ev.key]; if (to !== undefined) { ev.preventDefault(); scalesTo(Math.max(0, Math.min(n, to)), true); } return; }
             if (!g) return;
             ev.preventDefault(); g.dataset.zod ? pickSign(g.dataset.zod) : calAct('month', g.dataset.calM);
         });
@@ -1407,14 +1526,18 @@
         let typing;
         document.addEventListener('input', (ev) => {
             if (now && ev.target.matches('[data-reckon] [data-f]')) { now.reck[ev.target.dataset.f] = ev.target.dataset.f === 'y' ? digits(ev.target.value) : ev.target.value; return; }
+            if (now && ev.target.matches('.scales-range')) { scalesTo(+ev.target.value); return; }
+            if (now && ev.target.matches('#gauge-kg')) { now.moved = true; now.take.kg = ev.target.value; contentEl.querySelector('.worlds-out').innerHTML = worldsHtml(now.gauge); return; }
             if (now && ev.target.matches('[data-cal-menu]')) { calAct(`${ev.target.dataset.calMenu}:${ev.target.value}`); return; }
             if (!now || !ev.target.closest('[data-lex]')) return;
             if (ev.target.matches('select')) { lexAct(`${ev.target.dataset.lexMenu}:${ev.target.value}`); return; }
             now.moved = true; now.look.q = ev.target.value; now.look.n = LEX_PAGE(); clearTimeout(typing); typing = setTimeout(() => { if (now) paintLex(); }, 90);
         });
+        document.addEventListener('change', (ev) => { if (now && ev.target.matches('.scales-range')) scalesTo(Math.round(+ev.target.value), true); });
         // ما يُحفظ من بطاقة في «قُطوف» يحمل رابط كلمتها، فيعود إليها وإن لم تكن من أول ما يُعرض
         contentEl.addEventListener('pointerdown', (ev) => {
             const z = ev.target.closest('.zod-card'); if (z) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, z.closest('[data-s]').dataset.s)}=${z.dataset.zodId}`); return; }
+            const w = ev.target.closest('.scales-card, .gauge-out > div'); if (w) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, w.closest('[data-s]').dataset.s)}=${w.dataset.at}`); return; }
             const e = ev.target.closest('.cal-card'); if (e) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, e.closest('[data-s]').dataset.s)}=${e.dataset.calId}`); return; }
             const c = ev.target.closest('.lex-card'); if (c && !ev.target.closest('a')) history.replaceState(null, '', `${DATA.link(now.t.id, c.closest('[data-s]').dataset.s)}=${encodeURIComponent(c.dataset.w)}`);
         });
