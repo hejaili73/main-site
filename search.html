@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Search | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fdfbf6">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Inter:wght@500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- الأقسام وطريقة قراءتها، ثم الفهرس. ويُنشأ الفهرس بالأمر: node tools/search-index.js -->
+    <script defer src="search-sources.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="in-depth-topics.js"></script>
+    <script defer src="in-depth-index.js"></script>
+
+    <style>
+        :root {
+            --page: #f4efe6; --surface: #fdfbf6; --alt: #f9f5ec; --ink: #3f3a33; --strong: #2c2823; --soft: #645d53;
+            --border: #e7e0d3; --edge: #d8cfbe; --accent: #6e4608; --accent-bg: #f5e9cf; --accent-bd: #e5cf9f;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        [hidden] { display: none !important; }
+        body { font: 500 17px/1.7 'Tajawal', 'Inter', sans-serif; background: var(--page); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+        button, input { font: inherit; color: inherit; }
+        button { cursor: pointer; background: none; border: 0; }
+        a { color: inherit; }
+        svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        mark { background: #f7e3a6; color: inherit; border-radius: 4px; padding: 0 1px; }
+
+        nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+        nav > div { max-width: 820px; margin: 0 auto; padding: 0 16px; min-height: 48px; display: flex; align-items: center; }
+        .crumb { display: flex; align-items: center; gap: 8px; font: 600 14px 'Inter', sans-serif; color: var(--soft); white-space: nowrap; }
+        .crumb a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-weight: 700; }
+        .crumb a:hover { color: var(--accent); }
+        .crumb svg { width: 16px; height: 16px; }
+        .crumb span:last-child { color: var(--strong); }
+
+        .top { position: sticky; top: 0; z-index: 20; background: var(--page); padding: 16px 0 8px; }
+        .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 16px; }
+        main { flex: 1; padding-bottom: 72px; }
+        h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+        .find { position: relative; }
+        .find > svg { position: absolute; top: 50%; right: 16px; transform: translateY(-50%); color: var(--soft); pointer-events: none; }
+        .find input { width: 100%; height: 54px; padding: 0 48px 0 52px; border: 1px solid var(--edge); border-radius: 16px; background: var(--surface); font-size: 19px; font-weight: 700; color: var(--strong); box-shadow: 0 1px 3px rgba(80, 60, 30, .1); }
+        .find input::placeholder { color: var(--soft); font-weight: 500; }
+        .find input::-webkit-search-cancel-button { display: none; }
+        .find input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bd); }
+        .find button { position: absolute; left: 5px; top: 5px; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--soft); }
+        .find button:hover { background: var(--alt); color: var(--accent); }
+
+        .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 4px; scrollbar-width: none; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chips button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--edge); background: var(--surface); font-weight: 700; font-size: 15.5px; white-space: nowrap; }
+        .chips small { font: 600 13px 'Inter', sans-serif; color: var(--soft); margin-inline-start: 6px; }
+        .chips button[aria-pressed=true], .chips button[aria-pressed=true] small { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+        .btn { min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--edge); background: var(--surface); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn:hover { background: var(--alt); border-color: var(--soft); }
+        .btn.main { width: 100%; background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent); }
+        .btn.main:hover { background: #efdfba; }
+        .hub > .link { text-align: right; line-height: 1.6; padding: 6px 0; font-size: 15.5px; }
+        .link { min-height: 44px; padding: 0 6px; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+        #state { color: var(--soft); font-weight: 700; margin: 8px 2px 12px; }
+        .ask { background: var(--surface); border: 1px dashed var(--edge); border-radius: 18px; padding: 20px; text-align: center; margin: 10px 0 14px; }
+        .ask p { font-weight: 700; color: var(--strong); }
+        .words { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+        .words button { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--edge); background: var(--surface); font-weight: 700; }
+        .words button:hover { background: var(--accent-bg); color: var(--accent); }
+        .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 2px 0; }
+        .head h2 { font-size: 18px; font-weight: 800; color: var(--strong); }
+        .recent .words { justify-content: flex-start; }
+
+        /* البطاقة الجامعة */
+        .hub { background: var(--surface); border: 1px solid var(--accent-bd); border-radius: 20px; padding: 16px 18px 12px; margin-bottom: 18px; box-shadow: 0 2px 10px -4px rgba(80, 60, 30, .25); }
+        .hub h2 { font-size: 25px; font-weight: 800; line-height: 1.4; color: var(--strong); }
+        .hub > p { color: var(--soft); font-size: 16px; }
+        .hub dl { margin-top: 8px; }
+        .hub dl > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 2px 12px; padding: 4px 0; border-top: 1px solid var(--border); }
+        .hub dt { color: var(--soft); font-weight: 700; font-size: 15.5px; padding-top: 8px; }
+        .hub dd { display: flex; flex-wrap: wrap; gap: 0 16px; }
+        .hub dd a, .hub dd button { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent); text-decoration: none; }
+        .hub dd a:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .hub dd a small { color: var(--soft); font-size: 14px; font-weight: 500; margin-inline-start: 6px; }
+        .hub dd button { color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
+
+        /* النتائج */
+        .part { margin: 26px 2px 6px; font-size: 20px; font-weight: 800; color: var(--strong); }
+        .part small { font-size: 15px; font-weight: 500; color: var(--soft); margin-inline-start: 8px; }
+        .group { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; margin-top: 12px; overflow: hidden; }
+        .group > h3 { display: flex; align-items: baseline; gap: 8px; padding: 10px 18px 8px; background: var(--alt); border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 800; color: var(--accent); }
+        .group > h3 small { font: 600 13px 'Inter', sans-serif; color: var(--soft); }
+        .hit { display: block; padding: 11px 18px; text-decoration: none; border-top: 1px solid var(--border); }
+        .group > h3 + .hit { border-top: 0; }
+        .hit:hover, .hit:focus-visible { background: var(--alt); outline-offset: -3px; }
+        .hit b { font-size: 18.5px; font-weight: 800; color: var(--strong); }
+        .hit i { font-style: normal; font-size: 14.5px; font-weight: 700; color: var(--soft); margin-right: 4px; }
+        .hit bdi[lang=en] { font: 600 14px 'Inter', sans-serif; color: var(--soft); margin-right: 4px; }
+        .hit span { display: block; font-size: 16px; line-height: 1.65; color: var(--ink); overflow-wrap: break-word; }
+        .hit span.qr { font: 400 22px/2.1 'Amiri', serif; color: var(--strong); }
+        .hit.is-one-line span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+        .more { display: block; width: 100%; min-height: 46px; border-top: 1px solid var(--border); color: var(--accent); font-weight: 700; }
+        .more:hover { background: var(--alt); }
+        details.also { margin-top: 14px; }
+        details.also > summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--accent); cursor: pointer; }
+        .deep { margin-top: 18px; }
+        .deep .bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; margin: 6px 2px 0; }
+        .deep .bar i { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+
+        @media (max-width: 560px) {
+            .hub { padding: 12px 16px 6px; } .hub h2 { font-size: 22px; } .hub > p { font-size: 15.5px; line-height: 1.6; }
+            .hub dl > div { grid-template-columns: 78px minmax(0, 1fr); gap: 0 10px; padding: 1px 0; } .hub dt { font-size: 14.5px; line-height: 1.4; padding-top: 11px; }
+            .hub dd { gap: 0 14px; } .hub dd a, .hub dd button { min-height: 40px; font-size: 16px; line-height: 1.4; } .hit { padding: 11px 16px; } .group > h3 { padding: 9px 16px 7px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .deep .bar i { transition: none; } }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.500L12 5l8 6.500M6.500 10v9h11v-9"/></symbol>
+        <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+        <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h6"/><circle cx="16" cy="16.500" r="3"/><path d="M18.300 18.800L20.500 21"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    </svg>
+
+    <nav>
+        <div dir="ltr"><div class="crumb" lang="en"><a href="index.html" title="العودة للمستودع الرئيسي"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a><span aria-hidden="true">›</span><span>Search</span></div></div>
+    </nav>
+
+    <!-- data-notebook: يجلب ما في السحابة من قطوف، ولا يعرض زر حفظ العبارات على النتائج -->
+    <main data-notebook>
+        <h1>البحث في الموقع كله</h1>
+        <div class="top">
+            <div class="wrap">
+                <form class="find" id="form" role="search">
+                    <svg aria-hidden="true"><use href="#i-find"/></svg>
+                    <input type="search" id="site-find" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="اسم أو كلمة أو سنة" aria-label="ابحث في الموقع كله">
+                    <button type="button" id="clear" aria-label="مسح" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+                </form>
+                <div class="chips" id="chips" role="group" aria-label="حصر النتائج في قسم" hidden></div>
+            </div>
+        </div>
+        <div class="wrap">
+            <p id="state" role="status" hidden></p>
+            <div id="out"></div>
+            <section class="deep" id="deep" aria-label="داخل النصوص" hidden></section>
+        </div>
+    </main>
+
+    <script type="module">
+        const S = window.SEARCH_SITE, { SOURCES, fold, foldAll, bare, stem, core, plain, texts, JOIN, MONTHS, HIJRI, yearText, dayName, urlOf } = S;
+        const $ = (id) => document.getElementById(id), esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const rest = (ms = 0) => new Promise(ok => setTimeout(ok, ms)), json = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+        const quoted = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const tally = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 > 2 && n % 100 < 11 ? `${n} ${few}` : `${n} ${many}`;
+        const results = (n) => tally(n, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة');
+
+        const SRC = Object.fromEntries(SOURCES.map((s, i) => [s.key, { ...s, order: i }]));
+        // ما يُقرأ من الجهاز وحده، ولا وجود له في الفهرس
+        Object.assign(SRC, { clips: { key: 'clips', ar: 'قُطوف', order: 100 }, trips: { key: 'trips', ar: 'رحلاتي', order: 101 }, gems: { key: 'gems', ar: 'فوائدي في القرآن', order: 102 } });
+
+        /* ------------------------------ البطاقات ------------------------------ */
+
+        // كل بطاقة: { s القسم, u الرابط, ar, en, aka, sum, kind, no }
+        const cards = [];
+        for (const [key, rows] of Object.entries(window.SEARCH_INDEX)) for (const [id, ar, en = '', aka = '', sum = '', kind = '', no = 0] of rows)
+            cards.push({ s: SRC[key], u: urlOf(SRC[key], /\.html/.test(id) ? { u: id } : { id }), ar, en, aka: aka ? aka.split('|') : [], sum, kind: kind || SRC[key].kind, no });
+        const indexed = cards.length, byUrl = new Map();
+        SOURCES.filter(s => s.own).forEach(s => s.own(window).forEach(c => cards.push({ s: SRC[s.key], u: urlOf(s, c), ar: c.ar, en: c.en || '', aka: [], sum: c.sum || '', kind: c.kind || s.kind, no: c.no || 0, refs: c.refs, topic: !c.kind })));
+        cards.forEach(c => { if (!byUrl.has(c.u)) byUrl.set(c.u, c); });
+
+        // الأسماء موحدة مرة واحدة: كاملة، وبلا «ال»
+        const bareAll = (f) => f.split(' ').map(bare).join(' ');
+        const prepare = (list, of) => {
+            const at = [], flat = [];
+            list.forEach(x => { const n = of(x).filter(Boolean); at.push(n.length); flat.push(...n); });
+            const f = foldAll(flat); let i = 0;
+            return at.map(n => { const names = f.slice(i, i += n); return { names, all: ' ' + names.join('  ') + ' ' }; });
+        };
+        { const n = prepare(cards, c => [c.ar, c.en, ...c.aka]), sums = foldAll(cards.map(c => `${c.kind} ${c.sum}`)); cards.forEach((c, i) => { c.f = n[i]; c.fs = ' ' + sums[i] + ' '; }); }
+
+        let more = null;       // search-more.js: الأيام والأعلام والروابط
+        let people = [], events = [];
+        const script = (() => { const got = {}; return (f) => got[f] || (got[f] = new Promise((ok, no) => { const e = document.createElement('script'); e.src = f; e.onload = ok; e.onerror = () => { delete got[f]; e.remove(); no(new Error(f)); }; document.head.append(e); })); })();
+        const cardAt = (i) => i >= 0 ? cards[i] : depCard(more.dep[-1 - i]);
+        const depCard = (id) => { const u = urlOf(SRC['in-depth'], { id }); return byUrl.get(u) || byUrl.get(urlOf(SRC['in-depth'], { id: id.split('/')[0] })); };
+        const topicOf = (c) => c.s.key === 'in-depth' && !c.topic ? byUrl.get(c.u.split('/')[0]) : null;
+
+        const loadMore = async () => {
+            await script('search-more.js'); await rest();
+            const M = window.SEARCH_MORE, D = SRC['on-this-day']; more = M;
+            people = M.names.map(([i, name, line = '']) => ({ c: cardAt(i), ar: name, sum: line })).filter(p => p.c);
+            for (const [k, [list, who]] of Object.entries(M.days)) {
+                const u = urlOf(D, { id: k });
+                list.forEach(([y, title, h = 0]) => events.push({ s: D, u, ar: title, sum: `${dayName(k)} ${yearText(y)}${h ? ` (${h}هـ)` : ''}`, kind: '', y, h, hit: title }));
+                who.forEach(([born, y, text]) => events.push({ s: D, u, ar: text.split('، ')[0], sum: `${born ? 'وُلد' : 'توفي'} ${dayName(k)} ${yearText(y)}${text.includes('، ') ? '. ' + text.slice(text.indexOf('، ') + 2) : ''}`, kind: born ? 'ولادة' : 'وفاة', y, h: 0, hit: text, born, person: 1 }));
+            }
+            M.hijri.forEach(([m, d, h, title]) => events.push({ s: D, hm: m, hd: d, ar: title, sum: `${d} ${HIJRI[m - 1]}${h ? ` ${h}هـ` : ''}`, kind: 'حدث بتاريخه الهجري', h, y: 0, hit: title }));
+            const a = prepare(people, p => [p.ar]), b = prepare(events, e => [e.ar]);
+            people.forEach((p, i) => { p.f = a[i]; }); events.forEach((e, i) => { e.f = b[i]; e.fs = ' ' + fold(e.sum) + ' '; });
+        };
+
+        /* ------------------------------ المطابقة ------------------------------ */
+
+        const SMALL = new Set(fold('في من على إلى عن مع أو ثم و the of and in to a').split(' ')), PRE = '[وفبكل]{0,2}(?:ال|ل)?';
+        const compile = (q) => {
+            const f = fold(q).replace(/\n/g, ' ').trim(), all = f.split(' ').filter(Boolean); if (!all.length) return null;
+            const own = all.filter(w => !SMALL.has(w)), words = (own.length ? own : all).map(w => {
+                const b = quoted(bare(w)), s = stem(w), ar = /[ا-ي]/.test(w), pre = ar ? PRE : '(?:al |el )?';
+                return { w, b: bare(w), s, full: new RegExp(` ${pre}${b}(?= )`), start: new RegExp(` ${pre}${b}`), near: s !== bare(w) && s.length > 2 ? new RegExp(` ${pre}${quoted(s)}`) : null };
+            });
+            return { f, bare: bareAll(f), core: core(q), words };
+        };
+        // درجة الاسم: 0 مطابق، ثم ما يبدأ بالكلمة، ثم ما فيه الكلمة كاملة، ثم ما يحتويها، ثم صيغة قريبة
+        const rankName = (n, q) => {
+            const { all, names } = n, w = q.words;
+            let r = 9;
+            if (w.every(x => all.includes(x.w) || x.start.test(all) || (x.near && x.near.test(all)))) {
+                r = w.every(x => x.full.test(all)) ? 2 : w.every(x => x.start.test(all)) ? 2.5 : w.every(x => all.includes(x.w) || x.start.test(all)) ? 3 : 3.5;
+                for (const name of names) {
+                    if (name === q.f) return 0; const b = bareAll(name);
+                    if (b === q.bare) return 0;
+                    if (r > .5 && core(name) === q.core) r = .5;
+                    else if (r > 1 && b.startsWith(q.bare)) r = b[q.bare.length] === ' ' ? 1 : 1.4;
+                }
+            }
+            return r;
+        };
+        const rankCard = (c, q) => {
+            const r = rankName(c.f, q); if (r < 9) return r;
+            // في الوصف: الكلمة القصيرة تُطلب كاملة، وإلا جاءت «مصر» بـ«مصرف»
+            const all = c.f.all + c.fs;
+            return q.words.every(x => x.full.test(all)) ? 4 : q.words.every(x => x.b.length > 3 ? x.start.test(all) || (x.near && x.near.test(all)) : x.full.test(all)) ? 4.5 : 9;
+        };
+
+        const findNames = (q) => {
+            const out = [], had = new Map();
+            const put = (x) => { const k = x.s.key + x.u; const was = had.get(k); if (was && was.r <= x.r) return; if (was) out.splice(out.indexOf(was), 1); had.set(k, x); out.push(x); };
+            cards.forEach(c => { const r = rankCard(c, q); if (r < 9) put({ ...pick(c), r }); });
+            people.forEach(p => { const r = rankName(p.f, q); if (r < 9) put({ s: p.c.s, u: p.c.u, ar: p.ar, kind: inside(p.c), sum: p.sum, hit: p.ar, r: Math.max(r, .2) + .3 }); });
+            const days = []; events.forEach(e => { const r = rankCard(e, q); if (r < 9) days.push({ ...pick(e), r: r + (e.person ? .2 : .1) }); });
+            return out.concat(days, own.find(q));
+        };
+        const pick = (c) => ({ s: c.s, u: c.u, ar: c.ar, en: c.en, sum: c.sum, kind: c.kind, hit: c.hit, no: c.no, hm: c.hm, hd: c.hd });
+        // «سورة البقرة»، «بطاقة صلاح الدين في معركة حطين»
+        const inside = (c) => { const t = topicOf(c); return t ? `${t.ar}: ${c.ar}` : c.ar; };
+
+        /* ------------------------------ السنة والتاريخ ------------------------------ */
+
+        // أول محرم من السنة الهجرية بالميلادي (الحساب المدني)، لمعرفة ما يوافقها
+        const yearOfJd = (jd) => { let a = jd; if (jd >= 2299161) { const g = Math.floor((jd - 1867216.25) / 36524.25); a = jd + 1 + g - Math.floor(g / 4); } const b = a + 1524, c = Math.floor((b - 122.1) / 365.25), d = Math.floor(365.25 * c), e = Math.floor((b - d) / 30.6001), m = e < 14 ? e - 1 : e - 13; return m > 2 ? c - 4716 : c - 4715; };
+        const jdOfHijri = (h) => (h - 1) * 354 + Math.floor((3 + 11 * h) / 30) + 1948440;
+        const hijriSpan = (h) => [yearOfJd(jdOfHijri(h)), yearOfJd(jdOfHijri(h + 1) - 1)];
+        const hijriOf = (y) => { const out = []; for (let h = Math.max(1, Math.floor((y - 622) * 1.0307) - 1); h < (y - 622) * 1.0307 + 3; h++) { const [a, b] = hijriSpan(h); if (a <= y && b >= y) out.push(h); } return out; };
+
+        const MONTH = {}; {
+            const put = (i, k, ...names) => names.forEach(n => { MONTH[bareAll(fold(n))] = [k, i]; });
+            MONTHS.forEach((m, i) => put(i + 1, 'g', m)); HIJRI.forEach((m, i) => put(i + 1, 'h', m));
+            ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'].forEach((m, i) => put(i + 1, 'g', m));
+            ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].forEach((m, i) => put(i + 1, 'g', m, m.slice(0, 3)));
+            put(4, 'h', 'ربيع الثاني'); put(6, 'h', 'جمادى الثانية', 'جمادى الآخر'); put(5, 'h', 'جمادى الأول'); put(11, 'h', 'ذي القعدة'); put(12, 'h', 'ذي الحجة'); put(4, 'g', 'إبريل');
+        }
+        const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+        const parseDate = (raw) => {
+            const t = raw.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).trim();
+            let m = t.match(/^(\d{1,2})\s*[/\-.]\s*(\d{1,2})(?:\s*[/\-.]\s*(\d{3,4}))?$/);
+            if (m) { const [a, b] = [+m[1], +m[2]], out = []; const ok = (d, mo) => mo >= 1 && mo <= 12 && d >= 1 && d <= DAYS[mo - 1]; if (ok(a, b)) out.push({ d: a, m: b }); if (a !== b && ok(b, a)) out.push({ d: b, m: a }); return out.length ? { g: out, y: +m[3] || 0 } : null; }
+            const f = bareAll(fold(t).replace(/\n/g, ' ')), look = (d, name, y) => { const x = MONTH[name.trim()]; return x && d >= 1 && d <= 31 ? { [x[0]]: [{ d, m: x[1] }], y: +y || 0 } : null; };
+            m = f.match(/^(?:يوم )?(\d{1,2}) (?:من )?(\D+?)(?: (\d{1,4})(?: ?(?:م|هـ?))?)?$/); if (m && look(+m[1], m[2])) return look(+m[1], m[2], m[3]);
+            m = f.match(/^(\D+) (\d{1,2})(?: (\d{3,4}))?$/); return m ? look(+m[2], m[1], m[3]) : null;
+        };
+        const parseYear = (raw) => {
+            const t = raw.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).toLowerCase().replace(/^\s*(?:ال)?(?:سنة|عام|سنه|year)\s+/, '').trim();
+            const m = t.match(/^(\d{1,4})\s*(ق\.?\s*م\.?|قبل الميلاد|bc|bce|هـ?|ه‍|هجرية?|هجري|ah|م|ميلادية?|ميلادي|ad|ce)?$/); if (!m) return null;
+            const n = +m[1], u = m[2] || ''; if (!n) return null;
+            if (/^(ق|bc)/.test(u)) return [{ g: -n }]; if (/^(ه|ah)/.test(u)) return n < 1500 ? [{ h: n }] : null;
+            if (u) return [{ g: n }];
+            // الرقم وحده: ميلادي، وهجري أيضًا إن احتمل
+            return n > 2100 ? null : n < 1000 ? [{ h: n }, { g: n }] : n <= 1450 ? [{ g: n }, { h: n }] : [{ g: n }];
+        };
+
+        const KIND = { b: 'ولادة', d: 'وفاة', r: 'حكم', p: '', q: '' };
+        const rowsOfYear = ({ g, h }) => {
+            const at = [], over = [], [a, b] = g ? [g, g] : hijriSpan(h);
+            const row = (c, text, tag, r) => ({ s: c.s, u: c.u, ar: text, kind: [tag, text === c.ar ? '' : inside(c)].filter(Boolean).join('، '), sum: text === c.ar ? c.sum : '', hit: text, r });
+            for (const [i, y1, y2 = 0, h1 = 0, h2 = 0, kind = '', text = ''] of window.SEARCH_YEARS) {
+                const c = cardAt(i); if (!c) continue;
+                const start = h && h1 ? h1 === h : y1 >= a && y1 <= b, end = h && h2 ? h2 === h : y2 && y2 >= a && y2 <= b, during = y2 && y1 < a && y2 > b;
+                if (kind === 'q') { if (start || end || during) over.push(row(c, text, '', 5)); continue; }
+                if (kind === 'p' || kind === 'r') {
+                    const w = kind === 'r' ? ['بداية عهده', 'نهاية عهده'] : c.s.key === 'empires' ? ['قيامها', 'سقوطها'] : ['بدايتها', 'نهايتها'];
+                    if (start || end) at.push(row(c, text, start && end ? '' : start ? w[0] : w[1], kind === 'p' ? 0 : 2)); else if (during) over.push(row(c, text, kind === 'r' ? 'في عهده' : '', kind === 'p' ? 0 : 1));
+                } else if (start || end || (during && y2 - y1 <= 12)) at.push(row(c, text, KIND[kind] || '', c.s.key === 'battles' ? -1 : kind ? 2 : 1));
+            }
+            events.forEach(e => { if (h && e.h ? e.h === h : e.y && e.y >= a && e.y <= b) at.push({ ...pick(e), r: e.person ? 2 : 1 }); });
+            own.trips().filter(t => { const y = +String(t.startDate || '').slice(0, 4); return y && y >= a && y <= b; }).forEach(t => at.push(own.trip(t)));
+            return { at: unique(at), over: unique(over) };
+        };
+        const unique = (l) => { const s = new Set(); return l.filter(x => { const k = x.u + '|' + fold(x.ar); return s.has(k) ? false : s.add(k); }); };
+
+        // أقرب يوم ميلادي يوافق اليوم الهجري، لأن صفحة اليوم تعرض أحداثه الهجرية عندئذ
+        const nextHijri = (() => { let map; return (m, d) => {
+            if (!map) { map = {}; try { const f = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { timeZone: 'UTC', month: 'numeric', day: 'numeric' }), t = new Date(); for (let i = 0; i < 400; i++) { const x = new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate() + i)), p = Object.fromEntries(f.formatToParts(x).map(q => [q.type, +q.value])); map[`${p.month}-${p.day}`] ??= `${x.getUTCMonth() + 1}-${x.getUTCDate()}=${x.getUTCFullYear()}`; } } catch (e) { } }
+            return map[`${m}-${d}`] || '';
+        }; })();
+        const dayRow = (k, title, extra) => { const d = more.days[k.split('=')[0]]; return { s: SRC['on-this-day'], u: urlOf(SRC['on-this-day'], { id: k }), ar: title, kind: extra, sum: d ? d[0].slice(0, 3).map(e => `${e[1]} (${yearText(e[0])})`).join('، ') : '', r: 0 }; };
+        const rowsOfDate = (x) => {
+            const out = [];
+            (x.g || []).forEach(({ d, m }) => { if (more.days[`${m}-${d}`]) { out.push(dayRow(`${m}-${d}`, `${d} ${MONTHS[m - 1]}`, 'صفحة اليوم')); if (x.y) events.filter(e => e.y === x.y && e.u.endsWith(`#${m}-${d}`)).forEach(e => out.push({ ...pick(e), r: 1 })); } });
+            (x.h || []).forEach(({ d, m }) => { const k = nextHijri(m, d); events.filter(e => e.hm === m && e.hd === d).forEach(e => out.push({ ...pick(e), r: 1 })); if (k) out.unshift({ ...dayRow(k, `${d} ${HIJRI[m - 1]}`, `يوافق ${dayName(k.split('=')[0])} القادم`), sum: out.length ? '' : 'لا حدث بتاريخه الهجري في هذا اليوم. وفي الصفحة أحداث اليوم الميلادي الموافق له.' }); });
+            return out;
+        };
+
+        /* ------------------------------ ما في الجهاز ------------------------------ */
+
+        const own = (() => {
+            const KINDS = { hotels: 'فندق', restaurants: 'مطعم', transportation: 'مواصلات', activities: 'مكان', shopping: 'تسوق', notes: 'ملاحظة', airports: 'مطار', weather: 'طقس' }, GEMS = { reason: 'سبب النزول', virtues: 'فضيلة', benefits: 'فائدة', verses: 'آية', youtube: 'مقطع', links: 'رابط' };
+            const landOf = {}; cards.filter(c => c.s.key === 'travel' && !c.u.includes('/')).forEach(c => { landOf[c.en] = c; });
+            const travel = () => json('travelArchive_v1') || json('safar.v1') || {};
+            const place = (co, city) => { const c = landOf[co]; return c ? c.u + (city ? '/' + encodeURIComponent(city) : '') : 'travel.html'; };
+            const trips = () => (Array.isArray(travel().trips) ? travel().trips : []).filter(t => t && t.id);
+            const trip = (t) => ({ s: SRC.trips, u: 'travel-open.html#trip=' + encodeURIComponent(t.id), ar: t.name || 'رحلة', kind: 'رحلة', sum: [t.startDate, (t.destinations || []).map(d => d.city).join('، ')].filter(Boolean).join('. '), r: 1 });
+            const rows = () => {
+                const out = [], add = (s, u, ar, text, kind, sum, hit) => out.push({ s: SRC[s], u, ar, text, kind, sum, hit });
+                Object.entries(json('notebook_v1') || {}).forEach(([id, c]) => { if (c && typeof c.t === 'string' && c.t && !(c.x >= (c.c || 0))) add('clips', 'notebook.html#c-' + encodeURIComponent(id), c.b || c.m || c.s || 'عبارة محفوظة', [c.b, c.t, c.n, ...(c.g || []), c.m, c.k, c.s, c.r].filter(Boolean).join(' '), [c.s, ...(c.g || [])].filter(Boolean).slice(0, 3).join('، '), [c.t, c.n].filter(Boolean).join(' — ')); });
+                const T = travel(), item = (x) => typeof x === 'string' ? { name: x } : x || {};
+                Object.entries(T.cities || {}).forEach(([k, v]) => { const [, co, city] = k.split('___'); Object.entries(KINDS).forEach(([g, name]) => (Array.isArray(v[g]) ? v[g] : []).map(item).forEach(x => { if (x.name) add('trips', place(co, city), x.name, [x.name, x.notes, city, co, landOf[co] && landOf[co].ar].filter(Boolean).join(' '), `${name} في ${city}`, x.notes || '', x.name); })); });
+                Object.entries(T.countries || {}).forEach(([k, v]) => { const co = k.split('___')[1]; (Array.isArray(v.notes) ? v.notes : []).map(item).forEach(x => { if (x.name) add('trips', place(co), x.name, [x.name, x.notes, co, landOf[co] && landOf[co].ar].filter(Boolean).join(' '), `ملاحظة عن ${landOf[co] ? landOf[co].ar : co}`, x.notes || '', x.name); }); });
+                trips().forEach(t => { const r = trip(t); add('trips', r.u, r.ar, [t.name, ...(t.destinations || []).flatMap(d => [d.city, d.country, landOf[d.country] && landOf[d.country].ar])].filter(Boolean).join(' '), r.kind, r.sum); });
+                const surah = cards.filter(c => c.s.key === 'quran');
+                Object.entries(json('hejaili_quran_data_v4') || json('quran.app.v1') || {}).forEach(([n, v]) => { if (surah[n - 1]) Object.entries(GEMS).forEach(([g, name]) => (Array.isArray(v && v[g]) ? v[g] : []).forEach(x => { const t = typeof x === 'string' ? x : x && (x.text || x.title || x.name) || ''; if (t) add('gems', 'quran.html#surah-' + n, surah[n - 1].ar, `${surah[n - 1].ar} ${t} ${x.tag || ''}`, x.tag || name, t, t); })); });
+                return out;
+            };
+            let kept = null;
+            return {
+                trips, trip, fresh() { kept = null; },
+                find(q) {
+                    if (!kept) { kept = rows(); const f = foldAll(kept.map(r => r.text)), a = foldAll(kept.map(r => r.ar)); kept.forEach((r, i) => { r.f = { names: [a[i]], all: ` ${a[i]} ` }; r.fs = ` ${f[i]} `; }); }
+                    return kept.map(r => ({ r, n: rankCard(r, q) })).filter(x => x.n < 9).map(({ r, n }) => ({ s: r.s, u: r.u, ar: r.ar, kind: r.kind, sum: r.sum, hit: r.hit, r: n, long: 1 }));
+                }
+            };
+        })();
+
+        /* ------------------------------ البطاقة الجامعة ------------------------------ */
+
+        const LABEL = { cities: 'المدن', empires: 'الدول', battles: 'المعارك', civilizations: 'الحضارات', peoples: 'الشعوب', revolutions: 'الثورات', travelers: 'الرحالة', exploration: 'الاكتشافات', colonization: 'الاستعمار', geography: 'الجغرافيا', religions: 'الأديان والمذاهب', popes: 'الباباوات', missions: 'انتشار المسيحية', travel: 'السفر', 'in-depth': 'ملفات معمّقة', mosques: 'المساجد التاريخية', 'on-this-day': 'في مثل هذا اليوم', names: 'أسماء الله الحسنى', quran: 'القرآن الكريم', thawab: 'المتجر الرابح', saah: 'ساعة مع الرحمن' };
+        const hubOf = (q) => {
+            if (!more || !q) return null;
+            const M = more, refOf = (c, i) => i < indexed ? refIdx[i] : undefined;
+            const refIdx = hubOf.refs || (hubOf.refs = (() => { const out = []; for (const [r, list] of Object.entries(M.of)) list.forEach(i => { out[i] = +r; }); return out; })());
+            const back = hubOf.back || (hubOf.back = (() => { const out = {}; for (const [i, list] of Object.entries(M.to)) list.forEach(r => (out[r] = out[r] || []).push(+i)); return out; })());
+            // صاحب الاسم نفسه أولًا. وإن لم يوجد فاسم يبدأ به، كـ«مكة» في «مكة المكرمة»
+            const mains = (test) => cards.slice(0, indexed).map((c, i) => [c, i]).filter(([c, i]) => refIdx[i] !== undefined && [c.ar, c.en, ...c.aka].some(n => n && test(core(n))));
+            let main = mains(k => k === q.core);
+            if (!main.length) { const near = mains(k => k.startsWith(q.core + ' ')); if (new Set(near.map(([, i]) => refIdx[i])).size === 1) main = near; }
+            const same_ = (c) => [c.ar, ...c.aka].some(n => bareAll(fold(n)) === q.bare); main.sort((a, b) => same_(b[0]) - same_(a[0]));
+            const R = new Set(main.map(([, i]) => refIdx[i])), groups = new Map(), had = new Set(), country = [...R].some(r => M.refs[r].startsWith('land:'));
+            const add = (key, c, note, first) => { const k = c.u; if (had.has(k)) return; had.add(k); if (!groups.has(key)) groups.set(key, []); groups.get(key).push({ c, note, first }); };
+            main.forEach(([c]) => add(c.s.key, c, '', true));
+            // الأعلام بهذا الاسم داخل البطاقات
+            const same = people.filter(p => { const k = core(p.ar); return k === q.core || (q.words.length > 1 && k.startsWith(q.core + ' ')); });
+            if (!main.length && new Set(same.map(p => p.c.s.key)).size < 2) return null;
+            main.forEach(([, i]) => (M.to[i] || []).forEach(r => (M.of[r] || []).forEach(j => { if (cards[j].s.key !== 'colonization' && cards[j].s.key !== 'missions' && cards[j].s.key !== 'geography' && !(cards[j].s.key === 'travel' && country) || M.refs[r].startsWith('geo:')) add(cards[j].s.key, cards[j]); })));
+            R.forEach(r => (back[r] || []).forEach(j => add(cards[j].s.key, cards[j])));
+            same.forEach(p => add(p.c.s.key, p.c, p.ar === p.c.ar ? '' : p.sum, !main.length));
+            R.forEach(r => (M.said[r] || []).forEach(i => { const c = cardAt(-1 - i); if (c) { const t = topicOf(c); add('in-depth', c, t ? t.ar : ''); } }));
+            cards.slice(indexed).filter(c => c.refs && c.refs.some(r => R.has(M.refs.indexOf(r)))).forEach(c => add('in-depth', c, 'الملف كاملًا', true));
+            groups.delete('quran'); if (groups.size < 2) return null;
+            const title = main.length ? main.map(([c]) => c).sort((a, b) => same_(b) - same_(a) || (core(b.ar) === q.core) - (core(a.ar) === q.core) || (b.s.key === 'peoples') - (a.s.key === 'peoples') || a.s.order - b.s.order)[0] : null;
+            return { title: title ? title.ar : same[0].ar, sum: title ? title.sum : same[0].sum, groups: [...groups].sort((a, b) => (b[1].some(x => x.first) - a[1].some(x => x.first)) || turnOf(a[0]) - turnOf(b[0])) };
+        };
+        const FIRST = ['cities', 'empires', 'battles', 'travelers', 'in-depth'], turnOf = (k) => FIRST.includes(k) ? FIRST.indexOf(k) - 100 : SRC[k].order;
+        const hubHtml = (h) => `<section class="hub" aria-label="بطاقة جامعة"><h2>${esc(h.title)}</h2>${h.sum ? `<p>${esc(h.sum)}</p>` : ''}<dl>${h.groups.slice(0, view.hub.has('all') || innerWidth >= 560 || h.groups.length < 8 ? 99 : 6).map(([k, list]) => {
+            const l = list.sort((a, b) => !!b.first - !!a.first), open = view.hub.has(k), most = innerWidth < 560 ? 4 : 6, shown = open || l.length === most + 1 ? l : l.slice(0, most);
+            return `<div><dt>${LABEL[k] || SRC[k].ar}</dt><dd>${shown.map(({ c, note }) => `<a href="${esc(c.u)}">${esc(S.strip(c.ar) || c.ar)}${note && note.length < 40 ? ` <small>${esc(note)}</small>` : ''}</a>`).join('')}${l.length > shown.length ? `<button type="button" data-hub="${k}">و${l.length - shown.length} أخرى</button>` : ''}</dd></div>`;
+        }).join('')}</dl>${!view.hub.has('all') && innerWidth < 560 && h.groups.length > 7 ? `<button type="button" class="link" data-hub="all">بقية الأقسام: ${h.groups.slice(6).map(([k]) => LABEL[k] || SRC[k].ar).join('، ')}</button>` : ''}</section>`;
+
+        /* ------------------------------ عند غياب النتيجة ------------------------------ */
+
+        const LIKE = ['غجقك', 'تطد', 'سصث', 'هحخ', 'ذزدظض', 'اعو', 'بف', 'يو'].map(s => new Set(s));
+        const gap = (a, b, max) => { // مسافة التحرير، وتبديل حرفين متجاورين خطأ واحد، والحروف المتقاربة نطقًا نصف خطأ
+            if (Math.abs(a.length - b.length) > max) return 9;
+            let p2 = [], p = Array.from({ length: b.length + 1 }, (_, i) => i);
+            for (let i = 1; i <= a.length; i++) {
+                const n = [i]; let low = i;
+                for (let j = 1; j <= b.length; j++) {
+                    const x = a[i - 1], y = b[j - 1], c = x === y ? 0 : LIKE.some(s => s.has(x) && s.has(y)) ? .5 : 1;
+                    let v = Math.min(p[j] + 1, n[j - 1] + 1, p[j - 1] + c); if (i > 1 && j > 1 && x === b[j - 2] && a[i - 2] === y) v = Math.min(v, p2[j - 2] + 1);
+                    n[j] = v; low = Math.min(low, v);
+                }
+                if (low > max) return 9; p2 = p; p = n;
+            }
+            return p[b.length];
+        };
+        const vocabulary = () => vocabulary.all || (vocabulary.all = (() => {
+            const seen = new Map(), raw = [...cards.flatMap(c => [c.ar, c.en, ...c.aka]), ...people.map(p => p.ar), ...events.map(e => e.ar)].flatMap(n => String(n || '').split(/[\s()،,/–—-]+/)).filter(w => w.length > 2), f = foldAll(raw);
+            f.forEach((w, i) => { const b = bare(w); if (b.length < 3 || / /.test(b) || /\d/.test(b)) return; const x = seen.get(b); if (x) x.n++; else seen.set(b, { b, w: raw[i].replace(/^[«"'﴿]+|[»"'.:؛﴾]+$/g, ''), n: 1 }); });
+            return [...seen.values()];
+        })());
+        const suggest = (raw) => {
+            const words = raw.trim().split(/\s+/), folded = words.map(w => bare(fold(w))), V = vocabulary();
+            const options = folded.map((w, i) => {
+                if (w.length < 3 || V.some(v => v.b === w)) return [words[i]];
+                const max = w.length < 5 ? 1 : 2; return V.map(v => ({ v, d: gap(w, v.b, max) })).filter(x => x.d <= max).sort((a, b) => a.d - b.d || (a.v.b[0] !== w[0]) - (b.v.b[0] !== w[0]) || b.v.n - a.v.n).filter((x, i, l) => x.d < l[0].d + 1).slice(0, words.length > 1 ? 1 : 4).map(x => x.v.w);
+            });
+            if (options.some(o => !o.length)) return options.flat().filter(w => !words.includes(w)).slice(0, 4);
+            const out = words.length > 1 ? [options.map(o => o[0]).join(' ')] : options[0];
+            return out.filter(o => fold(o) !== fold(raw) && (findNames(compile(o)).length));
+        };
+
+        /* ------------------------------ العرض ------------------------------ */
+
+        const HEAD = 5;
+        const view = { q: '', only: '', open: new Set(), hub: new Set(), deep: null };
+        const query = () => compile(view.q);
+        const words = () => { const q = query(); return q ? q.words : []; };
+        const isHit = (token, list) => { const f = ` ${fold(token).replace(/\n/g, ' ')} `; return f.trim() && list.some(x => (x.w.length > 2 && f.includes(x.w)) || x.start.test(f) || (x.near && x.near.test(f))); };
+        const lit = (text, list) => String(text ?? '').split(/(\s+)/).map(t => /\S/.test(t) && isHit(t, list) ? `<mark>${esc(t)}</mark>` : esc(t)).join('');
+        const snippet = (text, list) => {
+            const t = text.split(/\s+/), hot = t.map(x => isHit(x, list)); let best = 0, top = -1;
+            hot.forEach((h, i) => { if (h) { const n = hot.slice(i, i + 16).filter(Boolean).length; if (n > top) { top = n; best = i; } } });
+            const a = Math.max(0, best - 8), b = Math.min(t.length, a + 30);
+            return (a ? '… ' : '') + t.slice(a, b).map((x, i) => hot[a + i] ? `<mark>${esc(x)}</mark>` : esc(x)).join(' ') + (b < t.length ? ' …' : '');
+        };
+
+        const hitHtml = (x, list) => {
+            let u = x.u; if (x.hm) { const k = nextHijri(x.hm, x.hd); u = k ? urlOf(SRC['on-this-day'], { id: k }) : 'on-this-day.html'; }
+            const spots = x.spots ? x.spots.map((s, i) => `<span${/[\u0671\u06d6-\u06ed]/.test(s) ? ' class="qr" lang="ar"' : ''}${i ? ' style="margin-top:4px"' : ''}>${s}</span>`).join('') + (x.rest ? `<i style="margin:0">و${tally(x.rest, 'موضع آخر', 'موضعان آخران', 'مواضع أخرى', 'موضعًا آخر')}</i>` : '') : x.sum ? `<span>${x.long ? snippet(x.sum, list) : lit(x.sum, list)}</span>` : '';
+            return `<a class="hit${x.spots ? '' : ' is-one-line'}" href="${esc(u)}"${x.hit ? ` data-hit="${esc(x.hit)}"` : ''}><b>${lit(x.ar, list)}</b>${x.en ? ` <bdi lang="en">${lit(x.en, list)}</bdi>` : ''}${x.kind ? ` <i>${esc(x.kind)}</i>` : ''}${spots}</a>`;
+        };
+        // مجموعات الأقسام: أقربها مطابقة أولًا. واسم الدولة الحالية تسبق فيه صفحتها في السفر والجغرافيا
+        const tie = (k) => ({ travel: 4.4, geography: 4.5, colonization: 12.4, missions: 12.5 })[k] ?? SRC[k].order;
+        const grouped = (rows) => {
+            const m = new Map(); rows.forEach(x => { if (!m.has(x.s.key)) m.set(x.s.key, []); m.get(x.s.key).push(x); });
+            m.forEach(l => l.sort((a, b) => a.r - b.r || (a.spots ? 0 : (a.ar || '').length - (b.ar || '').length)));
+            return [...m].sort((a, b) => a[1][0].r - b[1][0].r || tie(a[0]) - tie(b[0]));
+        };
+        const groupsHtml = (rows, list, id) => grouped(rows).filter(([k]) => !view.only || k === view.only).map(([k, l]) => {
+            const key = id + k, n = view.open.has(key) ? 200 : view.only ? 30 : HEAD, shown = l.slice(0, n);
+            return `<section class="group"><h3>${esc(SRC[k].ar)} <small>${l.length}</small></h3>${shown.map(x => hitHtml(x, list)).join('')}${l.length > shown.length && shown.length < 200 ? `<button type="button" class="more" data-open="${key}">بقية نتائج القسم (${l.length - shown.length})</button>` : ''}</section>`;
+        }).join('');
+
+        let now = [];     // نتائج المرحلة الأولى، لعدّها في أزرار الأقسام
+        const chips = () => {
+            const n = {}; [...now, ...(view.deep ? view.deep.rows : [])].forEach(x => { n[x.s.key] = (n[x.s.key] || 0) + 1; });
+            const keys = Object.keys(n).sort((a, b) => SRC[a].order - SRC[b].order), all = keys.reduce((s, k) => s + n[k], 0);
+            $('chips').hidden = keys.length < 2 && !view.only; if ($('chips').hidden) return;
+            if (view.only && !n[view.only]) keys.unshift(view.only);
+            const x = $('chips').scrollLeft;
+            $('chips').innerHTML = `<button type="button" data-only="" aria-pressed="${!view.only}">الكل <small>${all}</small></button>` + keys.map(k => `<button type="button" data-only="${k}" aria-pressed="${view.only === k}">${esc(SRC[k].ar)} <small>${n[k] || 0}</small></button>`).join('');
+            $('chips').scrollLeft = x;
+        };
+        const say = (t) => { $('state').hidden = !t; $('state').textContent = t || ''; };
+        const deepButton = () => `<button type="button" class="btn main" data-deep><svg aria-hidden="true"><use href="#i-text"/></svg>ابحث داخل النصوص</button>`;
+
+        const RECENT = 'search_recent_v1', recent = () => { const l = json(RECENT); return Array.isArray(l) ? l.filter(x => typeof x === 'string').slice(0, 8) : []; };
+        const remember = () => { const q = view.q.trim().slice(0, 80); if (!q) return; try { localStorage.setItem(RECENT, JSON.stringify([q, ...recent().filter(x => fold(x) !== fold(q))].slice(0, 8))); } catch (e) { } };
+        const paintEmpty = () => {
+            const l = recent(); now = []; say(''); $('chips').hidden = true;
+            $('out').innerHTML = (l.length ? `<section class="recent"><div class="head"><h2>آخر ما بحثت عنه</h2><button type="button" class="link" data-forget>امسحها</button></div><div class="words">${l.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></section>` : '')
+                + `<section class="recent"><div class="head"><h2>جرّب</h2></div><div class="words">${['سمرقند', 'العثمانيون', '656هـ', '27 ديسمبر', 'Byzantine'].map(q => `<button type="button" data-q="${q}">${q}</button>`).join('')}</div></section>`;
+        };
+
+        const paint = () => {
+            const raw = view.q.trim(), q = query(); $('clear').hidden = !view.q; $('deep').hidden = !view.deep;
+            if (!q) { paintEmpty(); return; }
+            const list = q.words, years = parseYear(raw), date = parseDate(raw); let html = '', waits = '';
+            now = [];
+            if (years || date) {
+                if (!more || (years && !window.SEARCH_YEARS)) { say('يُحمّل فهرس السنوات…'); $('out').innerHTML = ''; $('chips').hidden = true; if (years) script('search-years.js').then(() => more && paint(), () => say('تعذر تحميل فهرس السنوات. تحقق من الاتصال ثم أعد البحث.')); return; }
+                if (date) { const rows = rowsOfDate(date); now.push(...rows); html += groupsHtml(rows, [], 'd'); }
+                (years || []).forEach((y, i) => {
+                    const { at, over } = rowsOfYear(y), id = 'y' + i, span = y.h ? hijriSpan(y.h) : null, hs = y.g > 621 ? hijriOf(y.g) : [];
+                    now.push(...at); if (!at.length && !over.length) return;
+                    const name = y.h ? `سنة ${y.h}هـ` : `سنة ${yearText(y.g)}`, also = y.h ? (span[0] === span[1] ? `${span[0]}م` : `${span[0]}–${span[1]}م`) : hs.length ? `${[...new Set([hs[0], hs[hs.length - 1]])].join('–')}هـ` : '';
+                    html += `<h2 class="part">${name}${also ? ` <small>توافق ${also}</small>` : ''}</h2>${groupsHtml(at, [], id) || (view.only ? '' : '<p style="margin:0 2px;color:var(--soft)">لا حدث مؤرخ بها.</p>')}`;
+                    const o = over.filter(x => !view.only || x.s.key === view.only); if (o.length) html += `<details class="also"${view.open.has(id + 'also') ? ' open' : ''} data-also="${id}also"><summary>دول وحكام في تلك السنة (${o.length})</summary>${groupsHtml(o, [], id + 'o')}</details>`;
+                });
+                // الرقم قد يكون رقم موضوع أو سورة أو اسم أو بابا
+                const n = /^\s*[\d٠-٩]{1,3}\s*$/.test(raw) && +q.f; if (n) { const by = cards.filter(c => c.no === n).map(c => ({ ...pick(c), r: 0, kind: `رقم ${n}، ${c.kind}` })); if (by.length) { now.push(...by); html = `${html}<h2 class="part">بالرقم ${n}</h2>${groupsHtml(by, [], 'n')}`; } }
+            } else {
+                now = findNames(q);
+                // كلمة ومعها سنة: «بغداد 1258»
+                const y = raw.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).match(/^(.*?)\s*(\d{3,4}\s*(?:هـ?|م|ق\.?م)?)$/) || null, spec = y && y[1].trim() && parseYear(y[2]);
+                if (spec) { if (window.SEARCH_YEARS) { const w = compile(y[1]); spec.forEach(s => rowsOfYear(s).at.forEach(x => { const f = ` ${fold(`${x.ar} ${x.kind} ${x.sum}`)} `; if (w.words.every(t => t.start.test(f) || (t.near && t.near.test(f)))) now.push({ ...x, r: 1 }); })); } else script('search-years.js').then(() => more && paint(), () => { }); }
+                const hub = hubOf(q); if (hub && !view.only) html += hubHtml(hub);
+                html += groupsHtml(now, list, 'a'); if (!more) waits = ' (يُحمّل بقية الفهرس…)';
+            }
+            if (view.only && now.length && !now.some(x => x.s.key === view.only) && !view.deep) html = `<div class="ask"><p>لا نتيجة في هذا القسم.</p></div>`;
+            const deepOn = !!view.deep;
+            if (now.length) say(`في العناوين والأسماء: ${results(now.length)}${waits}`);
+            else if (!more) say('يبحث…');
+            else {
+                say(''); const near = deepOn && view.deep.rows.length ? [] : suggest(raw);
+                html = `<div class="ask"><p>لا نتيجة في العناوين والأسماء${near.length ? '. أقرب ما وُجد:' : '.'}</p>${near.length ? `<div class="words">${near.map(w => `<button type="button" data-q="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}</div>`;
+            }
+            $('out').innerHTML = (deepOn ? '' : deepButton() + '<div style="height:12px"></div>') + html;
+            chips();
+        };
+
+        /* ------------------------------ البحث داخل النصوص ------------------------------ */
+
+        // ما حُمّل يبقى في الذاكرة ما دامت الصفحة مفتوحة: { القسم: [ { c البطاقة, u, seg [نصوص], f [موحدة] } ] }
+        const page = (() => { const got = {}; return (f) => got[f] || (got[f] = fetch(f).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(e => { delete got[f]; throw e; })); })();
+        const loaded = new Map();
+        const units = SOURCES.filter(s => s.only !== 'index').flatMap(s => s.units ? s.units(window).map((u, i) => ({ id: `${s.key}:${i}`, s, files: u.files, cards: () => u.cards(window) })) : [{ id: s.key, s, files: s.inline ? [] : s.deep || s.files || [], html: s.inline ? '' : s.html, cards: null }]);
+        // الرسم المصحفي يحذف ألفات تُكتب في الإملاء: العـٰلمين والعالمين. فيُبحث في الصورتين
+        const joined = (t) => t.replace(/[\u200a ]\u0670\u2060?/g, '\u0670');   // إبر ٰهيم كلمة واحدة، وبعد الراء مسافة دقيقة للخط
+        const mushaf = (t) => joined(t).replace(/\u0640([\u064b-\u0652\u06e1\u08f0-\u08f2]*)\u0654/g, 'ئ').replace(/ءِی/g, 'ئی').replace(/و\u0670/g, 'ا').replace(/[ىی]\u0670/g, 'ي').replace(/\u0670/g, 'ا').replace(/[\u06e6\u06e7]/g, 'ي').replace(/\u0671\u0644(?=\u0651?[\u064b-\u0652]*\u06cc\u06e1?\u0644)/g, 'الل');
+        const bones = (f) => f.split(' ').map(w => w.replace(/[اويء]/g, '')).filter(Boolean).join(' ');
+        const build = async (u) => {
+            const key = u.s;
+            if (key.inline) { return more.inline[key.key].map(([i, seg]) => ({ c: cards[i], u: cards[i].u, seg })); }
+            let list;
+            if (u.html) { const w = key.read(await page(u.html)); list = key.cards(w); }
+            else { if (key.before && !window.GEOGRAPHY) key.before(window); await Promise.all(u.files.map(script)); list = u.cards ? u.cards() : key.cards(window); }
+            if (key.mushaf) return list.flatMap((s, n) => s.ayat.map((t, i) => ({ s: SRC.quran, ar: `${s.ar}، الآية ${i + 1}`, u: `saah.html#surah-${n + 1}-${i + 1}`, seg: [t], ayah: 1 })));
+            return list.flatMap(c => c.items ? c.items.map(x => ({ s: SRC[key.key], ar: c.ar, u: urlOf(key, x), seg: [x.text] })) : [{ s: SRC[key.key], ar: c.ar, kind: c.kind, u: urlOf(key, c), seg: texts(c.body), fixed: /^[\w-]+\/[\w-]+=/.test(c.id || '') }]).filter(x => x.seg.length);
+        };
+        const ready = async (u) => {
+            if (loaded.has(u.id)) return loaded.get(u.id);
+            const rows = await build(u); let part = [], size = 0;
+            // توحيد النص على دفعات صغيرة كي تبقى الصفحة تستجيب
+            const flush = async () => { const f = foldAll(part.flatMap(r => r.ayah ? r.seg.map(joined) : r.seg)); let i = 0; part.forEach(r => { r.f = r.seg.map(() => ` ${f[i++]} `); if (r.ayah) { const a = fold(mushaf(r.seg[0])); r.f2 = ` ${a} `; r.bone = ` ${bones(a)} `; } }); part = []; size = 0; await rest(); };
+            for (const r of rows) { part.push(r); size += r.seg.reduce((n, s) => n + s.length, 0); if (size > 60000) await flush(); }
+            if (part.length) await flush();
+            loaded.set(u.id, rows); return rows;
+        };
+        const deepRank = (f, q) => { // أقل = أقرب
+            if (!q.words.every(x => (x.w.length > 3 && f.includes(x.w)) || x.start.test(f) || (x.near && x.near.test(f)))) return 9;
+            return q.words.length > 1 && f.includes(q.f) ? 5 : q.words.every(x => x.full.test(f)) ? 5.2 : q.words.every(x => x.start.test(f)) ? 5.4 : 5.6;
+        };
+        const scan = (rows, q) => {
+            const out = [], skeleton = q.words.length > 1 ? ` ${bones(q.f)} ` : '';
+            for (const r of rows) {
+                const found = []; r.f.forEach((f, i) => { let n = deepRank(f, q); if (n === 9 && r.f2) { n = deepRank(r.f2, q); if (n === 9 && skeleton.trim().length > 4 && r.bone.includes(skeleton)) n = 5.7; } if (n < 9) found.push([n, i]); });
+                if (!found.length && q.words.length > 1 && r.f.length > 1) { // الكلمات متفرقة في البطاقة نفسها
+                    const all = r.f.join(''); if (deepRank(all, q) < 9) { const n = r.f.map((f, i) => [q.words.filter(x => x.start.test(f)).length, i]).sort((a, b) => b[0] - a[0]); if (n[0][0]) found.push([6, n[0][1]]); }
+                }
+                if (!found.length) continue;
+                found.sort((a, b) => a[0] - b[0]);
+                const c = byUrl.get(r.u), spot = r.seg[found[0][1]], piece = spot.split(JOIN).find(p => isHit(p, q.words) && p.length > 12) || spot, t = c && topicOf(c);
+                const exact = /surah-\d+-|station-\d+-|^guide/.test(r.u) || r.fixed;   // لها روابط إلى الموضع نفسه، أو لا تقرأ صفحتها موضع الكلمة
+                out.push({ s: r.s || r.c.s, u: r.u, ar: r.ar || r.c.ar, kind: t ? t.ar : r.kind && r.kind !== (r.s || r.c.s).kind ? r.kind : '', r: found[0][0] - Math.min(found.length, 9) / 100, spots: found.slice(0, 2).map(([, i]) => r.ayah ? r.seg[i].split(/( +)/).map(t => /[^ ]/.test(t) && (isHit(joined(t), q.words) || isHit(mushaf(t), q.words)) ? `<mark>${esc(t)}</mark>` : esc(t)).join('') : snippet(r.seg[i], q.words)), rest: Math.max(0, found.length - 2), hit: exact ? '' : piece });
+            }
+            return out;
+        };
+
+        let turn = 0;
+        const deepHtml = (d) => `<h2 class="part">داخل النصوص <small role="status">${d.done ? (d.rows.length ? results(d.rows.length) : 'لا نتيجة') : `${results(d.rows.length)} حتى الآن`}</small></h2>${d.done ? '' : `<div class="bar" aria-hidden="true"><i style="width:${Math.round(d.at / units.length * 100)}%"></i></div>`}
+            ${d.missed.length ? `<p style="margin:8px 2px 0">تعذر تحميل: ${esc([...new Set(d.missed.map(u => u.s.ar))].join('، '))}. <button type="button" class="link" data-again>أعد المحاولة</button></p>` : ''}
+            ${groupsHtml(d.rows, words(), 't')}${d.done && !d.rows.length && !d.missed.length && now.length ? '<p style="margin:8px 2px 0;color:var(--soft)">جرّب كلمة أخرى أو أقصر.</p>' : ''}`;
+        const paintDeep = () => { const d = view.deep; $('deep').hidden = !d; if (d) $('deep').innerHTML = deepHtml(d); };
+        const deep = async (scroll) => {
+            const q = query(); if (!q) return;
+            const mine = ++turn, d = view.deep = { rows: [], missed: [], at: 0, done: false }; keep(); paint(); paintDeep();
+            if (scroll) $('deep').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+            if (!more) await waitMore; if (mine !== turn) return;
+            // القسم المختار أولًا، ثم المحمّل، ثم البقية. وثلاثة ملفات معًا
+            const order = [...units].sort((a, b) => (b.s.key === view.only) - (a.s.key === view.only) || loaded.has(b.id) - loaded.has(a.id)), BATCH = 4;
+            let drawn = 0;
+            for (let i = 0; i < order.length; i += BATCH) {
+                const part = order.slice(i, i + BATCH), got = part.map(u => ready(u).then(r => [u, r], () => [u, null]));
+                for (const p of got) {
+                    const [u, rows] = await p; if (mine !== turn) return;
+                    if (rows) d.rows.push(...scan(rows, q)); else d.missed.push(u); d.at++;
+                    if (performance.now() - drawn > 250) { paintDeep(); chips(); await rest(); if (mine !== turn) return; drawn = performance.now(); }
+                }
+            }
+            d.done = true; paintDeep(); chips(); if (!now.length) paint();
+        };
+
+        /* ------------------------------ الرابط والأحداث ------------------------------ */
+
+        // search.html#q=سمرقند  ·  search.html#q=سمرقند&in=cities  ·  search.html#q=سمرقند&deep  ·  ويُقبل كذلك search.html?q=
+        const keep = () => { const p = view.q.trim() ? '#q=' + encodeURIComponent(view.q.trim()) + (view.only ? '&in=' + view.only : '') + (view.deep ? '&deep' : '') : ''; history.replaceState(null, '', location.pathname + p); document.title = (view.q.trim() ? view.q.trim() + ' | ' : '') + 'Search | hejaili.com'; };
+        const fromLink = () => { const p = new URLSearchParams(location.hash.slice(1) || location.search.slice(1)); return { q: p.get('q') || '', only: SRC[p.get('in')] ? p.get('in') : '', deep: p.has('deep') }; };
+        const ask = (q, only = '') => { turn++; Object.assign(view, { q, only, deep: null, open: new Set(), hub: new Set() }); $('deep').hidden = true; keep(); paint(); };
+
+        let typing = 0; const input = $('site-find');
+        input.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => ask(input.value), 70); });
+        $('form').addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(typing); if (input.value !== view.q) ask(input.value); if (!query()) return; remember(); input.blur(); if (!view.deep) deep(false); });
+        $('clear').addEventListener('click', () => { input.value = ''; ask(''); input.focus(); });
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('a[href]');
+            if (a && a.closest('#out,#deep')) { // تعرف الصفحة التالية موضع الكلمة، فتعرضه
+                remember();
+                try { a.dataset.hit ? localStorage.setItem('search_goto', JSON.stringify({ u: a.getAttribute('href'), t: a.dataset.hit.slice(0, 1500), w: words().map(x => x.b), at: Date.now() })) : localStorage.removeItem('search_goto'); } catch (x) { }
+                try { sessionStorage.setItem('search_y', JSON.stringify({ h: location.hash, y: scrollY, open: [...view.open], hub: [...view.hub] })); } catch (x) { }
+                return;
+            }
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if ('deep' in d) { remember(); deep(true); }
+            else if ('again' in d) deep(false);
+            else if ('only' in d) { view.only = d.only; keep(); paint(); paintDeep(); scrollTo(0, 0); }
+            else if (d.open) { view.open.add(d.open); d.open.startsWith('t') ? paintDeep() : paint(); }
+            else if (d.hub) { view.hub.add(d.hub); paint(); }
+            else if (d.q) { input.value = d.q; ask(d.q); remember(); scrollTo(0, 0); }
+            else if ('forget' in d) { try { localStorage.removeItem(RECENT); } catch (x) { } paintEmpty(); input.focus(); }
+        });
+        document.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.also; if (k) view.open[e.target.open ? 'add' : 'delete'](k); }, true);
+        // الأسهم تتنقل بين النتائج
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+            const l = [...document.querySelectorAll('#out a,#deep a')], i = l.indexOf(document.activeElement); if (i < 0 && document.activeElement !== input) return;
+            if (i < 0 && e.key === 'ArrowUp') return; e.preventDefault(); const n = i + (e.key === 'ArrowDown' ? 1 : -1); (n < 0 ? input : l[Math.min(n, l.length - 1)])?.focus();
+        });
+        addEventListener('hashchange', () => { const l = fromLink(); if (l.q !== view.q.trim() || l.only !== view.only) { input.value = l.q; ask(l.q, l.only); } });
+        // قطوف وصلت من السحابة، أو تغيّر شيء في لسان آخر
+        ['notebook:change', 'storage'].forEach(n => addEventListener(n, () => { own.fresh(); if (query() && document.activeElement === input || !view.deep && query()) paint(); }));
+
+        const start = fromLink(), waitMore = loadMore().catch(async () => { await rest(2500); return loadMore(); });
+        if (!input.value) input.value = start.q;          // ما كُتب قبل اكتمال التحميل يبقى
+        const typed = input.value !== start.q;
+        Object.assign(view, { q: input.value, only: typed ? '' : start.only });
+        let was = null; try { was = JSON.parse(sessionStorage.getItem('search_y')); } catch (e) { }
+        const back = was && was.h === location.hash && performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        if (back) { view.open = new Set(was.open); view.hub = new Set(was.hub); }
+        paint();
+        // الصفحة مخفية حتى يكتمل الحارس، والمتصفح لا يضع المؤشر في خانة مخفية
+        if (!start.q) { const page = document.documentElement, focus = () => page.classList.contains('auth-ready') && (input.focus(), true); if (!focus()) { const w = new MutationObserver(() => { if (focus()) w.disconnect(); }); w.observe(page, { attributes: true, attributeFilter: ['class'] }); } }
+        waitMore.then(async () => { paint(); if (start.deep && !typed) await deep(false); if (back) scrollTo(0, was.y); }, () => { say('لم يكتمل تحميل الفهرس. تحقق من الاتصال ثم حدّث الصفحة.'); });
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

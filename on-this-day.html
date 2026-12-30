@@ -451,7 +451,8 @@
         const route = () => {
             const k = decodeURIComponent(location.hash.slice(1)).split('-').map(x => parseInt(x, 10)).join('-');
             key = DATA.days[k] ? k : today().key;
-            year = pendingYear ?? today().y; pendingYear = null;
+            // ومع السنة إن أُريد ما يقابله بالهجري فيها: on-this-day.html#8-14=2027
+            year = pendingYear ?? (+(location.hash.match(/=(\d{4})$/) || [])[1] || today().y); pendingYear = null;
             closeSearch(); paint();
         };
 

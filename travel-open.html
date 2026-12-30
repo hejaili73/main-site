@@ -6,6 +6,7 @@
     <title>Travel | hejaili.com</title>
     <meta name="robots" content="noindex, nofollow">
     <!-- رابط مباشر إلى دولة في Travel:  travel-open.html#egypt
+         وإلى مدينة فيها:  travel-open.html#egypt/Cairo  ·  وإلى رحلة محفوظة:  travel-open.html#trip=معرّفها
          تعرض travel.html قائمة القارات دائمًا، فتحمّلها هذه الصفحة كما هي ثم تطلب منها فتح الدولة.
          الاسم بعد # هو اسم الدولة في travel.html بحروف صغيرة وشرطات: saudi-arabia
          والدخول يحرسه الحارس الموجود في travel.html نفسها. -->
@@ -13,7 +14,10 @@
         (async () => {
             let slug = location.hash.slice(1);
             try { slug = decodeURIComponent(slug); } catch (e) { }
-            slug = slug.toLowerCase().replace(/[^a-z0-9-]/g, '');
+            // المدينة والرحلة بأسمائهما كما حُفظت، والدولة بحروف صغيرة وشرطات
+            const trip = slug.startsWith('trip=') ? slug.slice(5) : '', city = !trip && slug.includes('/') ? slug.slice(slug.indexOf('/') + 1) : '';
+            slug = slug.split('/')[0].toLowerCase().replace(/[^a-z0-9-]/g, '');
+            const say = (s) => JSON.stringify(s).replace(/</g, '\\u003c');
             try {
                 const res = await fetch('travel.html');
                 if (!res.ok) throw new Error(res.status);
@@ -23,7 +27,9 @@
                 const open = `<script type="module">
                     addEventListener('load', () => {
                         const c = window.COLONIZATION && window.COLONIZATION.bySlug('${slug}');
+                        if (${say(trip)} && window.renderTripPlanner) return window.renderTripPlanner(${say(trip)});
                         if (c && window.renderCities) window.renderCities(c.continent, c.name, c.iso);
+                        if (c && ${say(city)} && window.renderCityDetails) try { window.renderCityDetails(c.continent, c.name, ${say(city)}); } catch (e) { window.renderCities(c.continent, c.name, c.iso); }
                     });
                 <\/script>`;
                 history.replaceState(null, '', 'travel.html');

@@ -863,6 +863,11 @@
         // Initialize App
         renderSurahs();
 
+        // رابط مباشر إلى سورة: quran.html#surah-18
+        function openLinkedSurah() { const m = location.hash.match(/^#surah-(\d{1,3})$/); if (m) showDetail(Number(m[1])); }
+        window.addEventListener('hashchange', openLinkedSurah);
+        openLinkedSurah();
+
     </script>
     <!-- المزامنة بين الأجهزة -->
     <script type="module">
@@ -882,5 +887,6 @@
         });
     </script>
 <script type="module" src="notebook-clip.js"></script>
+<script type="module" src="search-button.js"></script>
 </body>
 </html>

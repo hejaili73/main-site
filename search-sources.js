@@ -1,0 +1,363 @@
+/* =====================================================================
+   مصادر البحث الشامل  ·  hejaili.com
+   ---------------------------------------------------------------------
+   يقرأ هذا الملفَ كلٌّ من:
+     • tools/search-index.js   لإنشاء الفهرس
+     • search.html             للبحث داخل النصوص
+   فالقسم يُعرَّف هنا مرة واحدة، ويعمل في المرحلتين.
+
+   لإضافة قسم جديد: أضف كائنًا في SOURCES أدناه، ثم شغّل:  node tools/search-index.js
+   ومثال كامل لقسم في ملف بيانات:
+
+     { key: 'poets', ar: 'الشعراء', en: 'Poets', group: 'history', page: 'poets.html', kind: 'شاعر',
+       files: ['poets-data.js'],
+       cards: (w) => w.POETS.poets.map(p => ({ id: p.id, ar: p.ar, en: p.en, sum: p.sum, body: p })) },
+
+   حقول القسم:
+     key          معرّف القسم، ولا يتكرر
+     ar, en       اسمه كما يظهر في النتائج
+     group        موضعه: history أو religions أو islamic أو other. للترتيب وحده
+     page         صفحته. ورابط البطاقة page#id
+     kind         نوع البطاقة: «معركة»، «مدينة»
+     files        ملفات بياناته
+     html         أو صفحة بياناتها داخلها، ومعها read(نص الصفحة) تعيد البيانات
+     cards(w)     بطاقاته. وw هو window أو ما أعاده read
+     deep         ملفات لا تُحمّل إلا للبحث داخل النصوص، إن اختلفت عن files (اختياري)
+
+   حقول البطاقة، وكلها اختيارية إلا id وar:
+     id           ما بعد # في الرابط. أو u رابط كامل: 'peoples.html?author=jahiz'
+     ref          مفتاحها عند غيرها: 'city:cairo'. وبه تُبنى البطاقة الجامعة
+     ar, en, aka  الاسم بالعربية والإنجليزية، و[ أسماء أخرى ]
+     sum          وصف قصير
+     kind         إن خالف نوع القسم
+     refs         [ 'emp:ottoman', 'land:Egypt' ]  ما ترتبط به. وروابط [[emp:ottoman|...]] داخل النص تُقرأ تلقائيًا
+     names        [ [اسم, سطر عنه] ]  أعلام ومعالم داخل البطاقة تظهر في البحث الفوري
+     years        [ [التاريخ, الحدث, النوع] ]  للبحث بالسنة. والتاريخ رقم أو نص مثل "1258م" أو ["1258م","656هـ"] أو [من, إلى]
+                  والنوع: e حدث · b ولادة · d وفاة · r مدة حكم · p مدة دولة
+     body         النص كله، يُبحث فيه داخل النصوص. أي بنية كانت
+
+   لا يُكتب هنا شيء من البيانات الشخصية. قطوف والرحلات تقرؤها search.html من الجهاز وحدها.
+   ===================================================================== */
+
+(function (root) {
+    'use strict';
+
+    /* ------------------------------ النص ------------------------------ */
+
+    // توحيد النص: بلا تشكيل ولا همزات ولا علامات، والتاء المربوطة هاء، والألف المقصورة ياء. والسطر الجديد يبقى فاصلًا
+    const fold = (s) => String(s ?? '').normalize('NFKD')
+        .replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08d3-\u08ff\u0640\u061c\u200b-\u200f\u2060\ufeffء\u02b0-\u02ff']/g, '')
+        .toLowerCase().replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776)
+        .replace(/[ٱأإآ]/g, 'ا').replace(/ؤ/g, 'و').replace(/[ىیئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ک/g, 'ك').replace(/ı/g, 'i').replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ß/g, 'ss').replace(/æ/g, 'ae')
+        .replace(/[^\p{L}\p{N}\n]+/gu, ' ').replace(/^ | $/gm, '');
+    // توحيد قائمة دفعة واحدة، وهو أسرع كثيرًا من توحيدها واحدًا واحدًا
+    const foldAll = (list) => list.length ? fold(list.map(s => String(s ?? '').replace(/\n/g, ' ')).join('\n')).split('\n') : [];
+
+    // الكلمة بلا «ال». ولا تُنزع من لفظ الجلالة ولا مما يبقى منه حرف واحد
+    const bare = (w) => /^ال.{2,}/.test(w) && !/^الل?ه(م)?$/.test(w) ? w.slice(2) : w;
+    // أصل قريب للكلمة: العثمانيون والعثمانيين والعثمانية كلها «عثماني»
+    const stem = (w) => {
+        const b = bare(w);
+        if (!/[ا-ي]/.test(b)) return b;
+        if (b.length > 5 && /ي(ون|ين|ات|ه)$/.test(b)) return b.replace(/(ون|ين|ات|ه)$/, '');
+        if (b.length > 5 && /(ون|ين|ات)$/.test(b)) return b.slice(0, -2);
+        if (b.length > 4 && /ه$/.test(b)) return b.slice(0, -1);
+        return b;
+    };
+    // ما يسبق الاسم ولا يميزه
+    const COMMON = new Set(fold('دولة الدولة إمبراطورية الإمبراطورية خلافة الخلافة سلطنة السلطنة مملكة المملكة إمارة الإمارة معركة غزوة فتح حصار موقعة مدينة أهل بلاد بنو بني ثورة الثورة رحلة حضارة الحضارة جمهورية الجمهورية القديمة القديم المذهب مذهب البابا سورة نهر بحيرة جبال جبل مضيق قناة صحراء ولاية battle of the siege empire caliphate dynasty kingdom sultanate revolution lake river mount strait').split(' '));
+    const core = (name) => {
+        const all = fold(String(name ?? '').replace(/[(（][^)）]*[)）]/g, ' ')).split(/\s+/).filter(Boolean), own = all.filter(w => !COMMON.has(w));
+        return (own.length ? own : all).map(stem).join(' ');
+    };
+
+    // علامات النص في الملفات: **إبراز** و[[نوع:معرّف|نص]] و{{كلمة}}
+    const plain = (s) => String(s ?? '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1').replace(/\*\*|\{\{|\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const LINK = /\[\[([a-z]+):([^\]|]+)/g;
+
+    // نصوص البطاقة قطعة قطعة، من أي بنية. وما ليس كلامًا (رموز وألوان ورسوم وروابط) يُترك
+    const SKIP = new Set(['id', 'svg', 'url', 'icon', 'color', 'g', 'ext', 'ring', 'via', 'path', 'glyph', 'sky', 'country', 'continent', 'iso']);
+    const speech = (s) => { const t = plain(s); return /[\u0621-\u064a]/.test(t) || (/[A-Za-z\u00c0-\u024f]{2}/.test(t) && !/^[a-z0-9 _:#,.%()/-]+$/.test(t) && !/^https?:/.test(t) && !(t.length > 24 && !/ /.test(t))) ? t : ''; };
+    const flat = (v) => v === null || typeof v !== 'object' || (Array.isArray(v) && v.every(x => x === null || typeof x !== 'object'));
+    const JOIN = ' · ';
+    const texts = (node, out = [], depth = 0) => {
+        if (typeof node === 'string') { const t = speech(node); if (t) out.push(t); return out; }
+        if (node === null || typeof node !== 'object') return out;
+        if (Array.isArray(node)) {
+            const strings = node.filter(x => typeof x === 'string');
+            // [السنة, الحدث] قطعة واحدة. أما قائمة الجمل فكل جملة قطعة
+            if (node.every(x => typeof x === 'string' || typeof x === 'number' || x === null) && !(strings.length > 1 && strings.length === node.length && strings.every(s => /[.؟!»)]$/.test(s)))) {
+                const t = node.map(x => typeof x === 'number' ? (strings.length && Number.isInteger(x) ? (x < 0 ? -x + ' ق.م' : String(x)) : '') : speech(x)).filter(Boolean).join(JOIN);
+                if (strings.length && t) out.push(t);
+            } else node.forEach(x => texts(x, out, depth + 1));
+            return out;
+        }
+        const own = Object.entries(node).filter(([k]) => !SKIP.has(k));
+        if (depth > 0 && own.every(([, v]) => flat(v))) {
+            const parts = own.flatMap(([, v]) => [].concat(v)).filter(v => typeof v === 'string').map(speech).filter(Boolean);
+            if (parts.join('').length < 900) { if (parts.length) out.push(parts.join(JOIN)); return out; }
+        }
+        own.forEach(([, v]) => texts(v, out, depth + 1));
+        return out;
+    };
+
+    /* ------------------------------ التاريخ ------------------------------ */
+
+    // السنوات في نص تاريخ: "1088 – 1099م" و"ذو الحجة 480هـ" و"539 ق.م". والسالب قبل الميلاد
+    const yearsIn = (s) => {
+        const g = [], h = [], t = String(s ?? '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/(\d),(\d{3})/g, '$1$2').replace(/القرن\S*\s+(\d+\s*(هـ|م|ق\.م)?(\s*\(\d+\s*(هـ|م)\))?)/g, '');
+        const re = /(\d{1,4})(?:\s*(?:–|-|\/|إلى|أو|و)\s*(\d{1,4}))?\s*(ق\.?\s?م|هـ|م(?![\u0621-\u064a]))?/g;
+        for (const m of t.matchAll(re)) {
+            const pair = [m[1], m[2]].filter(Boolean).map(Number), unit = m[3] || '';
+            if (/^هـ/.test(unit)) h.push(...pair);
+            else if (/^ق/.test(unit)) g.push(...pair.map(n => -n));
+            else if (unit === 'م') g.push(...pair);
+            else g.push(...pair.filter(n => n >= 1000 && n < 2100));
+        }
+        return { g, h };
+    };
+
+    const slug = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const land = (name) => /^[A-Za-z]/.test(name || '') ? ['land:' + slug(name)] : [];
+    const lands = (list) => [].concat(list || []).flatMap(land);
+    const as = (type, list) => [].concat(list || []).filter(Boolean).map(id => type + ':' + id);
+    const strip = (s) => plain(s).replace(/\s*[(（][^)）]*[)）]\s*/g, ' ').trim();
+    // جزء من صفحة بين علامتين، يُقرأ كما هو مكتوب فيها
+    const literal = (html, from, to) => { const a = html.indexOf(from); if (a < 0) throw new Error('لم أجد ' + from); const s = html.slice(a + from.length); return new Function('return ' + s.slice(0, s.indexOf(to) + to.trimEnd().replace(/;$/, '').length))(); };
+    const untag = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+    /* ------------------------------ الأقسام ------------------------------ */
+
+    const SOURCES = [
+        { key: 'cities', ar: 'المدن التاريخية', en: 'Cities', group: 'history', page: 'cities.html', kind: 'مدينة', files: ['cities-data.js'],
+            cards: (w) => w.CITIES.cities.map(c => ({
+                id: c.id, ref: 'city:' + c.id, ar: c.ar, en: c.en, aka: c.names.map(n => n[0]), sum: c.sum,
+                refs: [...land(c.country), ...as('emp', c.states.map(s => s[0])), ...[...c.events, ...c.people].map(x => x[2]).filter(Boolean).map(x => x.replace('battle:', 'btl:'))],
+                names: [...c.people.map(p => [p[0], p[1]]), ...c.sites.map(s => [s[0], s[2]])],
+                years: [...(c.fy ? [[c.fy, 'تأسيس ' + strip(c.ar)]] : []), ...c.events.map(e => [e[0], e[1]])], body: { ...c, fy: 0 }
+            })) },
+
+        { key: 'empires', ar: 'الدول والإمبراطوريات', en: 'Empires', group: 'history', page: 'empires.html', kind: 'دولة', files: ['empires-data.js'],
+            cards: (w) => w.EMPIRES.empires.map(e => ({
+                id: e.id, ref: 'emp:' + e.id, ar: e.ar, en: e.en, sum: e.sum,
+                refs: [...as('emp', [...e.prev || [], ...e.next || []].filter(x => w.EMPIRES.byId[x])), ...as('ppl', e.people), ...lands((e.colony || []).concat((e.sites || []).map(s => s[2])))],
+                names: [...(e.founder ? [[e.founder, 'المؤسس']] : []), ...e.rulers.map(r => [r[0], r[3]]), ...(e.sites || []).map(s => [s[0], s[1]])],
+                years: [[[e.from, e.to, ...(e.h || [])], e.ar, 'p'], ...e.rulers.map(r => [[r[1], r[2]], r[0], 'r']), ...e.events.map(v => [v[0], v[1]])],
+                body: [{ ...e, rulers: null }, e.rulers.map(r => [r[0], `${r[1]} – ${r[2]}`, r[3]]), w.EMPIRES.relations.filter(r => r[0] === e.id && r[3]).map(r => [w.EMPIRES.byId[r[1]].ar, r[3]])]
+            })) },
+
+        { key: 'battles', ar: 'المعارك الفاصلة', en: 'Battles', group: 'history', page: 'battles.html', kind: 'معركة', files: ['battles-data.js'],
+            cards: (w) => w.BATTLES.battles.map(b => ({
+                id: b.id, ref: 'btl:' + b.id, ar: b.ar, en: b.en, aka: b.aka, sum: b.sum,
+                refs: [...lands(b.lands), ...as('emp', b.sides.flatMap(s => (s.states || []).map(x => x[0]))), ...as('rev', (b.rev || []).map(x => x[0]))],
+                names: b.sides.flatMap(s => (s.lead || []).map(l => [l[0], l[1]])), years: [[b.date || b.y, b.ar, 'b!']].map(x => [x[0], x[1]]), body: { ...b, y: 0 }
+            })) },
+
+        { key: 'civilizations', ar: 'الحضارات', en: 'Civilizations', group: 'history', page: 'civilizations.html', kind: 'حضارة', files: ['civilizations-data.js'],
+            cards: (w) => { const C = w.CIVILIZATIONS; return [
+                ...C.civs.map(c => ({
+                    id: c.id, ref: 'civ:' + c.id, ar: c.ar, en: c.en, sum: c.sum, refs: [...as('emp', c.empires), ...as('city', c.sites.map(s => s[5]))],
+                    names: [...c.sites.map(s => [s[0], s[4]]), ...(c.museums || []).map(m => [m[0], m[1]])],
+                    years: [[[c.from, c.to || C.NOW], c.ar, 'p'], ...c.phases.map(p => [[p[0], p[1]], `${strip(c.ar)}: ${p[2]}`, 'q'])], body: { ...c, lands: 0, lent: 0, from: 0, to: 0 }
+                })),
+                ...C.scripts.map(s => ({ u: 'civilizations.html#scripts', ar: s.ar, kind: 'كتابة قديمة', sum: s.when, refs: as('civ', s.civ), body: s, find: s.ar })),
+                ...C.firsts.map(f => ({ u: 'civilizations.html#firsts', ar: f.t, kind: 'من سبق؟', sum: `${f.where}، ${f.when}`, refs: as('civ', f.civ), body: { ...f, y: 0 }, find: f.t }))
+            ]; } },
+
+        { key: 'peoples', ar: 'مناقب الشعوب ومثالبها', en: 'Peoples', group: 'history', page: 'peoples.html', kind: 'شعب', files: ['peoples-data.js'],
+            cards: (w) => { const P = w.PEOPLES, A = P.authors, list = Array.isArray(A) ? A : Object.entries(A).map(([key, a]) => ({ key, ...a })), who = Object.fromEntries(list.map(a => [a.key, a.ar])); return [
+                ...P.peoples.map(p => {
+                    const say = (x) => ({ who: who[x.a] || '', lead: x.lead, q: x.q, s: x.s, orig: x.orig, ctx: x.ctx, book: x.src && x.src.book });
+                    return {
+                        id: p.id, ref: 'ppl:' + p.id, ar: p.ar, en: p.en, aka: p.old, sum: p.note, refs: lands(p.countries),
+                        body: [p.note, p.old, ...['virtues', 'vices', 'notes'].map(k => (p[k] || []).map(say)), ...['saidOf', 'saidBy'].map(k => (p[k] || []).map(x => ({ p: x.p, orig: x.orig, mean: x.mean, story: x.story, from: x.from }))),
+                            (p.poems || []).map(x => ({ v: (x.lines || []).map(l => l.join('  ')).join('  '), who: who[x.a] || '', on: x.on, tr: x.tr }))]
+                    };
+                }),
+                ...list.filter(a => !a.hide && P.peoples.some(p => JSON.stringify(p).includes(`"a":"${a.key}"`))).map(a => ({ u: 'peoples.html?author=' + a.key, ref: 'aut:' + a.key, ar: a.ar, kind: 'قائل', sum: [a.who, a.date].filter(Boolean).join('، ') }))
+            ]; } },
+
+        { key: 'revolutions', ar: 'الثورات الكبرى', en: 'Revolutions', group: 'history', page: 'revolutions.html', kind: 'ثورة', files: ['revolutions-data.js'],
+            cards: (w) => w.REVOLUTIONS.revolutions.map(r => ({
+                id: r.id, ref: 'rev:' + r.id, ar: r.ar, en: r.en, sum: r.sum, refs: [...as('emp', (r.states || []).map(s => s[0])), ...as('ppl', r.people), ...lands(r.colony), ...as('rev', r.inspired.map(x => x[0]).filter(x => w.REVOLUTIONS.byId[x]))],
+                names: r.leaders.map(l => [l[0], l[1]]), years: [[r.from === r.to ? r.begin : [r.from, r.to, ...(r.h || [])], r.ar, r.from === r.to ? 'e' : 'p'], ...r.stages.map(s => [s[0], s[1]])], body: { ...r, from: 0, to: 0 }
+            })) },
+
+        { key: 'travelers', ar: 'الرحالة', en: 'Travelers', group: 'history', page: 'travelers.html', kind: 'رحالة', files: ['travelers-data.js'],
+            cards: (w) => w.TRAVELERS.travelers.map(t => ({
+                id: t.id, ref: 'trv:' + t.id, ar: t.ar, en: t.en, aka: [t.full], sum: t.sum,
+                refs: [...as('city', t.stops.map(s => s.city)), ...lands(t.stops.map(s => s.country)), ...as('emp', t.emp), ...as('aut', t.ppl)],
+                names: [...(t.book && t.book.n ? [[t.book.n, 'كتاب ' + t.ar]] : [])], years: [[t.born, 'مولد ' + t.ar, 'b'], [t.died, 'وفاة ' + t.ar, 'd'], [[t.y[0], t.y[1]], 'رحلة ' + t.ar, 'p']], body: { ...t, y: 0 }
+            })) },
+
+        { key: 'exploration', ar: 'عصور الاكتشافات', en: 'Exploration', group: 'history', page: 'exploration.html', kind: 'رحلة اكتشاف', files: ['exploration-data.js'],
+            cards: (w) => { const X = w.EXPLORATION; return [
+                ...X.voyages.map(v => ({
+                    id: v.id, ref: 'exp:' + v.id, ar: v.ar, en: v.en, aka: [v.lead], sum: v.sum,
+                    refs: [...as('emp', v.emp), ...as('btl', v.btl), ...as('trv', v.trv), ...as('city', v.stops.map(s => s.city)), ...lands((v.col || []).concat(v.stops.map(s => s.country)))],
+                    years: [[[v.y[0], v.y[1]], v.ar, 'p']], body: { ...v, y: 0 }
+                })),
+                ...Object.values(X.eras).filter(e => e.ready).map(e => ({ id: e.id, ref: 'exp:' + e.id, ar: e.ar, en: e.en, kind: 'عصر', sum: e.note, refs: as('emp', e.emp), body: { ...e, y: 0, note: 0 } })),
+                ...Object.values(X.topics).filter(e => e.ready).map(e => ({ id: e.id, ref: 'exp:' + e.id, ar: e.ar, en: e.en, kind: 'صفحة جامعة', sum: e.note, refs: as('emp', e.emp), names: (e.sections || []).map(s => [s.h, e.ar]), body: { ...e, note: 0 } }))
+            ]; } },
+
+        { key: 'colonization', ar: 'الاستعمار', en: 'Colonization', group: 'history', page: 'colonization.html', kind: 'دولة', files: ['colonization-data.js'],
+            cards: (w) => w.COLONIZATION.countries.filter(c => w.COLONIZATION.isComplete(c)).map(c => ({
+                id: w.COLONIZATION.slug(c.name), ref: 'land:' + slug(c.name), ar: c.ar, en: c.name, sum: c.never || c.summary,
+                refs: lands((c.colonizers || []).map(x => (w.COLONIZATION.powers[x.power] || {}).country)), names: c.places.map(p => [p.name, p.note]), years: [[c.independence, 'استقلال ' + c.ar]].filter(x => !c.never),
+                body: { ...c, sources: 0, colonizers: (c.colonizers || []).map(x => [(w.COLONIZATION.powers[x.power] || {}).ar || '', x.period, x.type, x.note || '']), pressures: (c.pressures || []).map(x => [(w.COLONIZATION.powers[x.power] || {}).ar || '', x.period, x.type, x.note || '']) }
+            })) },
+
+        // أيام السنة: لها ملف فهرس مختصر وحدها (days)
+        { key: 'on-this-day', ar: 'حدث في مثل هذا اليوم', en: 'On This Day', group: 'history', page: 'on-this-day.html', kind: 'حدث', files: ['on-this-day-data.js'], days: (w) => w.ON_THIS_DAY,
+            cards: (w) => Object.entries(w.ON_THIS_DAY.days).map(([k, d]) => ({ id: k, ar: SITE.dayName(k), body: [d.events.map(e => [SITE.yearText(e.y) + (e.h ? ` (${e.h}هـ)` : ''), e.title, e.place || '', e.text]), (d.people || []).map(p => [p.t === 'born' ? 'وُلد' : 'توفي', SITE.yearText(p.y), p.text])] })) },
+
+        // المواضيع وأقسامها من in-depth-topics.js وin-depth-index.js كما هما، فلا تُكرر في الفهرس. وبطاقات المعجم والتقويم وغيرها هنا
+        { key: 'in-depth', ar: 'ملفات معمّقة', en: 'In Depth', group: 'depth', page: 'in-depth.html', kind: 'موضوع', files: ['in-depth-topics.js', 'in-depth-index.js'],
+            units: (w) => w.IN_DEPTH.topics.map(t => ({ files: [t.file], cards: (w) => SITE.topicCards(t, w.IN_DEPTH.loaded[t.id]) })),
+            own: (w) => w.IN_DEPTH.topics.flatMap(t => [
+                { id: t.id, ar: t.ar, en: t.en, sum: t.hook, no: t.no, refs: as('emp', t.emp) },
+                ...((w.IN_DEPTH_INDEX[t.id] || {}).heads || []).map(([id, ar]) => ({ id: `${t.id}/${id}`, ar, kind: 'قسم في ' + t.ar }))
+            ]) },
+
+        { key: 'geography', ar: 'الجغرافيا', en: 'Geography', group: 'other', page: 'geography.html', kind: 'معلم', files: ['geography-map.js', 'geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-minerals.js'], deep: ['geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-minerals.js'],
+            // ملف الخارطة كبير وليس فيه نص، فلا يُحمّل للبحث داخل النصوص، وتؤخذ أسماء الدول من الفهرس
+            before: (w) => {
+                w.GEOGRAPHY = { list: [], add(b) { this.list.push(b); } };
+                if (!w.GEO_MAP && w.SEARCH_INDEX) w.GEO_MAP = { zones: [], countries: Object.fromEntries(w.SEARCH_INDEX.geography.filter(x => /^country-/.test(x[0])).map(x => [x[0].slice(8), { ar: x[1], en: x[2] }])) };
+            },
+            cards: (w) => { const M = w.GEO_MAP, gems = w.GEOGRAPHY.list.find(b => b.key === 'minerals'); return [
+                ...w.GEOGRAPHY.list.flatMap(b => b.items.map(i => ({
+                    id: i.id, ref: 'geo:' + i.id, ar: i.ar, en: i.en, aka: [].concat(i.aka || [], i.al || [], b.key === 'us' ? [i.cap, i.big].filter(Array.isArray).flatMap(c => [c[0], c[1]]) : []), kind: i.page ? 'موضوع في المعادن' : i.k === 'ores' ? 'معدن' : (b.layers.find(l => l.id === i.k) || {}).one,
+                    sum: b.key === 'us' ? [i.cap && `العاصمة ${i.cap[0]}`, i.nick].filter(Boolean).join('. ') : i.fame || i.imp || i.what || i.hook || i.now,
+                    refs: M && b.key !== 'us' ? String(i.c || '').split(' ').map(c => M.countries[c]).filter(c => c && c.t).map(c => 'land:' + c.t) : [],
+                    years: i.adm ? [[+i.adm.slice(0, 4), `انضمام ${i.ar} إلى الولايات المتحدة`]] : i.start ? [[i.start, `${i.ar}: ${i.start}`]] : [],
+                    body: i.page ? b.below(i, { fmt: (t) => t, back: '', date: () => '' }).split('</article>')[0].split(/<\/(?:p|li|dd|h2|h3|tr)>/).map(untag).filter(Boolean) : { ...i, c: 0, v: 0, near: 0, reg: 0, ab: 0, k: 0, adm: 0, group: 0, hue: 0, shape: 0 }
+                }))),
+                ...riches(gems, M),
+                ...(M ? Object.entries(M.countries).map(([iso, c]) => ({ id: 'country-' + iso, ref: c.t ? 'land:' + c.t : 'geo:country-' + iso, ar: c.ar, en: c.en, kind: 'بلد على الخارطة' })) : []),
+                ...(M ? M.zones.filter(z => !M.countries[z.id]).map(z => ({ id: 'country-' + z.id, ar: z.ar, kind: 'منطقة متنازع عليها', sum: z.note })) : [])
+            ]; } },
+
+        { key: 'religions', ar: 'الأديان والمذاهب', en: 'Religions', group: 'religions', page: 'religions.html', kind: 'مذهب', files: ['religions-data.js'],
+            cards: (w) => { const R = w.RELIGIONS, part = { history: 'history', belief: 'beliefs', worship: 'worship' }; return [
+                ...R.religions.map(r => ({
+                    id: r.id, ref: 'rel:' + r.id, ar: r.ar, en: r.en, kind: 'دين', sum: r.sum, names: [[r.founder, 'المؤسس'], ...((r.worship || {}).feasts || []), ...((r.worship || {}).holy || []), ...((r.belief || {}).books || [])].filter(x => x[0] && x[0].length < 60),
+                    years: ((r.history || {}).events || []).map(e => [e[0], e[1]]), body: [r.sum, r.when, r.founder, r.place, r.book, r.god, r.count, r.lands, r.short, r.brief, r.verses]
+                })),
+                // أبواب الدين الثلاثة، ولكل باب رابطه. وتظهر في البحث داخل النصوص وحده
+                ...R.religions.flatMap(r => Object.keys(part).filter(k => r[k]).map(k => ({ id: `${r.id}=${part[k]}`, ar: r.ar, kind: 'دين', quiet: 1, body: r[k] }))),
+                ...R.sects.map(s => ({
+                    id: s.id, ref: 'rel:' + s.id, ar: s.ar, en: s.en, sum: [s.founder && 'المؤسس: ' + s.founder, s.when].filter(Boolean).join('. '), kind: 'مذهب في ' + R.relById[s.rel].ar, refs: as('rel', s.rel),
+                    names: [...(s.founder ? [[s.founder, 'المؤسس']] : []), ...(s.people || []).map(p => [p, s.ar])], years: [[s.when, 'نشأة ' + s.ar]], body: { ...s, from: 0, to: 0, rel: 0, tree: 0, up: 0 }
+                }))
+            ]; } },
+
+        { key: 'popes', ar: 'معجم الباباوات', en: 'Popes', group: 'religions', page: 'popes.html', kind: 'بابا', files: ['popes-data.js'],
+            cards: (w) => { const P = w.POPES; return [
+                ...P.popes.map(p => ({
+                    id: p.id, ref: 'pope:' + p.id, ar: p.ar, en: p.en, aka: [p.la, p.name], sum: `${p.span}. ${p.sum}`, no: p.n,
+                    years: [[[p.from, p.to || P.NOW || new Date().getFullYear()], 'البابا ' + p.ar, 'r'], ...((p.more || {}).ev || []).map(e => [e[0], `${p.ar}: ${e[1]}`])],
+                    body: [p.sum, p.top, p.born, p.endNote, { ...(p.more || {}), cru: ((p.more || {}).cru || []).map(c => c[1]) }]
+                })),
+                { id: 'muslims', ar: 'الباباوات والمسلمون', kind: 'صفحة جامعة', years: P.muslims.map(m => [m.when, m.title]), body: P.muslims.map(m => [m.when, m.title, m.text]) },
+                { id: 'crusades', ar: 'الحروب الصليبية', kind: 'صفحة جامعة للباباوات', names: P.crusades.map(c => [c.name, c.target]), years: P.crusades.map(c => [c.when, `${c.name}: ${c.target}`]), body: P.crusades.map(c => ({ when: c.when, name: c.name, target: c.target, by: c.popes.map(p => p[2]).join(' '), result: c.result })) },
+                { id: 'mission', ar: 'نشر المسيحية', kind: 'صفحة جامعة للباباوات', body: P.mission.map(m => [m.ar, m.note, m.items.map(i => [i[0], i[2]])]) }
+            ]; } },
+
+        { key: 'missions', ar: 'انتشار المسيحية والتنصير', en: 'Missions', group: 'religions', page: 'missions.html', kind: 'دولة', files: ['missions-data.js'],
+            cards: (w) => { const M = w.MISSIONS, pct = (n) => n < .1 ? 'أقل من 0.1%' : n + '%', sections = (key, p) => [
+                { id: key, ar: p.ar, kind: 'صفحة جامعة', sum: p.intro, body: p.intro },
+                ...(p.sections || []).map(s => ({ id: `${key}=${s.id}`, ar: s.ar, kind: 'قسم في ' + p.ar, sum: s.lead, names: (s.people || []).map(x => [x[1], x[2]]), years: (s.people || []).map(x => [x[0], `${x[1]}: ${x[2]}`]), body: { ...s, ar: 0, id: 0 } }))
+            ]; return [
+                ...M.countries.map(c => ({
+                    id: c.id, ref: 'land:' + (c.travel ? slug(c.name) : c.id), ar: c.ar, en: c.name, sum: `المسيحيون ${pct(c.C)}، والمسلمون ${pct(c.M)}`,
+                    names: ((c.card || {}).people || []).map(p => [p[1], p[2]]), years: ((c.card || {}).people || []).map(p => [p[0], `${p[1]}: ${p[2]}`]), body: c.card
+                })),
+                ...Object.entries(M.pages).flatMap(([k, p]) => sections(k, p)),
+                ...sections('africa', { ...M.africa, ar: 'أفريقيا: كيف تغيّر دينها؟' })
+            ]; } },
+
+        { key: 'travel', ar: 'السفر', en: 'Travel', group: 'other', page: 'travel-open.html', kind: 'دولة', files: ['colonization-data.js'], html: 'travel.html', only: 'index',
+            // المدن من القائمة الثابتة في الصفحة، وأسماؤها العربية من safar.html. وما أضافه صاحب الموقع يُقرأ من جهازه
+            extra: 'safar.html',
+            read: (html, more) => ({ db: [...html.matchAll(/\{ name: "([^"]+)", iso: "(\w\w)", cities: \[(.*?)\] \}/g)].map(m => ({ name: m[1], cities: [...m[3].matchAll(/initCityObj\("([^"]+)"\)/g)].map(x => x[1]) })), cityAr: literal(more, 'const CITY_AR = ', '};') }),
+            cards: (w) => w.db.flatMap(c => {
+                const co = w.COLONIZATION.countries.find(x => x.name === c.name), id = slug(c.name);
+                return [{ id, ref: 'land:' + id, ar: co ? co.ar : c.name, en: c.name, sum: c.cities.map(n => w.cityAr[n] || n).join('، ') }, ...c.cities.map(n => ({ id: `${id}/${n}`, ar: w.cityAr[n] || n, en: n, kind: 'مدينة في ' + (co ? co.ar : c.name), refs: ['land:' + id] }))];
+            }) },
+
+        { key: 'names', ar: 'أسماء الله الحسنى', en: 'Names of God', group: 'islamic', page: 'names-of-god.html', kind: 'اسم', html: 'names-of-god.html',
+            read: (html) => ({ names: literal(html, 'const NAMES = ', '\n];') }),
+            cards: (w) => w.names.map(n => ({ id: '/name/' + n.name, ar: n.name, sum: (n.meaning[0] || {}).text, no: n.n, body: ['meaning', 'linguistic', 'evidence', 'explanation', 'benefits', 'dua', 'stories'].map(k => n[k]) })) },
+
+        { key: 'quran', ar: 'القرآن الكريم', en: 'Quran', group: 'islamic', page: 'quran.html', kind: 'سورة', html: 'saah.html', mushaf: true,
+            read: (html) => ({ ayat: JSON.parse(html.match(/<script type="application\/json" id="quran-data">([\s\S]*?)<\/script>/)[1]), surahs: literal(html, 'const SURAHS = ', '\n];').map(s => s[0]) }),
+            cards: (w) => w.surahs.map((s, i) => ({ id: 'surah-' + (i + 1), ar: 'سورة ' + s, aka: [s], sum: `رقمها ${i + 1}، وآياتها ${w.ayat[i].length}`, no: i + 1, ayat: w.ayat[i] })) },
+
+        { key: 'saah', ar: 'ساعة مع الرحمن', en: 'Saah', group: 'islamic', page: 'saah.html', kind: 'محطة', html: 'saah.html',
+            read: (html) => ({ dhikr: literal(html, 'const DHIKR = ', '\n};'), stations: literal(html, 'const STATIONS = ', '\n];') }),
+            cards: (w) => w.stations.map(s => ({ id: 'station-' + s.id, ar: s.name, ...(w.dhikr[s.id] ? { sum: `${w.dhikr[s.id].length} من الأذكار والأدعية` } : {}), items: (w.dhikr[s.id] || []).map((x, i) => ({ id: `station-${s.id}-${i + 1}`, text: [x.t, x.s].filter(Boolean).join(JOIN) })) })) },
+
+        { key: 'thawab', ar: 'المتجر الرابح', en: 'Thawab', group: 'islamic', page: 'thawab.html', kind: 'أبواب', html: 'thawab.html',
+            read: (html) => ({ db: literal(html, 'let database = ', '\n        ];') }),
+            cards: (w) => w.db.flatMap(c => [{ id: 'bab=' + c.title, ar: c.title, sum: c.sections.map(s => s.title).join('، ') },
+                ...c.sections.map(s => ({ id: 'bab=' + c.title + '=' + s.title, ar: s.title, kind: 'باب في ' + c.title, body: s.hadiths.map(h => [h.text, h.narrator || '']) }))]) },
+
+        // صورها أكبر من نصها كثيرًا، فيُحفظ نصها في الفهرس ولا تُحمّل الصفحة
+        { key: 'mosques', ar: 'دليل المساجد التاريخية', en: 'Mosques Guide', group: 'islamic', page: 'guide.html', kind: 'مسجد', html: 'guide.html', inline: true,
+            read: (html) => ({ list: html.replace(/data:[a-z]+\/[a-z+]+;base64,[A-Za-z0-9+/=]+/g, '').split('<!-- MOSQUE ').slice(1) }),
+            cards: (w) => w.list.map(h => {
+                const pick = (re) => [...h.matchAll(re)].map(m => untag(m[1])), info = pick(/class="info-value">([\s\S]*?)<\/span>/g), also = pick(/class="also-known-names">([\s\S]*?)<\/span>/g).flatMap(s => s.split('•').map(x => x.trim()));
+                const ar = pick(/class="mosque-title">([\s\S]*?)<\/div>/g)[0];
+                return { id: 'mosque-' + parseInt(h, 10), ar, aka: also, sum: info.join('. '), refs: ['city:madinah'], body: [info.join(JOIN), also.join(JOIN), ...pick(/class="section-text">([\s\S]*?)<\/p>/g), ...pick(/class="event-text">([\s\S]*?)<\/div>/g)] };
+            }) }
+    ];
+
+    // بطاقة «ثروات» كل دولة لها نصيب معروف من معدن
+    const riches = (b, M) => {
+        const of = {}; if (b) b.items.filter(i => i.k === 'ores').forEach(o => ['p', 'r'].forEach(m => { const x = b.paint(o, m); if (x.mode && x.mode !== m) return; Object.entries(x.share).forEach(([iso, [f, t]]) => (of[iso] = of[iso] || []).push([f, `${t} من ${m === 'p' ? 'إنتاج' : 'احتياطي'} ${o.ar}`])); if (!x.mode) Object.keys(x.color).forEach(iso => (of[iso] = of[iso] || []).push([0, o.ar])); }));
+        return Object.entries(of).filter(([iso]) => M.countries[iso]).map(([iso, l]) => ({ id: 'riches-' + iso, ref: M.countries[iso].t ? 'land:' + M.countries[iso].t : 'geo:riches-' + iso, ar: 'ثروات ' + M.countries[iso].ar, kind: 'معادن الدولة', sum: [...new Set(l.sort((x, y) => y[0] - x[0]).slice(0, 4).map(x => x[1]))].join('، ') }));
+    };
+
+    // بطاقات موضوع واحد في In Depth: أقسامه، ثم ما له رابط خاص من معجم وتقويم ودائرة وغيرها
+    const topicCards = (t, d) => {
+        const out = [], sub = 'في ' + t.ar, where = (k) => (d.sections.find(s => s.body.some(b => b[k])) || {}).id;
+        const part = (id, ar, body, more) => out.push({ id: `${t.id}/${id}`, ar, kind: 'قسم ' + sub, body, quiet: 1, ...more });
+        const says = {}; ((d.says || {}).items || []).forEach(x => { says[x.id] = { who: x.by, more: x.who, q: x.q, src: x.src, on: x.on, all: x.all, ctx: x.ctx, later: x.later }; });
+        const real = (b) => typeof b === 'string' ? b : b.says ? b.says.map(id => says[id]).filter(Boolean) : b.map ? { ar: (b.map.marks || []).map(m => [m.ar, m.when || '', m.text || '']), areas: [...(b.map.areas || []), ...(b.map.routes || [])].map(a => [a.ar, a.text || '']), note: b.map.note }
+            : b.table || b.compare ? (b.table || b.compare).rows : b.fig ? [b.fig.title, b.fig.note, (b.fig.parts || []).map(p => p.slice(1)), (b.fig.frames || []).map(f => [f.ar, f.text])] : b.pocket ? b.pocket.rules : b.verses ? [{ v: b.verses.lines.map(l => l.join('  ')).join('  '), by: b.verses.by, on: b.verses.on }]
+                : b.quote ? [b.quote] : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.calendar || b.wheel || b.reckon || b.scales || b.gauge ? null : b;
+        if (d.sum) part('sum', 'الخلاصة', d.sum); if (d.know) part('know', 'ما تعرفه، وما لا تعرفه', d.know.map(k => [k[0], k[1]].map(x => x.replace(/[.؟!]$/, '')).concat('')));
+        d.sections.forEach(s => {
+            const years = [], names = [];
+            s.body.forEach(b => {
+                if (b.timeline) b.timeline.forEach(x => years.push([[x[0], x[1] || ''].map(String), plain(x[2])]));
+                if (b.people) b.people.forEach(p => { names.push([plain(p.ar), plain(p.role || p.text)]); if (p.life) years.push([p.life, plain(p.ar), 'l']); });
+                if (b.battles) b.battles.forEach(x => { names.push([/^(معركة|غزوة|فتح|حصار|سقوط)/.test(x.ar) ? plain(x.ar) : 'معركة ' + plain(x.ar), plain(x.why)]); years.push([x.when, 'معركة ' + plain(x.ar)]); });
+                if (b.says) b.says.forEach(id => { const x = (d.says.items || []).find(i => i.id === id); if (x) names.push([plain(x.by), 'قول ' + sub]); });
+            });
+            part(s.id, s.ar, s.body.map(real), { years, names });
+        });
+        if (d.brief) part('brief', 'باختصار', d.brief);
+        const item = (sec, key, ar, kind, more) => sec && out.push({ id: `${t.id}/${sec}=${String(key).toLowerCase()}`, ar: plain(ar), kind: `${kind} ${sub}`, ...more });
+        if (d.lex) d.lex.items.forEach(x => item(where('lexicon'), plain(x.w), x.w, 'كلمة', { aka: [x.from, x.say].filter(Boolean).map(plain), sum: [x.now, x.from && `من ${x.from}`, x.mean].filter(Boolean).map(plain).join('. '), body: x }));
+        if (d.cal) d.cal.items.forEach(x => item(where('calendar'), x.id, x.ar, t.id === 'festivals' ? 'عيد' : 'موعد', { en: x.en, sum: plain([x.who, x.when, x.from].filter(Boolean).join('. ')), body: { ...x, on: 0, kind: 0, area: 0, move: 0 } }));
+        if (d.wheel) d.wheel.items.forEach(x => item(where('wheel'), x.id, 'برج ' + x.ar, 'برج', { en: x.en, aka: [x.ar], sum: plain([x.when, x.from].filter(Boolean).join('. ')), body: { ...x, look: 0, tint: 0 } }));
+        ['scales', 'gauge'].forEach(k => { if (d[k]) d[k].items.forEach(x => item(where(k), x.id, x.ar, k === 'scales' ? 'محطة' : 'جرم', { sum: plain(x.say || x.size), body: x })); });
+        return out;
+    };
+
+    const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    const HIJRI = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+    const yearText = (y) => y < 0 ? `${-y} ق.م` : `${y}م`;
+    const dayName = (k) => { const [m, d] = k.split('-'); return `${d} ${MONTHS[m - 1]}`; };
+
+    // في الفهرس رابط قصير، وهنا كامله
+    const urlOf = (src, c) => encodeURI(c.u || `${src.page}#${c.id}`);
+    // ما في نص البطاقة من روابط [[نوع:معرّف|...]]، بأسماء الأنواع الموحدة
+    const TYPES = { emp: 'emp', city: 'city', btl: 'btl', trv: 'trv', go: 'exp', exp: 'exp', ppl: 'ppl', pope: 'pope', rev: 'rev', rel: 'rel', civ: 'civ', p: 'pope', r: 'rel', g: 'geo', t: 'city', land: 'land', col: 'land', c: 'land' };
+    const linksIn = (node) => [...JSON.stringify(node ?? '').matchAll(LINK)].filter(m => TYPES[m[1]]).map(m => TYPES[m[1]] + ':' + (TYPES[m[1]] === 'land' ? slug(m[2]) : m[2]));
+
+    const SITE = root.SEARCH_SITE = { SOURCES, fold, foldAll, bare, stem, core, plain, strip, texts, JOIN, yearsIn, slug, topicCards, MONTHS, HIJRI, yearText, dayName, urlOf, linksIn };
+})(typeof window === 'undefined' ? globalThis : window);

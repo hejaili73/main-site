@@ -982,9 +982,9 @@ addEventListener('hashchange', () => {
   show(n);
 });
 function show(name) {
-  let [kind, arg] = name.split('-');
+  let [kind, arg, sub] = name.split('-'); // station-1-5 الذكر الخامس، وsurah-2-255 الآية
   if (kind === 'station' && !byId(arg) || kind === 'surah' && !(arg >= 1 && arg <= 114) || !['home', 'station', 'surah', 'log', 'options', 'done'].includes(kind)) { name = kind = 'home'; }
-  view = { name, kind, arg: +arg };
+  view = { name, kind, arg: +arg, sub: +sub || 0 };
   closeSheet();
   for (const s of ['station', 'log', 'options', 'done']) $('#' + s).hidden = !(s === kind || s === 'station' && kind === 'surah');
   $('#home').inert = kind !== 'home';
@@ -1089,7 +1089,7 @@ $('#skip').onclick = () => {
 };
 function openStation() {
   const s = byId(view.arg); $('#stitle').textContent = s.name;
-  ({ dhikr: drawDhikr, names: drawNames, quran: drawQuran }[s.kind])(s);
+  ({ dhikr: drawDhikr, names: drawNames, quran: drawQuran }[s.kind])(s, s.kind === 'dhikr' && view.sub ? view.sub - 1 : undefined);
 }
 
 // الأذكار: صفحة لكل ذكر
@@ -1188,7 +1188,12 @@ async function openSurah() {
     <div class="end"><button class="btn${done ? ' alt' : ''}" id="sd">${done ? 'أتممت هذه السورة' : icon('ok') + 'أتممت السورة'}</button>${s < 114 ? `<button class="btn alt" id="sn">سورة ${SURAHS[s][0]}${icon('fwd')}</button>` : ''}<a class="btn alt" href="${esc(SURAHS[s - 1][1])}" target="_blank" rel="noopener">${icon('tg')}السورة في تيليجرام</a></div></div>`;
   const R = $('#reader'), spans = [...R.querySelectorAll('[data-a]')];
   const mark = (a, tell) => { db.quran.pos = { s, a }; save('quran'); R.querySelector('.here')?.classList.remove('here'); spans[a - 1].classList.add('here'); if (tell) toast(`حُفظ موضعك عند الآية ${ar(a)}`); };
-  if (pos?.s === s) { spans[pos.a - 1]?.classList.add('here'); if (pos.a > 1) R.scrollTop = spans[pos.a - 1].getBoundingClientRect().top - R.getBoundingClientRect().top - 60; }
+  if (spans[view.sub - 1]) { // آية بعينها من رابط: تُعرض ولا يتغير موضع القراءة المحفوظ
+    if (pos?.s === s) spans[pos.a - 1]?.classList.add('here');
+    const x = spans[view.sub - 1], at = () => { R.scrollTop += x.getBoundingClientRect().top - R.getBoundingClientRect().top - 90; }; at(); document.fonts?.ready.then(at);
+    x.animate?.([{ background: '#e8b95a88' }, { background: '#e8b95a88', offset: .6 }, { background: 'transparent' }], 3500);
+  }
+  else if (pos?.s === s) { spans[pos.a - 1]?.classList.add('here'); if (pos.a > 1) R.scrollTop = spans[pos.a - 1].getBoundingClientRect().top - R.getBoundingClientRect().top - 60; }
   else if (!pos) mark(1);
   R.onclick = e => { const x = e.target.closest('[data-a]'); if (x) mark(+x.dataset.a, true); };
   $('#sd').onclick = () => { const on = toggleDone('quran', s - 1); if (on && s < 114) { db.quran.pos = { s: s + 1, a: 1 }; save('quran'); } $('#sd').className = 'btn' + (on ? ' alt' : ''); $('#sd').innerHTML = on ? 'أتممت هذه السورة' : icon('ok') + 'أتممت السورة'; };

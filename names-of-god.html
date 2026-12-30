@@ -7313,6 +7313,9 @@ $('#detailBody').addEventListener('click', e=>{
 /* ---------- التوجيه ---------- */
 function route(){
   addingTo=null;
+  // رابط بالاسم نفسه: names-of-god.html#/name/الرحمن ، فيبقى صحيحًا وإن تغيّر الترتيب
+  let named=''; try{ named=(decodeURIComponent(location.hash).match(/^#\/name\/(\D.*)$/)||[])[1]||''; }catch(e){}
+  if(named){ const x=NAMES.find(e=>e.name===named); history.replaceState(null,'',x?'#/name/'+x.n:'#/'); }
   const m=location.hash.match(/^#\/name\/(\d+)/);
   if(m){ indexView.classList.add('hidden'); detailView.classList.remove('hidden'); renderDetail(parseInt(m[1],10)); window.scrollTo({top:0,behavior:'instant'}); }
   else { detailView.classList.add('hidden'); indexView.classList.remove('hidden'); renderGrid($('#searchInput').value||''); }
@@ -7442,5 +7445,6 @@ window.siteSync=startSync({
 });
 </script>
 <script type="module" src="notebook-clip.js"></script>
+<script type="module" src="search-button.js"></script>
 </body>
 </html>

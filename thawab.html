@@ -704,6 +704,7 @@
             renderStats();
             renderChapters();
             selectChapter(0);
+            openLinked();
             setupAddModal();
 
             searchInput.addEventListener('input', (e) => {
@@ -1226,6 +1227,16 @@
             try { localStorage.removeItem('thawab_db_v1'); } catch (e) {}
             location.reload();
         }
+
+        // رابط مباشر إلى باب أو قسم فيه: thawab.html#bab=أبواب العلم  ·  thawab.html#bab=أبواب العلم=عنوان القسم
+        function openLinked() {
+            let h = location.hash; try { h = decodeURIComponent(h); } catch (e) { }
+            if (!h.startsWith('#bab=')) return;
+            const [, bab, part] = h.split('='), c = database.findIndex(x => x.title === bab); if (c < 0) return;
+            selectChapter(c);
+            const s = database[c].sections.findIndex(x => x.title === part); if (s > 0) selectSection(s);
+        }
+        window.addEventListener('hashchange', openLinked);
 
         // تشغيل التطبيق (بدون أي تكرار)
         window.onload = initApp;
