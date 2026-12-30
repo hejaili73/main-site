@@ -296,22 +296,23 @@
             cards: (w) => w.names.map(n => ({ id: '/name/' + n.name, ar: n.name, sum: (n.meaning[0] || {}).text, no: n.n, body: ['meaning', 'linguistic', 'evidence', 'explanation', 'benefits', 'dua', 'stories'].map(k => n[k]) })) },
 
         // طبقة الأطلس الجديدة: يضاف ملفها هنا، وتُقرأ بطاقاتها وخصالها وأقوامها وأسئلتها كطبقة الأنبياء
-        { key: 'atlas', ar: 'الأطلس الإسلامي', en: 'Islamic Atlas', group: 'islamic', page: 'atlas.html', kind: 'نبي', files: ['atlas-prophets.js'],
+        { key: 'atlas', ar: 'الأطلس الإسلامي', en: 'Islamic Atlas', group: 'islamic', page: 'atlas.html', kind: 'نبي', files: ['atlas-prophets.js', 'atlas-companions.js'],
             cards: (w) => w.ATLAS.list.flatMap(l => {
                 // الآيات يجدها قسم القرآن، فيبقى هنا ما كُتب حولها
                 const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, said(x)])) : v;
-                const D = l.data || {}, id = (x) => `${l.key}/${x}`, by = Object.fromEntries(l.items.map(p => [p.id, p])), hadith = (k) => (D.HADITH || {})[k], nabi = (x) => 'nabi:' + x;
+                const D = l.data || {}, id = (x) => `${l.key}/${x}`, by = Object.fromEntries(l.items.map(p => [p.id, p])), hadith = (k) => (D.HADITH || {})[k], nabi = (x) => (D.REF || 'nabi') + ':' + x;   // REF مفتاح بطاقات الطبقة، وKIND نوعها إن لم تكن للأنبياء
                 const traits = (D.TRAITS || []), at = (p) => l.places.filter(x => (x.who || []).includes(p.id));
                 return [
                     { id: l.key, ar: l.ar, en: l.en, kind: 'طبقة في الأطلس', sum: l.pages.map(x => x.ar).join('، ') },
                     ...l.items.map(p => ({
-                        id: id(p.id), ref: nabi(p.id), ar: p.ar, en: p.en, kind: p.g === 3 ? 'مختلف في نبوته' : undefined, sum: p.sum, names: at(p).map(x => [x.ar, 'موضع على خارطة الأطلس']),
-                        body: said([p.nasab, p.folk, p.sent, p.ord, p.story, p.views, p.sign, p.book, p.fate, p.place, at(p).map(x => x.text), traits.filter(t => t[0] === p.id).map(t => [D.TRAIT_NAMES[t[1]], ...t.slice(4)]), (D.DUAS || []).filter(d => d[0] === p.id).map(d => d.slice(2)), (p.hadith || []).map(hadith), p.lessons, p.weak])
+                        id: id(p.id), ref: nabi(p.id), ar: p.ar, en: p.en, kind: D.KIND ? D.KIND(p) : p.g === 3 ? 'مختلف في نبوته' : undefined, aka: D.KIND ? p.aka : undefined, sum: p.sum, names: D.KIND ? [] : at(p).map(x => [x.ar, 'موضع على خارطة الأطلس']), years: D.YEARS ? D.YEARS(p) : undefined,
+                        body: said([p.nasab, p.folk, p.sent, p.ord, p.story, p.views, p.sign, p.book, p.fate, p.place, at(p).map(x => x.text), traits.filter(t => t[0] === p.id).map(t => [D.TRAIT_NAMES[t[1]], ...t.slice(4)]), (D.DUAS || []).filter(d => d[0] === p.id).map(d => d.slice(2)), (p.hadith || p.fadl || []).map(hadith), p.lessons, p.weak, D.TEXT ? D.TEXT(p) : ''])
                     })),
                     ...l.pages.map(x => ({ id: id(x.id), ar: x.ar, en: x.en, kind: 'صفحة في الأطلس' })),
                     ...(D.NATIONS || []).map(n => ({ id: id('nations=' + n.id), ar: n.ar, kind: 'قوم', sum: `${n.sin}. عاقبتهم: ${n.end}`, refs: n.who.map(nabi), body: said([n.left, hadith(n.h)]) })),
                     ...Object.entries(D.TRAIT_NAMES || {}).map(([k, ar]) => ({ id: id('traits=' + k), ar, kind: 'خصلة من خصال الأنبياء', sum: [...new Set(traits.filter(t => t[1] === k).map(t => by[t[0]].ar))].join('، '), body: said(traits.filter(t => t[1] === k).map(t => [by[t[0]].ar, ...t.slice(4)])) })),
-                    ...(D.FAQ || []).map(f => ({ id: id('questions=' + f[0]), ar: f[1], kind: 'سؤال عن الأنبياء', body: said([f[2], (f[3] || []).map(hadith)]) }))
+                    ...(D.FAQ || []).map(f => ({ id: id('questions=' + f[0]), ar: f[1], kind: D.KIND ? 'سؤال عن الصحابة' : 'سؤال عن الأنبياء', body: said([f[2], (f[3] || []).map(hadith)]) })),
+                    ...(D.CARDS ? D.CARDS(said) : []).map(c => ({ ...c, id: id(c.id) }))
                 ];
             }) },
 

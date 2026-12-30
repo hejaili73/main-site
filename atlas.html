@@ -216,6 +216,7 @@
         .legend span { display: inline-flex; align-items: center; gap: 7px; }
         .time-bar { margin-top: 10px; padding: 10px 14px; }
         .time-bar input { width: 100%; height: 36px; direction: rtl; accent-color: var(--at-tx); display: block; touch-action: pan-y; }
+        #play { min-height: 44px; } .time-bar b { font-variant-numeric: tabular-nums; }
         .time-marks { position: relative; height: 18px; font-size: 12px; color: var(--ink-soft); margin: 0 8px; }
         .time-marks span { position: absolute; transform: translateX(50%); white-space: nowrap; }
         @media (min-width: 1024px) { .side { max-height: min(78vh, 760px); overflow-y: auto; } }
@@ -347,7 +348,7 @@
                         </div>
                     </div>
                     <div id="time" class="panel time-bar ar" hidden>
-                        <div class="flex items-baseline justify-between gap-3"><b id="time-now" class="ar-name text-2xl" aria-live="polite"></b><span class="text-sm text-slate-500">حرّك الشريط</span></div>
+                        <div class="flex items-baseline justify-between gap-3"><b id="time-now" class="ar-name text-2xl" aria-live="polite"></b><button id="play" class="at-btn" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span>شغّل</span></button></div>
                         <input id="range" type="range" aria-label="الزمن، الأقدم يمينًا">
                         <div id="marks" class="time-marks" aria-hidden="true"></div>
                     </div>
@@ -373,7 +374,8 @@
 
         /* طبقات الأطلس. لإضافة طبقة: اكتب ملفها على مثال atlas-prophets.js، والشرح في أوله، ثم أضف سطرًا هنا. ولا يُكتب سطر لطبقة لم تُبنَ. */
         const LAYERS = [
-            { key: 'prophets', file: 'atlas-prophets.js', en: 'Prophets', ar: 'أطلس الأنبياء', icon: 'fa-book-quran' }
+            { key: 'prophets', file: 'atlas-prophets.js', en: 'Prophets', ar: 'أطلس الأنبياء', icon: 'fa-book-quran' },
+            { key: 'companions', file: 'atlas-companions.js', en: 'Companions', ar: 'أطلس الصحابة', icon: 'fa-people-group' }
         ];
 
         const MAP = window.GEO_MAP;
@@ -506,7 +508,7 @@
         /* ------------------------------ النص ------------------------------ */
 
         const refText = (s, a, b) => `${SURAHS[s - 1].length < 2 ? 'سورة ' : ''}${SURAHS[s - 1]}: ${a}${b ? '–' + b : ''}`;
-        const depth = { city: 'cities.html#', civ: 'civilizations.html#', land: 'travel-open.html#', depth: 'in-depth.html#', geo: 'geography.html#' };
+        const depth = { city: 'cities.html#', civ: 'civilizations.html#', land: 'travel-open.html#', depth: 'in-depth.html#', geo: 'geography.html#', battle: 'battles.html#' };
         const kitOf = (l) => {
             const href = (path) => `#${l.key}/${path}`;
             const rich = (text, { bare } = {}) => esc(text)
@@ -626,10 +628,13 @@
             g.setLineDash([5 / k, 4 / k]); stroke(g, DASH, 'rgba(140,127,102,.8)', near ? 1 : .6); g.setLineDash([]);
         }
 
-        // ما يظهر من كل طبقة: عند فتح بطاقة تظهر مواضعها ورحلاتها وحدها
-        const inYear = (x, l) => !l.time || !x.y || (x.y[0] <= ui.year[l.key] && x.y[1] >= ui.year[l.key]);
+        // ما يظهر من كل طبقة: عند فتح بطاقة تظهر مواضعها ورحلاتها وحدها، في كل السنوات
         const picked = () => ui.tab === 'card' ? ui.item : '';
-        const placesOf = (l) => { const it = l === main() ? picked() : ''; return l.places.filter(p => inYear(p, l) && (it ? p.who.includes(it) : p.id === ui.at && l === main() || !ui.off.includes(`${l.key}:${p.kind}`) && (!(l.kinds[p.kind] || {}).less || view.k / view.min() > 34))); };
+        const inYear = (x, l) => !l.time || !x.y || l === main() && !!picked() || (x.y[0] <= ui.year[l.key] && x.y[1] >= ui.year[l.key]);
+        // من في الموضع: وإن كان للطبقة شريط وللموضع stay فمن كان فيه في السنة المختارة
+        const whoOf = (p) => { const l = p.of, y = ui.year[l.key]; return !p.stay || !l.time || l === main() && picked() ? p.who : p.who.filter(w => (p.stay[w] || []).some(([a, b]) => a <= y && y <= b)); };
+        const roleOf = (p) => p.of.role && p.of === main() && picked() ? p.of.role(p, ui.item) : undefined;
+        const placesOf = (l) => { const it = l === main() ? picked() : ''; return l.places.filter(p => inYear(p, l) && (it ? p.who.includes(it) && roleOf(p) !== null : !p.stay || whoOf(p).length || p.id === ui.at) && (it || p.id === ui.at && l === main() || !ui.off.includes(`${l.key}:${p.kind}`) && (!(l.kinds[p.kind] || {}).less || view.k / view.min() > 34))); };
         const routesOf = (l) => { const it = l === main() ? picked() : ''; return l.routes.filter(r => inYear(r, l) && (it ? r.item === it || (r.also || []).includes(it) : !ui.off.includes(`${l.key}:routes`))); };
         const areasOf = (l) => { const it = l === main() ? picked() : ''; return l.areas.filter(a => inYear(a, l) && (it ? a.item === it : !ui.off.includes(`${l.key}:areas`))); };
         const tintOf = (p) => p.color || (p.of.kinds[p.kind] || {}).color || p.of.color;
@@ -659,16 +664,18 @@
                 ctx.save(); ctx.translate(x, y); ctx.rotate(t); ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s * .8, s * .8); ctx.lineTo(-s * .8, -s * .8); ctx.closePath(); ctx.strokeStyle = '#fdfbf6'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = l.colorOf(r.item); ctx.fill(); ctx.restore();
             }));
             const all = shown().flatMap(l => placesOf(l).map(p => ({ p, l }))).map(o => { const [x, y] = view.to(o.p.p); return { ...o, x, y }; }).filter(o => o.x > -12 && o.y > -12 && o.x < view.w + 12 && o.y < view.h + 12);
-            all.sort((a, b) => (b.p.id === ui.at) - (a.p.id === ui.at) || b.p.who.length - a.p.who.length);
-            [...all].reverse().forEach(({ p, l, x, y }) => {
-                const c = one && p.kind !== 'nation' ? l.colorOf(ui.item) : tintOf(p), on = p.id === ui.at, r = (big ? 6 : 5.2) + (on ? 2.5 : 0);
-                mark(ctx, (l.kinds[p.kind] || {}).shape, x, y, r, p.deg === 'sure' ? c : '#fdfbf6', c); spots.push({ p, l, x, y }); labels.list.push([x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
+            all.forEach(o => { o.who = whoOf(o.p); o.role = roleOf(o.p); });
+            all.sort((a, b) => (b.p.id === ui.at) - (a.p.id === ui.at) || b.who.length - a.who.length);
+            [...all].reverse().forEach(({ p, l, x, y, who, role }) => {
+                const c = one && p.kind !== 'nation' ? l.colorOf(ui.item) : tintOf(p), on = p.id === ui.at, r = (big ? 6 : 5.2) + (on ? 2.5 : 0) + (l.grow && !one ? Math.min(big ? 9 : 6.5, Math.sqrt(who.length) * l.grow) : 0);
+                mark(ctx, role ? role.shape : (l.kinds[p.kind] || {}).shape, x, y, r, (role ? role.deg : p.deg) === 'sure' ? c : '#fdfbf6', c); spots.push({ p, l, x, y }); labels.list.push([x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
             });
             // الاسم حول العلامة حيث يتسع، وتحته من فيه
-            all.forEach(({ p, l, x, y }) => {
-                const size = big ? 14 : 12.5, who = p.who.filter(w => !one || w !== one).map(w => (l.byId[w] || {}).short || (l.byId[w] || {}).ar).filter(Boolean), sub = one ? '' : who.slice(0, 3).join('، ') + (who.length > 3 ? '…' : '');
-                const at = [[x, y + 17, 'center'], [x + 12, y, 'left'], [x - 12, y, 'right'], [x, y - 17, 'center'], [x + 10, y + 15, 'left'], [x - 10, y + 15, 'right'], [x + 10, y - 15, 'left'], [x - 10, y - 15, 'right']].find(([a, b, c]) => labels.put(p.ar, a, b, { size, weight: 800, align: c }));
-                if (at && sub && z > (big ? 6.5 : 8)) labels.put(sub, at[0], at[1] + (at[1] < y - 8 ? -1 : 1) * (big ? 17 : 16), { size: 12, weight: 700, color: '#17503a', align: at[2] });
+            all.forEach(({ p, l, x, y, who: here, role }) => {
+                const size = big ? 14 : 12.5, who = here.filter(w => !one || w !== one).map(w => (l.byId[w] || {}).short || (l.byId[w] || {}).ar).filter(Boolean), sub = role ? role.sub || '' : one ? '' : who.slice(0, 3).join('، ') + (who.length > 3 ? l.grow ? '…\u200f' : '…' : '');
+                const more = l.grow && !one ? Math.min(big ? 9 : 6.5, Math.sqrt(here.length) * l.grow) : 0, name = l.grow && !one && here.length > 1 ? `${p.ar} ${here.length}` : p.ar;
+                const at = [[x, y + 17 + more, 'center'], [x + 12 + more, y, 'left'], [x - 12 - more, y, 'right'], [x, y - 17 - more, 'center'], [x + 10, y + 15, 'left'], [x - 10, y + 15, 'right'], [x + 10, y - 15, 'left'], [x - 10, y - 15, 'right']].find(([a, b, c]) => labels.put(name, a, b, { size, weight: 800, align: c }));
+                if (at && sub && (role || z > (big ? 6.5 : 8))) labels.put(sub, at[0], at[1] + (at[1] < y - 8 ? -1 : 1) * (big ? 17 : 16), { size: 12, weight: 700, color: '#17503a', align: at[2] });
             });
             SEAS.forEach(s => { if (s.lv && z < [0, big ? 1.8 : 3, 3.6, 6.5][s.lv]) return; const [x, y] = view.to(s.at); labels.put(s.t, x, y, { size: s.lv ? 12 : 13, weight: 500, color: '#4b7a92', halo: 'rgba(221,233,238,.9)' }); });
             [...LANDS].sort((a, b) => b.size - a.size).forEach(c => {
@@ -734,7 +741,7 @@
         const hover = (e) => {
             if (e.pointerType !== 'mouse' || performance.now() - hoverAt < 40) return; hoverAt = performance.now();
             const p = local(e), s = spotAt(...p, 16), iso = s ? '' : landAt(...view.at(...p)), t = $('tip'); canvas.classList.toggle('is-over', !!(s || iso));
-            t.textContent = s ? [s.p.ar, s.p.who.map(w => s.l.byId[w].short || s.l.byId[w].ar).join('، ')].filter(Boolean).join(' · ') : iso ? MAP.countries[iso].ar : '';
+            t.textContent = s ? [s.p.ar, whoOf(s.p).map(w => s.l.byId[w].short || s.l.byId[w].ar).join('، ')].filter(Boolean).join(' · ') : iso ? MAP.countries[iso].ar : '';
             if (t.textContent) { const w = t.offsetWidth; t.style.transform = `translate(${Math.min(view.w - w - 6, Math.max(6, p[0] - w / 2))}px, ${p[1] > 46 ? p[1] - 40 : p[1] + 20}px)`; }
         };
 
@@ -749,7 +756,7 @@
                 ${one ? '' : `<div class="scroll-row">${kinds.map(([id, ar, shape, c, x]) => `<button class="at-btn" data-kind="${id}" aria-pressed="${!ui.off.includes(id)}">${shape === 'line' ? lineSvg() : shapeSvg(shape, c, true)}${esc(ar)}${ui.more.length ? ` <small>${esc(x.en)}</small>` : ''}</button>`).join('')}</div>`}</div>`;
             const row = $('controls').querySelector('.scroll-row'); if (row) row.scrollLeft = keep;
             const some = shown().flatMap(placesOf), used = [...new Set(some.map(p => p.kind))];
-            $('legend').innerHTML = `<span>${lineSvg()}رحلة ثابتة</span><span>${lineSvg(true)}رحلة مشهورة</span><span>${shapeSvg('circle', '#5b5143', true)}موضع ثابت</span><span>${shapeSvg('circle', '#5b5143')}موضع مشهور</span>` + (one ? '' : used.length ? `<span aria-hidden="true">·</span>` : '') + (one ? '' : shown().flatMap(x => used.filter(k => x.kinds[k]).map(k => `<span>${shapeSvg(x.kinds[k].shape, x.kinds[k].color || x.color, true)}${esc(x.kinds[k].ar)}</span>`)).join(''));
+            $('legend').innerHTML = one && l.legend ? l.legend.map(([shape, full, text]) => `<span>${shape === 'line' ? lineSvg(!full) : shapeSvg(shape, '#5b5143', full)}${esc(text)}</span>`).join('') : `<span>${lineSvg()}رحلة ثابتة</span><span>${lineSvg(true)}رحلة مشهورة</span><span>${shapeSvg('circle', '#5b5143', true)}موضع ثابت</span><span>${shapeSvg('circle', '#5b5143')}موضع مشهور</span>` + (one ? '' : used.length ? `<span aria-hidden="true">·</span>` : '') + (one ? '' : shown().flatMap(x => used.filter(k => x.kinds[k]).map(k => `<span>${shapeSvg(x.kinds[k].shape, x.kinds[k].color || x.color, true)}${esc(x.kinds[k].ar)}</span>`)).join(''));
             $('map-note').textContent = l.note || '';
         };
         const landLink = (iso) => { const c = MAP.countries[iso]; return !c ? '' : c.t ? `<a class="at-link" href="travel-open.html#${c.t}">${esc(c.ar)}</a>` : esc(c.ar); };
@@ -759,16 +766,16 @@
             const l = main(), kit = l.kit, el = $('panel');
             if (ui.tab === 'card') {
                 const p = placesOf(l), r = routesOf(l);
-                el.innerHTML = `${r.length ? `<h2 class="ar-name text-lg font-extrabold">${esc(l.routesAr || 'الرحلات')}</h2><ul>${r.map(x => `<li class="row"><b class="ar-name">${esc(x.ar)}</b> ${kit.deg(x.deg)}<p class="leading-relaxed text-[15px]">${kit.rich(x.text)}</p></li>`).join('')}</ul>` : ''}<h2 class="ar-name text-lg font-extrabold ${r.length ? 'mt-3' : ''}">المواضع</h2><ul>${p.map(placeRow).join('')}</ul>`;
+                el.innerHTML = `${r.length ? `<h2 class="ar-name text-lg font-extrabold">${esc(l.routesAr || 'الرحلات')}</h2><ul>${r.map(x => `<li class="row"><b class="ar-name">${esc(x.ar)}</b> ${kit.deg(x.deg)}<p class="leading-relaxed text-[15px]">${kit.rich(x.text)}</p></li>`).join('')}</ul>` : ''}<h2 class="ar-name text-lg font-extrabold ${r.length ? 'mt-3' : ''}">المواضع</h2><ul>${p.map(x => { const o = roleOf(x); return o ? `<li class="row"><a class="at-link ar-name font-extrabold" href="#${root()}/at=${x.id}">${esc(x.ar)}</a> ${kit.deg(o.deg)}<p class="leading-relaxed text-[15px]">${kit.rich(o.text)}</p></li>` : placeRow(x); }).join('')}</ul>`;
             } else if (ui.at) {
                 const p = l.placeBy[ui.at], nation = p.nation ? `<a class="at-btn mt-3" href="${kit.href('nations=' + p.nation)}">القوم وعاقبتهم</a>` : '';
-                el.innerHTML = `<h2 class="ar-name text-2xl font-extrabold">${esc(p.ar)}</h2><p class="mt-1">${kit.deg(p.deg)}${p.c ? ` <span class="text-slate-500">في</span> ${landLink(p.c)}` : ''}</p><p class="leading-loose mt-3">${kit.rich(p.text)}</p>${p.who.length ? `<div class="flex flex-wrap gap-2 mt-3">${p.who.map(kit.chip).join('')}</div>` : ''}<div class="flex flex-wrap gap-2">${nation}${backBtn()}</div>`;
+                el.innerHTML = l.panel ? l.panel(p, kit, ui.year[l.key], p.c ? landLink(p.c) : '') + backBtn() : `<h2 class="ar-name text-2xl font-extrabold">${esc(p.ar)}</h2><p class="mt-1">${kit.deg(p.deg)}${p.c ? ` <span class="text-slate-500">في</span> ${landLink(p.c)}` : ''}</p><p class="leading-loose mt-3">${kit.rich(p.text)}</p>${p.who.length ? `<div class="flex flex-wrap gap-2 mt-3">${p.who.map(kit.chip).join('')}</div>` : ''}<div class="flex flex-wrap gap-2">${nation}${backBtn()}</div>`;
             } else if (ui.land) {
                 const here = shown().flatMap(x => x.places.filter(p => p.c === ui.land));
                 el.innerHTML = `<h2 class="ar-name text-2xl font-extrabold">${landLink(ui.land)}</h2>${here.length ? `<ul class="mt-2">${here.map(placeRow).join('')}</ul>` : '<p class="mt-2 leading-relaxed">ليس فيه موضع في هذا الأطلس.</p>'}${backBtn()}`;
             } else {
-                const placed = new Set([...l.places.flatMap(p => p.who), ...l.routes.map(r => r.item), ...l.areas.map(a => a.item)]), off = l.items.filter(i => !placed.has(i.id));
-                el.innerHTML = `<h1 class="ar-name text-2xl font-extrabold">${esc(l.ar)}</h1><p class="text-slate-600 leading-relaxed mt-1">اضغط علامة على الخارطة، أو اختر من القائمة.</p>${(l.groups || [{ id: undefined, ar: l.ar }]).map(g => { const x = l.items.filter(i => i.g === g.id && placed.has(i.id)); return x.length ? `<h3 class="ar-name font-extrabold mt-4 mb-2">${esc(g.ar)}</h3><div class="flex flex-wrap gap-2">${x.map(i => kit.chip(i.id)).join('')}</div>` : ''; }).join('')}
+                const placed = new Set([...l.places.flatMap(p => p.who), ...l.routes.map(r => r.item), ...l.areas.map(a => a.item)]), off = l.items.filter(i => !placed.has(i.id)), year = l.time ? ` وحرّك الشريط لترى من كان في كل بلد في السنة المختارة.` : '';
+                el.innerHTML = `<h1 class="ar-name text-2xl font-extrabold">${esc(l.ar)}</h1><p class="text-slate-600 leading-relaxed mt-1">اضغط علامة على الخارطة، أو اختر من القائمة.${year}</p>${(l.groups || [{ id: undefined, ar: l.ar }]).map(g => { const x = l.items.filter(i => i.g === g.id && placed.has(i.id)); return x.length ? `<h3 class="ar-name font-extrabold mt-4 mb-2">${esc(g.ar)}</h3><div class="flex flex-wrap gap-2">${x.map(i => kit.chip(i.id)).join('')}</div>` : ''; }).join('')}
                     ${off.length ? `<h3 class="ar-name font-extrabold mt-5 mb-1">${esc(l.absent || 'ليس لهم موضع على الخارطة')}</h3><div class="flex flex-wrap gap-2 mt-2">${off.map(i => kit.chip(i.id)).join('')}</div>` : ''}`;
             }
             el.scrollTop = 0;
@@ -781,9 +788,18 @@
         const paintTime = () => {
             const l = timed(); $('time').hidden = !l || ui.tab === 'card'; if (!l) return; const t = l.time, r = $('range');
             r.min = t.from; r.max = t.to; r.step = t.step || 1; r.value = ui.year[l.key]; r.setAttribute('aria-valuetext', yearLabel(l)); $('time-now').textContent = yearLabel(l);
-            $('marks').innerHTML = (t.marks || []).map(y => `<span style="right:${(y - t.from) / (t.to - t.from) * 100}%">${esc(t.label ? t.label(y) : y)}</span>`).join('');
+            $('marks').innerHTML = (t.marks || []).map(y => `<span style="right:${(y - t.from) / (t.to - t.from) * 100}%">${esc((t.mark || t.label || String)(y))}</span>`).join('');
         };
-        $('range').addEventListener('input', () => { const l = timed(); if (!l) return; ui.year[l.key] = Number($('range').value); $('time-now').textContent = yearLabel(l); $('range').setAttribute('aria-valuetext', yearLabel(l)); view.redraw(); });
+        const setYear = (y) => { const l = timed(); if (!l) return; ui.year[l.key] = y; $('range').value = y; $('time-now').textContent = yearLabel(l); $('range').setAttribute('aria-valuetext', yearLabel(l)); if (ui.at && main() === l && l.panel) paintPanel(); view.redraw(); };
+        $('range').addEventListener('input', () => { stop(); setYear(Number($('range').value)); });
+        // التشغيل: تمر السنوات وحدها، ويقف عند آخرها أو عند لمس الشريط أو مغادرة الخارطة
+        let playing = 0;
+        const stop = () => { clearInterval(playing); playing = 0; $('play').setAttribute('aria-pressed', 'false'); $('play').innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i><span>شغّل</span>'; };
+        $('play').addEventListener('click', () => {
+            const l = timed(); if (playing || !l) return stop(); const t = l.time; if (ui.year[l.key] >= t.to) setYear(t.from);
+            $('play').setAttribute('aria-pressed', 'true'); $('play').innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i><span>أوقف</span>';
+            playing = setInterval(() => { const x = timed(); if (!x || $('time').hidden || $('stage').hidden || document.hidden || ui.year[x.key] >= x.time.to) return stop(); setYear(ui.year[x.key] + (x.time.step || 1)); }, l.time.pace || 260);
+        });
 
         /* ------------------------------ البحث ------------------------------ */
 
