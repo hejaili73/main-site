@@ -106,10 +106,13 @@
                { era: { ar: "العصر", of: { early: ["القرون الأولى"], ... } },
                  view: { ar: "الموقف", of: { fair: ["منصف", لون, رمز], ... } } }
              ما له لون يظهر شارة على البطاقة، ويصلح للرسم. وما ليس له لون يظهر كلمة، إلا إذا كُتب معه quiet: true
+     find    true لموضوع أقواله كلها لرجل واحد: يُعثر في البحث الشامل على القول بأول كلماته، لا باسم قائله (اختياري)
      items   [ { id, q, by, who, when: [ميلادي, هجري], src, on, all, ... } ]  ومع كل قول قيمته من كل معيار: era: "early", about: ["quran", "peace"]
                q نص القول · by قائله · who من هو · src أين ورد · on مناسبته · all موقفه العام
                واختياري: ctx سياقه وما انتقده أو مدحه مع ذلك · rank درجة الرواية · later ما حدث بعده
+               mean معناه بلغة سهلة · head عنوان الفصل الذي ورد فيه · use متى تستشهد به. ومثالها in-depth-khaldun.js
                sum: true  إذا كان q تلخيصًا لكلامه لا نصًا منه، فيُعرض بلا علامتي تنصيص
+             ولكل بطاقة زر ينسخ «النص» (by، src). فاكتب src كاملًا يصلح وحده بعد اسم القائل
      ثم تُوضع في body بثلاث قطع:
        { says }      [ "id", "id" ]   بطاقات الأقوال في موضعها. ويُعرض كل قول في موضع واحد
        { sift }      { pick: [ "id", ... ] }   التصفية بكل المعايير، وتبدأ بالمختارة في pick. ومرة واحدة في الموضوع
@@ -253,7 +256,8 @@
         { no: 22, id: "universe", file: "in-depth-universe.js", cat: "science", ar: "الكون", en: "The Universe", icon: "fa-meteor", min: 45, hook: "من الأرض إلى أبعد ما نراه: الأحجام والمسافات وما لا نعرفه" },
         { no: 23, id: "batini", file: "in-depth-batini.js", cat: "history", ar: "الفرق الباطنية", en: "Esoteric Sects", icon: "fa-key", min: 43, hook: "نشأتها وصفاتها المشتركة، في الأديان وخارجها" },
         { no: 24, id: "arab-ethics", file: "in-depth-arab-ethics.js", cat: "culture", ar: "أخلاق العرب", en: "Arab Virtues", icon: "fa-hand-holding-heart", min: 38, hook: "ما تميز به العرب من الخصال، وما شاركوا فيه الأمم" },
-        { no: 25, id: "quraysh", file: "in-depth-quraysh.js", cat: "history", ar: "مكانة قريش", en: "Quraysh", icon: "fa-kaaba", min: 40, emp: ["rashidun", "umayyad", "abbasid"], hook: "منزلتها في الجاهلية والإسلام، وفي الدين والشعر والأمثال" }
+        { no: 25, id: "quraysh", file: "in-depth-quraysh.js", cat: "history", ar: "مكانة قريش", en: "Quraysh", icon: "fa-kaaba", min: 40, emp: ["rashidun", "umayyad", "abbasid"], hook: "منزلتها في الجاهلية والإسلام، وفي الدين والشعر والأمثال" },
+        { no: 26, id: "khaldun", file: "in-depth-khaldun.js", cat: "culture", ar: "خلدونيات", en: "Ibn Khaldun's Sayings", icon: "fa-book-open", min: 36, emp: ["hafsid", "marinid"], hook: "أشهر أقوال ابن خلدون: نصها وموضعها ومعناها" }
     ];
 
     const loaded = {};

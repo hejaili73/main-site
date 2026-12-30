@@ -326,7 +326,7 @@
     const topicCards = (t, d) => {
         const out = [], sub = 'في ' + t.ar, where = (k) => (d.sections.find(s => s.body.some(b => b[k])) || {}).id;
         const part = (id, ar, body, more) => out.push({ id: `${t.id}/${id}`, ar, kind: 'قسم ' + sub, body, quiet: 1, ...more });
-        const says = {}; ((d.says || {}).items || []).forEach(x => { says[x.id] = { who: x.by, more: x.who, q: x.q, src: x.src, on: x.on, all: x.all, ctx: x.ctx, later: x.later }; });
+        const says = {}; ((d.says || {}).items || []).forEach(x => { says[x.id] = { who: x.by, more: x.who, q: x.q, src: x.src, on: x.on, all: x.all, ctx: x.ctx, later: x.later, mean: x.mean, use: x.use }; });
         const real = (b) => typeof b === 'string' ? b : b.says ? b.says.map(id => says[id]).filter(Boolean) : b.map ? { ar: (b.map.marks || []).map(m => [m.ar, m.when || '', m.text || '']), areas: [...(b.map.areas || []), ...(b.map.routes || [])].map(a => [a.ar, a.text || '']), note: b.map.note }
             : b.table || b.compare ? (b.table || b.compare).rows : b.fig ? [b.fig.title, b.fig.note, (b.fig.parts || []).map(p => p.slice(1)), (b.fig.frames || []).map(f => [f.ar, f.text])] : b.pocket ? b.pocket.rules : b.verses ? [{ v: b.verses.lines.map(l => l.join('  ')).join('  '), by: b.verses.by, on: b.verses.on }]
                 : b.quote ? [b.quote] : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.calendar || b.wheel || b.reckon || b.scales || b.gauge ? null : b;
@@ -337,7 +337,7 @@
                 if (b.timeline) b.timeline.forEach(x => years.push([[x[0], x[1] || ''].map(String), plain(x[2])]));
                 if (b.people) b.people.forEach(p => { names.push([plain(p.ar), plain(p.role || p.text)]); if (p.life) years.push([p.life, plain(p.ar), 'l']); });
                 if (b.battles) b.battles.forEach(x => { names.push([/^(معركة|غزوة|فتح|حصار|سقوط)/.test(x.ar) ? plain(x.ar) : 'معركة ' + plain(x.ar), plain(x.why)]); years.push([x.when, 'معركة ' + plain(x.ar)]); });
-                if (b.says) b.says.forEach(id => { const x = (d.says.items || []).find(i => i.id === id); if (x) names.push([plain(x.by), 'قول ' + sub]); });
+                if (b.says) b.says.forEach(id => { const x = (d.says.items || []).find(i => i.id === id); if (x) names.push([d.says.find ? plain(x.q).split(' ').slice(0, 14).join(' ') : plain(x.by), 'قول ' + sub]); });
             });
             part(s.id, s.ar, s.body.map(real), { years, names });
         });

@@ -401,6 +401,10 @@
         .line-data .tbl th, .line-data .tbl td { padding: 5px 8px; white-space: nowrap; }
 
         /* الأقوال: بطاقاتها وتصفيتها ورسم توزيعها */
+        .say { position: relative; }
+        .say .say-tags { padding-left: 34px; }
+        .say-copy { position: absolute; top: 9px; left: 9px; width: 42px; height: 42px; border-radius: 10px; color: var(--ink-soft); font-size: 15px; }
+        .say-copy:hover { background: var(--surface); color: var(--dep-tx); }
         .say .say-q { font-size: 20px; font-weight: 600; line-height: 1.9; color: var(--ink-strong); margin: 8px 0 4px; }
         .say .say-q.is-sum { font-size: 18.5px; font-weight: 500; color: var(--ink); }
         .say .say-q small { font-size: 14.5px; font-weight: 700; color: var(--ink-soft); margin-left: 8px; }
@@ -831,10 +835,13 @@
         const tone = ([ar, color, icon]) => `<span class="tone">${color ? `<i class="fa-solid ${esc(icon || 'fa-circle')}" style="color:${color}" aria-hidden="true"></i>` : ''}${esc(ar)}</span>`;
         // المعايير ذات اللون (كالموقف) شارات، وغيرها كلمات بجانبها
         const tonesOf = (S, x) => Object.entries(S.by).flatMap(([k, d]) => sayTags(x, k).filter(v => d.of[v][1]).map(v => tone(d.of[v]))).join('');
-        const SAY_ROWS = [['when', 'متى'], ['src', 'أين ورد'], ['on', 'المناسبة'], ['ctx', 'السياق'], ['rank', 'درجة الرواية'], ['all', 'موقفه العام'], ['later', 'وبعد ذلك']];
+        const SAY_ROWS = [['mean', 'معناه'], ['when', 'متى'], ['src', 'أين ورد'], ['head', 'عنوان الفصل'], ['on', 'المناسبة'], ['ctx', 'السياق'], ['use', 'متى تستشهد به'], ['rank', 'درجة الرواية'], ['all', 'موقفه العام'], ['later', 'وبعد ذلك']];
+        // ما ينسخه زر النسخ: النص وقائله وموضعه. والملخص يُنسخ بلا علامتي تنصيص
+        const sayCopy = (x) => `${x.sum ? `المضمون: ${plain(x.q)}` : `«${plain(x.q)}»`} (${[x.by, x.src].filter(Boolean).map(plain).join('، ')})`;
         const sayText = (x) => x.sum ? `<small>المضمون:</small> ${rich(x.q)}` : `«${rich(x.q)}»`;
         Object.assign(BLOCKS, {
             says: (ids) => `<div>${ids.map(id => said.items.find(x => x.id === id)).map(x => `<article class="battle say" ${UNIT} data-say="${esc(x.id)}">
+                <button type="button" class="say-copy" data-say-copy="${esc(x.id)}" title="نسخ القول وموضعه" aria-label="نسخ القول وموضعه"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
                 <div class="say-tags">${tonesOf(said, x)}<span>${Object.entries(said.by).flatMap(([k, d]) => d.quiet ? [] : sayTags(x, k).filter(v => !d.of[v][1]).map(v => esc(d.of[v][0]))).join(' · ')}</span></div>
                 <p class="say-q ${x.sum ? 'is-sum' : ''}">${sayText(x)}</p>
                 <p class="say-by"><b>${rich(x.by)}</b>${x.who ? '، ' + rich(x.who) : ''}</p>
@@ -860,7 +867,7 @@
                 <div class="sift-row" role="group" aria-label="العرض"><span>العرض</span>${pick.length ? opt('pick', picked, 'المختارة', pick.length) : ''}${opt('every', free && !picked, 'كل الأقوال', S.items.length)}</div>
                 ${Object.entries(S.by).map(([k, d]) => `<div class="sift-row" role="group" aria-label="${esc(d.ar)}"><span>${esc(d.ar)}</span>${Object.entries(d.of).map(([v, o]) => { const { [k]: _, ...rest } = by; return opt(`${k}:${v}`, by[k] === v, o[1] ? tone(o) : esc(o[0]), S.items.filter(x => fits(x, { ...rest, [k]: v })).length); }).join('')}</div>`).join('')}
                 <p class="sift-head" role="status">${picked ? `${sayCount(list.length)} مختارة` : list.length ? sayCount(list.length) : 'لا قول يجمع هذه الاختيارات'}</p>
-                ${shown.map(x => { const u = now.units.find(u => u.el.dataset.say === x.id); return `<a class="hit" href="${DATA.link(now.t.id, u.s)}~${u.i}"><span class="top"><b>${esc(plain(x.by))}</b><small>${esc([].concat(x.when)[0])}</small></span><span class="q">${sayText(x).replace(/<\/?a\b[^>]*>/g, '')}</span>${tonesOf(S, x)}</a>`; }).join('')}
+                ${shown.map(x => { const u = now.units.find(u => u.el.dataset.say === x.id); return `<a class="hit" href="${DATA.link(now.t.id, u.s)}~${u.i}"><span class="top"><b>${esc(plain(x.by))}</b><small>${esc(x.when ? [].concat(x.when)[0] : plain(x.src || ''))}</small></span><span class="q">${sayText(x).replace(/<\/?a\b[^>]*>/g, '')}</span>${tonesOf(S, x)}</a>`; }).join('')}
                 ${list.length > shown.length ? `<p style="text-align:center;margin-top:14px"><button type="button" class="dep-btn" data-by="more">أظهر الباقي (${list.length - shown.length})</button></p>` : ''}`;
         };
         // مفتاح الزر: pick أو every أو more، أو معيار:قيمة، أو أكثر من معيار من الرسم
@@ -1722,6 +1729,16 @@
 
         const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('is-on'), 1800); };
 
+        // متصفح يمنع الحافظة يُنسخ فيه من خانة مؤقتة
+        const copyOld = (t) => {
+            const box = document.createElement('textarea'), was = document.activeElement; box.value = t; box.readOnly = true; box.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+            document.body.append(box); box.select(); box.setSelectionRange(0, t.length);
+            let ok = false; try { ok = document.execCommand('copy'); } catch (e) { }
+            box.remove(); if (was && was.focus) was.focus({ preventScroll: true });
+            return ok ? Promise.resolve() : Promise.reject();
+        };
+        const copyText = (t) => navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).catch(() => copyOld(t)) : copyOld(t);
+
         document.addEventListener('click', (ev) => {
             const a = ev.target.closest('[data-toc]');
             if (a) { if ($('toc-dialog').open) $('toc-dialog').close(); if (a.hash === location.hash) { ev.preventDefault(); route(); } return; }
@@ -1739,6 +1756,7 @@
             if (!now && homeAct(d)) return;
             if (d.zodGo) { pickSign(d.zodGo, 'card'); return; }
             if (d.reck) { reckAct(d.reck); return; }
+            if (d.sayCopy) { const x = now.says.items.find(x => x.id === d.sayCopy); copyText(sayCopy(x)).then(() => toast('نُسخ القول وموضعه'), () => toast('تعذر النسخ. ظلّل النص وانسخه')); return; }
             if (d.stop) { scalesTo(+d.stop, true); return; }
             if (d.take) { takeBody(d.take); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
