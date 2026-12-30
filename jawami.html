@@ -18,7 +18,7 @@
 html.night{--bg:#000;--ink:#fbf3df;--soft:#c9bfa8;--line:#3a352b;--card:#171511;--acc:#e0b45c;--acc-ink:#1a1407;--aya:#bfe6cf;--warn:#ffb27a;color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{height:100%;background:var(--bg);color:var(--ink);font:400 18px/1.75 var(--ui);-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:400 18px/1.75 var(--ui);-webkit-text-size-adjust:100%;overscroll-behavior:none}
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;touch-action:manipulation}
 a{color:inherit}
@@ -47,7 +47,7 @@ h2.sec{font-weight:600;font-size:19px;margin:30px 0 10px}
 .bar .where span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .where small{font-weight:400;font-size:14px;color:var(--soft)}
 .fs{font-size:24px;min-width:46px;padding:0 4px}.fs sup{font-size:15px;line-height:1}
-.stage{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;padding:18px 20px 22px}
+.stage{touch-action:pan-y pinch-zoom;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;padding:18px 20px 22px}
 .stage.long+.nav{box-shadow:0 -14px 18px -6px var(--bg)}
 .hint{position:absolute;inset-inline:0;margin:auto;width:52px;height:34px;transform:translateY(-44px);border-radius:17px;background:var(--ink);color:var(--bg);display:grid;place-items:center;pointer-events:none;opacity:.82}.hint svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .stage .in{margin:auto;width:100%;max-width:900px}
