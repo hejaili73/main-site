@@ -29,7 +29,7 @@ const ROOT = path.join(__dirname, '..'), CHECK = process.argv.includes('--check'
 // أقصى ما يُحمّل عند أول بحث، مضغوطًا
 const LIMIT = 500 * 1024;
 const SKIP = {
-    'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
+    'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'islamic.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',
     'login.html': 'صفحة الدخول', 'search.html': 'صفحة البحث نفسها',
     'auth-guard.js': 'برنامج لا بيانات', 'site-sync.js': 'برنامج لا بيانات', 'notebook-clip.js': 'برنامج لا بيانات', 'to-top.js': 'برنامج لا بيانات',
@@ -79,7 +79,7 @@ const used = new Set(S.SOURCES.flatMap(s => [...(s.files || []), ...(s.deep || [
 S.SOURCES.filter(s => s.units).forEach(s => { const box = vm.createContext({}); box.window = box; load(box, s.files); s.units(box).forEach(u => u.files.forEach(f => used.add(f))); });
 fs.readdirSync(ROOT).filter(f => /\.js$/.test(f) && !/-sw\.js$/.test(f) && !used.has(f) && !SKIP[f]).forEach(f => wrong.push(`${f} ليس في البحث. أضفه إلى قسمه في search-sources.js، أو اكتبه في SKIP مع السبب إن كان برنامجًا لا بيانات`));
 const missing = [];
-for (const from of ['index.html', 'history.html', 'religions.html']) for (const [, f] of read(from).matchAll(/<a href="([\w-]+\.html)"[^>]*class="[^"]*card/g)) {
+for (const from of ['index.html', 'history.html', 'religions.html', 'islamic.html']) for (const [, f] of read(from).matchAll(/<a href="([\w-]+\.html)"[^>]*class="[^"]*card/g)) {
     if (!has(f)) missing.push(f); else if (!used.has(f) && !SKIP[f]) wrong.push(`${f} لها بطاقة في ${from} وليست في البحث. أضف قسمها في search-sources.js، أو اكتبها في SKIP مع السبب`);
 }
 if (wrong.length) { console.error('لم يُكتب فهرس البحث:\n  ' + [...new Set(wrong)].join('\n  ')); process.exit(1); }
