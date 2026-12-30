@@ -252,7 +252,8 @@
         { no: 21, id: "zodiac", file: "in-depth-zodiac.js", cat: "culture", ar: "الأبراج", en: "The Zodiac", icon: "fa-star", min: 40, hook: "أسماء الأبراج وخصائصها، ونشأتها، والخلاف عليها" },
         { no: 22, id: "universe", file: "in-depth-universe.js", cat: "science", ar: "الكون", en: "The Universe", icon: "fa-meteor", min: 45, hook: "من الأرض إلى أبعد ما نراه: الأحجام والمسافات وما لا نعرفه" },
         { no: 23, id: "batini", file: "in-depth-batini.js", cat: "history", ar: "الفرق الباطنية", en: "Esoteric Sects", icon: "fa-key", min: 43, hook: "نشأتها وصفاتها المشتركة، في الأديان وخارجها" },
-        { no: 24, id: "arab-ethics", file: "in-depth-arab-ethics.js", cat: "culture", ar: "أخلاق العرب", en: "Arab Virtues", icon: "fa-hand-holding-heart", min: 38, hook: "ما تميز به العرب من الخصال، وما شاركوا فيه الأمم" }
+        { no: 24, id: "arab-ethics", file: "in-depth-arab-ethics.js", cat: "culture", ar: "أخلاق العرب", en: "Arab Virtues", icon: "fa-hand-holding-heart", min: 38, hook: "ما تميز به العرب من الخصال، وما شاركوا فيه الأمم" },
+        { no: 25, id: "quraysh", file: "in-depth-quraysh.js", cat: "history", ar: "مكانة قريش", en: "Quraysh", icon: "fa-kaaba", min: 40, emp: ["rashidun", "umayyad", "abbasid"], hook: "منزلتها في الجاهلية والإسلام، وفي الدين والشعر والأمثال" }
     ];
 
     const loaded = {};
