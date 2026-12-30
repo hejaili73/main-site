@@ -367,7 +367,8 @@
         /* نص المصحف بالرسم العثماني، أينما ورد */
         .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.2em; line-height: 2.05; }
         .ayah .aya { font-size: 1em; line-height: 2.1; }
-        .ayah + .by { font-size: 15.5px; font-weight: 500; color: var(--ink-soft); margin-bottom: 18px; }
+        .saying-of { font: 700 28px/2 'Amiri', serif; color: var(--dep-tx); margin-top: 6px; }
+        :is(.ayah, .saying-of) + .by { font-size: 15.5px; font-weight: 500; color: var(--ink-soft); margin-bottom: 18px; }
         .praise { font: 400 23px/1.9 'Amiri', serif; color: var(--ink-soft); margin-top: 6px; }
 
         /* قيمتان في زمنين */
@@ -419,12 +420,12 @@
         .sift-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
         .sift-row + .sift-row { margin-top: 12px; }
         .sift-row > span { flex: 0 0 62px; font: 700 15.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
-        :is(.sift, .lex, .reck) button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
-        :is(.sift, .lex, .reck) button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
-        :is(.sift, .lex, .reck) button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
-        :is(.sift, .lex, .reck) button.opt[aria-pressed="true"], :is(.sift, .lex, .reck) button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
-        :is(.sift, .lex, .reck) button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
-        :is(.sift, .lex, .reck) button.opt:disabled { opacity: .45; cursor: default; }
+        :is(.sift, .lex, .reck, .board) button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+        :is(.sift, .lex, .reck, .board) button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
+        :is(.sift, .lex, .reck, .board) button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
+        :is(.sift, .lex, .reck, .board) button.opt[aria-pressed="true"], :is(.sift, .lex, .reck, .board) button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
+        :is(.sift, .lex, .reck, .board) button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
+        :is(.sift, .lex, .reck, .board) button.opt:disabled { opacity: .45; cursor: default; }
         .sift-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); font: 800 18.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
         .sift .hit { line-height: 1.85; }
         .sift .hit .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
@@ -454,6 +455,12 @@
         .lex-menus label > span { flex: 0 0 62px; }
         .lex-menus select { flex: 1; min-width: 0; min-height: 44px; padding: 2px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-alt); color: var(--ink); font: 700 15px 'Tajawal', 'Inter', sans-serif; }
         .lex-menus select.is-on { background: var(--dep-bg); border-color: var(--dep-tx); color: var(--dep-tx); }
+        /* الجدول بتصفية: صفوفه كلها في الصفحة، والتصفية تخفي ما لا يطابق */
+        .board [hidden], .board .tbl :is(tr, td, th)[hidden] { display: none !important; }
+        .board .tbl td { line-height: 1.8; }
+        .board .tbl tbody th { min-width: 118px; }
+        .board .tbl tbody th .tone { display: flex; margin-top: 5px; white-space: normal; font-size: 14px; line-height: 1.6; }
+        .board .lex-menus { margin: 0 0 12px; }
         .lex-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 12px; }
         .lex-card { border: 1px solid var(--border); border-radius: 18px; padding: 14px 18px; background: var(--surface-alt); font-size: 16px; line-height: 1.8; min-width: 0; }
         .lex-card h4 { font: 800 21px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
@@ -642,6 +649,7 @@
             .map-box { height: 330px; }
             .ayah { font-size: 25px; }
             .praise { font-size: 20px; }
+            .saying-of { font-size: 24px; }
             .line-box { height: 300px; }
             .fig { padding: 14px 12px; }
             .line-read ul { grid-template-columns: minmax(0, 1fr); }
@@ -663,6 +671,8 @@
             .tbl.is-stack td br { display: none; }
             .tbl.is-stack .sep { display: inline; }
             .tbl.is-stack th .sep { display: none; }
+            .board .tbl.is-stack tbody tr:first-child { border-top: 1px solid var(--border); padding-top: 14px; }
+            .board .tbl tbody th .tone { display: inline-flex; margin: 0 10px 0 0; }
         }
         @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover, .flash { animation: none; transition: none; } }
     </style>
@@ -956,6 +966,48 @@
                 <p class="lex-now">${L.of ? `<b>${esc(L.lead ? (L.lead.of[x[L.lead.by]] || '') + ' ' : '')}${sayTags(x, L.of).map(v => esc(L.by[L.of].of[v][0])).join('، ')}:</b> ` : ''}${rich(x.now)}</p>
                 <dl>${row('الأصل', x.from && word(x.from) + (x.fsay ? ` (${rich(x.fsay)})` : ''))}${row('معناه الأصلي', x.mean && rich(x.mean))}${row('الطريق', x.way && x.way.map(esc).join(' ← '))}${row('ملاحظة', x.note && rich(x.note))}</dl>
                 <div class="say-tags">${tonesOf(L, x)}${x.tag ? `<span>${esc(x.tag)}</span>` : ''}</div></article>`;
+        };
+        /* الجدول بتصفية (board): لجدول طويل يختار منه القارئ صفًا أو صنفًا. ويجوز أكثر من واحد في الموضوع.
+           الصفوف كلها في الصفحة، فيُحفظ منها في «قُطوف» ويُبحث فيها. والمخفي منها يظهر بالتصفية أو بزر «أظهر المزيد» */
+        const BOARD_PAGE = () => innerWidth < 640 ? 5 : 8;
+        BLOCKS.board = (B) => {
+            const by = B.by || {}, cell = (c) => rich(c).replace(/<br>/g, '<span class="sep"> · </span><br>'), only = B.only || [];
+            return `<div class="board" ${UNIT} data-board="${esc(B.id)}">
+                <div class="lex-menus"><label><span>${esc(B.menu)}</span><select data-board-pick aria-label="${esc(B.menu)}"><option value="">الكل</option>${B.rows.map(x => `<option value="${esc(x.id)}">${esc(plain(x.ar))}</option>`).join('')}</select></label></div>
+                ${Object.entries(by).map(([k, d]) => `<div class="sift-row" role="group" aria-label="${esc(d.ar)}"><span>${esc(d.ar)}</span>${Object.entries(d.of).map(([v, o]) => `<button type="button" class="opt" data-board-by="${k}:${v}" aria-pressed="false">${o[1] ? tone(o) : esc(o[0])}<small></small></button>`).join('')}</div>`).join('')}
+                ${only.length ? `<div class="sift-row" role="group" aria-label="${esc(B.onlyAr)}"><span>${esc(B.onlyAr)}</span>${only.map(i => `<button type="button" class="opt" data-board-only="${i}" aria-pressed="false">${esc(plain(B.head[i]))}</button>`).join('')}</div>` : ''}
+                <p class="sift-head"><span role="status"></span><button type="button" class="dep-btn" data-board-clear style="min-height:40px" hidden>ابدأ من جديد</button></p>
+                <table class="tbl is-stack"><thead><tr>${B.head.map(c => `<th scope="col">${rich(c)}</th>`).join('')}</tr></thead>
+                <tbody>${B.rows.map(x => `<tr data-row="${esc(x.id)}"><th scope="row">${rich(x.ar)}${tonesOf({ by }, x)}</th>${x.cells.map((c, i) => `<td data-l="${esc(plain(B.head[i + 1]))}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+                <p style="text-align:center;margin-top:14px"><button type="button" class="dep-btn" data-board-more hidden></button></p></div>`;
+        };
+        const boardsOf = (d) => (d.sections || []).flatMap(s => s.body.filter(b => b.board).map(b => b.board));
+        const paintBoard = (box) => {
+            const B = now.boards[box.dataset.board], st = B.st, by = B.by || {}, find = (sel) => [...box.querySelectorAll(sel)];
+            const fits = (x, sel) => (!st.pick || x.id === st.pick) && Object.entries(sel).every(([k, v]) => sayTags(x, k).includes(v));
+            const list = B.rows.filter(x => fits(x, st.by)), some = new Set(list.slice(0, st.n).map(x => x.id));
+            find('[data-row]').forEach(tr => { tr.hidden = !some.has(tr.dataset.row); [...tr.children].forEach((c, i) => { c.hidden = !!st.only && B.only.includes(i) && i !== st.only; }); });
+            find('thead th').forEach((c, i) => { c.hidden = !!st.only && B.only.includes(i) && i !== st.only; });
+            const menu = box.querySelector('[data-board-pick]'); menu.value = st.pick || ''; menu.classList.toggle('is-on', !!st.pick);
+            find('[data-board-by]').forEach(b => {
+                const [k, v] = b.dataset.boardBy.split(':'), { [k]: _, ...rest } = st.by, on = st.by[k] === v, n = B.rows.filter(x => fits(x, { ...rest, [k]: v })).length;
+                b.setAttribute('aria-pressed', on); b.disabled = !n && !on; b.querySelector('small').textContent = n;
+            });
+            find('[data-board-only]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.boardOnly === st.only));
+            box.querySelector('[role=status]').textContent = list.length ? lexCount(B, list.length) : 'لا شيء يجمع هذه الاختيارات';
+            box.querySelector('[data-board-clear]').hidden = !(st.pick || st.only || Object.keys(st.by).length);
+            const more = box.querySelector('[data-board-more]'); more.hidden = list.length <= some.size; more.textContent = `أظهر المزيد (بقي ${list.length - some.size})`;
+        };
+        const boardAct = (el) => {
+            const box = el.closest('[data-board]'), B = now.boards[box.dataset.board], st = B.st, d = el.dataset; now.moved = true;
+            if ('boardMore' in d) { const from = box.querySelectorAll('[data-row]:not([hidden])').length; st.n = 999; paintBoard(box); const next = box.querySelectorAll('[data-row]:not([hidden])')[from]; if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); } return; }
+            st.n = BOARD_PAGE();
+            if ('boardClear' in d) { st.by = {}; st.pick = ''; st.only = 0; }
+            else if ('boardPick' in d) { st.pick = el.value; st.by = {}; }
+            else if (d.boardOnly) st.only = st.only === +d.boardOnly ? 0 : +d.boardOnly;
+            else { const [k, v] = d.boardBy.split(':'); st.pick = ''; if (st.by[k] === v) delete st.by[k]; else st.by[k] = v; }
+            paintBoard(box);
+            if ('boardClear' in d) box.querySelector('[data-board-pick]').focus({ preventScroll: true });
         };
         BLOCKS.lexicon = BLOCKS.ayat = () => `<div class="lex" ${UNIT} data-lex></div>`;
         // أعداد المواضع محسوبة من البيانات نفسها، فلا تختلف عنها. by معيار من معايير المعجم، وtop أكثرها وحدها
@@ -1419,17 +1471,21 @@
             const text = plain(of(x).filter(Boolean).join(' · ')), f = fold(text);
             return { t, p, text, fold: f.text, title: '', q: x.id };
         }));
+        const boardRows = (t, d, p) => p.data ? p.data.body.filter(b => b.board).flatMap(b => b.board.rows.map(x => {
+            const text = plain([x.ar, ...x.cells].join(' · ')), f = fold(text);
+            return { t, p, text, fold: f.text, title: '', q: x.id };
+        })) : [];
         const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
             const box = document.createElement('template');
             box.innerHTML = p.html;
-            box.content.querySelectorAll('.fig svg, .pocket svg, .fig .map-info, .fig .marks').forEach(e => e.remove());
+            box.content.querySelectorAll('.fig svg, .pocket svg, .fig .map-info, .fig .marks, .board > *').forEach(e => e.remove());
             // المسافات بين العناصر تمنع التصاق الكلمات
             box.content.querySelectorAll('br, p, li, td, th, dt, dd, h4, span, strong, button, .fig b, summary').forEach(e => e.after(' '));
             return [...box.content.querySelectorAll(`[${UNIT}]`)].map((e, i) => {
                 const text = e.textContent.replace(/\s+/g, ' ').trim();
                 const f = fold(text);
                 return { t, p, i, text, fold: f.text, title: fold(p.ar).text };
-            }).concat(lexRows(t, d, p), placeRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p), toolRows(t, d, p)).map(r => Object.assign(r, { p: { id: p.id, ar: p.ar } }));
+            }).concat(lexRows(t, d, p), placeRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p), toolRows(t, d, p), boardRows(t, d, p)).map(r => Object.assign(r, { p: { id: p.id, ar: p.ar } }));
         }));
 
         const snippet = (row, words) => {
@@ -1588,7 +1644,7 @@
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), s = store.get(t.id);
             if (!home.seen) home.page = pageOf(t);     // فُتح من رابط مباشر: العودة إلى صفحته
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -1601,6 +1657,7 @@
                     ${d.ayah ? `<p class="ayah">${rich('﴿' + d.ayah[0] + '﴾')}</p><p class="by">${esc(d.ayah[1])}</p>` : ''}
                     <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">${esc(t.ar)}</h1>
                     ${d.praise ? `<p class="praise">${esc(d.praise)}</p>` : ''}
+                    ${d.hadith ? `<p class="saying-of">«${esc(d.hadith[0])}»</p><p class="by">${esc(d.hadith[1])}</p>` : ''}
                     <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed mt-3">${esc(t.hook)}</p>
                     <div class="flex flex-wrap justify-center gap-2 mt-5">
                         <span class="dep-chip">الموضوع ${t.no}</span>
@@ -1624,7 +1681,7 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-board]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
@@ -1636,6 +1693,7 @@
             paintScales();
             paintGauge();
             paintStride();
+            contentEl.querySelectorAll('[data-board]').forEach(paintBoard);
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
                 const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
@@ -1751,7 +1809,7 @@
         /* ------------------------------ الروابط المباشرة ------------------------------ */
 
         // صفحات القسم: in-depth.html#page=2  ·  والفهرس #view=index . ولا تتعارض مع المواضيع، فلا يأتي = في رابط موضوع إلا بعد القسم
-        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر  ·  وآية في مواضع كلمة #taqwa/ayat=2:197  ·  وبطاقة في التقويم #festivals/calendar=nowruz  ·  وبرج في الدائرة #zodiac/signs=leo  ·  ومحطة أو جرم #universe/scales=sun و#universe/measure=sirius
+        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر  ·  وآية في مواضع كلمة #taqwa/ayat=2:197  ·  وبطاقة في التقويم #festivals/calendar=nowruz  ·  وبرج في الدائرة #zodiac/signs=leo  ·  ومحطة أو جرم #universe/scales=sun و#universe/measure=sirius  ·  وصف في جدول بتصفية #gifts/countries=japan
         const parse = () => {
             let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
             const m = h.toLowerCase().match(/^([a-z0-9-]*)(?:\/([a-z0-9-]+))?(?:~(\d+)|=(.+))?$/);
@@ -1788,6 +1846,8 @@
             const spot = !u && now.sift.at && sec.querySelector(now.sift.at);   // موضع القارئ في التصفية
             const lex = q && sec.querySelector('[data-lex]'), cal = q && sec.querySelector('[data-cal]'), sign = q && sec.querySelector('[data-wheel]') && now.wheel.items.find(x => x.id === q), day = cal && now.cal.items.find(x => x.id === q);
             const step = q && sec.querySelector('[data-scales]') ? now.scales.items.findIndex(x => x.id === q) : -1, body = q && sec.querySelector('[data-gauge]') && now.gauge.items.find(x => x.id === q);
+            const row = q && [...sec.querySelectorAll('[data-row]')].find(x => x.dataset.row === q);
+            if (row) { const box = row.closest('[data-board]'); now.boards[box.dataset.board].st = { by: {}, pick: q, only: 0, n: BOARD_PAGE() }; paintBoard(box); settle(() => jump(topOf(box) - TOP - 24)); now.moved = true; row.tabIndex = -1; row.focus({ preventScroll: true }); return; }
             if (lex) { now.look = { q, by: {}, n: LEX_PAGE() }; paintLex(); settle(() => jump(topOf(lex) - TOP - 24)); }
             else if (sign) { now.sign = sign.id; paintWheel(); const card = sec.querySelector('.zod-card'); settle(() => jump(topOf(card) - TOP - 24)); now.moved = true; card.querySelector('h4').focus({ preventScroll: true }); return; }
             else if (step >= 0 || body) {
@@ -1846,6 +1906,7 @@
             if (d.steps) { now.walk.steps = d.steps; contentEl.querySelector('[data-walk="steps"]').value = d.steps; strideOut(); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
             if (d.calBy) { calAct(d.calBy); return; }
+            if (b.closest('[data-board]')) { boardAct(b); return; }
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
             if (d.lexBy) { lexAct(d.lexBy); return; }
             if (b.id === 'toc-open') $('toc-dialog').showModal();
@@ -1875,6 +1936,7 @@
             if (now && ev.target.matches('#gauge-kg')) { now.moved = true; now.take.kg = ev.target.value; contentEl.querySelector('.worlds-out').innerHTML = worldsHtml(now.gauge); return; }
             if (now && ev.target.matches('[data-walk]')) { now.walk[ev.target.dataset.walk] = ev.target.value; strideOut(); return; }
             if (now && ev.target.matches('[data-cal-menu]')) { calAct(`${ev.target.dataset.calMenu}:${ev.target.value}`); return; }
+            if (now && ev.target.matches('[data-board-pick]')) { boardAct(ev.target); return; }
             if (!now || !ev.target.closest('[data-lex]')) return;
             if (ev.target.matches('select')) { lexAct(`${ev.target.dataset.lexMenu}:${ev.target.value}`); return; }
             now.moved = true; now.look.q = ev.target.value; now.look.n = LEX_PAGE(); clearTimeout(typing); typing = setTimeout(() => { if (now) paintLex(); }, 90);
@@ -1884,6 +1946,7 @@
         contentEl.addEventListener('pointerdown', (ev) => {
             const z = ev.target.closest('.zod-card'); if (z) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, z.closest('[data-s]').dataset.s)}=${z.dataset.zodId}`); return; }
             const w = ev.target.closest('.scales-card, .gauge-out > div'); if (w) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, w.closest('[data-s]').dataset.s)}=${w.dataset.at}`); return; }
+            const o = ev.target.closest('[data-row]'); if (o) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, o.closest('[data-s]').dataset.s)}=${o.dataset.row}`); return; }
             const e = ev.target.closest('.cal-card'); if (e) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, e.closest('[data-s]').dataset.s)}=${e.dataset.calId}`); return; }
             const c = ev.target.closest('.lex-card'); if (c && !ev.target.closest('a')) history.replaceState(null, '', `${DATA.link(now.t.id, c.closest('[data-s]').dataset.s)}=${encodeURIComponent(c.dataset.w)}`);
         });
