@@ -214,7 +214,7 @@
 
         // المواضيع وأقسامها من in-depth-topics.js وin-depth-index.js كما هما، فلا تُكرر في الفهرس. وبطاقات المعجم والتقويم وغيرها هنا
         { key: 'in-depth', ar: 'ملفات معمّقة', en: 'In Depth', group: 'depth', page: 'in-depth.html', kind: 'موضوع', files: ['in-depth-topics.js', 'in-depth-index.js'],
-            units: (w) => w.IN_DEPTH.topics.map(t => ({ files: [t.file], cards: (w) => SITE.topicCards(t, w.IN_DEPTH.loaded[t.id]) })),
+            units: (w) => w.IN_DEPTH.topics.map(t => ({ files: [t.file], cards: (w) => SITE.topicCards(t, w.IN_DEPTH.loaded[t.id], w.IN_DEPTH.surahs) })),
             own: (w) => w.IN_DEPTH.topics.flatMap(t => [
                 { id: t.id, ar: t.ar, en: t.en, sum: t.hook, no: t.no, refs: as('emp', t.emp) },
                 ...((w.IN_DEPTH_INDEX[t.id] || {}).heads || []).map(([id, ar]) => ({ id: `${t.id}/${id}`, ar, kind: 'قسم في ' + t.ar }))
@@ -323,13 +323,13 @@
     };
 
     // بطاقات موضوع واحد في In Depth: أقسامه، ثم ما له رابط خاص من معجم وتقويم ودائرة وغيرها
-    const topicCards = (t, d) => {
+    const topicCards = (t, d, surahs) => {
         const out = [], sub = 'في ' + t.ar, where = (k) => (d.sections.find(s => s.body.some(b => b[k])) || {}).id;
         const part = (id, ar, body, more) => out.push({ id: `${t.id}/${id}`, ar, kind: 'قسم ' + sub, body, quiet: 1, ...more });
         const says = {}; ((d.says || {}).items || []).forEach(x => { says[x.id] = { who: x.by, more: x.who, q: x.q, src: x.src, on: x.on, all: x.all, ctx: x.ctx, later: x.later, mean: x.mean, use: x.use }; });
         const real = (b) => typeof b === 'string' ? b : b.says ? b.says.map(id => says[id]).filter(Boolean) : b.map ? { ar: (b.map.marks || []).map(m => [m.ar, m.when || '', m.text || '']), areas: [...(b.map.areas || []), ...(b.map.routes || [])].map(a => [a.ar, a.text || '']), note: b.map.note }
             : b.table || b.compare ? (b.table || b.compare).rows : b.fig ? [b.fig.title, b.fig.note, (b.fig.parts || []).map(p => p.slice(1)), (b.fig.frames || []).map(f => [f.ar, f.text])] : b.pocket ? b.pocket.rules : b.verses ? [{ v: b.verses.lines.map(l => l.join('  ')).join('  '), by: b.verses.by, on: b.verses.on }]
-                : b.quote ? [b.quote] : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.calendar || b.wheel || b.reckon || b.scales || b.gauge ? null : b;
+                : b.quote ? [b.quote] : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.ayat || b.tally || b.calendar || b.wheel || b.reckon || b.scales || b.gauge ? null : b;
         if (d.sum) part('sum', 'الخلاصة', d.sum); if (d.know) part('know', 'ما تعرفه، وما لا تعرفه', d.know.map(k => [k[0], k[1]].map(x => x.replace(/[.؟!]$/, '')).concat('')));
         d.sections.forEach(s => {
             const years = [], names = [];
@@ -344,6 +344,7 @@
         if (d.brief) part('brief', 'باختصار', d.brief);
         const item = (sec, key, ar, kind, more) => sec && out.push({ id: `${t.id}/${sec}=${String(key).toLowerCase()}`, ar: plain(ar), kind: `${kind} ${sub}`, ...more });
         if (d.lex) d.lex.items.forEach(x => item(where('lexicon'), plain(x.w), x.w, 'كلمة', { aka: [x.from, x.say].filter(Boolean).map(plain), sum: [x.now, x.from && `من ${x.from}`, x.mean].filter(Boolean).map(plain).join('. '), body: x }));
+        if (d.places) d.places.items.forEach(x => { const [s, a] = x.at.split(':'); item(where('ayat'), x.at, `${surahs[s - 1]} ${a}`, 'آية', { sum: plain(x.mean), body: [x.plain, x.mean] }); });
         if (d.cal) d.cal.items.forEach(x => item(where('calendar'), x.id, x.ar, t.id === 'festivals' ? 'عيد' : 'موعد', { en: x.en, sum: plain([x.who, x.when, x.from].filter(Boolean).join('. ')), body: { ...x, on: 0, kind: 0, area: 0, move: 0 } }));
         if (d.wheel) d.wheel.items.forEach(x => item(where('wheel'), x.id, 'برج ' + x.ar, 'برج', { en: x.en, aka: [x.ar], sum: plain([x.when, x.from].filter(Boolean).join('. ')), body: { ...x, look: 0, tint: 0 } }));
         ['scales', 'gauge'].forEach(k => { if (d[k]) d[k].items.forEach(x => item(where(k), x.id, x.ar, k === 'scales' ? 'محطة' : 'جرم', { sum: plain(x.say || x.size), body: x })); });
