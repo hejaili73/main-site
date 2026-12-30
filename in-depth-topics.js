@@ -283,7 +283,8 @@
         { no: 26, id: "khaldun", file: "in-depth-khaldun.js", cat: "culture", ar: "خلدونيات", en: "Ibn Khaldun's Sayings", icon: "fa-book-open", min: 36, emp: ["hafsid", "marinid"], hook: "أشهر أقوال ابن خلدون: نصها وموضعها ومعناها" },
         { no: 27, id: "taqwa", file: "in-depth-taqwa.js", cat: "muslim", ar: "التقوى", en: "Taqwa", icon: "fa-shield-heart", min: 39, hook: "معناها ومواضعها في القرآن والسنة، وأقوال السلف والمفسرين" },
         { no: 28, id: "reading", file: "in-depth-reading.js", cat: "culture", ar: "القراءة", en: "Reading", icon: "fa-book-open-reader", min: 39, hook: "الأمم القارئة قديمًا وحديثًا، وأثر القراءة، وما قيل فيها" },
-        { no: 29, id: "gratitude", file: "in-depth-gratitude.js", cat: "muslim", ar: "الشكر", en: "Gratitude", icon: "fa-hands-praying", min: 43, hook: "شكر الله وشكر الناس: معناه ومنزلته وأثره وما قيل فيه" }
+        { no: 29, id: "gratitude", file: "in-depth-gratitude.js", cat: "muslim", ar: "الشكر", en: "Gratitude", icon: "fa-hands-praying", min: 43, hook: "شكر الله وشكر الناس: معناه ومنزلته وأثره وما قيل فيه" },
+        { no: 30, id: "means", file: "in-depth-means.js", cat: "muslim", ar: "الأخذ بالأسباب", en: "Taking the Means", icon: "fa-person-digging", min: 47, hook: "التوكل والعمل: كيف نظرت إليهما الأمم، ولماذا تنجح أمة وتتعثر أخرى" }
     ];
 
     // أسماء السور بترتيب المصحف، لمواضع الكلمات في القرآن. ويقرؤها البحث الشامل أيضًا
