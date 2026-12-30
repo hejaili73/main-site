@@ -1,0 +1,17 @@
+{
+ "name": "جوامع الدعاء",
+ "short_name": "جوامع الدعاء",
+ "description": "أدعية جامعة للقراءة في الطواف والسعي وعرفة، تعمل دون إنترنت",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "jawami.html",
+ "start_url": "jawami.html",
+ "scope": "jawami.html",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  { "src": "jawami-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "jawami-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}

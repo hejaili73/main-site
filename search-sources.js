@@ -319,6 +319,19 @@
             read: (html) => ({ ayat: JSON.parse(html.match(/<script type="application\/json" id="quran-data">([\s\S]*?)<\/script>/)[1]), surahs: literal(html, 'const SURAHS = ', '\n];').map(s => s[0]) }),
             cards: (w) => w.surahs.map((s, i) => ({ id: 'surah-' + (i + 1), ar: 'سورة ' + s, aka: [s], sum: `رقمها ${i + 1}، وآياتها ${w.ayat[i].length}`, no: i + 1, ayat: w.ayat[i] })) },
 
+        { key: 'dua', ar: 'الدعاء', en: 'Dua', group: 'islamic', page: 'dua.html', kind: 'دعاء', files: ['dua-data.js'],
+            cards: (w) => {
+                const D = w.DUA, bab = Object.fromEntries(D.babs.map(b => [b.id, b])), said = (t) => String(t || '').replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾');   // الآيات يجدها قسم القرآن
+                return [
+                    { u: 'jawami.html', id: 'jawami-page', ar: 'جوامع الدعاء', en: 'Jawami', kind: 'للقراءة في العمرة', sum: 'دعاء في كل شاشة بخط كبير، للطواف والسعي وعرفة، وتعمل دون إنترنت: ' + D.jawami.map(s => s.ar).join('، ') },
+                    { u: 'jawami.html#umrah', id: 'umrah-page', ar: 'العمرة خطوة خطوة', kind: 'للقراءة في العمرة', sum: D.umrah.map(s => s.ar).join('، '), body: D.umrah.map(s => s.do) },
+                    ...D.babs.map(b => ({ id: b.id, ar: b.ar, en: b.en, kind: 'باب في الدعاء', sum: [...new Set(D.items.filter(i => i.b === b.id).map(i => i.s).filter(Boolean))].join('، ') || b.intro })),
+                    ...D.items.map(i => ({ id: `${i.b}/${i.id}`, ar: i.ar, kind: bab[i.b].ar, sum: said(i.when), refs: i.nabi ? ['nabi:' + i.nabi] : undefined, body: [said(i.t), said(i.why), said(i.ans), said(i.note), i.g, i.src] })),
+                    ...(D.about || []).map(s => ({ id: 'about/' + s.id, ar: s.ar, kind: 'عن الدعاء', sum: s.list.map(x => x[0]).join('، '), body: s.list.map(x => [said(x[1]), said(x[2])]) })),
+                    ...(D.weak || []).map(x => ({ id: 'weak/' + x.id, ar: x.ar, kind: 'دعاء لا يصح', sum: `${x.st}. ${x.why}`, body: [x.when] }))
+                ];
+            } },
+
         { key: 'saah', ar: 'ساعة مع الرحمن', en: 'Saah', group: 'islamic', page: 'saah.html', kind: 'محطة', html: 'saah.html',
             read: (html) => ({ dhikr: literal(html, 'const DHIKR = ', '\n};'), stations: literal(html, 'const STATIONS = ', '\n];') }),
             cards: (w) => w.stations.map(s => ({ id: 'station-' + s.id, ar: s.name, ...(w.dhikr[s.id] ? { sum: `${w.dhikr[s.id].length} من الأذكار والأدعية` } : {}), items: (w.dhikr[s.id] || []).map((x, i) => ({ id: `station-${s.id}-${i + 1}`, text: [x.t, x.s].filter(Boolean).join(JOIN) })) })) },
