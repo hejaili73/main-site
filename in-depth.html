@@ -567,6 +567,7 @@
         .gauge h4.lead { font: 800 19px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); margin-bottom: 10px; }
         .gauge-kg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 4px; }
         .gauge-kg input { width: 130px; min-height: 48px; padding: 2px 14px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); color: var(--ink); font: 700 18px 'Inter', 'Tajawal', sans-serif; }
+        .stride .gauge-kg, .stride .sift-row { margin-top: 14px; }
         .gauge hr { border: 0; border-top: 1px solid var(--dep-bd); margin: 22px 0 18px; }
         .reck-out .gauge-worlds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
         .gauge-worlds article { padding: 10px 14px; line-height: 1.6; font-size: 15px; }
@@ -754,6 +755,7 @@
             ism: (n) => 'asma.html#ism/' + n,
             atl: (path) => 'atlas.html#' + path,
             in: (path) => PAGE + '#' + path,
+            day: (id) => 'on-this-day.html#' + id, dua: (id) => 'dua.html#' + id,
             page: (name) => slug(name) + '.html'
         };
         // {{algebra}}: كلمة أجنبية تُعزل عن السطر العربي، فلا ينقلب ما حولها من أقواس وعلامات
@@ -1249,6 +1251,34 @@
             if (!focus && location.hash.includes('=')) history.replaceState(null, '', DATA.link(now.t.id, box.closest('[data-s]').dataset.s));
         };
 
+        /* حاسبة الخطوات: أرقامها في stride من ملف الموضوع. وما يُكتب فيها يبقى في الذاكرة وحدها: لا يُحفظ ولا يُرسل */
+        BLOCKS.stride = () => `<div class="reck gauge stride" ${UNIT} data-stride></div>`;
+        const numOf = (s) => +String(s).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[^\d.]/g, '');
+        const spell = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return [h ? (h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : h < 11 ? h + ' ساعات' : h + ' ساعة') : '', m || !h ? (m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتان' : m > 2 && m < 11 ? m + ' دقائق' : m + ' دقيقة') : ''].filter(Boolean).join(' و'); };
+        const strideHtml = (S, w) => {
+            const steps = numOf(w.steps), cm = numOf(w.height), [, , rate, ratio] = S.paces.find(p => p[0] === w.pace);
+            if (!(steps >= 1 && steps <= 200000)) return '<p class="bad">اكتب عدد خطوات بين 1 و200,000.</p>';
+            if (!(cm >= 90 && cm <= 230)) return '<p class="bad">اكتب الطول بالسنتيمتر، بين 90 و230.</p>';
+            const step = cm * ratio / 100, km = steps * step / 1000, near = (n) => n.toFixed(n < 10 ? 1 : 0).replace(/\.0$/, '');
+            return `<div class="gauge-worlds"><article><h4>المسافة</h4><strong>${km < 1 ? Math.round(km * 1000) + ' متر' : near(km) + ' كم'}</strong>طول خطوتك نحو ${Math.round(step * 100)} سم</article><article><h4>الوقت</h4><strong>${spell(Math.max(1, Math.round(steps / rate)))}</strong>بسرعة ${near(rate * step * 60 / 1000)} كم في الساعة</article>${S.like.map(([ar, k]) => `<article><h4>${esc(ar)}</h4><strong>${near(km / k)} ${km / k >= 1.95 && km / k < 10.05 ? 'مرات' : 'مرة'}</strong>طوله نحو ${k} كم</article>`).join('')}</div>`;
+        };
+        const strideOut = () => {
+            const box = contentEl.querySelector('[data-stride]'), w = now.walk; now.moved = true;
+            box.querySelectorAll('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pace === w.pace));
+            box.querySelectorAll('[data-steps]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.steps === numOf(w.steps)));
+            box.querySelector('.stride-out').innerHTML = strideHtml(now.stride, w);
+        };
+        const paintStride = () => {
+            const box = contentEl.querySelector('[data-stride]'); if (!box) return;
+            const S = now.stride, w = now.walk, field = (k, label, max) => `<div class="gauge-kg"><label for="walk-${k}" style="font-weight:700">${label}</label><input id="walk-${k}" data-walk="${k}" type="text" inputmode="numeric" maxlength="${max}" autocomplete="off" value="${esc(w[k])}"></div>`;
+            box.innerHTML = `<h4 class="lead">من الخطوات إلى الكيلومترات والوقت</h4>${field('steps', 'عدد الخطوات', 7)}
+                <div class="sift-row" role="group" aria-label="أعداد جاهزة"><span>أعداد جاهزة</span>${[1000, 3000, 5000, 7000, 10000].map(n => `<button type="button" class="opt" data-steps="${n}" aria-pressed="${n === numOf(w.steps)}">${n.toLocaleString('en')}</button>`).join('')}</div>
+                ${field('height', 'طولك بالسنتيمتر', 3)}
+                <div class="sift-row" role="group" aria-label="السرعة"><span>السرعة</span>${S.paces.map(p => `<button type="button" class="opt" data-pace="${p[0]}" aria-pressed="${p[0] === w.pace}">${esc(p[1])}: ${p[2]} خطوة في الدقيقة</button>`).join('')}</div>
+                <div class="reck-out stride-out" aria-live="polite">${strideHtml(S, w)}</div>
+                <p style="margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)">تقدير: الخطوة نحو 41% من الطول، وتطول مع السرعة. ${S.paces.map(p => `والسرعة ال${p[1]}ة: ${p[4]}`).join('. ')}. لا يُحفظ ما تكتبه ولا يُرسل.</p>`;
+        };
+
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -1558,7 +1588,7 @@
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), s = store.get(t.id);
             if (!home.seen) home.page = pageOf(t);     // فُتح من رابط مباشر: العودة إلى صفحته
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -1594,7 +1624,7 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
@@ -1605,6 +1635,7 @@
             paintReckon();
             paintScales();
             paintGauge();
+            paintStride();
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
                 const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
@@ -1811,6 +1842,8 @@
             if (d.phraseCopy) { copyText(d.phraseCopy).then(() => toast('نُسخت الصيغة'), () => toast('تعذر النسخ. ظلّل النص وانسخه')); return; }
             if (d.stop) { scalesTo(+d.stop, true); return; }
             if (d.take) { takeBody(d.take); return; }
+            if (d.pace) { now.walk.pace = d.pace; strideOut(); return; }
+            if (d.steps) { now.walk.steps = d.steps; contentEl.querySelector('[data-walk="steps"]').value = d.steps; strideOut(); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
             if (d.calBy) { calAct(d.calBy); return; }
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
@@ -1840,6 +1873,7 @@
             if (now && ev.target.matches('[data-reckon] [data-f]')) { now.reck[ev.target.dataset.f] = ev.target.dataset.f === 'y' ? digits(ev.target.value) : ev.target.value; return; }
             if (now && ev.target.matches('.scales-range')) { scalesTo(+ev.target.value); return; }
             if (now && ev.target.matches('#gauge-kg')) { now.moved = true; now.take.kg = ev.target.value; contentEl.querySelector('.worlds-out').innerHTML = worldsHtml(now.gauge); return; }
+            if (now && ev.target.matches('[data-walk]')) { now.walk[ev.target.dataset.walk] = ev.target.value; strideOut(); return; }
             if (now && ev.target.matches('[data-cal-menu]')) { calAct(`${ev.target.dataset.calMenu}:${ev.target.value}`); return; }
             if (!now || !ev.target.closest('[data-lex]')) return;
             if (ev.target.matches('select')) { lexAct(`${ev.target.dataset.lexMenu}:${ev.target.value}`); return; }

@@ -365,7 +365,7 @@
         const says = {}; ((d.says || {}).items || []).forEach(x => { says[x.id] = { who: x.by, more: x.who, q: x.q, src: x.src, on: x.on, all: x.all, ctx: x.ctx, later: x.later, mean: x.mean, use: x.use }; });
         const real = (b) => typeof b === 'string' ? b : b.says ? b.says.map(id => says[id]).filter(Boolean) : b.map ? { ar: (b.map.marks || []).map(m => [m.ar, m.when || '', m.text || '']), areas: [...(b.map.areas || []), ...(b.map.routes || [])].map(a => [a.ar, a.text || '']), note: b.map.note }
             : b.table || b.compare ? (b.table || b.compare).rows : b.fig ? [b.fig.title, b.fig.note, (b.fig.parts || []).map(p => p.slice(1)), (b.fig.frames || []).map(f => [f.ar, f.text])] : b.pocket ? b.pocket.rules : b.verses ? [{ v: b.verses.lines.map(l => l.join('  ')).join('  '), by: b.verses.by, on: b.verses.on }]
-                : b.quote ? [b.quote] : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.ayat || b.tally || b.calendar || b.wheel || b.reckon || b.scales || b.gauge ? null : b;
+                : b.quote ? [b.quote] : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.ayat || b.tally || b.calendar || b.wheel || b.reckon || b.scales || b.gauge || b.stride ? null : b;
         if (d.sum) part('sum', 'الخلاصة', d.sum); if (d.know) part('know', 'ما تعرفه، وما لا تعرفه', d.know.map(k => [k[0], k[1]].map(x => x.replace(/[.؟!]$/, '')).concat('')));
         d.sections.forEach(s => {
             const years = [], names = [];
