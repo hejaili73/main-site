@@ -289,6 +289,10 @@
         .toc a > span { flex: 1; min-width: 0; }
         .toc a > i { font-size: 12px; color: #57b27a; visibility: hidden; }
         .toc a.is-read > i { visibility: visible; }
+        .toc-go { border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 6px; }
+        .toc-go a, .toc-go button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 12px; border-radius: 10px; color: var(--dep-tx); font: 700 15.5px/1.5 'Tajawal', 'Inter', sans-serif; text-align: right; }
+        .toc-go a:hover, .toc-go button:hover { background: var(--surface-alt); }
+        .toc-go i { width: 16px; font-size: 13px; text-align: center; }
 
         .text { font-size: 18.5px; line-height: 2; color: var(--ink); overflow-wrap: break-word; }
         .text > * + * { margin-top: 16px; }
@@ -1489,6 +1493,8 @@
         let now = null;      // { t, parts, units, dwell, read, total }
 
         const tocHtml = (parts) => `<nav class="toc" aria-label="أقسام الموضوع">${parts.map(p => `<a href="${DATA.link(now.t.id, p.id)}" data-toc="${p.id}"><span>${esc(p.ar)}</span><i class="fa-solid fa-check" aria-label="قُرئ"></i></a>`).join('')}</nav>`;
+        // أول القائمة: الصعود إلى رأس الموضوع، والعودة إلى صفحة القائمة التي جاء منها
+        const tocGo = () => `<div class="toc-go"><button type="button" data-first><i class="fa-solid fa-arrow-up" aria-hidden="true"></i>أول الموضوع</button><a href="${PAGE}#${homeHash()}"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>كل المواضيع</a></div>`;
 
         const renderTopic = (t, d) => {
             leaveTopic();
@@ -1517,7 +1523,7 @@
                     <div id="resume" class="mt-5"></div>
                 </header>
                 <div class="layout" dir="rtl">
-                    <aside class="side"><div class="box ar" style="padding:16px" lang="ar">${tocHtml(body)}</div></aside>
+                    <aside class="side"><div class="box ar" style="padding:16px" lang="ar">${tocGo()}${tocHtml(body)}</div></aside>
                     <div class="min-w-0">
                         ${sum ? box(sum) : ''}
                         <div class="box ar toc-inline" style="padding:18px 16px" lang="ar"><h2 style="margin:0 8px 8px;font-size:21px">الأقسام</h2>${tocHtml(body)}</div>
@@ -1525,7 +1531,7 @@
                         <div class="ar flex flex-wrap items-center justify-center gap-3 mt-8" lang="ar"><a href="${PAGE}#${homeHash()}" class="dep-btn"><i class="fa-solid fa-layer-group"></i>كل المواضيع</a><button type="button" class="dep-btn" data-reset><i class="fa-solid fa-rotate-left"></i>قراءة من جديد</button></div>
                     </div>
                 </div>`;
-            $('toc-dialog').firstElementChild.innerHTML = tocHtml(body);
+            $('toc-dialog').firstElementChild.innerHTML = tocGo() + tocHtml(body);
             $('read-line').style.display = 'block';
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
@@ -1573,6 +1579,7 @@
         const TOP = 60;
         const tick = () => {
             if (!now || document.visibilityState !== 'visible' || !document.documentElement.classList.contains('auth-ready')) return;
+            if (now.rose && scrollY < 100) return;      // صعد ولم يقرأ بعد
             const H = innerHeight; let fresh = false;
             now.units.forEach(u => {
                 if (now.read.has(u.key)) return;
@@ -1599,7 +1606,7 @@
             return { s: u.s, i: u.i, f: Math.min(1, (TOP + 12 - r.top) / r.height) };
         };
         const savePos = () => {
-            if (!now || !now.moved || !now.units[0]) return;
+            if (!now || !now.moved || now.rose || !now.units[0]) return;
             const p = here(), first = now.units[0];
             store.set(now.t.id, { pos: p && !(p.s === first.s && p.i === first.i) ? p : null });
         };
@@ -1622,11 +1629,18 @@
             const p = store.get(now.t.id).pos, part = p && now.parts.find(x => x.id === p.s), u = part && unitAt(p.s, p.i);
             $('resume').innerHTML = u ? `<button type="button" class="dep-btn is-main" data-resume><i class="fa-solid fa-bookmark"></i>تابع من حيث توقفت: ${esc(part.ar)}</button>` : '';
         };
-        const resume = () => { const p = store.get(now.t.id).pos, u = p && unitAt(p.s, p.i); if (u) toUnit(u, p.i === u.i ? p.f : 0); return !!u; };
+        const resume = () => { const p = store.get(now.t.id).pos, u = p && unitAt(p.s, p.i); if (u) { now.rose = false; toUnit(u, p.i === u.i ? p.f : 0); } return !!u; };
+
+        // الصعود إلى أعلى الموضوع (بالسهم من to-top.js أو من قائمة الأقسام) لا يغيّر الموضع المحفوظ:
+        // يُحفظ قبل الصعود، ثم يتوقف الحفظ حتى يعود القارئ إلى موضعه أو يفتح قسمًا أو ينزل بنفسه شاشتين
+        addEventListener('totop:rise', () => { hold++; if (now) { savePos(); now.rose = true; } });
+        addEventListener('totop:back', () => { hold++; if (now) now.rose = false; });
+        const toFirst = () => { if (window.hejailiTop) hejailiTop(); else { dispatchEvent(new CustomEvent('totop:rise')); jump(0); } };
 
         let ticking = false, saving;
         addEventListener('scroll', () => {
             if (!now) { if (home.on) home.ys[homeKey()] = scrollY; return; }
+            if (now.rose && scrollY > innerHeight * 2) now.rose = false;
             clearTimeout(saving); saving = setTimeout(savePos, 250);
             if (ticking) return; ticking = true;
             requestAnimationFrame(() => {
@@ -1680,6 +1694,7 @@
             if (fresh && back && resume()) return;
             const part = s && now.parts.find(p => p.id === s);
             if (!part) { if (fresh) paintResume(); settle(() => jump(0)); return; }
+            now.rose = false;
             const sec = $('s-' + s), u = i !== null && now.units.find(x => x.s === s && x.i === i);
             const spot = !u && now.sift.at && sec.querySelector(now.sift.at);   // موضع القارئ في التصفية
             const lex = q && sec.querySelector('[data-lex]'), cal = q && sec.querySelector('[data-cal]'), sign = q && sec.querySelector('[data-wheel]') && now.wheel.items.find(x => x.id === q), day = cal && now.cal.items.find(x => x.id === q);
@@ -1731,9 +1746,10 @@
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
             if (d.lexBy) { lexAct(d.lexBy); return; }
             if (b.id === 'toc-open') $('toc-dialog').showModal();
+            else if ('first' in d) { if ($('toc-dialog').open) $('toc-dialog').close(); toFirst(); }
             else if ('resume' in d) resume();
             else if ('retry' in d) route();
-            else if ('reset' in d) { store.drop(now.t.id); now.read.clear(); now.dwell = {}; now.moved = false; paintRead(); paintResume(); jump(0); toast('بدأت القراءة من جديد'); }
+            else if ('reset' in d) { store.drop(now.t.id); now.read.clear(); now.dwell = {}; now.moved = now.rose = false; paintRead(); paintResume(); jump(0); toast('بدأت القراءة من جديد'); }
             else if (d.copy) {
                 const url = new URL(DATA.link(now.t.id, d.copy), location.href).href;
                 (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('نُسخ رابط القسم'), () => { location.hash = `${now.t.id}/${d.copy}`; toast('الرابط في شريط العنوان'); });
