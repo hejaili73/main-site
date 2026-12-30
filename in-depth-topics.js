@@ -312,6 +312,7 @@
         { no: 30, id: "means", file: "in-depth-means.js", cat: "muslim", ar: "الأخذ بالأسباب", en: "Taking the Means", icon: "fa-person-digging", min: 47, hook: "التوكل والعمل: كيف نظرت إليهما الأمم، ولماذا تنجح أمة وتتعثر أخرى" },
         { no: 31, id: "walking", file: "in-depth-walking.js", cat: "culture", ar: "المشي", en: "Walking", icon: "fa-person-walking", min: 40, hook: "المشي عند الأمم قديمًا وحديثًا، وفوائده، وكم أمشي، وما قيل فيه" },
         { no: 32, id: "gifts", file: "in-depth-gifts.js", cat: "culture", ar: "الهدايا", en: "Gifts", icon: "fa-gift", min: 45, hook: "أثر الهدية وآدابها عند الأمم، وكيف أختارها، وما قيل فيها" },
+        { no: 33, id: "miserliness", file: "in-depth-miserliness.js", cat: "culture", ar: "البخل", en: "Miserliness", icon: "fa-lock", min: 47, hook: "درجات البخل وأسبابه وأثره، والفرق بينه وبين الاقتصاد، وما قيل فيه" },
         { no: 34, id: "gems", file: "in-depth-gems.js", cat: "culture", ar: "الأحجار الكريمة", en: "Gemstones", icon: "fa-gem", min: 44, hook: "قصتها وصفاتها ومواطنها، وكيف أميّز الأصلي، وما قيل فيها" }
     ];
 
