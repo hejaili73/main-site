@@ -267,6 +267,7 @@
         .page-body { max-width: 760px; margin: 0 auto; } .page-list { list-style: disc; padding-right: 20px; display: grid; gap: 8px; line-height: 1.9; }
         .page-dates > div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); line-height: 1.7; } .page-dates dt { font-weight: 700; }
         a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, canvas:focus-visible { outline: 2px solid var(--geo-tx); outline-offset: 2px; }
+        .map-credit { grid-row: 2; } .map-credit:empty { display: none; } @media (max-width: 1023px) { .map-credit { grid-row: auto; order: 1; } .map-credit + *, .geo-panel { order: 2; } }
         @media (max-width: 639px) { .map-box { height: 56vh; min-height: 330px; border-radius: 16px; } .cmp-table th, .cmp-table td { padding: 10px 6px; font-size: 14px; } .cmp-table tbody th { width: 25%; font-size: 13px; } .cmp-table thead th:first-child { width: 25%; } .legend { font-size: 12px; gap: 3px 12px; } }
         @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover { animation: none; transition: none; } }
     </style>
@@ -311,6 +312,7 @@
                     </div>
                 </div>
                 <div id="panel" class="geo-panel ar p-5" aria-live="polite"></div>
+                <div id="credit" class="map-credit"></div>
             </div>
         </section>
         <section id="below" class="ar mt-6" lang="ar"></section>
@@ -336,11 +338,16 @@
              layer.lead قائمة تتقدم على الطبقات، layer.chips أزرارها فوق الخارطة، layer.shape شكل العلامة
              paint تلوين الدول عند اختيار عنصر، only ما يظهر معه من المواضع، country بطاقة الدولة، below ما تحت الخارطة
              views أوضاع للخارطة كلها، وworld(الوضع) تلوينها حين لا يُختار عنصر، layer.menu قائمة منسدلة بعناصر الطبقة بدل الأزرار، layer.quiet طبقة تبدأ مخفية، fit الدول التي تُقرّب إليها الخارطة عند اختيار عنصر (مثالها geography-languages.js)
-             it.page صفحة بلا خارطة، فإن كان معها it.map بقيت الخارطة، it.zoom دولة تُقرّب إليها، it.shut علامة مفرغة */
+             it.page صفحة بلا خارطة، فإن كان معها it.map بقيت الخارطة، it.zoom دولة تُقرّب إليها، it.shut علامة مفرغة
+           ومزايا فرع له خارطة مستقلة (مثالها geography-uk.js):
+             كل طبقة ليست off مقاطعاتها مرسومة. it.xy نقطة على خارطته، it.world عنصر يُعرض على خارطة العالم لا على خارطته
+             map.inset إطار جانبي مكبّر، map.frames أطر لما نُقل من موضعه، colorBy.set ألوان غير regions، quiz.skip متى لا يصلح السؤال
+             credit سطر أسفل الخارطة، note فوق الجدول، after ما بعد الجدول، word وtableName وlineNotes وnoLine عبارات الفرع */
         const BRANCHES = [
             { key: 'water', file: 'geography-water.js', label: 'Water',     ar: 'المياه',    icon: 'fa-water',         pair: 'earth' },
             { key: 'land',  file: 'geography-land.js',  label: 'Land',      ar: 'اليابسة',   icon: 'fa-mountain-sun',  pair: 'earth' },
             { key: 'us',    file: 'geography-us.js',    label: 'US States', ar: 'الولايات المتحدة', icon: 'fa-flag-usa',        land: 'us' },
+            { key: 'uk',    file: 'geography-uk.js',    label: 'United Kingdom', ar: 'المملكة المتحدة', icon: 'fa-crown',         land: 'gb' },
             { key: 'minerals', file: 'geography-minerals.js', label: 'Minerals', ar: 'المعادن والثروات', icon: 'fa-gem', lands: 'riches-' },
             { key: 'languages', file: 'geography-languages.js', label: 'Languages', ar: 'اللغات', icon: 'fa-language', lands: 'speaks-' }
         ];
@@ -530,9 +537,10 @@
         const shapeOf = (it) => {
             if (it.shape) return it.shape;
             const g = it.g || {}, b = it.branch, s = { type: 'none', lines: [], box: null };
-            if (b.map) {
+            if (b.map && !it.world) {
                 const m = b.art || (b.art = (() => { const a = makeArcs(b.map.arcs); return { ring: (r) => a.ring(r, a.full) }; })());
                 if (b.map.shapes[it.id]) { s.type = 'area'; s.polys = b.map.shapes[it.id].map(p => p.map(m.ring)); s.lines = s.polys.flat(); }
+                else if (it.xy) { s.type = 'point'; s.at = it.xy; s.lines = [s.at]; }
             }
             else if (g.r) { s.type = 'line'; s.lines = RIVERS[g.r]; }
             else if (g.n) { s.type = 'line'; s.mark = true; s.lines = [g.n.flatMap(project)]; }
@@ -585,7 +593,7 @@
         // منظر العالم بألوان كل الدول: مسار واحد مخفف لكل لون
         const lowWash = (w) => w.low || (w.low = Object.entries(w.color).reduce((m, [iso, c]) => { const l = landOf[iso], q = m[c] || (m[c] = new Path2D()); if (l) l.g.forEach(poly => poly.forEach(r => { const p = ARC.ring(r, ARC.low); if (p.length > 6) { trace(q, p); q.closePath(); } })); return m; }, {}));
         const itemsOn = () => {
-            const it = picked() || (ui.tab !== 'quiz' && ui.item && ui.item.page ? ui.item : null), only = it && it.branch.only && it.branch.only(it);
+            const it = picked() || (ui.tab !== 'quiz' && ui.item && (ui.item.page || ui.item.world) ? ui.item : null), only = it && it.branch.only && it.branch.only(it);
             return only ? it.branch.items.filter(s => only(s) && !ui.hidden.includes(s.layer.key)) : layersOn().flatMap(l => l.items);
         };
 
@@ -593,7 +601,7 @@
 
         const FONT = "'Tajawal', 'Inter', sans-serif";
         const view = {
-            w: 0, h: 0, k: 1, x: 0, y: 0, map: null, dpr: 1, queued: false, cost: 0, snap: null, late: 0, slow: false, last: 0, full: 0,
+            w: 0, h: 0, k: 1, x: 0, y: 0, map: null, lens: 1, dpr: 1, queued: false, cost: 0, snap: null, late: 0, slow: false, last: 0, full: 0,
             size() { const m = this.map; return m ? [m.w, m.h] : [MAP.W, MAP.H]; },
             min() { const [W, H] = this.size(); return Math.min(this.w / W, this.h / H) * .98; },
             max() { return this.map ? this.min() * 14 : this.min() * 260; },
@@ -666,7 +674,12 @@
                 }
             },
             use(map) { if (map === this.map) return; this.map = map; this.snap = null; if (this.w) this.home(true); },
-            at(px, py) { return [(px - this.x) / this.k, (py - this.y) / this.k]; },
+            // الموضع على الخارطة، وما وقع في الإطار الجانبي يُرد إلى مكانه الأصلي. lens تكبير الإطار
+            at(px, py) {
+                const x = (px - this.x) / this.k, y = (py - this.y) / this.k, n = this.map && this.map.inset; this.lens = 1;
+                if (!n || x < n.at[0] || y < n.at[1] || x > n.at[0] + (n.box[2] - n.box[0]) * n.k || y > n.at[1] + (n.box[3] - n.box[1]) * n.k) return [x, y];
+                this.lens = n.k; return [n.box[0] + (x - n.at[0]) / n.k, n.box[1] + (y - n.at[1]) / n.k];
+            },
             to(p) { return [p[0] * this.k + this.x, p[1] * this.k + this.y]; }
         };
 
@@ -732,7 +745,7 @@
 
             if (wash && ui.land && landOf[ui.land]) landOf[ui.land].parts.forEach(p => { if (seen(p.box)) { stroke(p.path, '#fdfbf6', 4.5); stroke(p.path, '#2c2823', 2.2); } });
 
-            const items = itemsOn(), sel = ui.item && !ui.item.branch.map && shapeOf(ui.item).box ? ui.item : null;
+            const items = itemsOn(), sel = ui.item && (!ui.item.branch.map || ui.item.world) && shapeOf(ui.item).box ? ui.item : null;
             const secret = quiz && ui.tab === 'quiz' ? quiz : null, hush = secret && !secret.done;
             const list = secret ? secret.pool() : items;
             const dim = (it) => sel && it !== sel ? .45 : 1;
@@ -792,33 +805,74 @@
         const colorBy = (b) => b.colorBy.find(c => c.id === ui.color) || b.colorBy[0];
         const colorOf = (b, it, c) => {
             const v = it[c.id];
-            if (!c.steps) return b.regions[v][1];
+            if (!c.steps) return (c.set || b.regions)[v][1];
             const n = c.id === 'adm' ? Number(v.slice(0, 4)) : v, i = c.steps.filter(s => c.id === 'adm' ? n > s : n >= s).length;
             return RAMP[c.id === 'adm' ? RAMP.length - 1 - i : i];
         };
+        // نقاط المدن في الخارطة المستقلة: تظهر إذا كبّرت، فلا تزاحم المقاطعات
+        const dotsOn = (it) => it.dot !== false && view.lens === 1 && view.k / view.min() > 1.75;
         function drawOwn() {
             const b = current(), k = view.k, z = k / view.min(), secret = quiz && ui.tab === 'quiz' ? quiz : null, hush = secret && !secret.done;
             leave(); ctx.fillStyle = '#e4edef'; ctx.fillRect(0, 0, view.w, view.h); if (!b) return; enter();
-            const list = b.items.filter(it => shapeOf(it).box && it.k === b.layers[0].id), c = colorBy(b), sel = ui.item && ui.item.branch === b && shapeOf(ui.item).box ? ui.item : null;
+            const list = b.items.filter(it => !it.layer.off && shapeOf(it).box), c = colorBy(b), sel = ui.item && ui.item.branch === b && !ui.item.world && shapeOf(ui.item).box ? ui.item : null;
             const on = LINES.filter(l => ui.lines.includes(l.id) && b.map.lines && b.map.lines[l.id]);
-            list.forEach(it => { ctx.fillStyle = secret ? '#f1e8d3' : colorOf(b, it, c); const p = shapeOf(it).path; ctx.fill(p, 'evenodd'); stroke(p, secret ? '#a59a83' : '#fdfbf6', secret ? 1 : 1.3); });
-            on.forEach(l => { const g = decode(b.map.lines[l.id]), q = pathOf([g]); list.forEach(it => { if (shapeOf(it).polys.some(p => crossesLine(g, p))) { ctx.fillStyle = 'rgba(208,110,70,.4)'; ctx.fill(shapeOf(it).path, 'evenodd'); } }); stroke(q, LINE_COLOR, 2); });
-            if (sel) { const p = shapeOf(sel).path; if (secret) { ctx.fillStyle = 'rgba(31,95,82,.45)'; ctx.fill(p, 'evenodd'); } stroke(p, '#fdfbf6', 5); stroke(p, '#2c2823', 2.6); }
+            const cut = b.map.inset, put = cut && ((p) => [cut.at[0] + (p[0] - cut.box[0]) * cut.k, cut.at[1] + (p[1] - cut.box[1]) * cut.k]), inside = (p) => cut && p[0] > cut.box[0] && p[0] < cut.box[2] && p[1] > cut.box[1] && p[1] < cut.box[3];
+            // m تكبير الإطار الجانبي، فيبقى سمك الخطوط واحدًا
+            const land = (m) => {
+                const line = (p, color, px) => stroke(p, color, px / m);
+                list.forEach(it => { ctx.fillStyle = secret ? '#f1e8d3' : colorOf(b, it, c); const p = shapeOf(it).path; ctx.fill(p, 'evenodd'); line(p, secret ? '#a59a83' : '#fdfbf6', secret ? 1 : 1.3); });
+                on.forEach(l => { const g = decode(b.map.lines[l.id]), q = pathOf([g]); list.forEach(it => { if (shapeOf(it).polys.some(p => crossesLine(g, p))) { ctx.fillStyle = 'rgba(208,110,70,.4)'; ctx.fill(shapeOf(it).path, 'evenodd'); } }); line(q, LINE_COLOR, 2); });
+                if (sel && sel.xy) return;
+                if (sel) { const p = shapeOf(sel).path; if (secret) { ctx.fillStyle = 'rgba(31,95,82,.45)'; ctx.fill(p, 'evenodd'); } line(p, '#fdfbf6', 5); line(p, '#2c2823', 2.6); }
+            };
+            land(1);
+            const rim = (r) => { ctx.strokeStyle = '#a59a83'; ctx.lineWidth = 1.2 / k; ctx.strokeRect(r[0], r[1], r[2] - r[0], r[3] - r[1]); };
+            if (cut) {
+                const [x, y] = cut.at, w = (cut.box[2] - cut.box[0]) * cut.k, t = (cut.box[3] - cut.box[1]) * cut.k;
+                ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, t); ctx.clip(); ctx.fillStyle = '#e4edef'; ctx.fillRect(x, y, w, t);
+                ctx.translate(x, y); ctx.scale(cut.k, cut.k); ctx.translate(-cut.box[0], -cut.box[1]); land(cut.k); ctx.restore();
+                rim([x, y, x + w, y + t]); rim(cut.box);
+            }
+            (b.map.frames || []).forEach(f => { ctx.setLineDash([5 / k, 4 / k]); rim(f.box); ctx.setLineDash([]); });
             leave(); labels.start();
             if (hush) return;
+            const spots = (p) => inside(p) ? [view.to(put(p)), view.to(p)] : [view.to(p)];
             const dark = (it) => { const h = colorOf(b, it, c), v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return !secret && v[0] * .3 + v[1] * .59 + v[2] * .11 < 130; };
-            const city = (p, cap, force) => { const [x, y] = view.to([p[2], p[3]]); if (cap) star(x, y, force ? 9 : 6.5, '#2c2823'); else { ctx.beginPath(); ctx.arc(x, y, force ? 5 : 3.6, 0, 7); ctx.strokeStyle = '#fdfbf6'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#b0552f'; ctx.fill(); } labels.list.push([x - 6, y - 6, x + 6, y + 6]); return [x, y]; };
-            if (sel && sel.cap) { const q = [[sel.cap, 1], ...(sel.big ? [[sel.big, 0]] : [])]; q.map(([p, s]) => [p, city(p, s, true)]).forEach(([p, [x, y]], i) => labels.put(p[0], x, y, { size: 14, weight: 800, force: true, dy: i && Math.abs(y - view.to([sel.cap[2], sel.cap[3]])[1]) < 24 && y < view.to([sel.cap[2], sel.cap[3]])[1] ? -16 : 17 })); }
-            if (z > 1.75) list.forEach(it => { if (it === sel || !it.cap || !seen(shapeOf(it).box)) return; it.dots = [city(it.cap, 1), it.big && city(it.big, 0)]; });
-            [...list].sort((p, q) => shapeOf(q).size - shapeOf(p).size).forEach(it => {
-                const s = shapeOf(it); if (!seen(s.box)) return; const [x, y] = view.to(s.at), w = (s.box[2] - s.box[0]) * k, d = dark(it);
-                const o = { size: z > 2 ? 15 : 13, weight: 800, color: d ? '#fff' : '#2c2823', halo: d ? 'rgba(31,55,46,.55)' : 'rgba(253,251,246,.75)' };
-                if (it === sel) { labels.put(it.ar, x, y, { ...o, size: 16 }) || labels.put(it.ar, x, y, { ...o, size: 16, dy: -22 }) || labels.put(it.ar, x, y, { ...o, size: 16, dy: 24 }); return; }
+            const dot = (x, y, cap, force) => { if (cap) star(x, y, force ? 9 : 6.5, '#2c2823'); else { ctx.beginPath(); ctx.arc(x, y, force ? 5 : 3.6, 0, 7); ctx.strokeStyle = '#fdfbf6'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#b0552f'; ctx.fill(); } labels.list.push([x - 6, y - 6, x + 6, y + 6]); return [x, y]; };
+            const city = (p, cap, force) => { const [x, y] = view.to([p[2], p[3]]); return dot(x, y, cap, force); };
+            if (sel && sel.xy) spots(sel.xy).forEach(([x, y], i) => { dot(x, y, 1, true); if (!i) labels.put(sel.ar, x, y, { size: 16, weight: 800, force: true, dy: 20 }); });
+            else if (sel && sel.cap && sel.cap[2]) {
+                const q = [[sel.cap, 1], ...(sel.big && sel.big[2] && sel.big[1] !== sel.cap[1] ? [[sel.big, 0]] : [])], at = (p) => spots([p[2], p[3]]);
+                q.forEach(([p, s]) => at(p).forEach(([x, y]) => dot(x, y, s, true)));
+                q.forEach(([p], i) => { const [x, y] = at(p)[0], y0 = at(sel.cap)[0][1]; labels.put(p[0], x, y, { size: 14, weight: 800, force: true, dy: i && Math.abs(y - y0) < 24 && y < y0 ? -16 : 17 }); });
+            }
+            // المدن ذات البطاقات نقاط تُضغط، والمركز الذي له بطاقة لا يُرسم مرتين
+            const towns = z > 1.75 ? b.items.filter(it => it.xy && it.dot !== false && it !== sel && it.layer.off) : [], known = (p) => towns.some(t => Math.hypot(t.xy[0] - p[2], t.xy[1] - p[3]) < 40);
+            towns.forEach(t => { const [x, y] = view.to(t.xy); ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 7); ctx.strokeStyle = '#fdfbf6'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = t.layer.color; ctx.fill(); labels.list.push([x - 7, y - 7, x + 7, y + 7]); });
+            towns.forEach(t => { const [x, y] = view.to(t.xy); labels.put(t.ar, x, y, { size: 13, weight: 800, color: shade(t.layer.color), dy: 15 }); });
+            const has = (p) => p && p[2] !== undefined && !known(p);
+            if (z > 1.75) list.forEach(it => { it.dots = null; if (it === sel || !it.cap || !seen(shapeOf(it).box)) return; it.dots = [has(it.cap) && city(it.cap, 1), has(it.big) && it.big[1] !== it.cap[1] && city(it.big, 0)]; });
+            const name = (it, x, y, w) => {
+                const d = dark(it), o = { size: z > 2 ? 15 : 13, weight: 800, color: d ? '#fff' : '#2c2823', halo: d ? 'rgba(31,55,46,.55)' : 'rgba(253,251,246,.75)' };
+                if (it === sel) { labels.put(it.ar, x, y, { ...o, size: 16 }) || labels.put(it.ar, x, y, { ...o, size: 16, dy: -22 }) || labels.put(it.ar, x, y, { ...o, size: 16, dy: 24 }); return true; }
                 ctx.font = `800 ${o.size}px ${FONT}`;
-                if (ctx.measureText(it.ar).width < w * .95 && labels.put(it.ar, x, y, o)) return;
-                if (w > 15) labels.put(it.ab, x, y, { ...o, size: 11.5 });
+                if (ctx.measureText(it.ar).width < w * .95 && labels.put(it.ar, x, y, o)) return true;
+                if (it.ab) { if (w > 15) labels.put(it.ab, x, y, { ...o, size: 11.5 }); return; }
+                ctx.font = `800 11px ${FONT}`; return ctx.measureText(it.ar).width < w * 1.05 && labels.put(it.ar, x, y, { ...o, size: 11 });
+            };
+            const frame = (t, x, y) => labels.put(t, ...view.to([x, y]), { size: 12, weight: 700, color: '#6b645a', halo: 'rgba(228,237,239,.9)', dy: -9 });
+            if (cut) frame(cut.ar, cut.at[0] + (cut.box[2] - cut.box[0]) * cut.k / 2, cut.at[1]);
+            (b.map.frames || []).forEach(f => frame(f.ar, (f.box[0] + f.box[2]) / 2, f.box[1]));
+            [...list].sort((p, q) => shapeOf(q).size - shapeOf(p).size).forEach(it => {
+                const s = shapeOf(it), w = (s.box[2] - s.box[0]) * k;
+                if (inside(s.at)) {
+                    const [x, y] = view.to(put(s.at)), W = w * cut.k;
+                    if (W < 14 || it === sel && W < 60) { dot(x, y, 0, it === sel); labels.put(it.ar, x, y, { size: it === sel ? 16 : 11, weight: 800, dy: it === sel ? -18 : -11, force: it === sel }); } else if (!name(it, x, y, W) && W < 90) labels.put(it.ar, x, y, { size: 12, weight: 800, dy: -16 });
+                    if (it === sel) return;
+                }
+                if (seen(s.box)) name(it, ...view.to(s.at), w);
             });
-            if (z > 1.75) list.forEach(it => { if (it === sel || !it.dots || !seen(shapeOf(it).box)) return; const [p, q] = it.dots; labels.put(it.cap[0], p[0], p[1], { size: 12.5, dy: 14 }); if (q) labels.put(it.big[0], q[0], q[1], { size: 12.5, weight: 500, dy: 13 }); });
+            if (z > 1.75) list.forEach(it => { if (it === sel || !it.dots || !seen(shapeOf(it).box)) return; const [p, q] = it.dots; if (p) labels.put(it.cap[0], p[0], p[1], { size: 12.5, dy: 14 }); if (q) labels.put(it.big[0], q[0], q[1], { size: 12.5, weight: 500, dy: 13 }); });
         }
         const crossesLine = (g, rings) => { const segs = []; for (let i = 2; i < g.length; i += 2) segs.push([g[i - 2], g[i - 1], g[i], g[i + 1]]); return crosses(segs, { rings, box: boxOf([rings[0]]) }); };
 
@@ -835,20 +889,20 @@
         const zoneAt = (x, y) => ZONES.find(q => q.parts.some(p => x >= p.box[0] && x <= p.box[2] && y >= p.box[1] && y <= p.box[3] && inRings(p.rings, x, y)));
         // بُعد العنصر عن الموضع بالبكسل، وصفر إن كان داخله
         const gap = (it, x, y) => {
-            const s = shapeOf(it), k = view.k; if (!s.box) return Infinity;
+            const s = shapeOf(it), k = view.k * (view.map ? view.lens : 1); if (!s.box) return Infinity;
             const out = Math.hypot(Math.max(s.box[0] - x, 0, x - s.box[2]), Math.max(s.box[1] - y, 0, y - s.box[3])) * k; if (out > 40) return Infinity;
             if (s.type === 'point') return Math.hypot(s.at[0] - x, s.at[1] - y) * k;
             if (s.type === 'line') return Math.min(...s.lines.map(l => nearLine(l, x, y))) * k;
             return inRings(s.lines, x, y) ? 0 : Math.min(...s.lines.map(l => nearLine(l, x, y))) * k;
         };
         const itemAt = (x, y, touch) => {
-            const own = view.map, list = own ? current().items.filter(it => shapeOf(it).box) : itemsOn();
+            const own = view.map, list = own ? current().items.filter(it => shapeOf(it).box && !it.world && (!it.xy || it === ui.item || dotsOn(it))) : itemsOn();
             let best = null, score = Infinity;
             list.forEach(it => {
-                const s = shapeOf(it), d = gap(it, x, y), lim = s.type === 'point' ? (touch ? 22 : 13) : s.type === 'line' ? (touch ? 14 : 8) : it.g && it.g.l ? (touch ? 9 : 4) : own ? 5 : 0;
+                const s = shapeOf(it), d = gap(it, x, y), tiny = own && own.inset && touch && s.type === 'area' && s.size * (view.k * view.lens) ** 2 < 20, lim = tiny ? 9 : s.type === 'point' ? (own ? touch ? 13 : 9 : touch ? 22 : 13) : s.type === 'line' ? (touch ? 14 : 8) : it.g && it.g.l ? (touch ? 9 : 4) : own ? 5 : 0;
                 if (d > lim) return;
                 // النقطة قبل الخط، والخط قبل المساحة، والمساحة الصغيرة قبل الكبيرة
-                const v = (s.type === 'point' ? 0 : s.type === 'line' ? (s.mark ? 20 : 40) : it.g && it.g.l ? 80 : 1000 + Math.log(s.size)) + d;
+                const v = (s.type === 'point' ? 0 : s.type === 'line' ? (s.mark ? 20 : 40) : it.g && it.g.l ? 80 : 1000 + Math.log(s.size)) + (tiny ? d * .4 : d);
                 if (v < score) { score = v; best = it; }
             });
             return best;
@@ -940,11 +994,13 @@
             const linesBtn = `<button class="geo-btn" data-lines aria-expanded="${!!ui.openLines}" aria-pressed="${!!ui.openLines || ui.lines.length > 0}"><i class="fa-solid fa-globe"></i>الخطوط</button>`;
             const views = b.views ? `<div class="flex flex-wrap items-center gap-2" style="padding:2px">${b.views.map(v => `<button class="geo-btn" data-world="${v.id}" aria-pressed="${v.go ? !!(ui.picked && !byId[ui.picked].page) : !ui.picked && !(ui.item && ui.item.page) && ui.world === v.id}"><i class="fa-solid ${v.icon}" aria-hidden="true"></i>${v.ar}</button>`).join('')}${b.layers.filter(l => l.menu).map(l => `<label class="sr-only" for="menu-${l.id}">${l.ar}</label><select id="menu-${l.id}" class="geo-select" data-menu style="width:auto;flex:1 1 190px;max-width:420px;min-height:40px"><option value="">اختر ${l.one}...</option>${l.menu().map(([g, its]) => `<optgroup label="${esc(g)}">${its.map(it => `<option value="${it.id}" ${ui.picked === it.id ? 'selected' : ''}>${esc(it.ar)}</option>`).join('')}</optgroup>`).join('')}</select>`).join('')}</div>` : '';
             const strip = views + b.layers.filter(l => l.chips).map(l => `<div class="scroll-row pick-row items-center"><span class="text-sm font-bold text-slate-500 shrink-0">${l.ar}</span>${l.items.map(it => `<a class="pick" style="--c:${it.hue || l.color}" href="#${it.id}" ${ui.picked === it.id ? 'aria-current="true"' : ''}>${esc(it.short || it.ar)}</a>`).join('')}</div>`).join('');
-            el.innerHTML = strip + (b.map
+            el.innerHTML = strip + (b.map && ui.item && ui.item.world
+                ? `<div class="scroll-row"><a class="geo-btn" href="#${b.key}"><i class="fa-solid ${b.meta.icon}" aria-hidden="true"></i>خارطة ${b.meta.ar}</a>${REGIONS.map(([id, ar]) => `<button class="geo-btn" data-region="${id}">${ar}</button>`).join('')}</div>`
+                : b.map
                 ? `<div class="scroll-row items-center"><span class="text-sm font-bold text-slate-500 shrink-0">لوّن بحسب</span>${b.colorBy.map(c => `<button class="geo-btn" data-color="${c.id}" aria-pressed="${colorBy(b).id === c.id}">${c.ar}</button>`).join('')}${linesBtn}</div>`
                 : `<div class="scroll-row">${ui.both ? bothBtn + layers : layers + bothBtn}</div>
                    <div class="scroll-row">${linesBtn}${REGIONS.map(([id, ar]) => `<button class="geo-btn" data-region="${id}">${ar}</button>`).join('')}</div>`)
-                + (ui.openLines || ui.lines.length ? `<div class="scroll-row">${LINES.map(l => `<button class="geo-btn line-btn" data-line="${l.id}" aria-pressed="${ui.lines.includes(l.id)}">${l.ar}</button>`).join('')}</div>` : '');
+                + ((ui.openLines || ui.lines.length) && !(b.map && ui.item && ui.item.world) ? `<div class="scroll-row">${LINES.map(l => `<button class="geo-btn line-btn" data-line="${l.id}" aria-pressed="${ui.lines.includes(l.id)}">${l.ar}</button>`).join('')}</div>` : '');
             [...el.querySelectorAll('.scroll-row')].forEach((r, i) => { if (keep[i]) r.scrollLeft = keep[i]; });
             const chip = el.querySelector('.pick[aria-current]');
             if (chip) { const c = chip.getBoundingClientRect(), r = chip.parentNode.getBoundingClientRect(); if (c.left < r.left || c.right > r.right) chip.parentNode.scrollBy({ left: c.left - r.left - (r.width - c.width) / 2 }); }
@@ -955,8 +1011,9 @@
                 const w = b && painted();
                 el.innerHTML = w ? `${w.modes.map(([m, t]) => `<button class="geo-btn" data-mode="${m}" aria-pressed="${w.mode === m}">${t}</button>`).join('')}<b>${esc(w.title)}</b>${w.rows.map(([c, t]) => `<span><i style="background:${c}"></i><bdi>${t}</bdi></span>`).join('')}` : b && b.hint || ''; return;
             }
+            if (ui.item && ui.item.world) { el.innerHTML = b.hint || ''; return; }
             const c = colorBy(b), S = c.steps, short = (n) => n >= 1e6 ? n === 1e6 ? 'مليون' : `${n / 1e6} ${n <= 1e7 ? 'ملايين' : 'مليونًا'}` : num(n);
-            const rows = !S ? Object.values(b.regions).map(([t, h]) => [h, t])
+            const rows = !S ? Object.values(c.set || b.regions).map(([t, h]) => [h, t])
                 : c.id === 'adm' ? [`حتى ${S[0]}م`, ...S.slice(1).map((s, i) => `${S[i] + 1}–${s}م`), `بعد ${S[S.length - 1]}م`].map((t, i) => [RAMP[RAMP.length - 1 - i], t])
                 : [`أقل من ${short(S[0])}`, ...S.slice(1).map((s, i) => `${short(S[i])} – ${short(s)}`), `${short(S[S.length - 1])} فأكثر`].map((t, i) => [RAMP[i], t]);
             el.innerHTML = (c.unit ? `<b>${c.unit}</b>` : '') + rows.map(([h, t]) => `<span><i style="background:${h}"></i>${t}</span>`).join('');
@@ -999,7 +1056,7 @@
         const linesCard = () => LINES.filter(l => ui.lines.includes(l.id)).map(l => {
             const own = view.map, n = own ? [] : landsOn(l);
             const at = own ? (current().map.lines || {})[l.id] : 1;
-            return `<div class="fact"><div class="font-bold" style="color:#8f3a20">${l.ar}</div><p class="leading-7">${esc(l.text)}</p>${own ? `<p class="mt-1 text-slate-500">${at ? 'يعبر شمال ألاسكا.' : 'لا يمر بأرض الولايات الخمسين.'}</p>`
+            return `<div class="fact"><div class="font-bold" style="color:#8f3a20">${l.ar}</div><p class="leading-7">${esc(l.text)}</p>${own ? `<p class="mt-1 text-slate-500">${at ? (current().lineNotes || {})[l.id] || 'يعبر شمال ألاسكا.' : current().noLine || 'لا يمر بأرض الولايات الخمسين.'}</p>`
                 : n.length ? `<p class="mt-1"><b>الأراضي التي يمر بها (${n.length}):</b> ${n.map(i => `<a class="geo-link" href="#${landHash(i)}">${esc(landName(i))}</a>`).join('، ')}</p>` : '<p class="mt-1 text-slate-500">لا يمر بأرض.</p>'}</div>`;
         }).join('');
         const listCard = () => {
@@ -1009,6 +1066,7 @@
                 + (own ? '' : '<p class="fact text-slate-500 leading-7">اضغط على أي موضع في الخارطة أو اختر من القائمة.</p>');
         };
         const paintPanel = () => {
+            const own = current(); $('credit').innerHTML = own && own.credit && view.map ? own.credit : '';
             if (ui.tab === 'quiz') return quizPanel();
             const b = loaded[ui.tab]; if (!b) return;
             const el = $('panel'); el.innerHTML = ui.item ? itemCard(ui.item) : ui.land ? landCard(ui.land, ui.zone) + linesCard() : listCard(); el.scrollTop = 0;
@@ -1020,18 +1078,18 @@
         const paintBelow = () => {
             const el = $('below'), b = loaded[ui.tab];
             if (ui.tab === 'records') return paintRecords();
-            if (b && b.below) { el.innerHTML = b.below(ui.item, h); return; }
+            if (b && b.below && (!b.table || ui.item && (ui.item.page || ui.item.world))) { el.innerHTML = b.below(ui.item, h); return; }
             if (!b || !b.table) { el.innerHTML = ''; return; }
-            const main = b.layers[0], other = b.layers.filter(l => l.off).flatMap(l => l.items);
-            if (!byId[ui.a] || byId[ui.a].k !== main.id) ui.a = main.items[0].id; if (!byId[ui.b] || byId[ui.b].k !== main.id) ui.b = main.items[1].id;
+            const main = { items: b.layers.filter(l => !l.off).flatMap(l => l.items) }, other = b.layers.filter(l => l.off).flatMap(l => l.items);
+            if (!main.items.includes(byId[ui.a])) ui.a = main.items[0].id; if (!main.items.includes(byId[ui.b])) ui.b = main.items[1].id;
             const opt = (v) => [...main.items].sort((p, q) => p.ar.localeCompare(q.ar, 'ar')).map(s => `<option value="${s.id}" ${s.id === v ? 'selected' : ''}>${esc(s.ar)}</option>`).join('');
             const [key, dir] = ui.sort, col = b.table.find(c => c.id === key) || b.table[0];
             const rows = [...main.items].sort((p, q) => dir * (col.num ? col.get(p) - col.get(q) : String(col.get(p)).localeCompare(String(col.get(q)), 'ar')));
-            el.innerHTML = `<div class="flex gap-2 mb-3"><button class="geo-btn" data-below="table" aria-pressed="${ui.below !== 'compare'}"><i class="fa-solid fa-table"></i>جدول</button><button class="geo-btn" data-below="compare" aria-pressed="${ui.below === 'compare'}"><i class="fa-solid fa-code-compare"></i>مقارنة</button></div>`
+            el.innerHTML = (b.note || '') + `<div class="flex gap-2 mb-3"><button class="geo-btn" data-below="table" aria-pressed="${ui.below !== 'compare'}"><i class="fa-solid fa-table"></i>جدول</button><button class="geo-btn" data-below="compare" aria-pressed="${ui.below === 'compare'}"><i class="fa-solid fa-code-compare"></i>مقارنة</button></div>`
                 + (ui.below === 'compare'
-                    ? `<div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6"><table class="cmp-table"><thead><tr><th><span class="sr-only">الحقل</span></th>${['a', 'b'].map(s => `<th><label class="sr-only" for="cmp-${s}">الولاية</label><select class="geo-select" id="cmp-${s}" data-cmp="${s}">${opt(ui[s])}</select></th>`).join('')}</tr></thead><tbody>${b.compare.map(k => `<tr><th scope="row">${b.fields[k]}</th>${['a', 'b'].map(s => `<td>${valueOf(byId[ui[s]], k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-                    : `<div class="bg-white border border-slate-200 rounded-2xl overflow-auto" style="max-height:70vh" tabindex="0" role="region" aria-label="جدول الولايات"><table class="us-table"><thead><tr>${b.table.map(c => `<th scope="col" aria-sort="${c.id === col.id ? dir > 0 ? 'ascending' : 'descending' : 'none'}"><button data-sort="${c.id}">${c.ar} ${c.id === col.id ? `<i class="fa-solid fa-caret-${dir > 0 ? 'up' : 'down'}"></i>` : ''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(s => `<tr>${b.table.map((c, i) => i ? `<td class="${c.num ? 'num' : ''}">${esc(c.show ? c.show(s, h) : c.num ? num(c.get(s)) : c.get(s))}</td>` : `<th scope="row"><a class="geo-link" href="#${s.id}">${esc(c.get(s))}</a></th>`).join('')}</tr>`).join('')}</tbody></table></div>`)
-                + (other.length ? `<h2 class="ar-name text-xl font-extrabold text-slate-900 mt-8 mb-3">${b.layers.find(l => l.off).ar}</h2><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${other.map(it => `<a href="#${it.id}" class="card-hover block bg-white border border-slate-200 rounded-2xl p-5"><h3 class="ar-name text-lg font-extrabold text-slate-900">${esc(it.ar)}</h3><p class="text-sm text-slate-500 font-semibold" dir="ltr" lang="en" style="text-align:right">${esc(it.en)}</p><p class="mt-2 leading-7">${esc(it.kind)}${it.cap ? `. عاصمته ${esc(it.cap)}` : ''}.<br>السكان: ${esc(it.pop)}</p></a>`).join('')}</div>` : '');
+                    ? `<div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6"><table class="cmp-table"><thead><tr><th><span class="sr-only">الحقل</span></th>${['a', 'b'].map(s => `<th><label class="sr-only" for="cmp-${s}">${b.word || 'الولاية'}</label><select class="geo-select" id="cmp-${s}" data-cmp="${s}">${opt(ui[s])}</select></th>`).join('')}</tr></thead><tbody>${b.compare.map(k => `<tr><th scope="row">${b.fields[k]}</th>${['a', 'b'].map(s => `<td>${valueOf(byId[ui[s]], k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+                    : `<div class="bg-white border border-slate-200 rounded-2xl overflow-auto" style="max-height:70vh" tabindex="0" role="region" aria-label="${b.tableName || 'جدول الولايات'}"><table class="us-table"><thead><tr>${b.table.map(c => `<th scope="col" aria-sort="${c.id === col.id ? dir > 0 ? 'ascending' : 'descending' : 'none'}"><button data-sort="${c.id}">${c.ar} ${c.id === col.id ? `<i class="fa-solid fa-caret-${dir > 0 ? 'up' : 'down'}"></i>` : ''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(s => `<tr>${b.table.map((c, i) => i ? `<td class="${c.num ? 'num' : ''}">${esc(c.show ? c.show(s, h) : c.num ? num(c.get(s)) : c.get(s))}</td>` : `<th scope="row"><a class="geo-link" href="#${s.id}">${esc(c.get(s))}</a></th>`).join('')}</tr>`).join('')}</tbody></table></div>`)
+                + (b.after ? b.after(h) : other.length ? `<h2 class="ar-name text-xl font-extrabold text-slate-900 mt-8 mb-3">${b.layers.find(l => l.off).ar}</h2><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${other.map(it => `<a href="#${it.id}" class="card-hover block bg-white border border-slate-200 rounded-2xl p-5"><h3 class="ar-name text-lg font-extrabold text-slate-900">${esc(it.ar)}</h3><p class="text-sm text-slate-500 font-semibold" dir="ltr" lang="en" style="text-align:right">${esc(it.en)}</p><p class="mt-2 leading-7">${esc(it.kind)}${it.cap ? `. عاصمته ${esc(it.cap)}` : ''}.<br>السكان: ${esc(it.pop)}</p></a>`).join('')}</div>` : '');
         };
         const paintRecords = () => {
             $('below').innerHTML = `<h2 class="ar-name text-2xl font-extrabold text-slate-900 mb-4">الأول في العالم</h2><div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3 items-start">${BRANCHES.map(m => loaded[m.key]).filter(b => b && b.tops).flatMap(b => b.tops).map(t => `<section class="bg-white border border-slate-200 rounded-2xl p-5"><h3 class="ar-name text-lg font-extrabold text-slate-900">${esc(t.ar)} <span class="text-sm font-semibold text-slate-500">(${t.unit})</span></h3>${t.note ? `<p class="text-sm text-slate-500 mt-1 leading-6">${esc(t.note)}</p>` : ''}<div class="mt-2">${t.rows.map(([n, v, id, note], i) => `<div class="top-row"><span class="font-bold text-slate-500">${i + 1}</span><span>${id && byId[id] ? `<a class="geo-link font-bold" href="#${id}">${esc(n)}</a>` : `<b>${esc(n)}</b>`}${note ? `<br><span class="text-sm text-slate-500">${esc(note)}</span>` : ''}</span><span class="font-bold tabular-nums">${esc(/^\d{4,}$/.test(v) ? num(v) : v)}</span></div>`).join('')}</div></section>`).join('')}</div>`;
@@ -1046,7 +1104,7 @@
             // عناصر متنوعة: نأخذ من كل طبقة بالدور
             const piles = mix(b.layers.filter(l => !l.off)).map(l => mix(l.items)), picks = [];
             while (picks.length < 10) piles.forEach(p => { if (p.length && picks.length < 10) picks.push(p.pop()); });
-            const Q = quiz = { branch: key, n: 0, right: 0, wrong: [], done: false, pick: null, list: mix(picks).map((it, i) => ({ it, kind: kinds[i % kinds.length] })),
+            const Q = quiz = { branch: key, n: 0, right: 0, wrong: [], done: false, pick: null, list: mix(picks).map((it, i) => { const kind = kinds[i % kinds.length], x = (b.quiz || []).find(q => q.id === kind); return { it, kind: x && x.skip && x.skip(it) ? 'name' : kind }; }),
                 get q() { return this.list[this.n]; },
                 pool() { return this.q ? this.q.kind === 'name' ? [] : this.q.it.layer.items : []; },
                 ask() {
@@ -1116,7 +1174,11 @@
         const zoomTo = (it) => {
             const s = shapeOf(it); if (it.zoom) { const l = landOf[it.zoom]; return view.go(view.frame(l.big.box, 30, 90)); }
             const area = it.branch.fit && it.branch.fit(it); if (area) { const b = boxOf(area.map(i => [...landOf[i].big.box])), wideOne = b[2] - b[0] > MAP.W * .55; return wideOne ? view.home() : view.go(view.frame(b, Math.min(60, view.w * .1), 14)); } if (!s.box) return view.whole();
-            if (it.branch.map) return view.go(view.frame(s.box, Math.min(view.w, view.h) * .26, 4.5));
+            if (it.branch.map && !it.world) {
+                // ما كان كله في الإطار الجانبي نقرّب إليه هناك
+                const n = it.branch.map.inset, q = s.box, into = n && q[0] >= n.box[0] && q[1] >= n.box[1] && q[2] <= n.box[2] && q[3] <= n.box[3];
+                return view.go(view.frame(into ? q.map((v, i) => n.at[i % 2] + (v - n.box[i % 2]) * n.k) : q, Math.min(view.w, view.h) * (into ? .14 : .26), into ? 9 : 4.5));
+            }
             if (s.type === 'point') { const r = it.k === 'peaks' ? 6000 : it.branch.reach || Math.max(230, (it.v || 10) * 22); return view.go(view.frame([s.at[0] - r, s.at[1] - r, s.at[0] + r, s.at[1] + r], 20, 260)); }
             const b = it.g.l && OLD[it.g.l] ? boxOf(MAP.old[it.g.l].map(decode).concat(s.lines)) : s.box;
             view.go(view.frame(b, Math.min(60, view.w * .1), 160));
@@ -1143,7 +1205,7 @@
                 if (changed && !ui.item && !ui.land && tab !== 'quiz') window.scrollTo(0, 0);
                 if (alone && before !== ui.item) window.scrollTo(0, 0); else if (away && !$('stage').hidden && !changed) $('stage').scrollIntoView();
                 paintTabs(); crumb(ui.item && tab !== 'quiz' ? ui.item.en : ui.land ? (MAP.countries[ui.land] ? MAP.countries[ui.land].en : ZONES.find(z => z.id === ui.land).ar) : ''); paintControls(); if (tab === 'quiz') $('legend').innerHTML = '';
-                view.use((tab === 'quiz' ? quiz && loaded[quiz.branch].map : loaded[tab] && loaded[tab].map) || null);
+                view.use((tab === 'quiz' ? quiz && loaded[quiz.branch].map : loaded[tab] && !(ui.item && ui.item.world) && loaded[tab].map) || null);
                 if (!view.w) view.resize();
                 paintPanel(); paintBelow(); save(); if ($('stage').hidden) $('panel').innerHTML = '';
                 // التنقل بين عنصرين يلوّنان الخارطة لا يحركها
