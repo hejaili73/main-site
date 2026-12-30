@@ -190,7 +190,7 @@
                 names: [...(t.book && t.book.n ? [[t.book.n, 'كتاب ' + t.ar]] : [])], years: [[t.born, 'مولد ' + t.ar, 'b'], [t.died, 'وفاة ' + t.ar, 'd'], [[t.y[0], t.y[1]], 'رحلة ' + t.ar, 'p']], body: { ...t, y: 0 }
             })) },
 
-        { key: 'exploration', ar: 'عصور الاكتشافات', en: 'Exploration', group: 'history', page: 'exploration.html', kind: 'رحلة اكتشاف', files: ['exploration-data.js'],
+        { key: 'exploration', ar: 'عصور الاكتشافات', en: 'Exploration', group: 'history', page: 'exploration.html', kind: 'رحلة اكتشاف', files: ['travelers-data.js', 'exploration-data.js'],
             cards: (w) => { const X = w.EXPLORATION; return [
                 ...X.voyages.map(v => ({
                     id: v.id, ref: 'exp:' + v.id, ar: v.ar, en: v.en, aka: [v.lead], sum: v.sum,

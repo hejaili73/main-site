@@ -192,7 +192,7 @@
 
         let more = null;       // search-more.js: الأيام والأعلام والروابط
         let people = [], events = [];
-        const script = (() => { const got = {}; return (f) => got[f] || (got[f] = new Promise((ok, no) => { const e = document.createElement('script'); e.src = f; e.onload = ok; e.onerror = () => { delete got[f]; e.remove(); no(new Error(f)); }; document.head.append(e); })); })();
+        const script = (() => { const got = {}; return (f) => got[f] || (got[f] = new Promise((ok, no) => { const e = document.createElement('script'); e.async = false; e.src = f; e.onload = ok; e.onerror = () => { delete got[f]; e.remove(); no(new Error(f)); }; document.head.append(e); })); })();
         const cardAt = (i) => i >= 0 ? cards[i] : depCard(more.dep[-1 - i]);
         const depCard = (id) => { const u = urlOf(SRC['in-depth'], { id }); return byUrl.get(u) || byUrl.get(urlOf(SRC['in-depth'], { id: id.split('/')[0] })); };
         const topicOf = (c) => c.s.key === 'in-depth' && !c.topic ? byUrl.get(c.u.split('/')[0]) : null;
