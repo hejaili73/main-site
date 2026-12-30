@@ -751,7 +751,8 @@
             rel: (id) => 'religions.html#' + id, civ: (id) => 'civilizations.html#' + id,
             land: (name) => 'travel-open.html#' + slug(name),
             col: (name) => 'colonization.html#' + slug(name),
-            in: (path) => PAGE + '#' + path
+            in: (path) => PAGE + '#' + path,
+            page: (name) => slug(name) + '.html'
         };
         // {{algebra}}: كلمة أجنبية تُعزل عن السطر العربي، فلا ينقلب ما حولها من أقواس وعلامات
         const foreign = (w) => `<bdi class="fw" dir="auto">${w}</bdi>`;

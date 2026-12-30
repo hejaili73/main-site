@@ -224,6 +224,7 @@
          land دولة حالية في Travel باسمها الإنجليزي، ولا تُربط دولة ليس لها صفحة هناك
          col  بطاقة الدولة في Colonization باسمها الإنجليزي أيضًا
          in موضع في هذا القسم: [[in:safavids/wars|النص]]
+         page صفحة أخرى في الموقع: [[page:notebook|النص]]
      يُربط الاسم عند أول ذكر له في القسم، وبعد التأكد من وجود بطاقته.
 
    قواعد الكتابة:
@@ -278,7 +279,8 @@
         { no: 24, id: "arab-ethics", file: "in-depth-arab-ethics.js", cat: "culture", ar: "أخلاق العرب", en: "Arab Virtues", icon: "fa-hand-holding-heart", min: 38, hook: "ما تميز به العرب من الخصال، وما شاركوا فيه الأمم" },
         { no: 25, id: "quraysh", file: "in-depth-quraysh.js", cat: "history", ar: "مكانة قريش", en: "Quraysh", icon: "fa-kaaba", min: 40, emp: ["rashidun", "umayyad", "abbasid"], hook: "منزلتها في الجاهلية والإسلام، وفي الدين والشعر والأمثال" },
         { no: 26, id: "khaldun", file: "in-depth-khaldun.js", cat: "culture", ar: "خلدونيات", en: "Ibn Khaldun's Sayings", icon: "fa-book-open", min: 36, emp: ["hafsid", "marinid"], hook: "أشهر أقوال ابن خلدون: نصها وموضعها ومعناها" },
-        { no: 27, id: "taqwa", file: "in-depth-taqwa.js", cat: "muslim", ar: "التقوى", en: "Taqwa", icon: "fa-shield-heart", min: 39, hook: "معناها ومواضعها في القرآن والسنة، وأقوال السلف والمفسرين" }
+        { no: 27, id: "taqwa", file: "in-depth-taqwa.js", cat: "muslim", ar: "التقوى", en: "Taqwa", icon: "fa-shield-heart", min: 39, hook: "معناها ومواضعها في القرآن والسنة، وأقوال السلف والمفسرين" },
+        { no: 28, id: "reading", file: "in-depth-reading.js", cat: "culture", ar: "القراءة", en: "Reading", icon: "fa-book-open-reader", min: 39, hook: "الأمم القارئة قديمًا وحديثًا، وأثر القراءة، وما قيل فيها" }
     ];
 
     // أسماء السور بترتيب المصحف، لمواضع الكلمات في القرآن. ويقرؤها البحث الشامل أيضًا
