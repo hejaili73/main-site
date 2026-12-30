@@ -185,6 +185,7 @@
         .dep-btn.is-main:hover { background: #2a3172; }
         .dep-tab { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 700; font-size: 14px; white-space: nowrap; }
         .dep-tab[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-bd); color: var(--dep-tx); }
+        .dep-tab small { font: 600 13px 'Inter', sans-serif; }
         .meter { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
         .meter i { display: block; height: 100%; background: var(--dep-tx); border-radius: 3px; }
         #read-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; direction: rtl; display: none; }
@@ -193,10 +194,77 @@
         /* بطاقات المواضيع */
         .topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
         .topic { width: min(100%, 380px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: 0 1px 3px var(--shadow); }
+        .topic-no { font: 800 26px/1.2 'Inter', sans-serif; color: var(--dep-tx); font-variant-numeric: tabular-nums; }
         .topic-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 22px; background: var(--dep-bg); border: 1px solid var(--dep-bd); color: var(--dep-tx); flex: none; }
         .hit { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; }
         .hit:hover { border-color: var(--dep-bd); background: var(--surface-alt); }
         .hit + .hit { margin-top: 10px; }
+
+        /* أعلى الصفحة: تابع القراءة، وآخر ما أُضيف، ثم زر العرض والصفحات */
+        .strip { max-width: 760px; margin: 0 auto 22px; font: 500 16px/1.6 'Tajawal', 'Inter', sans-serif; }
+        .strip b { font-weight: 700; }
+        .go-on { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; background: var(--dep-bg); border: 1px solid var(--dep-bd); color: var(--dep-tx); border-radius: 16px; padding: 10px 18px; margin-bottom: 8px; }
+        .go-on:hover { border-color: var(--dep-tx); }
+        .go-on .meter { grid-column: 1 / -1; height: 4px; background: var(--dep-bd); }
+        .news { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; padding: 0 6px; color: var(--ink-soft); }
+        .news a { display: inline-flex; align-items: baseline; gap: 7px; padding: 10px 0; white-space: nowrap; font-weight: 700; color: var(--ink-strong); }
+        .news a:hover { color: var(--dep-tx); }
+        .news a b { font: 800 15px 'Inter', sans-serif; color: var(--dep-tx); }
+        .home-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; max-width: 1180px; margin: 0 auto 18px; font-family: 'Tajawal', 'Inter', sans-serif; }
+        .home-bar.is-index { max-width: 760px; }
+        .choice { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); }
+        .choice .dep-tab { font-size: 15.5px; }
+        .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-family: 'Inter', sans-serif; }
+        .pager a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 46px; min-height: 46px; padding: 0 13px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); color: var(--ink-strong); font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+        .pager a:hover { border-color: var(--dep-tx); }
+        .pager a small { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+        .pager a[aria-current] { background: var(--dep-tx); border-color: var(--dep-tx); color: #fff; }
+        .pager a[aria-current] small { color: #e2e5f7; }
+        .pager.is-end { margin-top: 26px; }
+
+        /* الفهرس */
+        .idx { max-width: 760px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+        .idx li + li { border-top: 1px solid var(--border); }
+        .idx :is(a, .idx-head) { display: grid; grid-template-columns: 40px minmax(0, 1fr) 88px 48px; align-items: baseline; gap: 0 12px; padding: 5px 18px; }
+        .idx a { padding-block: 9px; font: 700 17.5px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .idx a:hover { background: var(--dep-bg); }
+        .idx a > b { font: 800 16px 'Inter', sans-serif; color: var(--dep-tx); font-variant-numeric: tabular-nums; }
+        .idx a > small { font: 500 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .idx a > small.is-on { font-weight: 700; color: var(--dep-tx); }
+        .idx a > small.is-done { font-weight: 700; color: #1f6b42; }
+        .idx .idx-head { font: 700 14px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+
+        /* نتائج البحث */
+        .find { max-width: 760px; margin: 0 auto; }
+        .find-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; font: 700 16px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .found { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+        .found + .found { margin-top: 10px; }
+        .found > a:first-child { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 10px; padding: 11px 16px; line-height: 1.75; font-size: 16px; color: var(--ink-soft); }
+        .found > a:hover { background: var(--surface-alt); }
+        .found > a .topic-no { font-size: 21px; line-height: 31px; }
+        .found > a strong { font: 800 19px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
+        .found > a + a, .found > .more { display: block; width: 100%; padding: 8px 72px 8px 16px; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.8; color: var(--ink); text-align: right; }
+        .found > a + a small { display: block; font: 700 14.5px/1.7 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
+        .found > .more { min-height: 44px; font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
+        .deep { margin-top: 26px; scroll-margin-top: 76px; }
+        .deep:not(:empty) { min-height: calc(100vh - 90px); }      /* فتصعد نتائجه إلى أعلى الشاشة وإن قلّت */
+        @media (max-width: 639px) {
+            .topic { padding: 18px; border-radius: 20px; }
+            .home-bar { justify-content: center; }
+            .home-bar { gap: 10px; }
+            .home-bar .choice { flex: 1 1 auto; } .home-bar .choice:nth-child(3), .home-bar .choice:has(+ .pager) { flex-basis: 100%; } .home-bar .choice .dep-tab { flex: 1; padding: 0 7px; }
+            .news { flex-wrap: nowrap; overflow-x: auto; gap: 0 13px; padding: 0 2px; font-size: 15px; scrollbar-width: none; }
+            .news::-webkit-scrollbar { display: none; }
+            .news > span { white-space: nowrap; }
+            .strip { margin-bottom: 14px; }
+            .pager { gap: 5px; }
+            .pager a { flex-direction: column; gap: 0; padding: 5px 8px; line-height: 1.35; }
+            .pager a small { font-size: 12.5px; }
+            .idx :is(a, .idx-head) { grid-template-columns: 34px minmax(0, 1fr) 72px 42px; gap: 0 8px; padding-inline: 12px; }
+            .idx a { font-size: 16.5px; } .idx a > small { font-size: 14.5px; }
+            .found > a + a, .found > .more { padding-right: 16px; }
+            .find-head .dep-btn { width: 100%; }
+        }
         mark { background: #f6e3a1; color: inherit; border-radius: 4px; padding: 0 2px; }
 
         /* صفحة الموضوع */
@@ -600,8 +668,9 @@
         </div>
     </footer>
 
-    <!-- قائمة المواضيع وشرح بنيتها. أما ملف كل موضوع فيُحمّل عند فتحه أو عند البحث، والخارطة عند الوصول إليها -->
+    <!-- قائمة المواضيع وشرح بنيتها، ثم عناوين أقسامها للبحث الفوري. أما ملف كل موضوع فيُحمّل عند فتحه أو عند البحث داخل النصوص، والخارطة عند الوصول إليها -->
     <script src="in-depth-topics.js"></script>
+    <script src="in-depth-index.js"></script>
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
@@ -615,13 +684,18 @@
         // توحيد النص للبحث، مع بقاء عدد الحروف كما هو ليُعرف موضع الكلمة في النص الأصلي
         const DIAC = /[\u064B-\u0652\u0640\u0300-\u036f]/;
         const LIKE = { 'ı': 'i', 'ħ': 'h', 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ƙ': 'k', 'ɗ': 'd', 'ɓ': 'b', 'ی': 'ي', 'ک': 'ك', 'گ': 'ك', 'چ': 'ج', 'پ': 'ب', 'ژ': 'ج', 'ھ': 'ه', 'ہ': 'ه' };
+        const letters = new Map();      // كل حرف يُوحّد مرة واحدة
+        const letter = (x) => {
+            if (DIAC.test(x)) return '';
+            const c = x.normalize('NFD')[0].toLowerCase();
+            return (LIKE[c] || c).replace(/[أإآٱ]/, 'ا').replace(/[ىئ]/, 'ي').replace('ؤ', 'و').replace('ة', 'ه').replace(/[^\p{L}\p{N}]/u, ' ');
+        };
         const fold = (s) => {
             let out = ''; const at = [];
             for (let i = 0; i < s.length; i++) {
-                if (DIAC.test(s[i])) continue;
-                const c = s[i].normalize('NFD')[0].toLowerCase();
-                out += (LIKE[c] || c).replace(/[أإآٱ]/, 'ا').replace(/[ىئ]/, 'ي').replace('ؤ', 'و').replace('ة', 'ه').replace(/[^\p{L}\p{N}]/u, ' ');
-                at.push(i);
+                let c = letters.get(s[i]); if (c === undefined) letters.set(s[i], c = letter(s[i]));
+                if (!c) continue;
+                out += c; at.push(i);
             }
             return { text: out, at };
         };
@@ -638,11 +712,11 @@
 
         /* ------------------------------ ما قُرئ وموضع التوقف ------------------------------ */
 
-        // { safavids: { read: ["wars.3", ...], pct: 40, pos: { s: قسم, i: قطعة, f: موضع فيها } } }
+        // { safavids: { read: ["wars.3", ...], pct: 40, pos: { s: قسم, i: قطعة, f: موضع فيها }, at: وقت آخر قراءة } }
         const store = {
             all() { try { return JSON.parse(localStorage.getItem('in-depth') || '{}') || {}; } catch (e) { return {}; } },
             get(id) { return Object.assign({ read: [], pct: 0, pos: null }, this.all()[id]); },
-            set(id, part) { try { const a = this.all(); a[id] = Object.assign(this.get(id), part); localStorage.setItem('in-depth', JSON.stringify(a)); } catch (e) { } },
+            set(id, part) { try { const a = this.all(); a[id] = Object.assign(this.get(id), part, { at: Date.now() }); localStorage.setItem('in-depth', JSON.stringify(a)); } catch (e) { } },
             drop(id) { try { const a = this.all(); delete a[id]; localStorage.setItem('in-depth', JSON.stringify(a)); } catch (e) { } }
         };
 
@@ -1138,23 +1212,43 @@
         const setBreadcrumb = (name) => {
             const el = $('breadcrumb');
             el.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>`
-                + `${crumbSep} ${name ? `<a href="${PAGE}#" class="hover:text-slate-900 transition font-medium">In Depth</a>` : '<span class="font-medium">In Depth</span>'}`
+                + `${crumbSep} ${name ? `<a href="${PAGE}#${homeHash()}" class="hover:text-slate-900 transition font-medium">In Depth</a>` : '<span class="font-medium">In Depth</span>'}`
                 + (name ? `${crumbSep} <span class="text-slate-800">${esc(name)}</span>` : '');
             el.scrollLeft = el.scrollWidth;
         };
 
         /* ------------------------------ الصفحة الرئيسية والبحث ------------------------------ */
 
-        const home = { cat: 'all', query: '', y: 0 };
-        const minutes = (n) => n === 1 ? 'دقيقة' : n === 2 ? 'دقيقتان' : n < 11 ? `${n} دقائق` : `${n} دقيقة`;
+        const SIZE = 21;                // عدد المواضيع في الصفحة. والصفحة تُعرف من الرقم، فلا ينتقل موضوع من صفحته
+        const byNo = [...DATA.topics];
+        // موضوع نُسي رقمه يبقى ظاهرًا بعد آخر رقم، حتى يُكتب له
+        byNo.forEach(t => { t.no = t.no || Math.max(...byNo.map(x => x.no || 0), ...(DATA.gone || [])) + 1; });
+        byNo.sort((a, b) => a.no - b.no);
+        const pageOf = (t) => Math.ceil(t.no / SIZE);
+        const PAGES = [...new Set(byNo.map(pageOf))].map(n => { const l = byNo.filter(t => pageOf(t) === n); return { n, from: l[0].no, to: l[l.length - 1].no, list: l }; });
 
-        const topicCard = (t) => {
-            const c = DATA.cats[t.cat], s = store.get(t.id);
-            return `
+        // آخر اختيار في هذا المتصفح: العرض، وترتيب الفهرس وتصفيته
+        const picks = { view: 'cards', sort: 'no', show: 'all' };
+        try { Object.assign(picks, JSON.parse(localStorage.getItem('in-depth-view') || '{}')); } catch (e) { }
+        const pick = (part) => { Object.assign(picks, part); try { localStorage.setItem('in-depth-view', JSON.stringify(picks)); } catch (e) { } };
+
+        // ما يلزم للرجوع إلى القسم كما تُرك: العرض والصفحة والبحث، وموضع كل منها. ويبقى مع اللسان وحده
+        const HOME = /^#?(?:page=(\d+)|view=(index))?$/i;
+        const home = { view: picks.view, page: 1, query: '', ys: {}, seen: false, on: false, all: false, deep: null, turned: false };
+        const homeHash = () => home.view === 'index' ? 'view=index' : 'page=' + home.page;
+        const homeKey = () => asking() ? 'find' : homeHash();
+        const keepHome = () => { try { const { view, page, query, ys, seen } = home; sessionStorage.setItem('in-depth-home', JSON.stringify({ view, page, query, ys, seen })); } catch (e) { } };
+        const recallHome = () => { try { Object.assign(home, JSON.parse(sessionStorage.getItem('in-depth-home') || '{}')); } catch (e) { } };
+
+        const minutes = (n) => n === 1 ? 'دقيقة' : n === 2 ? 'دقيقتان' : n < 11 ? `${n} دقائق` : `${n} دقيقة`;
+        const stateOf = (pct) => pct >= 100 ? 'done' : pct > 0 ? 'begun' : 'new';
+
+        const topicCard = (t, s) => `
                 <a href="${DATA.link(t.id)}" class="topic card-hover ar" lang="ar">
                     <div class="flex items-start gap-4">
-                        <div class="topic-icon"><i class="fa-solid ${esc(t.icon || c.icon)}" aria-hidden="true"></i></div>
-                        <div class="min-w-0"><h2 class="ar-name text-2xl font-extrabold text-slate-800 leading-snug">${esc(t.ar)}</h2><p class="text-sm font-semibold text-slate-500" lang="en">${esc(c.en)}</p></div>
+                        <div class="topic-icon"><i class="fa-solid ${esc(t.icon || 'fa-book-open')}" aria-hidden="true"></i></div>
+                        <div class="min-w-0 flex-1"><h2 class="ar-name text-2xl font-extrabold text-slate-800 leading-snug">${esc(t.ar)}</h2><p class="text-sm font-semibold text-slate-500" lang="en">${esc(t.en)}</p></div>
+                        <span class="topic-no"><span class="sr-only">رقم </span>${t.no}</span>
                     </div>
                     <p class="text-slate-600 leading-loose mt-4 mb-5" style="font-size:17px">${esc(t.hook)}</p>
                     <div class="mt-auto">
@@ -1162,33 +1256,76 @@
                         <div class="meter"><i style="width:${s.pct}%"></i></div>
                     </div>
                 </a>`;
+
+        // كل الصفحات ما دامت قليلة. وإذا كثرت: الأولى والأخيرة وما حول الحالية
+        const pagerHtml = (end) => {
+            if (PAGES.length < 2) return '';
+            const at = PAGES.findIndex(p => p.n === home.page), last = PAGES.length - 1;
+            const near = PAGES.map((p, i) => i).filter(i => last < 7 || !i || i === last || Math.abs(i - at) < 2 || (at < 3 && i < 4) || (at > last - 3 && i > last - 4));
+            return `<nav class="pager ${end ? 'is-end' : ''}" aria-label="${end ? 'الصفحات، أسفل البطاقات' : 'الصفحات'}">${near.map((i, k) => {
+                const p = PAGES[i];
+                return `${k && i - near[k - 1] > 1 ? '<span aria-hidden="true">…</span>' : ''}<a href="${PAGE}#page=${p.n}" dir="ltr" ${i === at ? 'aria-current="page"' : ''}>${p.n} <small>(${p.from === p.to ? p.from : `${p.from}–${p.to}`})</small></a>`;
+            }).join('')}</nav>`;
         };
 
+        // الترتيب الأبجدي بلا «ال» ولا تشكيل ولا همزات. وما أوله همزة، مثل «ألقاب»، ليس فيه «ال»
+        const sortKey = (t) => fold(t.ar.replace(/[\u064B-\u0652\u0640]/g, '').replace(/^\P{L}*ال(?=\p{L}{2})/u, '')).text.trim();
+        const SHOWS = [['all', 'الكل'], ['new', 'لم أقرأه'], ['begun', 'بدأته'], ['done', 'أكملته']];
+        const tab = (key, value, on, text) => `<button type="button" class="dep-tab" data-${key}="${value}" aria-pressed="${on}">${text}</button>`;
+
         const paintTopics = () => {
-            const used = Object.keys(DATA.cats).filter(k => DATA.topics.some(t => t.cat === k));
-            if (home.cat !== 'all' && !used.includes(home.cat)) home.cat = 'all';
-            $('cats').innerHTML = used.length > 1 ? [['all', 'All'], ...used.map(k => [k, DATA.cats[k].en])].map(([k, t]) => `<button type="button" class="dep-tab" data-cat="${k}" aria-pressed="${home.cat === k}">${esc(t)}</button>`).join('') : '';
-            $('cats').hidden = used.length < 2;
-            $('results').innerHTML = `<div class="topics" dir="rtl">${DATA.topics.filter(t => home.cat === 'all' || t.cat === home.cat).map(topicCard).join('')}</div>`;
+            const read = store.all(), of = (t) => ({ pct: 0, ...read[t.id] }), index = home.view === 'index';
+            // آخر ما بدأ ولم يكتمل. وما حُفظ قبل تسجيل الوقت يُعرف بترتيب حفظه
+            const order = Object.keys(read), last = byNo.filter(t => stateOf(of(t).pct) === 'begun').sort((a, b) => (of(a).at || 0) - (of(b).at || 0) || order.indexOf(a.id) - order.indexOf(b.id)).pop();
+            $('strip').innerHTML = `
+                ${last ? `<a class="go-on" href="${DATA.link(last.id)}" data-go-on><span><i class="fa-solid fa-bookmark ml-2" aria-hidden="true"></i>تابع القراءة</span><b>${last.no} · ${esc(last.ar)}</b><span>${of(last).pct}%</span><span class="meter" aria-hidden="true"><i style="width:${of(last).pct}%"></i></span></a>` : ''}
+                <p class="news"><span>آخر ما أُضيف:</span>${byNo.slice(-3).reverse().map(t => `<a href="${DATA.link(t.id)}"><b>${t.no}</b>${esc(t.ar)}</a>`).join('')}</p>`;
+            const seg = `<div class="choice" role="group" aria-label="العرض">${tab('view', 'cards', !index, 'البطاقات')}${tab('view', 'index', index, 'الفهرس')}</div>`;
+            if (!index) {
+                $('results').innerHTML = `<div class="home-bar">${seg}${pagerHtml()}</div>
+                    <div class="topics">${PAGES.find(p => p.n === home.page).list.map(t => topicCard(t, of(t))).join('')}</div>${pagerHtml(true)}`;
+                return;
+            }
+            const many = Object.fromEntries(SHOWS.map(([k]) => [k, byNo.filter(t => k === 'all' || stateOf(of(t).pct) === k).length]));
+            const list = byNo.filter(t => picks.show === 'all' || stateOf(of(t).pct) === picks.show);
+            if (picks.sort === 'ar') { const abc = new Intl.Collator('ar'), keys = new Map(list.map(t => [t, sortKey(t)])); list.sort((a, b) => abc.compare(keys.get(a), keys.get(b)) || a.no - b.no); }
+            $('results').innerHTML = `<div class="home-bar is-index">${seg}
+                    <div class="choice" role="group" aria-label="الترتيب">${tab('sort', 'no', picks.sort !== 'ar', 'بالرقم')}${tab('sort', 'ar', picks.sort === 'ar', 'أبجديًا')}</div>
+                    <div class="choice" role="group" aria-label="التصفية">${SHOWS.map(([k, t]) => tab('show', k, picks.show === k, `${t} <small>${many[k]}</small>`)).join('')}</div></div>
+                ${list.length ? `<div class="idx ar"><p class="idx-head" aria-hidden="true"><span>الرقم</span><span>العنوان</span><span>المدة</span><span>قرأته</span></p><ul>${list.map(t => { const p = of(t).pct, k = stateOf(p); return `<li><a href="${DATA.link(t.id)}"><b>${t.no}</b><span>${esc(t.ar)}</span><small>${minutes(t.min)}</small><small class="${k === 'done' ? 'is-done' : k === 'begun' ? 'is-on' : ''}">${p}%</small></a></li>`; }).join('')}</ul></div>` : '<p class="ar-name text-center text-slate-500 py-8">لا مواضيع هنا الآن.</p>'}`;
+        };
+
+        // الأزرار في صفحة القسم. ويعيد true إن كان الزر منها
+        const homeAct = (d) => {
+            if (d.view) { home.view = d.view; pick({ view: d.view }); history.replaceState(null, '', PAGE + '#' + homeHash()); }
+            else if (d.sort) pick({ sort: d.sort });
+            else if (d.show) pick({ show: d.show });
+            else if ('deep' in d) { deepSearch(true); return true; }
+            else if ('all' in d) { home.all = true; paintFound(); return true; }
+            else if (d.rest) { home.deep.open.add(d.rest); const box = $('results').querySelector(`[data-in="${d.rest}"]`), t = DATA.byId[d.rest]; box.outerHTML = placesHtml(t, placesIn(t, home.deep.words), home.deep.words); return true; }
+            else return false;
+            paintTopics();
+            const [k, v] = Object.entries(d)[0]; $('results').querySelector(`[data-${k}="${v}"]`).focus({ preventScroll: true });
+            return true;
         };
 
         // فهرس البحث: كل قطعة من كل موضوع، بنصها كما يظهر
         const index = {};
         const lexRows = (t, d, p) => d.lex && p.data && p.data.body.some(b => b.lexicon) ? d.lex.items.map(x => {
             const text = plain([x.w, x.say, x.now, x.from, x.fsay, x.mean, x.note].filter(Boolean).join(' · ')), f = fold(text);
-            return { t, p, at: f.at, text, fold: f.text, title: '', q: plain(x.w) };
+            return { t, p, text, fold: f.text, title: '', q: plain(x.w) };
         }) : [];
         const calRows = (t, d, p) => d.cal && p.data && p.data.body.some(b => b.calendar) ? d.cal.items.map(x => {
             const text = plain([x.ar, x.en, x.who, x.when, x.from, x.tale, x.do, x.eat, x.wear, ...(x.hi || []).flat(), x.see, x.trip].filter(Boolean).join(' · ')), f = fold(text);
-            return { t, p, at: f.at, text, fold: f.text, title: '', q: x.id };
+            return { t, p, text, fold: f.text, title: '', q: x.id };
         }) : [];
         const wheelRows = (t, d, p) => d.wheel && p.data && p.data.body.some(b => b.wheel) ? d.wheel.items.map(x => {
             const text = plain([x.ar, x.en, x.when, x.from, x.mean, x.tale, x.stars, x.see, x.good, x.bad].filter(Boolean).join(' · ')), f = fold(text);
-            return { t, p, at: f.at, text, fold: f.text, title: '', q: x.id };
+            return { t, p, text, fold: f.text, title: '', q: x.id };
         }) : [];
         const toolRows = (t, d, p) => [['scales', x => [x.ar, x.size, x.far, x.like]], ['gauge', x => [x.ar, x.say, x.then, x.note]]].filter(([k]) => d[k] && p.data && p.data.body.some(b => b[k])).flatMap(([k, of]) => d[k].items.map(x => {
             const text = plain(of(x).filter(Boolean).join(' · ')), f = fold(text);
-            return { t, p, at: f.at, text, fold: f.text, title: '', q: x.id };
+            return { t, p, text, fold: f.text, title: '', q: x.id };
         }));
         const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
             const box = document.createElement('template');
@@ -1199,11 +1336,12 @@
             return [...box.content.querySelectorAll(`[${UNIT}]`)].map((e, i) => {
                 const text = e.textContent.replace(/\s+/g, ' ').trim();
                 const f = fold(text);
-                return { t, p, i, text, fold: f.text, at: f.at, title: fold(p.ar).text };
-            }).concat(lexRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p), toolRows(t, d, p));
+                return { t, p, i, text, fold: f.text, title: fold(p.ar).text };
+            }).concat(lexRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p), toolRows(t, d, p)).map(r => Object.assign(r, { p: { id: p.id, ar: p.ar } }));
         }));
 
         const snippet = (row, words) => {
+            const at = fold(row.text).at;
             const spots = words.map(w => row.fold.indexOf(w)).filter(i => i >= 0).sort((a, b) => a - b), first = spots[0] || 0;
             let a = Math.max(0, first - 60), b = Math.min(row.fold.length, first + 130);
             while (a > 0 && row.fold[a - 1] !== ' ') a--;
@@ -1214,55 +1352,136 @@
             for (let i = a; i < b; i++) {
                 const h = hot.has(i);
                 if (h !== on) { out += h ? '<mark>' : '</mark>'; on = h; }
-                out += esc(row.text.slice(row.at[i], i + 1 < row.at.length ? row.at[i + 1] : undefined));
+                out += esc(row.text.slice(at[i], i + 1 < at.length ? at[i + 1] : undefined));
             }
             return out + (on ? '</mark>' : '') + (b < row.fold.length ? ' …' : '');
         };
 
-        let asked = 0;
-        const search = async () => {
-            const mine = ++asked, words = wordsOf(home.query);
-            if (!words.length) { paintTopics(); return; }
-            $('cats').hidden = true;
-            const slow = setTimeout(() => { if (mine === asked) $('results').innerHTML = `<p class="ar-name text-center text-slate-500 py-8" lang="ar" dir="rtl">يجري البحث…</p>`; }, 250);
-            const docs = await Promise.all(DATA.topics.map(t => loadTopic(t).then(d => [t, d]).catch(() => [t, null])));
-            clearTimeout(slow);
-            if (mine !== asked || !$('results')) return;
-            const has = (s) => words.every(w => s.includes(w));
-            const named = DATA.topics.filter(t => has(fold(`${t.ar} ${t.en} ${t.hook}`).text));
-            const hits = docs.filter(x => x[1]).flatMap(([t, d]) => indexOf(t, d)).filter(r => has(r.fold));
-            const missed = docs.filter(x => !x[1]).map(x => x[0].ar);
-            // عنوان القسم المطابق أولًا، ثم ما تقاربت فيه الكلمات
-            const span = (r) => { const p = words.map(w => r.fold.indexOf(w)); return Math.max(...p) - Math.min(...p); };
-            hits.sort((a, b) => has(b.title) - has(a.title) || span(a) - span(b));
-            const shown = hits.slice(0, 40);
-            $('results').innerHTML = `<div class="max-w-3xl mx-auto ar" lang="ar">
-                ${named.length ? `<div class="topics mb-8">${named.map(topicCard).join('')}</div>` : ''}
-                ${hits.length ? `<p class="text-slate-500 font-bold mb-3">${hits.length > shown.length ? `أقرب ${shown.length} من ${hits.length} موضعًا` : `المواضع: ${hits.length}`}</p>${shown.map(r => `
-                    <a class="hit" href="${DATA.link(r.t.id, r.p.id)}${r.q ? '=' + encodeURIComponent(r.q) : '~' + r.i}"><span class="block text-sm font-bold" style="color:var(--dep-tx)">${esc(r.t.ar)} · ${esc(r.p.ar)}</span><span class="block text-slate-700 leading-loose" style="font-size:16.5px">${snippet(r, words)}</span></a>`).join('')}` : ''}
-                ${!hits.length && !named.length ? '<p class="text-center text-slate-500 py-8">لا نتيجة. جرّب كلمة أخرى أو أقصر.</p>' : ''}
-                ${missed.length ? `<p class="text-slate-500 mt-4">تعذر تحميل: ${missed.map(esc).join('، ')}</p>` : ''}</div>`;
+        /* البحث على مرحلتين:
+             1. فورية: الرقم والعنوان والوصف من in-depth-topics.js، وعناوين الأقسام من in-depth-index.js
+             2. داخل النصوص بزرها: تُحمّل المواضيع على دفعات، وتظهر نتائج كل موضوع حين يُبحث فيه. وما حُمّل يبقى في الذاكرة */
+        const asking = () => {
+            const q = home.query.replace(/[٠-٩۰-۹]/g, digits).trim(), no = (q.match(/^#?\s*(\d+)$/) || [])[1], words = wordsOf(q);
+            return no || words.length ? { no: +no || 0, words } : null;
+        };
+        const every = (words, s) => words.every(w => s.includes(w));
+        const NAMES = window.IN_DEPTH_INDEX || {}, names = {};
+        // موضوع غير موجود في الفهرس يُبحث بعنوانه ووصفه، وبعناوين أقسامه إن كان محمّلًا
+        const namesOf = (t) => {
+            if (names[t.id]) return names[t.id];
+            const heads = (NAMES[t.id] && NAMES[t.id].heads) || (DATA.loaded[t.id] && DATA.loaded[t.id].sections || []).map(s => [s.id, s.ar]);
+            const out = { name: fold(`${t.ar} ${t.en}`).text, hook: fold(t.hook || '').text, heads: heads.map(([id, ar]) => ({ id, ar, fold: fold(ar).text })) };
+            return heads.length ? names[t.id] = out : out;
+        };
+        const lit = (text, words) => snippet({ text, fold: fold(text).text }, words);
+
+        const findNames = ({ no, words }) => byNo.map(t => {
+            if (!words.length) return t.no === no ? { t, rank: 0, heads: [] } : null;
+            const x = namesOf(t), whole = words.join(' '), start = ` ${x.name.replace(/(^| )ال/g, '$1')}`;
+            const heads = x.heads.filter(h => words.some(w => h.fold.includes(w)) && every(words, h.fold + ' ' + x.name));
+            const rank = t.no === no ? 0 : every(words, x.name) ? (start.includes(' ' + whole.replace(/^ال/, '')) ? 1 : 2) : heads.length ? 3 : every(words, x.name + ' ' + x.hook) ? 4 : 9;
+            return rank < 9 ? { t, rank, heads } : null;
+        }).filter(Boolean).sort((a, b) => a.rank - b.rank || a.t.no - b.t.no);
+
+        const TOPICS_N = ['موضوع واحد', 'موضوعان', 'مواضيع', 'موضوعًا', 'موضوع'], IN_TOPICS = ['موضوع واحد', 'موضوعين', ...TOPICS_N.slice(2)], SPOTS_N = ['موضع واحد', 'موضعان', 'مواضع', 'موضعًا', 'موضع'];
+        const paintFound = () => {
+            const ask = asking(), found = findNames(ask), shown = home.all ? found : found.slice(0, 12), { words } = ask;
+            $('results').innerHTML = `<div class="find ar" lang="ar">
+                <div class="find-head"><span role="status">${found.length ? `في العناوين والأوصاف: ${tally(found.length, TOPICS_N)}` : words.length ? 'لا نتيجة في العناوين والأوصاف.' : 'لا موضوع بهذا الرقم.'}</span>${words.length ? '<button type="button" class="dep-btn is-main" data-deep><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>ابحث داخل النصوص</button>' : ''}</div>
+                ${shown.map(({ t, heads }) => `<div class="found"><a href="${DATA.link(t.id)}"><b class="topic-no">${t.no}</b><span><strong>${lit(t.ar, words)}</strong><br>${lit(t.hook || '', words)}</span></a>${heads.slice(0, 4).map(h => `<a href="${DATA.link(t.id, h.id)}">${lit(h.ar, words)}</a>`).join('')}</div>`).join('')}
+                ${found.length > shown.length ? `<button type="button" class="dep-btn mt-3 w-full" data-all>أظهر بقية المواضيع (${found.length - shown.length})</button>` : ''}
+                <section id="deep" class="deep" aria-label="داخل النصوص"></section></div>`;
         };
 
+        // مواضع الكلمات في نص موضوع محمّل: عنوان القسم المطابق أولًا، ثم ما تقاربت فيه الكلمات
+        const placesIn = (t, words) => {
+            const span = (r) => { const p = words.map(w => r.fold.indexOf(w)); return Math.max(...p) - Math.min(...p); };
+            return indexOf(t, DATA.loaded[t.id]).filter(r => every(words, r.fold)).map(r => [every(words, r.title), span(r), r]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
+        };
+        const placesHtml = (t, rows, words) => {
+            const shown = home.deep.open.has(t.id) ? rows : rows.slice(0, 3);
+            return `<div class="found" data-in="${esc(t.id)}"><a href="${DATA.link(t.id)}"><b class="topic-no">${t.no}</b><span><strong>${esc(t.ar)}</strong><br>${tally(rows.length, SPOTS_N)}</span></a>${shown.map(r => `
+                <a href="${DATA.link(t.id, r.p.id)}${r.q ? '=' + encodeURIComponent(r.q) : '~' + r.i}"><small>${esc(r.p.ar)}</small>${snippet(r, words)}</a>`).join('')}${rows.length > shown.length ? `<button type="button" class="more" data-rest="${esc(t.id)}">بقية المواضع في هذا الموضوع (${rows.length - shown.length})</button>` : ''}</div>`;
+        };
+
+        const BATCH = 6;
+        let asked = 0;
+        const deepSearch = async (pressed) => {
+            const mine = ++asked, { words } = asking(), key = words.join(' ');
+            // ما طابق عنوانه أولًا، ثم المحمّل، ثم البقية. ويثبت الترتيب، فمن رجع من موضوع وجد النتائج كما تركها
+            if (!home.deep || home.deep.key !== key) {
+                const first = findNames(asking()).map(x => x.t), rest = byNo.filter(t => !first.includes(t));
+                home.deep = { key, words, open: new Set(), order: [...first, ...rest.filter(t => DATA.loaded[t.id]), ...rest.filter(t => !DATA.loaded[t.id])] };
+            }
+            const { order } = home.deep, box = $('deep'), missed = [];
+            const button = $('results').querySelector('[data-deep]'); if (button) button.hidden = true;
+            box.innerHTML = '<div class="find-head"><span role="status"></span></div><div></div>';
+            const [head, out] = box.children, say = (t) => { head.firstElementChild.textContent = t; };
+            let topics = 0, spots = 0, rested = performance.now();
+            say('يبحث داخل النصوص…');
+            if (pressed) box.scrollIntoView({ behavior: calm() ? 'instant' : 'smooth', block: 'start' });
+            for (let i = 0; i < order.length; i += BATCH) {
+                const part = order.slice(i, i + BATCH);
+                if (part.some(t => !DATA.loaded[t.id])) await Promise.all(part.map(t => loadTopic(t).catch(() => missed.push(t))));
+                for (const t of part) {
+                    if (mine !== asked) return;
+                    const rows = DATA.loaded[t.id] ? placesIn(t, words) : [];
+                    if (rows.length) { topics++; spots += rows.length; out.insertAdjacentHTML('beforeend', placesHtml(t, rows, words)); }
+                    // استراحة قصيرة كي تبقى الصفحة تستجيب
+                    if (performance.now() - rested > 40) { say(`يبحث داخل النصوص… ${Math.min(i + BATCH, order.length)} من ${order.length}`); await new Promise(ok => setTimeout(ok)); rested = performance.now(); if (mine !== asked) return; }
+                }
+            }
+            say(spots ? `داخل النصوص: ${tally(spots, SPOTS_N)} في ${tally(topics, IN_TOPICS)}` : missed.length < order.length ? 'لا نتيجة داخل النصوص. جرّب كلمة أخرى أو أقصر.' : 'لم يكتمل البحث.');
+            if (missed.length) head.insertAdjacentHTML('beforeend', `<span>تعذر تحميل ${tally(missed.length, IN_TOPICS)}. تحقق من الاتصال. <button type="button" class="dep-link" data-deep style="min-height:44px">أعد المحاولة</button></span>`);
+        };
+
+        // يعرض ما يناسب خانة البحث: المواضيع إن خلت، والنتائج إن كُتب فيها
+        const paintHome = () => {
+            asked++;
+            const ask = asking(); $('strip').hidden = !!ask;
+            if (!ask) { paintTopics(); return; }
+            paintFound();
+            if (home.deep && home.deep.key === ask.words.join(' ')) deepSearch();
+        };
         const renderHome = () => {
             leaveTopic();
             document.title = 'In Depth | hejaili.com';
             setBreadcrumb();
             contentEl.innerHTML = `
-                <div class="text-center mb-8 fade-in ar-name" dir="rtl" lang="ar">
-                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 leading-tight">ملفات معمّقة</h1>
-                    <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">موضوع واحد من جميع جوانبه، في جلسة قراءة واحدة.</p>
+                <div class="text-center mb-5 fade-in ar-name" dir="rtl" lang="ar">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-800 mb-2 leading-tight">ملفات معمّقة</h1>
+                    <p class="hidden sm:block text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">موضوع واحد من جميع جوانبه، في جلسة قراءة واحدة.</p>
                 </div>
-                <div class="max-w-xl mx-auto mb-6 fade-in relative" dir="rtl">
+                <div class="max-w-xl mx-auto mb-4 fade-in relative" dir="rtl">
                     <label class="sr-only" for="find">بحث في كل المواضيع</label>
                     <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
-                    <input id="find" type="search" autocomplete="off" value="${esc(home.query)}" placeholder="ابحث: جالديران، أصفهان، الحرير..." class="ar w-full bg-white border border-slate-200 rounded-2xl py-3 pr-11 pl-4 font-semibold">
+                    <input id="find" type="search" autocomplete="off" enterkeyhint="search" value="${esc(home.query)}" placeholder="ابحث برقم الموضوع أو بكلمة" class="ar w-full bg-white border border-slate-200 rounded-2xl py-3 pr-11 pl-4 font-semibold">
                 </div>
-                <div id="cats" class="flex flex-wrap justify-center gap-1.5 mb-8"></div>
-                <div id="results" aria-live="polite"></div>`;
+                <div id="strip" class="strip" dir="rtl" lang="ar"></div>
+                <div id="results" dir="rtl" lang="ar"></div>`;
+            home.on = home.seen = true;
             let wait;
-            $('find').addEventListener('input', (ev) => { home.query = ev.target.value; clearTimeout(wait); wait = setTimeout(search, 180); });
-            home.query ? search() : paintTopics();
+            const ask = () => { clearTimeout(wait); if (!home.on) return; home.query = $('find').value; home.all = false; home.deep = null; paintHome(); };
+            $('find').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(ask, 120); });
+            // زر الإدخال: الرقم يفتح موضوعه، والكلمة يُبحث عنها داخل النصوص
+            $('find').addEventListener('keydown', (ev) => {
+                if (ev.key !== 'Enter') return;
+                ev.preventDefault(); ask();
+                const a = asking(), t = a && byNo.find(x => x.no === a.no);
+                if (t) location.hash = t.id; else if (a && a.words.length) { $('find').blur(); deepSearch(true); }
+            });
+        };
+        // صفحة القسم من رابطها: #page=2 أو #view=index ، وبلا شيء آخر عرض اختير
+        const goHome = () => {
+            const [, page, index] = location.hash.match(HOME), turned = home.turned; home.turned = false;
+            home.view = index ? 'index' : page ? 'cards' : picks.view;
+            home.page = (PAGES.filter(p => p.n <= (page || 1)).pop() || PAGES[0]).n;
+            if (!home.on) renderHome();
+            paintHome();
+            if (turned) {       // من أزرار الصفحات: أول البطاقات
+                const y = topOf($('results')) - TOP - 12; hold++; if (scrollY > y) jump(y);
+                const a = contentEl.querySelector('.pager [aria-current]'); if (a) a.focus({ preventScroll: true });
+            } else { const y = home.ys[homeKey()] || 0; settle(() => jump(y)); }
         };
 
         /* ------------------------------ صفحة الموضوع ------------------------------ */
@@ -1273,7 +1492,8 @@
 
         const renderTopic = (t, d) => {
             leaveTopic();
-            const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), c = DATA.cats[t.cat], s = store.get(t.id);
+            const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), s = store.get(t.id);
+            if (!home.seen) home.page = pageOf(t);     // فُتح من رابط مباشر: العودة إلى صفحته
             now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex, look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
@@ -1289,7 +1509,7 @@
                     ${d.praise ? `<p class="praise">${esc(d.praise)}</p>` : ''}
                     <p class="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed mt-3">${esc(t.hook)}</p>
                     <div class="flex flex-wrap justify-center gap-2 mt-5">
-                        <span class="dep-chip" lang="en">${esc(c.en)}</span>
+                        <span class="dep-chip">الموضوع ${t.no}</span>
                         <span class="dep-chip is-plain"><i class="fa-regular fa-clock" aria-hidden="true"></i>القراءة ${minutes(t.min)}</span>
                         <span class="dep-chip is-plain" id="pct"></span>
                         ${d.updated ? `<span class="dep-chip is-plain"><i class="fa-regular fa-calendar" aria-hidden="true"></i>آخر تحديث: ${esc(d.updated)}</span>` : ''}
@@ -1302,7 +1522,7 @@
                         ${sum ? box(sum) : ''}
                         <div class="box ar toc-inline" style="padding:18px 16px" lang="ar"><h2 style="margin:0 8px 8px;font-size:21px">الأقسام</h2>${tocHtml(body)}</div>
                         ${body.map(box).join('')}
-                        <div class="ar flex flex-wrap items-center justify-center gap-3 mt-8" lang="ar"><a href="${PAGE}#" class="dep-btn"><i class="fa-solid fa-layer-group"></i>كل المواضيع</a><button type="button" class="dep-btn" data-reset><i class="fa-solid fa-rotate-left"></i>قراءة من جديد</button></div>
+                        <div class="ar flex flex-wrap items-center justify-center gap-3 mt-8" lang="ar"><a href="${PAGE}#${homeHash()}" class="dep-btn"><i class="fa-solid fa-layer-group"></i>كل المواضيع</a><button type="button" class="dep-btn" data-reset><i class="fa-solid fa-rotate-left"></i>قراءة من جديد</button></div>
                     </div>
                 </div>`;
             $('toc-dialog').firstElementChild.innerHTML = tocHtml(body);
@@ -1341,6 +1561,7 @@
         };
 
         const leaveTopic = () => {
+            home.on = false; asked++;
             if (now) { savePos(); clearInterval(now.timer); (now.eyes || []).forEach(e => e.disconnect()); (now.maps || []).forEach(m => m.stop()); }
             now = null;
             $('read-line').style.display = 'none';
@@ -1405,7 +1626,7 @@
 
         let ticking = false, saving;
         addEventListener('scroll', () => {
-            if (!now) { home.y = scrollY; return; }
+            if (!now) { if (home.on) home.ys[homeKey()] = scrollY; return; }
             clearTimeout(saving); saving = setTimeout(savePos, 250);
             if (ticking) return; ticking = true;
             requestAnimationFrame(() => {
@@ -1421,11 +1642,12 @@
                 });
             });
         }, { passive: true });
-        addEventListener('pagehide', savePos);
+        addEventListener('pagehide', () => { savePos(); keepHome(); });
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePos(); });
 
         /* ------------------------------ الروابط المباشرة ------------------------------ */
 
+        // صفحات القسم: in-depth.html#page=2  ·  والفهرس #view=index . ولا تتعارض مع المواضيع، فلا يأتي = في رابط موضوع إلا بعد القسم
         // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر  ·  وبطاقة في التقويم #festivals/calendar=nowruz  ·  وبرج في الدائرة #zodiac/signs=leo  ·  ومحطة أو جرم #universe/scales=sun و#universe/measure=sirius
         const parse = () => {
             let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
@@ -1434,17 +1656,18 @@
         };
         const message = (title, text, retry) => {
             leaveTopic(); setBreadcrumb(); document.title = 'In Depth | hejaili.com';
-            contentEl.innerHTML = `<div class="box ar text-center fade-in" style="max-width:560px;margin:40px auto;text-align:center" lang="ar"><h1 class="ar-name text-2xl font-bold text-slate-800 mb-3">${esc(title)}</h1><p class="text-slate-600 leading-loose mb-5">${esc(text)}</p><p class="flex justify-center gap-3">${retry ? '<button type="button" class="dep-btn is-main" data-retry>أعد المحاولة</button>' : ''}<a href="${PAGE}#" class="dep-btn">كل المواضيع</a></p></div>`;
+            contentEl.innerHTML = `<div class="box ar text-center fade-in" style="max-width:560px;margin:40px auto;text-align:center" lang="ar"><h1 class="ar-name text-2xl font-bold text-slate-800 mb-3">${esc(title)}</h1><p class="text-slate-600 leading-loose mb-5">${esc(text)}</p><p class="flex justify-center gap-3">${retry ? '<button type="button" class="dep-btn is-main" data-retry>أعد المحاولة</button>' : ''}<a href="${PAGE}#${homeHash()}" class="dep-btn">كل المواضيع</a></p></div>`;
         };
 
         history.scrollRestoration = 'manual';
         const entry = performance.getEntriesByType('navigation')[0];
         let returning = !!entry && (entry.type === 'reload' || entry.type === 'back_forward');   // عودة إلى الصفحة: يُفتح موضع التوقف نفسه
+        if (parse().id && !HOME.test(location.hash) || returning) recallHome();
         let turn = 0;
 
         const route = async () => {
             const { id, s, i, q } = parse(), back = returning, mine = ++turn; returning = false;
-            if (!id) { renderHome(); hold++; jump(home.y); return; }
+            if (HOME.test(location.hash)) { goHome(); return; }
             const t = DATA.byId[id];
             if (!t) { message('لا يوجد موضوع بهذا الاسم', 'قد يكون الرابط قديمًا أو ناقصًا.'); jump(0); return; }
             const fresh = !now || now.t !== t;
@@ -1493,8 +1716,12 @@
             if (hit && !ev.ctrlKey && !ev.metaKey) { now.sift.at = `.hit[href="${hit.getAttribute('href')}"]`; history.replaceState(null, '', DATA.link(now.t.id, hit.closest('[data-s]').dataset.s)); return; }
             const month = ev.target.closest('[data-cal-m]'); if (month) { calAct('month', month.dataset.calM); return; }
             const seg = ev.target.closest('[data-zod]'); if (seg) { pickSign(seg.dataset.zod); return; }
+            const link = !now && ev.target.closest('a'), here = link && !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey);
+            if (here && link.closest('.pager')) { home.turned = true; if (link.hash === location.hash) { ev.preventDefault(); route(); } return; }
+            if (here && 'goOn' in link.dataset) { returning = true; return; }       // يُفتح موضع التوقف نفسه
             const b = ev.target.closest('button'); if (!b) return;
             const d = b.dataset;
+            if (!now && homeAct(d)) return;
             if (d.zodGo) { pickSign(d.zodGo, 'card'); return; }
             if (d.reck) { reckAct(d.reck); return; }
             if (d.stop) { scalesTo(+d.stop, true); return; }
@@ -1504,7 +1731,6 @@
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
             if (d.lexBy) { lexAct(d.lexBy); return; }
             if (b.id === 'toc-open') $('toc-dialog').showModal();
-            else if (d.cat) { home.cat = d.cat; paintTopics(); }
             else if ('resume' in d) resume();
             else if ('retry' in d) route();
             else if ('reset' in d) { store.drop(now.t.id); now.read.clear(); now.dwell = {}; now.moved = false; paintRead(); paintResume(); jump(0); toast('بدأت القراءة من جديد'); }

@@ -4,17 +4,30 @@
    يقرأ هذا الملفَ كلٌّ من:
      • in-depth.html   لعرض البطاقات وفتح المواضيع
      • empires.html    لإظهار رابط «اقرأ الملف المعمّق» في بطاقة الدولة
+     • tools/in-depth-index.js   لإنشاء فهرس البحث in-depth-index.js
 
    لإضافة موضوع:
-     1. اكتب ملفه المستقل، مثل in-depth-tatars.js، على مثال in-depth-safavids.js
-     2. أضف سطرًا واحدًا في TOPICS أدناه. ولا تُعدَّل الصفحة.
-   ملف الموضوع لا يُحمّل إلا عند فتحه أو عند البحث.
+     1. اسحب أحدث نسخة من المستودع أولًا، حتى لا يأخذ موضوعان رقمًا واحدًا
+     2. اكتب ملفه المستقل، مثل in-depth-tatars.js، على مثال in-depth-safavids.js
+     3. أضف سطرًا واحدًا آخر TOPICS أدناه، ورقمه no هو الرقم التالي: أكبر رقم في TOPICS وGONE معًا، زائد واحد. ولا تُعدَّل الصفحة
+     4. حدّث فهرس البحث قبل الرفع، من مجلد المستودع:   node tools/in-depth-index.js
+        وارفع in-depth-index.js مع ملف الموضوع وهذا الملف
+   الأداة تتوقف وتذكر السبب إذا نُسي رقم أو تكرر أو تغيّر، وتطبع الرقم التالي. وتُشغّل كذلك بعد تعديل عنوان قسم أو إضافته أو حذفه.
+   وللتحقق وحده، بلا كتابة:   node tools/in-depth-index.js --check
+
+   الأرقام: لكل موضوع رقم ثابت بترتيب إضافته، لا يتغير أبدًا. وبه تُرتب البطاقات، كل 21 في صفحة، وبه يُبحث.
+   وإذا حُذف موضوع احذف سطره، واكتب رقمه في GONE. فلا يُعطى رقمه لغيره، ولا يُعاد ترقيم ما بعده.
+
+   ملف الموضوع لا يُحمّل إلا عند فتحه أو عند البحث داخل النصوص. أما البحث الفوري ففي الرقم والعنوان والوصف من هذا الملف،
+   وفي عناوين الأقسام من in-depth-index.js. والموضوع الذي ليس في الفهرس يبقى ظاهرًا، ويُبحث بعنوانه ووصفه وحدهما.
 
    حقول السطر:
+     no      رقم الموضوع الثابت، وشرحه أعلاه
      id      الرابط المباشر: in-depth.html#safavids ، ولقسم فيه: in-depth.html#safavids/wars
      file    ملف الموضوع
-     cat     التصنيف: history أو muslim أو culture أو science أو economy. ولا يظهر تصنيف بلا موضوع
-     ar, en  العنوان، والاسم الإنجليزي في المسار أعلى الصفحة
+     cat     التصنيف: history أو muslim أو culture أو science أو economy. لا يظهر في الصفحة، فالمواضيع بلا تصنيف.
+             وأُبقي في البيانات حتى لا يتعطل ما قد يعتمد عليه، فيُكتب لكل موضوع جديد
+     ar, en  العنوان، والاسم الإنجليزي في البطاقة وفي المسار أعلى الصفحة
      icon    رمز من Font Awesome
      hook    سطر يثير الاهتمام
      min     مدة القراءة بالدقائق: عدد كلمات الموضوع ÷ 190
@@ -212,34 +225,37 @@
         economy: { ar: "اقتصاد",           en: "Economy",      icon: "fa-coins" }
     };
 
+    // أرقام المواضيع المحذوفة، فلا تُعطى لغيرها
+    const GONE = [];
+
     const TOPICS = [
-        { id: "safavids", file: "in-depth-safavids.js", cat: "history", ar: "الدولة الصفوية", en: "Safavids", icon: "fa-crown", min: 30, emp: "safavid", hook: "طريقة صوفية أسسها شيخ شافعي، فصارت دولة شيعية غيّرت مذهب إيران إلى اليوم." },
-        { id: "tatars", file: "in-depth-tatars.js", cat: "muslim", ar: "التتار المسلمون", en: "Muslim Tatars", icon: "fa-horse", min: 32, emp: ["golden-horde", "ilkhanate"], hook: "كيف أسلم أحفاد جنكيز خان بعد أن دمروا بغداد، وماذا صنعوا بعد إسلامهم؟" },
-        { id: "minorities", file: "in-depth-minorities.js", cat: "muslim", ar: "الأقليات الإسلامية", en: "Muslim Minorities", icon: "fa-earth-asia", min: 42, hook: "كيف وصل الإسلام إلى بلاد لم يصبح أغلب أهلها مسلمين، وكيف حافظ المسلمون فيها على دينهم؟" },
-        { id: "lost-lands", file: "in-depth-lost-lands.js", cat: "muslim", ar: "بلاد الإسلام المنسية", en: "Lost Lands of Islam", icon: "fa-monument", min: 39, emp: ["cordoba", "nasrid"], hook: "كيف زال الإسلام أو حكمه عن بلاد عاش فيها قرونًا، وماذا بقي منه؟" },
-        { id: "missed-chance", file: "in-depth-missed-chance.js", cat: "muslim", ar: "الفرصة الضائعة", en: "The Missed Chance", icon: "fa-hourglass-half", min: 28, emp: ["aksum", "ethiopia"], hook: "بلاد اقتربت من الإسلام ولم تدخله." },
-        { id: "apostates", file: "in-depth-apostates.js", cat: "muslim", ar: "المرتدون", en: "Apostates", icon: "fa-person-walking-arrow-right", min: 31, hook: "من أشهر الذين تركوا الإسلام وماتوا على ذلك، وما الذي دفعهم؟" },
-        { id: "said-of-islam", file: "in-depth-said-of-islam.js", cat: "muslim", ar: "قالوا عن الإسلام", en: "What They Said of Islam", icon: "fa-quote-right", min: 37, hook: "أقوال غير المسلمين في الإسلام والنبي ﷺ، من قريش إلى اليوم." },
-        { id: "nations-of-cross", file: "in-depth-nations-of-cross.js", cat: "history", ar: "أمم الصليب", en: "Nations of the Cross", icon: "fa-cross", min: 40, emp: ["byzantine", "holy-roman"], hook: "الكاثوليك والأرثوذكس والبروتستانت: ما فرّقهم، وما جرى بينهم من حروب." },
-        { id: "faith-changers", file: "in-depth-faith-changers.js", cat: "history", ar: "البوالس", en: "Faith Changers", icon: "fa-shuffle", min: 40, hook: "الذين غيّروا الأديان والمذاهب" },
-        { id: "renewers", file: "in-depth-renewers.js", cat: "muslim", ar: "المجددون", en: "The Renewers", icon: "fa-seedling", min: 43, hook: "الذين أحيوا الأديان من داخلها" },
-        { id: "fortunes", file: "in-depth-fortunes.js", cat: "economy", ar: "الأيام دول", en: "Fortunes Turn", icon: "fa-scale-unbalanced-flip", min: 43, hook: "دول تبدّل حالها بين الغنى والفقر" },
-        { id: "riba", file: "in-depth-riba.js", cat: "economy", ar: "الربا وخراب العالم", en: "Riba and Ruin", icon: "fa-percent", min: 36, hook: "كيف يكبر الدين بفائدة حتى يُسقط أسرة أو شركة أو دولة؟" },
-        { id: "eve", file: "in-depth-eve.js", cat: "culture", ar: "حواء", en: "Eve", icon: "fa-person-dress", min: 49, hook: "المرأة عند الشعوب وفي الأديان والأمثال والشعر" },
-        { id: "travel", file: "in-depth-travel.js", cat: "culture", ar: "سيروا في الأرض", en: "On Travel", icon: "fa-route", min: 46, hook: "السفر: تاريخه وفوائده وعيوبه وما قيل فيه" },
-        { id: "table-manners", file: "in-depth-table-manners.js", cat: "culture", ar: "آداب المائدة", en: "Table Manners", icon: "fa-utensils", min: 32, hook: "إمساك الشوكة والسكين، وترتيب المائدة، وآداب المطاعم والدعوات" },
-        { id: "lands", file: "in-depth-lands.js", cat: "culture", ar: "وصف البلدان", en: "Describing Lands", icon: "fa-tags", min: 38, hook: "ألقاب البلدان والمدن، وأشهر ما قيل في وصفها" },
-        { id: "words", file: "in-depth-words.js", cat: "culture", ar: "الكلمات المهاجرة", en: "Migrating Words", icon: "fa-language", min: 28, hook: "كلمات عربية في لغات العالم، وكلمات أجنبية في العربية" },
-        { id: "appearance", file: "in-depth-appearance.js", cat: "culture", ar: "خذوا زينتكم", en: "Good Appearance", icon: "fa-shirt", min: 42, hook: "أثر اللباس والزينة في الإنسان، ودليل عملي لحسن المظهر" },
-        { id: "mahjar", file: "in-depth-mahjar.js", cat: "culture", ar: "شعراء المهجر", en: "Mahjar Poets", icon: "fa-feather", min: 47, hook: "أدباء العرب في الأمريكتين: حياتهم وشعرهم وأثرهم" },
-        { id: "festivals", file: "in-depth-festivals.js", cat: "culture", ar: "لكل قوم عيد", en: "Festivals", icon: "fa-calendar-day", min: 45, hook: "أعياد الشعوب واحتفالاتها: أصلها وعاداتها ومواعيدها" },
-        { id: "zodiac", file: "in-depth-zodiac.js", cat: "culture", ar: "الأبراج", en: "The Zodiac", icon: "fa-star", min: 40, hook: "أسماء الأبراج وخصائصها، ونشأتها، والخلاف عليها" },
-        { id: "universe", file: "in-depth-universe.js", cat: "science", ar: "الكون", en: "The Universe", icon: "fa-meteor", min: 45, hook: "من الأرض إلى أبعد ما نراه: الأحجام والمسافات وما لا نعرفه" }
+        { no: 1, id: "safavids", file: "in-depth-safavids.js", cat: "history", ar: "الدولة الصفوية", en: "Safavids", icon: "fa-crown", min: 30, emp: "safavid", hook: "طريقة صوفية أسسها شيخ شافعي، فصارت دولة شيعية غيّرت مذهب إيران إلى اليوم." },
+        { no: 2, id: "tatars", file: "in-depth-tatars.js", cat: "muslim", ar: "التتار المسلمون", en: "Muslim Tatars", icon: "fa-horse", min: 32, emp: ["golden-horde", "ilkhanate"], hook: "كيف أسلم أحفاد جنكيز خان بعد أن دمروا بغداد، وماذا صنعوا بعد إسلامهم؟" },
+        { no: 3, id: "minorities", file: "in-depth-minorities.js", cat: "muslim", ar: "الأقليات الإسلامية", en: "Muslim Minorities", icon: "fa-earth-asia", min: 42, hook: "كيف وصل الإسلام إلى بلاد لم يصبح أغلب أهلها مسلمين، وكيف حافظ المسلمون فيها على دينهم؟" },
+        { no: 4, id: "lost-lands", file: "in-depth-lost-lands.js", cat: "muslim", ar: "بلاد الإسلام المنسية", en: "Lost Lands of Islam", icon: "fa-monument", min: 39, emp: ["cordoba", "nasrid"], hook: "كيف زال الإسلام أو حكمه عن بلاد عاش فيها قرونًا، وماذا بقي منه؟" },
+        { no: 5, id: "missed-chance", file: "in-depth-missed-chance.js", cat: "muslim", ar: "الفرصة الضائعة", en: "The Missed Chance", icon: "fa-hourglass-half", min: 28, emp: ["aksum", "ethiopia"], hook: "بلاد اقتربت من الإسلام ولم تدخله." },
+        { no: 6, id: "apostates", file: "in-depth-apostates.js", cat: "muslim", ar: "المرتدون", en: "Apostates", icon: "fa-person-walking-arrow-right", min: 31, hook: "من أشهر الذين تركوا الإسلام وماتوا على ذلك، وما الذي دفعهم؟" },
+        { no: 7, id: "said-of-islam", file: "in-depth-said-of-islam.js", cat: "muslim", ar: "قالوا عن الإسلام", en: "What They Said of Islam", icon: "fa-quote-right", min: 37, hook: "أقوال غير المسلمين في الإسلام والنبي ﷺ، من قريش إلى اليوم." },
+        { no: 8, id: "nations-of-cross", file: "in-depth-nations-of-cross.js", cat: "history", ar: "أمم الصليب", en: "Nations of the Cross", icon: "fa-cross", min: 40, emp: ["byzantine", "holy-roman"], hook: "الكاثوليك والأرثوذكس والبروتستانت: ما فرّقهم، وما جرى بينهم من حروب." },
+        { no: 9, id: "faith-changers", file: "in-depth-faith-changers.js", cat: "history", ar: "البوالس", en: "Faith Changers", icon: "fa-shuffle", min: 40, hook: "الذين غيّروا الأديان والمذاهب" },
+        { no: 10, id: "renewers", file: "in-depth-renewers.js", cat: "muslim", ar: "المجددون", en: "The Renewers", icon: "fa-seedling", min: 43, hook: "الذين أحيوا الأديان من داخلها" },
+        { no: 11, id: "fortunes", file: "in-depth-fortunes.js", cat: "economy", ar: "الأيام دول", en: "Fortunes Turn", icon: "fa-scale-unbalanced-flip", min: 43, hook: "دول تبدّل حالها بين الغنى والفقر" },
+        { no: 12, id: "riba", file: "in-depth-riba.js", cat: "economy", ar: "الربا وخراب العالم", en: "Riba and Ruin", icon: "fa-percent", min: 36, hook: "كيف يكبر الدين بفائدة حتى يُسقط أسرة أو شركة أو دولة؟" },
+        { no: 13, id: "eve", file: "in-depth-eve.js", cat: "culture", ar: "حواء", en: "Eve", icon: "fa-person-dress", min: 49, hook: "المرأة عند الشعوب وفي الأديان والأمثال والشعر" },
+        { no: 14, id: "travel", file: "in-depth-travel.js", cat: "culture", ar: "سيروا في الأرض", en: "On Travel", icon: "fa-route", min: 46, hook: "السفر: تاريخه وفوائده وعيوبه وما قيل فيه" },
+        { no: 15, id: "table-manners", file: "in-depth-table-manners.js", cat: "culture", ar: "آداب المائدة", en: "Table Manners", icon: "fa-utensils", min: 32, hook: "إمساك الشوكة والسكين، وترتيب المائدة، وآداب المطاعم والدعوات" },
+        { no: 16, id: "lands", file: "in-depth-lands.js", cat: "culture", ar: "وصف البلدان", en: "Describing Lands", icon: "fa-tags", min: 38, hook: "ألقاب البلدان والمدن، وأشهر ما قيل في وصفها" },
+        { no: 17, id: "words", file: "in-depth-words.js", cat: "culture", ar: "الكلمات المهاجرة", en: "Migrating Words", icon: "fa-language", min: 28, hook: "كلمات عربية في لغات العالم، وكلمات أجنبية في العربية" },
+        { no: 18, id: "appearance", file: "in-depth-appearance.js", cat: "culture", ar: "خذوا زينتكم", en: "Good Appearance", icon: "fa-shirt", min: 42, hook: "أثر اللباس والزينة في الإنسان، ودليل عملي لحسن المظهر" },
+        { no: 19, id: "mahjar", file: "in-depth-mahjar.js", cat: "culture", ar: "شعراء المهجر", en: "Mahjar Poets", icon: "fa-feather", min: 47, hook: "أدباء العرب في الأمريكتين: حياتهم وشعرهم وأثرهم" },
+        { no: 20, id: "festivals", file: "in-depth-festivals.js", cat: "culture", ar: "لكل قوم عيد", en: "Festivals", icon: "fa-calendar-day", min: 45, hook: "أعياد الشعوب واحتفالاتها: أصلها وعاداتها ومواعيدها" },
+        { no: 21, id: "zodiac", file: "in-depth-zodiac.js", cat: "culture", ar: "الأبراج", en: "The Zodiac", icon: "fa-star", min: 40, hook: "أسماء الأبراج وخصائصها، ونشأتها، والخلاف عليها" },
+        { no: 22, id: "universe", file: "in-depth-universe.js", cat: "science", ar: "الكون", en: "The Universe", icon: "fa-meteor", min: 45, hook: "من الأرض إلى أبعد ما نراه: الأحجام والمسافات وما لا نعرفه" }
     ];
 
     const loaded = {};
     window.IN_DEPTH = {
-        cats: CATS, topics: TOPICS, loaded,
+        cats: CATS, topics: TOPICS, gone: GONE, loaded,
         byId: Object.fromEntries(TOPICS.map(t => [t.id, t])),
         add: (topic) => { loaded[topic.id] = topic; },
         ofEmpire: (id) => TOPICS.filter(t => [].concat(t.emp || []).includes(id)),
