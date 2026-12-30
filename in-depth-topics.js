@@ -250,7 +250,8 @@
         { no: 19, id: "mahjar", file: "in-depth-mahjar.js", cat: "culture", ar: "شعراء المهجر", en: "Mahjar Poets", icon: "fa-feather", min: 47, hook: "أدباء العرب في الأمريكتين: حياتهم وشعرهم وأثرهم" },
         { no: 20, id: "festivals", file: "in-depth-festivals.js", cat: "culture", ar: "لكل قوم عيد", en: "Festivals", icon: "fa-calendar-day", min: 45, hook: "أعياد الشعوب واحتفالاتها: أصلها وعاداتها ومواعيدها" },
         { no: 21, id: "zodiac", file: "in-depth-zodiac.js", cat: "culture", ar: "الأبراج", en: "The Zodiac", icon: "fa-star", min: 40, hook: "أسماء الأبراج وخصائصها، ونشأتها، والخلاف عليها" },
-        { no: 22, id: "universe", file: "in-depth-universe.js", cat: "science", ar: "الكون", en: "The Universe", icon: "fa-meteor", min: 45, hook: "من الأرض إلى أبعد ما نراه: الأحجام والمسافات وما لا نعرفه" }
+        { no: 22, id: "universe", file: "in-depth-universe.js", cat: "science", ar: "الكون", en: "The Universe", icon: "fa-meteor", min: 45, hook: "من الأرض إلى أبعد ما نراه: الأحجام والمسافات وما لا نعرفه" },
+        { no: 23, id: "batini", file: "in-depth-batini.js", cat: "history", ar: "الفرق الباطنية", en: "Esoteric Sects", icon: "fa-key", min: 43, hook: "نشأتها وصفاتها المشتركة، في الأديان وخارجها" }
     ];
 
     const loaded = {};
