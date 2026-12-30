@@ -338,12 +338,12 @@
         .sift-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
         .sift-row + .sift-row { margin-top: 12px; }
         .sift-row > span { flex: 0 0 62px; font: 700 15.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
-        :is(.sift, .lex) button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
-        :is(.sift, .lex) button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
-        :is(.sift, .lex) button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
-        :is(.sift, .lex) button.opt[aria-pressed="true"], :is(.sift, .lex) button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
-        :is(.sift, .lex) button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
-        :is(.sift, .lex) button.opt:disabled { opacity: .45; cursor: default; }
+        :is(.sift, .lex, .reck) button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+        :is(.sift, .lex, .reck) button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
+        :is(.sift, .lex, .reck) button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
+        :is(.sift, .lex, .reck) button.opt[aria-pressed="true"], :is(.sift, .lex, .reck) button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
+        :is(.sift, .lex, .reck) button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
+        :is(.sift, .lex, .reck) button.opt:disabled { opacity: .45; cursor: default; }
         .sift-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); font: 800 18.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
         .sift .hit { line-height: 1.85; }
         .sift .hit .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
@@ -426,6 +426,38 @@
             .cal-list { grid-template-columns: 1fr 1fr; }
             .cal-list > .cal-card, .cal-list > .cap { grid-column: 1 / -1; }
         }
+
+        /* دائرة الأبراج: أقسامها بشكل دائرة التقويم، وتحتها بطاقة البرج المختار ومعها رسم نجومه */
+        .zod-wheel { max-width: 420px; }
+        .zod-wheel [data-zod]:hover path.seg { fill: var(--border); }
+        .zod-wheel path.glyph { fill: none; stroke: var(--ink-strong); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+        .zod-wheel [aria-pressed="true"] path.glyph { fill: none; stroke: var(--dep-tx); stroke-width: 2.3; }
+        .zod-wheel [data-zod]:focus-visible path.seg { stroke: var(--dep-tx); stroke-width: 4; }
+        .zod-card { margin-top: 16px; }
+        .zod-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 10px; }
+        .sky { background: #1b2145; border-radius: 16px; overflow: hidden; align-self: start; }
+        .sky svg { display: block; width: 100%; height: auto; }
+        .sky text { font: 700 16.5px 'Tajawal', 'Inter', sans-serif; fill: #ffdc8a; paint-order: stroke; stroke: #1b2145; stroke-width: 4px; stroke-linejoin: round; }
+        .sky p { padding: 0 14px 10px; font-size: 14px; line-height: 1.6; color: #c9d0ef; text-align: center; }
+        @media (max-width: 759px) { .sky { order: -1; } }
+        .zod-says { margin-top: 12px; border: 1px dashed var(--border-strong); border-radius: 14px; padding: 10px 16px; background: var(--surface-alt); }
+        .zod-says b { color: var(--ink-strong); }
+        .zod-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+        @media (min-width: 760px) { .zod-body { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; } .zod-wheel { max-width: 460px; } }
+
+        /* احسب: تاريخ يُكتب، فتظهر أربع نتائج. لا يُحفظ التاريخ ولا يُرسل */
+        .reck { border: 1px solid var(--dep-bd); border-radius: 20px; padding: 18px; background: var(--surface-alt); }
+        .reck-in { display: grid; grid-template-columns: 84px minmax(0, 1fr) 104px; gap: 10px; margin-top: 14px; }
+        .reck-in label { font: 700 14.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); min-width: 0; }
+        .reck-in :is(select, input) { display: block; width: 100%; min-height: 48px; padding: 2px 10px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); color: var(--ink); font: 700 16.5px 'Tajawal', 'Inter', sans-serif; }
+        @media (max-width: 519px) { .reck-in { grid-template-columns: 96px minmax(0, 1fr); } .reck-in label:last-child { grid-column: 1 / -1; } }
+        .reck-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+        .reck-out > p { margin-top: 14px; font-size: 16.5px; line-height: 1.8; }
+        .reck-out > p.bad { color: #b02e3c; font-weight: 700; }
+        .reck-out > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; margin-top: 12px; }
+        .reck-out article { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.8; }
+        .reck-out h4 { font: 700 15px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .reck-out strong { display: block; font: 800 22px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
 
         /* الخارطة */
         .map-box { position: relative; height: 500px; border: 1px solid var(--border); border-radius: 18px; background: #dde9ee; overflow: hidden; }
@@ -596,7 +628,7 @@
             emp: (id) => 'empires.html#' + id, btl: (id) => 'battles.html#' + id, city: (id) => 'cities.html#' + id,
             ppl: (id) => 'peoples.html#' + id, pope: (id) => 'popes.html#' + id, rev: (id) => 'revolutions.html#' + id,
             trv: (id) => 'travelers.html#' + id, exp: (id) => 'exploration.html#' + id,
-            rel: (id) => 'religions.html#' + id,
+            rel: (id) => 'religions.html#' + id, civ: (id) => 'civilizations.html#' + id,
             land: (name) => 'travel-open.html#' + slug(name),
             col: (name) => 'colonization.html#' + slug(name),
             in: (path) => PAGE + '#' + path
@@ -638,7 +670,7 @@
                 <details class="line-data"><summary>الأرقام في جدول</summary><div></div></details>
                 ${m.note ? `<p class="note" style="margin-top:12px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(m.note)}</p>` : ''}</div>`,
             table: (t, even) => {
-                const long = t.head.length > 2 && t.rows.some(r => r.some(c => plain(c).length > 34));
+                const long = t.head.length > 5 || t.head.length > 2 && t.rows.some(r => r.some(c => plain(c).length > 34));
                 const cell = (c) => rich(c).replace(/<br>/g, '<span class="sep"> · </span><br>');
                 const cls = (c) => /^[\d\s–\-.,مهـ()\n]+$/.test(plain(c)) && plain(c).length < 30 ? ' class="nw"' : '';
                 return `<div ${UNIT}>${t.title ? `<p class="cap">${rich(t.title)}</p>` : ''}<table class="tbl ${long ? 'is-stack' : ''} ${even ? 'is-even' : ''}">
@@ -876,6 +908,112 @@
             paintCal();
             const same = [...box.querySelectorAll('[data-cal-by],[data-cal-menu]')].find(b => b.dataset.calBy === key || b.dataset.calMenu === k); if (same) same.focus({ preventScroll: true });
         };
+        /* دائرة الأبراج: بياناتها في wheel من ملف الموضوع، وتُعرض بقطعة wheel. تُضغط صورة فتظهر بطاقتها ورسم نجومها */
+        const WHEEL_ROWS = [['when', 'الموعد المتداول'], ['from', 'العنصر والكوكب'], ['mean', 'الاسم والصورة'], ['tale', 'القصة'], ['stars', 'أشهر نجومه'], ['see', 'متى يُرى؟']];
+        const skyMap = (x) => {
+            const { pts, paths, names } = x.sky, spot = { t: [0, -15, 'middle'], b: [0, 26, 'middle'], l: [-13, 6, 'end'], r: [13, 6, 'start'] };
+            return `<svg viewBox="0 0 400 300" role="img" aria-label="رسم نجوم ${esc(plain(x.ar))}: ${esc(Object.values(names).map(n => n.split('@')[0]).join('، '))}">${paths.map(p => `<path d="M${p.map(i => pts[i].slice(0, 2).join(' ')).join('L')}" fill="none" stroke="#7f90d6" stroke-width="1.6" stroke-linejoin="round"/>`).join('')}${pts.map(([a, b, m]) => `<circle cx="${a}" cy="${b}" r="${Math.max(1.7, 7 - m * 1.15).toFixed(1)}" fill="#fff"/>`).join('')}${Object.entries(names).map(([i, n]) => { const [t, at] = n.split('@'), [dx, dy, a] = spot[at || 'b']; return `<text x="${pts[i][0] + dx}" y="${pts[i][1] + dy}" text-anchor="${a}" direction="ltr">${esc(t)}</text>`; }).join('')}</svg>`;
+        };
+        const wheelCard = (W, x) => {
+            const i = W.items.indexOf(x), n = W.items.length, near = (k) => W.items[(i + k + n) % n];
+            return `<article class="lex-card cal-card zod-card" data-zod-id="${esc(x.id)}"><header><div><h4 tabindex="-1">${rich(x.ar)}</h4><p class="who">${foreign(esc(x.en))}</p></div></header>
+                <div class="zod-body"><div><dl>${WHEEL_ROWS.map(([k, t]) => calRow(t, x[k] && rich(x[k]))).join('')}</dl>
+                <div class="zod-says"><p><b>${esc(W.says || 'يقول أصحابها')}:</b> ${rich(x.good)}</p><p><b>${esc(W.fault || 'ويعيبونه')}:</b> ${rich(x.bad)}</p></div></div>
+                <div class="sky">${skyMap(x)}<p>${rich(x.look || W.look || '')}</p></div></div>
+                <div class="zod-nav"><button type="button" class="dep-btn" data-zod-go="${esc(near(-1).id)}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>${esc(near(-1).ar)}</button><button type="button" class="dep-btn" data-zod-go="${esc(near(1).id)}">${esc(near(1).ar)}<i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button></div></article>`;
+        };
+        BLOCKS.wheel = () => `<div class="lex cal zod" ${UNIT} data-wheel></div>`;
+        const paintWheel = () => {
+            const box = contentEl.querySelector('[data-wheel]'); if (!box) return;
+            const W = now.wheel, on = W.items.find(x => x.id === now.sign) || W.items[0], n = W.items.length, step = 360 / n;
+            const at = (deg, r) => { const a = deg * Math.PI / 180; return `${(200 + r * Math.cos(a)).toFixed(1)} ${(200 + r * Math.sin(a)).toFixed(1)}`; };
+            const seg = W.items.map((x, i) => {
+                const mid = i * step - 90, a = mid - step / 2 + .5, b = mid + step / 2 - .5, [gx, gy] = at(mid, 171).split(' '), [tx, ty] = at(mid, 122).split(' '), c = W.tint[x.tint];
+                return `<g role="button" tabindex="0" data-zod="${esc(x.id)}" aria-pressed="${x === on}" aria-label="${esc(plain(x.ar))}"><path class="seg" d="M${at(a, 190)}A190 190 0 0 1 ${at(b, 190)}L${at(b, 96)}A96 96 0 0 0 ${at(a, 96)}Z"/><path d="M${at(a + .8, 194)}A194 194 0 0 1 ${at(b - .8, 194)}" style="fill:none;stroke:${c[1]};stroke-width:7"/><path class="glyph" transform="translate(${gx - 13.8} ${gy - 13.8}) scale(1.15)" d="${x.glyph}"/><text x="${tx}" y="${+ty + 5}">${esc(plain(x.ar))}</text></g>`;
+            }).join('');
+            box.innerHTML = `<div class="legend" style="justify-content:center">${Object.values(W.tint).map(([t, c]) => `<span><svg width="20" height="8" aria-hidden="true"><rect width="20" height="7" rx="3" fill="${c}"/></svg>${esc(t)}</span>`).join('')}</div>
+                <div class="cal-wheel zod-wheel"><svg viewBox="0 0 400 400" role="group" aria-label="${esc(W.label || 'اضغط قسمًا لتظهر بطاقته')}">${seg}<circle class="hub" cx="200" cy="200" r="88"/><path class="glyph" style="stroke:var(--dep-tx)" transform="translate(${200 - 24} 138) scale(2)" d="${on.glyph}"/><text class="big" x="200" y="216">${esc(plain(on.ar))}</text><text class="sub" x="200" y="240" direction="rtl">${esc(plain(on.hub || ''))}</text></svg></div>${wheelCard(W, on)}`;
+        };
+        const pickSign = (id, how) => {
+            const box = contentEl.querySelector('[data-wheel]'); now.moved = true; now.sign = id; paintWheel();
+            if (location.hash.includes('=')) history.replaceState(null, '', DATA.link(now.t.id, box.closest('[data-s]').dataset.s));
+            const card = box.querySelector('.zod-card'), r = card.getBoundingClientRect();
+            if (how === 'card') { if (r.top < TOP + 10 || r.top > innerHeight * .5) jump(topOf(card) - TOP - 24); card.querySelector('h4').focus({ preventScroll: true }); return; }
+            // على الجوال تكون البطاقة تحت الشاشة، فتُرفع حتى يظهر أولها وتبقى الدائرة
+            if (r.top > innerHeight * .68) scrollBy({ top: r.top - innerHeight * .68, behavior: calm() ? 'instant' : 'smooth' });
+            const g = [...box.querySelectorAll('[data-zod]')].find(x => x.dataset.zod === id); if (g) g.focus({ preventScroll: true });
+        };
+
+        /* احسب: بياناتها في reckon من ملف الموضوع. التاريخ في الذاكرة وحدها: لا يُحفظ ولا يُرسل ولا يظهر في الرابط */
+        const HIJRI = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+        const DAY = 864e5, utc = (y, m, d) => Date.UTC(y, m - 1, d), ymd = (t) => { const d = new Date(t); return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]; };
+        // جدول أم القرى من ملف الموضوع: ستة أحرف لكل سنة، وفيها طول كل شهر بعد 28. ولا يُعتمد على تقويم المتصفح، ففي السنين قبل 1420هـ يخطئ يومًا كثيرًا
+        const hijriTable = (R) => R.hijri.at || (R.hijri.at = (() => { let t = utc(...R.hijri.start); const at = []; for (let i = 0; i < R.hijri.months.length; i += 6) { const v = parseInt(R.hijri.months.substr(i, 6), 16); for (let m = 0; m < 12; m++) { at.push(t); t += (28 + (v >> (22 - 2 * m) & 3)) * DAY; } } at.push(t); return at; })());
+        const hijriOf = (R, t) => { const at = hijriTable(R), n = at.length - 1; if (t < at[0] || t >= at[n]) return null; let i = Math.min(n - 1, Math.floor((t - at[0]) / DAY / 29.53) + 1); while (at[i] > t) i--; return [R.hijri.from + Math.floor(i / 12), i % 12 + 1, (t - at[i]) / DAY + 1]; };
+        // null ليوم لا وجود له، كالثلاثين من شهر ناقص
+        const fromHijri = (R, y, m, d) => { const at = hijriTable(R), i = (y - R.hijri.from) * 12 + m - 1; return at[i] + (d - 1) * DAY < at[i + 1] ? at[i] + (d - 1) * DAY : null; };
+        // طول الشمس على دائرة البروج بالدرجات، من نقطة الاعتدال الربيعي في ذلك الوقت. والخطأ نحو جزء من مئة من الدرجة
+        const sunAt = (t) => {
+            const T = (t / DAY + 2440587.5 - 2451545) / 36525, rad = Math.PI / 180, L = 280.46646 + 36000.76983 * T + .0003032 * T * T, M = (357.52911 + 35999.05029 * T - .0001537 * T * T) * rad;
+            const C = (1.914602 - .004817 * T - .000014 * T * T) * Math.sin(M) + (.019993 - .000101 * T) * Math.sin(2 * M) + .000289 * Math.sin(3 * M);
+            return ((L + C - .00569 - .00478 * Math.sin((125.04 - 1934.136 * T) * rad)) % 360 + 360) % 360;
+        };
+        // الموضع نفسه منسوبًا إلى النجوم (إحداثيات سنة 2000م)، وبه تُعرف الكوكبة
+        const starAt = (t) => { const T = (t / DAY + 2440587.5 - 2451545) / 36525; return (sunAt(t) - 1.396971 * T - .0003086 * T * T + 360) % 360; };
+        const signAt = (t) => Math.floor(sunAt(t) / 30);
+        const starsAt = (t, edges) => { const l = starAt(t); let hit = edges.length - 1; edges.forEach(([deg], i) => { if (l >= deg) hit = i; }); return hit; };
+        // لحظة الانتقال في اليوم نفسه بتوقيت السعودية، أو null
+        const crossing = (a, f) => { let lo = a, hi = a + DAY; const from = f(lo), to = f(hi - 1); if (from === to) return null; while (hi - lo > 3e4) { const m = (lo + hi) / 2; f(m) === from ? lo = m : hi = m; } return { from, to, at: hi }; };
+        const clock = (t) => { const d = new Date(Math.round(t / 9e5) * 9e5), h = d.getUTCHours(), m = d.getUTCMinutes(); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'صباحًا' : 'مساءً'}`; };
+        const byDate = (list, m, d) => { let hit = list.length - 1; list.forEach(([a, b], i) => { if (m > a || (m === a && d >= b)) hit = i; }); return hit; };
+        const reckonAt = (R, t) => {
+            const [y, m, d] = ymd(t), a = t - 3 * 36e5, noon = a + DAY / 2;      // اليوم بتوقيت السعودية
+            const born = (yr) => utc(yr, 1, 20) + parseInt(R.china.start[yr - R.china.from], 36) * DAY, cy = t >= born(y) ? y : y - 1;
+            const rise = byDate(R.rise, m, d);
+            return {
+                t, y, m, d, sign: R.order[byDate(R.signs, m, d)], real: signAt(noon), move: crossing(a, signAt),
+                star: starsAt(noon, R.edges), pass: crossing(a, (x) => starsAt(x, R.edges)),
+                cy, animal: (cy - 4) % 12, el: Math.floor((cy - 4) % 10 / 2), cFrom: born(cy), cTo: born(cy + 1) - DAY, early: cy < y,
+                rise, sun: (R.rise[rise][2] + 2) % 28, up: R.rise[rise][2]
+            };
+        };
+        const gDay = (t, year = true) => { const [y, m, d] = ymd(t); return `${d} ${MONTHS[m - 1]}${year ? ` ${y}م` : ''}`; };
+        const reckonHtml = (R, r) => {
+            const S = R.names, h = hijriOf(R, r.t), at = (x) => clock(x + 3 * 36e5), sign = S[r.sign];
+            const cusp = r.move ? `انتقلت الشمس في هذا اليوم نحو الساعة ${at(r.move.at)} بتوقيت السعودية من ${S[r.move.from]} إلى ${S[r.move.to]}. فمن وُلد قبلها يعدّه المنجمون من ${S[r.move.from]}.` : r.real !== r.sign ? `لكن الشمس في تلك السنة كانت في قسم ${S[r.real]} طوال هذا اليوم. فالجداول المتداولة ثابتة، والموعد يتحرك يومًا أو يومين.` : 'والموعد الدقيق يتحرك بين سنة وأخرى يومًا أو يومين.';
+            const e = R.edges[r.star], pass = r.pass ? ` وانتقلت إليها أو منها في اليوم نفسه، نحو الساعة ${at(r.pass.at)}: من ${R.edges[r.pass.from][1]} إلى ${R.edges[r.pass.to][1]}.` : '';
+            return `<p><b>${WEEK[new Date(r.t).getUTCDay()]} ${gDay(r.t)}</b>${h ? `، ${h[2]} ${HIJRI[h[1] - 1]} ${h[0]}هـ بتقويم أم القرى. وقد يختلف الهجري يومًا بحسب الرؤية` : ''}.</p>
+                <div><article><h4>البرج المتداول</h4><strong>${esc(sign)}</strong>${cusp}</article>
+                <article><h4>الكوكبة التي كانت الشمس فيها فعلًا</h4><strong>${esc(e[1])}</strong>${e[2] === r.sign ? 'وافقت برجك المتداول، وهذا يقع لنحو واحد من كل تسعة.' : e[2] === null ? 'وهي ليست من الأبراج الاثني عشر، وتمر بها الشمس كل سنة.' : 'لا توافق البرج المتداول. والسبب في قسم «لماذا لا يطابق برجك موضع الشمس؟».'}${pass}</article>
+                <article><h4>البرج الصيني وعنصره</h4><strong>${esc(R.china.animals[r.animal])}، ${esc(R.china.els[r.el])}</strong>${r.early ? `وُلد قبل رأس السنة الصينية (${gDay(r.cTo + DAY)})، فيُحسب على السنة التي قبلها. ` : ''}سنته من ${gDay(r.cFrom)} إلى ${gDay(r.cTo)}.</article>
+                <article><h4>منزلة الشمس عند العرب</h4><strong>${esc(R.mansions[r.sun])}</strong>والطالع مع الفجر ${esc(R.mansions[r.up])}، وهو من موسم ${esc(R.rise[r.rise][3])}. وتستر الشمس المنزلة التي تنزلها والتي قبلها، فيطلع ما قبلهما.</article></div>
+                <p style="color:var(--ink-soft)">للمعرفة لا للتوقع. لا يدل شيء من هذا على طبع صاحبه ولا على مستقبله.</p>`;
+        };
+        BLOCKS.reckon = () => `<div class="reck" ${UNIT} data-reckon></div>`;
+        const paintReckon = () => {
+            const box = contentEl.querySelector('[data-reckon]'); if (!box) return;
+            const st = now.reck, list = st.h ? HIJRI : MONTHS, R = now.reckon;
+            box.innerHTML = `<div class="sift-row" role="group" aria-label="التقويم"><span>التاريخ</span><button type="button" class="opt" data-reck="g" aria-pressed="${!st.h}">ميلادي</button><button type="button" class="opt" data-reck="h" aria-pressed="${st.h}">هجري</button></div>
+                <div class="reck-in"><label>اليوم<select data-f="d" autocomplete="off"><option value="">–</option>${Array.from({ length: st.h ? 30 : 31 }, (_, i) => `<option ${st.d == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label><label>الشهر<select data-f="m" autocomplete="off"><option value="">–</option>${list.map((x, i) => `<option value="${i + 1}" ${st.m == i + 1 ? 'selected' : ''}>${i + 1} · ${x}</option>`).join('')}</select></label><label>السنة<input data-f="y" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="${st.h ? '1410' : '1990'}" value="${esc(st.y)}"></label></div>
+                <div class="reck-go"><button type="button" class="dep-btn is-main" data-reck="go"><i class="fa-solid fa-calculator" aria-hidden="true"></i>احسب</button><button type="button" class="dep-btn" data-reck="clear">امسح</button><span style="font-size:14.5px;color:var(--ink-soft)"><i class="fa-solid fa-lock" aria-hidden="true"></i> لا يُحفظ التاريخ ولا يُرسل</span></div>
+                <div class="reck-out" aria-live="polite">${st.bad ? `<p class="bad">${esc(st.bad)}</p>` : st.t != null ? reckonHtml(R, reckonAt(R, st.t)) : ''}</div>`;
+        };
+        const digits = (s) => String(s).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/\D/g, '');
+        const reckAct = (key) => {
+            const st = now.reck, box = contentEl.querySelector('[data-reckon]'), back = (q) => { const e = box.querySelector(q); if (e) e.focus({ preventScroll: true }); }; now.moved = true;
+            if (key === 'g' || key === 'h') {
+                const h = key === 'h'; if (h === st.h) return;
+                // التاريخ المحسوب ينتقل إلى التقويم الآخر
+                const v = st.t != null && (h ? hijriOf(now.reckon, st.t) : ymd(st.t)); now.reck = v ? { h, y: v[0], m: v[1], d: v[2], t: st.t } : { h, y: '', m: '', d: '', t: null }; paintReckon(); back(`[data-reck="${key}"]`); return;
+            }
+            if (key === 'clear') { now.reck = { h: st.h, d: '', m: '', y: '', t: null }; paintReckon(); back('[data-f="d"]'); return; }
+            const y = +digits(st.y), m = +st.m, d = +st.d, H = now.reckon.hijri, last = H.from + H.months.length / 6 - 1; st.bad = ''; st.t = null;
+            if (!y || !m || !d) st.bad = 'اختر اليوم والشهر، واكتب السنة بأربعة أرقام.';
+            else if (st.h ? y < H.from || y > last : y < 1900 || y > 2100) st.bad = st.h ? `الهجري من سنة ${H.from} إلى ${last}هـ. ولما قبلها أو بعدها اكتب التاريخ الميلادي.` : 'الحساب من سنة 1900 إلى 2100م.';
+            else { const t = st.h ? fromHijri(now.reckon, y, m, d) : utc(y, m, d), ok = t !== null && (st.h || ymd(t)[2] === d); if (ok) st.t = t; else st.bad = st.h ? `شهر ${HIJRI[m - 1]} ${y}هـ لم يبلغ ${d} يومًا في تقويم أم القرى.` : 'لا وجود لهذا اليوم في ذلك الشهر.'; }
+            paintReckon(); back('[data-reck="go"]');
+        };
+
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -941,6 +1079,10 @@
             const text = plain([x.ar, x.en, x.who, x.when, x.from, x.tale, x.do, x.eat, x.wear, ...(x.hi || []).flat(), x.see, x.trip].filter(Boolean).join(' · ')), f = fold(text);
             return { t, p, at: f.at, text, fold: f.text, title: '', q: x.id };
         }) : [];
+        const wheelRows = (t, d, p) => d.wheel && p.data && p.data.body.some(b => b.wheel) ? d.wheel.items.map(x => {
+            const text = plain([x.ar, x.en, x.when, x.from, x.mean, x.tale, x.stars, x.see, x.good, x.bad].filter(Boolean).join(' · ')), f = fold(text);
+            return { t, p, at: f.at, text, fold: f.text, title: '', q: x.id };
+        }) : [];
         const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
             const box = document.createElement('template');
             box.innerHTML = p.html;
@@ -951,7 +1093,7 @@
                 const text = e.textContent.replace(/\s+/g, ' ').trim();
                 const f = fold(text);
                 return { t, p, i, text, fold: f.text, at: f.at, title: fold(p.ar).text };
-            }).concat(lexRows(t, d, p), calRows(t, d, p));
+            }).concat(lexRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p));
         }));
 
         const snippet = (row, words) => {
@@ -1025,7 +1167,7 @@
         const renderTopic = (t, d) => {
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), c = DATA.cats[t.cat], s = store.get(t.id);
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex, look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal) };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex, look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -1060,13 +1202,15 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
             paintSift();
             paintLex();
             paintCal();
+            paintWheel();
+            paintReckon();
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
                 const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
@@ -1172,7 +1316,7 @@
 
         /* ------------------------------ الروابط المباشرة ------------------------------ */
 
-        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر  ·  وبطاقة في التقويم #festivals/calendar=nowruz
+        // in-depth.html#safavids  ·  #safavids/wars  ·  ومن البحث #safavids/wars~7  ·  وكلمة في المعجم #words/lexicon=سكر  ·  وبطاقة في التقويم #festivals/calendar=nowruz  ·  وبرج في الدائرة #zodiac/signs=leo
         const parse = () => {
             let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
             const m = h.toLowerCase().match(/^([a-z0-9-]*)(?:\/([a-z0-9-]+))?(?:~(\d+)|=(.+))?$/);
@@ -1205,8 +1349,9 @@
             if (!part) { if (fresh) paintResume(); settle(() => jump(0)); return; }
             const sec = $('s-' + s), u = i !== null && now.units.find(x => x.s === s && x.i === i);
             const spot = !u && now.sift.at && sec.querySelector(now.sift.at);   // موضع القارئ في التصفية
-            const lex = q && sec.querySelector('[data-lex]'), cal = q && sec.querySelector('[data-cal]'), day = cal && now.cal.items.find(x => x.id === q);
+            const lex = q && sec.querySelector('[data-lex]'), cal = q && sec.querySelector('[data-cal]'), sign = q && sec.querySelector('[data-wheel]') && now.wheel.items.find(x => x.id === q), day = cal && now.cal.items.find(x => x.id === q);
             if (lex) { now.look = { q, by: {}, n: LEX_PAGE() }; paintLex(); settle(() => jump(topOf(lex) - TOP - 24)); }
+            else if (sign) { now.sign = sign.id; paintWheel(); const card = sec.querySelector('.zod-card'); settle(() => jump(topOf(card) - TOP - 24)); now.moved = true; card.querySelector('h4').focus({ preventScroll: true }); return; }
             else if (day) {
                 const y = calOn(day, now.day.y) ? now.day.y : now.cal.years.find(y => calOn(day, y));
                 now.day = { ...now.day, y, m: calOn(day, y)[0], by: {}, open: day.id, n: CAL_PAGE() }; paintCal();
@@ -1232,8 +1377,11 @@
             const hit = ev.target.closest('.sift .hit');
             if (hit && !ev.ctrlKey && !ev.metaKey) { now.sift.at = `.hit[href="${hit.getAttribute('href')}"]`; history.replaceState(null, '', DATA.link(now.t.id, hit.closest('[data-s]').dataset.s)); return; }
             const month = ev.target.closest('[data-cal-m]'); if (month) { calAct('month', month.dataset.calM); return; }
+            const seg = ev.target.closest('[data-zod]'); if (seg) { pickSign(seg.dataset.zod); return; }
             const b = ev.target.closest('button'); if (!b) return;
             const d = b.dataset;
+            if (d.zodGo) { pickSign(d.zodGo, 'card'); return; }
+            if (d.reck) { reckAct(d.reck); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
             if (d.calBy) { calAct(d.calBy); return; }
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
@@ -1250,12 +1398,15 @@
         });
         // شهور الدائرة رسم لا أزرار، فتعمل بلوحة المفاتيح من هنا
         document.addEventListener('keydown', (ev) => {
-            const g = (ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('[data-cal-m]'); if (!g) return;
-            ev.preventDefault(); calAct('month', g.dataset.calM);
+            const g = (ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('[data-cal-m],[data-zod]');
+            if (ev.key === 'Enter' && now && ev.target.matches && ev.target.matches('[data-reckon] input')) { now.reck.y = digits(ev.target.value); reckAct('go'); return; }
+            if (!g) return;
+            ev.preventDefault(); g.dataset.zod ? pickSign(g.dataset.zod) : calAct('month', g.dataset.calM);
         });
         addEventListener('hashchange', route);
         let typing;
         document.addEventListener('input', (ev) => {
+            if (now && ev.target.matches('[data-reckon] [data-f]')) { now.reck[ev.target.dataset.f] = ev.target.dataset.f === 'y' ? digits(ev.target.value) : ev.target.value; return; }
             if (now && ev.target.matches('[data-cal-menu]')) { calAct(`${ev.target.dataset.calMenu}:${ev.target.value}`); return; }
             if (!now || !ev.target.closest('[data-lex]')) return;
             if (ev.target.matches('select')) { lexAct(`${ev.target.dataset.lexMenu}:${ev.target.value}`); return; }
@@ -1263,6 +1414,7 @@
         });
         // ما يُحفظ من بطاقة في «قُطوف» يحمل رابط كلمتها، فيعود إليها وإن لم تكن من أول ما يُعرض
         contentEl.addEventListener('pointerdown', (ev) => {
+            const z = ev.target.closest('.zod-card'); if (z) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, z.closest('[data-s]').dataset.s)}=${z.dataset.zodId}`); return; }
             const e = ev.target.closest('.cal-card'); if (e) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, e.closest('[data-s]').dataset.s)}=${e.dataset.calId}`); return; }
             const c = ev.target.closest('.lex-card'); if (c && !ev.target.closest('a')) history.replaceState(null, '', `${DATA.link(now.t.id, c.closest('[data-s]').dataset.s)}=${encodeURIComponent(c.dataset.w)}`);
         });
