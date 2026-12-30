@@ -472,6 +472,17 @@
         .lex-card dt { display: inline; font-weight: 700; color: var(--ink-soft); }
         .lex-card dd { display: inline; }
         .lex-card .say-tags { margin-top: 6px; }
+        /* بطاقة معها رسم وحقول من عند الموضوع: svg وrows في lex */
+        .lex-list.is-rich { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); align-items: start; }
+        .lex-card .lex-top { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+        .lex-card .lex-top > svg { flex: none; width: 96px; height: 80px; }
+        .lex-card .lex-top > div { min-width: 0; }
+        .lex-card .lex-top small { display: block; line-height: 1.6; }
+        .lex-card dl.lex-rows > div { padding: 3px 0; }
+        .lex-card details { margin-top: 6px; }
+        .lex-card summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 8px; font: 700 15.5px 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
+        .lex-card summary::before { content: '+'; font-size: 20px; line-height: 1; }
+        .lex-card details[open] > summary::before { content: '–'; }
         .lex-list.is-places { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
         .place .where { font: 700 15px/1.7 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; }
         .place .where b { color: var(--ink-strong); font-size: 16.5px; }
@@ -764,6 +775,7 @@
             col: (name) => 'colonization.html#' + slug(name),
             ism: (n) => 'asma.html#ism/' + n,
             atl: (path) => 'atlas.html#' + path,
+            geo: (id) => 'geography.html#' + id,
             in: (path) => PAGE + '#' + path,
             day: (id) => 'on-this-day.html#' + id, dua: (id) => 'dua.html#' + id,
             page: (name) => slug(name) + '.html'
@@ -924,8 +936,9 @@
         const lexKey = (s) => fold(plain(s).normalize('NFC').replace(/\u200c/g, '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632)).text.replace(/ء/g, '').replace(/\s+/g, ' ').trim();
         const lexCount = (L, n) => { const [one, two, few, many] = L.unit || ['كلمة واحدة', 'كلمتان', 'كلمات', 'كلمة']; return n === 1 ? one : n === 2 ? two : n > 2 && n % 100 > 2 && n % 100 < 11 ? `${n} ${few}` : `${n} ${many}`; };
         // ما يُبحث فيه مرتبًا: الكلمة ونطقها، ثم أصلها، ثم معانيها، ثم بقية البطاقة
+        const lexFields = (L) => L.rows ? [...(L.rows.show || []), ...(L.rows.more || [])] : [];
         const lexKeys = (L) => L.keys || (L.keys = L.items.map(x => [
-            [x.w, x.say, x.bare], [x.from, x.fsay], [x.now, x.mean], [[].concat(x.way || []).join(' '), x.note, ...Object.entries(L.by).flatMap(([k, d]) => sayTags(x, k).map(v => d.of[v][0]))]
+            [x.w, x.say, x.bare], [x.from, x.fsay], [x.now, x.mean], [[].concat(x.way || []).join(' '), x.note, ...lexFields(L).map(([f]) => x[f]), ...Object.entries(L.by).flatMap(([k, d]) => sayTags(x, k).map(v => d.of[v][0]))]
         ].map(a => lexKey(a.filter(Boolean).join(' ')))));
         const lexFind = (L, q) => {
             const words = lexKey(q).split(' ').filter(Boolean); if (!words.length) return L.items;
@@ -962,7 +975,14 @@
         const lexCard = (L, x) => {
             if (L.places) return placeCard(L, x);
             const row = (t, h) => h ? `<div><dt>${t}:</dt> <dd>${h}</dd></div>` : '', word = (w) => /[^\u0600-\u06ff\s،()]/.test(w) || x.auto ? foreign(rich(w)) : rich(w);
-            return `<article class="lex-card" data-w="${esc(x.w)}"><h4>${word(x.w)}${x.say ? ` <small>${rich(x.say)}</small>` : ''}</h4>
+            const name = `<h4>${word(x.w)}${x.say ? ` <small>${rich(x.say)}</small>` : ''}</h4>`;
+            // حقول من عند الموضوع: show ظاهرة، وmore تُفتح بالضغط
+            if (L.rows) {
+                const fields = (list) => (list || []).map(([k, t]) => row(t, x[k] && rich(x[k]))).join('');
+                return `<article class="lex-card" data-w="${esc(x.w)}">${x.svg ? `<div class="lex-top">${drawn(x.svg, x.w)}<div>${name}</div></div>` : name}<div class="say-tags">${tonesOf(L, x)}</div>
+                <p class="lex-now">${rich(x.now)}</p><dl class="lex-rows">${fields(L.rows.show)}</dl>${L.rows.more ? `<details><summary>${esc(L.rows.label || 'المزيد')}</summary><dl class="lex-rows">${fields(L.rows.more)}</dl></details>` : ''}</article>`;
+            }
+            return `<article class="lex-card" data-w="${esc(x.w)}">${name}
                 <p class="lex-now">${L.of ? `<b>${esc(L.lead ? (L.lead.of[x[L.lead.by]] || '') + ' ' : '')}${sayTags(x, L.of).map(v => esc(L.by[L.of].of[v][0])).join('، ')}:</b> ` : ''}${rich(x.now)}</p>
                 <dl>${row('الأصل', x.from && word(x.from) + (x.fsay ? ` (${rich(x.fsay)})` : ''))}${row('معناه الأصلي', x.mean && rich(x.mean))}${row('الطريق', x.way && x.way.map(esc).join(' ← '))}${row('ملاحظة', x.note && rich(x.note))}</dl>
                 <div class="say-tags">${tonesOf(L, x)}${x.tag ? `<span>${esc(x.tag)}</span>` : ''}</div></article>`;
@@ -1023,13 +1043,13 @@
             const left = (k, v) => { const { [k]: _, ...rest } = st.by; return found.filter(x => fits(x, { ...rest, [k]: v })).length; };
             if (!box.firstChild) box.innerHTML = `
                 <div class="lex-find"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ابحث في المعجم" placeholder="${esc(L.hint || 'ابحث بالعربية أو باللاتينية')}"></div>
-                <div class="lex-chips"></div><div class="lex-menus"></div><p class="sift-head"></p><div class="lex-list ${L.places ? 'is-places' : ''}"></div><p class="lex-more" style="text-align:center;margin-top:14px"></p>`;
+                <div class="lex-chips"></div><div class="lex-menus"></div><p class="sift-head"></p><div class="lex-list ${L.places ? 'is-places' : L.rows ? 'is-rich' : ''}"></div><p class="lex-more" style="text-align:center;margin-top:14px"></p>`;
             const input = box.querySelector('input'), part = (c) => box.querySelector(c); if (input.value !== st.q) input.value = st.q;
             if (!keep) {
                 part('.lex-chips').innerHTML = Object.entries(L.by).filter(([, d]) => !d.menu).map(([k, d]) => `<div class="sift-row" role="group" aria-label="${esc(d.ar)}"><span>${esc(d.ar)}</span>${Object.entries(d.of).map(([v, o]) => { const n = left(k, v), on = st.by[k] === v; return `<button type="button" class="opt" data-lex-by="${k}:${v}" aria-pressed="${on}" ${n || on ? '' : 'disabled'}>${o[1] ? tone(o) : esc(o[0])}<small>${n}</small></button>`; }).join('')}</div>`).join('');
                 part('.lex-menus').innerHTML = Object.entries(L.by).filter(([, d]) => d.menu).map(([k, d]) => `<label><span>${esc(d.ar)}</span><select data-lex-menu="${k}" class="${st.by[k] ? 'is-on' : ''}"><option value="">الكل</option>${Object.entries(d.of).map(([v, o]) => [v, o, left(k, v)]).filter(([v, , n]) => n || st.by[k] === v).map(([v, o, n]) => `<option value="${v}" ${st.by[k] === v ? 'selected' : ''}>${esc(o[0])} (${n})</option>`).join('')}</select></label>`).join('');
             }
-            part('.sift-head').innerHTML = `<span role="status">${list.length ? lexCount(L, list.length) : `${L.places ? 'لا موضع يطابق' : 'لا كلمة تطابق'} البحث. جرّب جزءًا ${L.places ? 'من الكلمة' : 'منها'}، أو ألغِ التصفية.`}</span>${st.q || Object.keys(st.by).length ? '<button type="button" class="dep-btn" data-lex-by="clear" style="min-height:40px">ابدأ من جديد</button>' : ''}`;
+            part('.sift-head').innerHTML = `<span role="status">${list.length ? lexCount(L, list.length) : L.none || `${L.places ? 'لا موضع يطابق' : 'لا كلمة تطابق'} البحث. جرّب جزءًا ${L.places ? 'من الكلمة' : 'منها'}، أو ألغِ التصفية.`}</span>${st.q || Object.keys(st.by).length ? '<button type="button" class="dep-btn" data-lex-by="clear" style="min-height:40px">ابدأ من جديد</button>' : ''}`;
             part('.lex-list').innerHTML = some.map(x => lexCard(L, x)).join('');
             part('.lex-more').innerHTML = list.length > some.length ? `<button type="button" class="dep-btn" data-lex-by="more">أظهر المزيد (بقي ${list.length - some.length})</button>` : '';
         };
@@ -1452,7 +1472,7 @@
         // فهرس البحث: كل قطعة من كل موضوع، بنصها كما يظهر
         const index = {};
         const lexRows = (t, d, p) => d.lex && p.data && p.data.body.some(b => b.lexicon) ? d.lex.items.map(x => {
-            const text = plain([x.w, x.say, x.now, x.from, x.fsay, x.mean, x.note].filter(Boolean).join(' · ')), f = fold(text);
+            const text = plain([x.w, x.say, x.now, x.from, x.fsay, x.mean, x.note, ...lexFields(d.lex).map(([f]) => x[f])].filter(Boolean).join(' · ')), f = fold(text);
             return { t, p, text, fold: f.text, title: '', q: plain(x.w) };
         }) : [];
         const placeRows = (t, d, p) => d.places && p.data && p.data.body.some(b => b.ayat) ? placesLex(d.places).items.map(x => {

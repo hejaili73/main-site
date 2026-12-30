@@ -379,7 +379,7 @@
         });
         if (d.brief) part('brief', 'باختصار', d.brief);
         const item = (sec, key, ar, kind, more) => sec && out.push({ id: `${t.id}/${sec}=${String(key).toLowerCase()}`, ar: plain(ar), kind: `${kind} ${sub}`, ...more });
-        if (d.lex) d.lex.items.forEach(x => item(where('lexicon'), plain(x.w), x.w, 'كلمة', { aka: [x.from, x.say].filter(Boolean).map(plain), sum: [x.now, x.from && `من ${x.from}`, x.mean].filter(Boolean).map(plain).join('. '), body: x }));
+        if (d.lex) d.lex.items.forEach(x => item(where('lexicon'), plain(x.w), x.w, d.lex.kind || 'كلمة', { aka: [x.from, x.say].filter(Boolean).map(plain), sum: [x.now, x.from && `من ${x.from}`, x.mean].filter(Boolean).map(plain).join('. '), body: x }));
         if (d.places) d.places.items.forEach(x => { const [s, a] = x.at.split(':'); item(where('ayat'), x.at, `${surahs[s - 1]} ${a}`, 'آية', { sum: plain(x.mean), body: [x.plain, x.mean] }); });
         if (d.cal) d.cal.items.forEach(x => item(where('calendar'), x.id, x.ar, t.id === 'festivals' ? 'عيد' : 'موعد', { en: x.en, sum: plain([x.who, x.when, x.from].filter(Boolean).join('. ')), body: { ...x, on: 0, kind: 0, area: 0, move: 0 } }));
         if (d.wheel) d.wheel.items.forEach(x => item(where('wheel'), x.id, 'برج ' + x.ar, 'برج', { en: x.en, aka: [x.ar], sum: plain([x.when, x.from].filter(Boolean).join('. ')), body: { ...x, look: 0, tint: 0 } }));
@@ -396,7 +396,7 @@
     // في الفهرس رابط قصير، وهنا كامله
     const urlOf = (src, c) => encodeURI(c.u || `${src.page}#${c.id}`);
     // ما في نص البطاقة من روابط [[نوع:معرّف|...]]، بأسماء الأنواع الموحدة
-    const TYPES = { emp: 'emp', city: 'city', btl: 'btl', trv: 'trv', go: 'exp', exp: 'exp', ppl: 'ppl', pope: 'pope', rev: 'rev', rel: 'rel', civ: 'civ', p: 'pope', r: 'rel', g: 'geo', t: 'city', land: 'land', col: 'land', c: 'land' };
+    const TYPES = { emp: 'emp', city: 'city', btl: 'btl', trv: 'trv', go: 'exp', exp: 'exp', ppl: 'ppl', pope: 'pope', rev: 'rev', rel: 'rel', civ: 'civ', p: 'pope', r: 'rel', g: 'geo', geo: 'geo', t: 'city', land: 'land', col: 'land', c: 'land' };
     const linksIn = (node) => [...JSON.stringify(node ?? '').matchAll(LINK)].filter(m => TYPES[m[1]]).map(m => TYPES[m[1]] + ':' + (TYPES[m[1]] === 'land' ? slug(m[2]) : m[2]));
 
     const SITE = root.SEARCH_SITE = { SOURCES, fold, foldAll, bare, stem, core, plain, strip, texts, JOIN, yearsIn, slug, topicCards, MONTHS, HIJRI, yearText, dayName, urlOf, linksIn };
