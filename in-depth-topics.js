@@ -103,6 +103,7 @@
                      frames  [ { ar: عنوان اللوحة, svg, text } ]
                      w       أصغر عرض للوحة: 138 تجعلها اثنتين في صف الجوال، و200 فأكثر واحدة
                    الكتابة داخل الرسم قليلة وكبيرة وtext-anchor="middle"، وأي id فيه لا يتكرر في الموضوع. والشرح في text ليصله البحث و«قُطوف»
+     { quiz }      { items: [ { q: السؤال, of: [ أجوبة ], ok: رقم الصحيح من صفر, why: سببه, svg: رسم (اختياري) } ] }  اختبار قصير، لا تُحفظ إجاباته. ومثاله in-depth-animals.js
      { pocket }    { figs: [ { ar, svg } ], rules: [ قاعدة ] }  بطاقة تسعها شاشة الجوال: رسمان و12 سطرًا قصيرًا، نحو 40 حرفًا للسطر
 
    الأقوال: لموضوع كثير الأقوال يحتاج القارئ إلى تصفيتها، مثل in-depth-said-of-islam.js. يُكتب كل قول مرة واحدة في says:
@@ -313,7 +314,8 @@
         { no: 31, id: "walking", file: "in-depth-walking.js", cat: "culture", ar: "المشي", en: "Walking", icon: "fa-person-walking", min: 40, hook: "المشي عند الأمم قديمًا وحديثًا، وفوائده، وكم أمشي، وما قيل فيه" },
         { no: 32, id: "gifts", file: "in-depth-gifts.js", cat: "culture", ar: "الهدايا", en: "Gifts", icon: "fa-gift", min: 45, hook: "أثر الهدية وآدابها عند الأمم، وكيف أختارها، وما قيل فيها" },
         { no: 33, id: "miserliness", file: "in-depth-miserliness.js", cat: "culture", ar: "البخل", en: "Miserliness", icon: "fa-lock", min: 47, hook: "درجات البخل وأسبابه وأثره، والفرق بينه وبين الاقتصاد، وما قيل فيه" },
-        { no: 34, id: "gems", file: "in-depth-gems.js", cat: "culture", ar: "الأحجار الكريمة", en: "Gemstones", icon: "fa-gem", min: 44, hook: "قصتها وصفاتها ومواطنها، وكيف أميّز الأصلي، وما قيل فيها" }
+        { no: 34, id: "gems", file: "in-depth-gems.js", cat: "culture", ar: "الأحجار الكريمة", en: "Gemstones", icon: "fa-gem", min: 44, hook: "قصتها وصفاتها ومواطنها، وكيف أميّز الأصلي، وما قيل فيها" },
+        { no: 35, id: "animals", file: "in-depth-animals.js", cat: "culture", ar: "رموز الحيوانات", en: "Animal Symbols", icon: "fa-paw", min: 36, hook: "لماذا اختارت الأمم هذه الحيوانات رموزًا، من المعابد إلى الأعلام والشعارات" }
     ];
 
     // أسماء السور بترتيب المصحف، لمواضع الكلمات في القرآن. ويقرؤها البحث الشامل أيضًا

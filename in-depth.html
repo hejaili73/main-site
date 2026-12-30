@@ -483,6 +483,19 @@
         .lex-card summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 8px; font: 700 15.5px 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
         .lex-card summary::before { content: '+'; font-size: 20px; line-height: 1; }
         .lex-card details[open] > summary::before { content: '–'; }
+        /* اختبار قصير: سؤال وأزرار، ثم الجواب وسببه */
+        .quiz { display: grid; gap: 12px; }
+        .quiz-q { border: 1px solid var(--border); border-radius: 18px; padding: 14px 18px; background: var(--surface-alt); display: flex; gap: 14px; align-items: flex-start; }
+        .quiz-q > svg { flex: none; width: 76px; height: 64px; }
+        .quiz-q > div { flex: 1; min-width: 0; }
+        .quiz-of { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .quiz .quiz-of button { min-height: 44px; padding: 4px 16px; border-radius: 22px; border: 1px solid var(--border-strong); background: var(--surface); font: 700 16px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--ink); }
+        .quiz .quiz-of button:hover:not(:disabled) { border-color: var(--dep-tx); }
+        .quiz .quiz-of button:disabled { cursor: default; opacity: .6; }
+        .quiz .quiz-of button.is-ok { opacity: 1; background: var(--panel-emerald); border-color: var(--tx-emerald); color: var(--tx-emerald); }
+        .quiz .quiz-of button.is-no { opacity: 1; background: var(--panel-rose); border-color: var(--tx-rose); color: var(--tx-rose); }
+        .quiz-why { margin-top: 10px; }
+        .quiz-end { text-align: center; }
         .lex-list.is-places { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
         .place .where { font: 700 15px/1.7 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; }
         .place .where b { color: var(--ink-strong); font-size: 16.5px; }
@@ -1028,6 +1041,21 @@
             else { const [k, v] = d.boardBy.split(':'); st.pick = ''; if (st.by[k] === v) delete st.by[k]; else st.by[k] = v; }
             paintBoard(box);
             if ('boardClear' in d) box.querySelector('[data-board-pick]').focus({ preventScroll: true });
+        };
+        // الاختبار: الجواب في الصفحة نفسها ولا يُحفظ. والبحث يقرأ الأسئلة وأجوبتها من الموضوع
+        BLOCKS.quiz = (Q) => `<div class="quiz" ${UNIT} data-quiz>${Q.items.map((x, i) => `<div class="quiz-q" data-ok="${x.ok}">${x.svg ? drawn(x.svg, 'رسم السؤال ' + (i + 1)) : ''}<div><p><b>${i + 1}. ${rich(x.q)}</b></p>
+                <div class="quiz-of" role="group" aria-label="أجوبة السؤال ${i + 1}">${x.of.map((t, n) => `<button type="button" data-quiz-pick="${n}">${rich(t)}</button>`).join('')}</div><p class="quiz-why" aria-live="polite" hidden><b></b> <span>${rich(x.why)}</span></p></div></div>`).join('')}
+                <p class="quiz-end"><span role="status">أجبت عن 0 من ${Q.items.length}</span></p></div>`;
+        const quizPick = (b) => {
+            const box = b.closest('[data-quiz]'), q = b.closest('.quiz-q'), ok = +q.dataset.ok, n = +b.dataset.quizPick, why = q.querySelector('.quiz-why'); now.moved = true;
+            q.querySelectorAll('[data-quiz-pick]').forEach((x, i) => { x.disabled = true; if (i === ok) x.classList.add('is-ok'); else if (i === n) x.classList.add('is-no'); });
+            q.dataset.done = n === ok ? 1 : 0; why.hidden = false; why.firstElementChild.textContent = n === ok ? 'صحيح.' : 'الجواب الآخر.';
+            const all = box.querySelectorAll('.quiz-q').length, done = box.querySelectorAll('[data-done]').length, good = box.querySelectorAll('[data-done="1"]').length;
+            box.querySelector('.quiz-end').innerHTML = `<span role="status">أجبت عن ${done} من ${all}، والصحيح ${good}</span> <button type="button" class="dep-btn" data-quiz-again style="min-height:40px">ابدأ من جديد</button>`;
+        };
+        const quizAgain = (box) => {
+            box.querySelectorAll('.quiz-q').forEach(q => { delete q.dataset.done; q.querySelector('.quiz-why').hidden = true; q.querySelectorAll('[data-quiz-pick]').forEach(x => { x.disabled = false; x.className = ''; }); });
+            box.querySelector('.quiz-end').innerHTML = `<span role="status">أجبت عن 0 من ${box.querySelectorAll('.quiz-q').length}</span>`; box.querySelector('[data-quiz-pick]').focus({ preventScroll: true });
         };
         BLOCKS.lexicon = BLOCKS.ayat = () => `<div class="lex" ${UNIT} data-lex></div>`;
         // أعداد المواضع محسوبة من البيانات نفسها، فلا تختلف عنها. by معيار من معايير المعجم، وtop أكثرها وحدها
@@ -1701,7 +1729,7 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-board]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-board],[data-quiz]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
@@ -1926,6 +1954,8 @@
             if (d.steps) { now.walk.steps = d.steps; contentEl.querySelector('[data-walk="steps"]').value = d.steps; strideOut(); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
             if (d.calBy) { calAct(d.calBy); return; }
+            if (d.quizPick) { quizPick(b); return; }
+            if ('quizAgain' in d) { quizAgain(b.closest('[data-quiz]')); return; }
             if (b.closest('[data-board]')) { boardAct(b); return; }
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
             if (d.lexBy) { lexAct(d.lexBy); return; }
