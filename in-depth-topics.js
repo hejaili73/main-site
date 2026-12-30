@@ -81,6 +81,7 @@
      { quote }     { q, by, on }  قول ثبتت نسبته، ومناسبته
      { verses }    { lines: [ [صدر, عجز] ], by, on }
      { proverbs }  [ [المثل, معناه أو قصته] ]
+     { phrases }   [ [الموقف, الصيغة, ملاحظة] ]  صيغ جاهزة للاستعمال، لكل منها زر ينسخ الصيغة وحدها. ومثالها in-depth-gratitude.js
      { map }       { view: [غرب, جنوب, شرق, شمال], areas, border, marks, note }  على خارطة geography-map.js
                      areas   [ { ar, c: لون, ring: [ [طول, عرض] ], hatch, at: موضع الاسم, text } ]  والبحر يُقص منها تلقائيًا
                      lands   [ { ar, c: لون, iso: ["iq", "ly"] } ]  تلوين دول كاملة بحدودها الحالية، ورموزها كما في geography-map.js
@@ -223,6 +224,7 @@
          rel دين أو مذهب في Religions · civ حضارة في Civilizations
          land دولة حالية في Travel باسمها الإنجليزي، ولا تُربط دولة ليس لها صفحة هناك
          col  بطاقة الدولة في Colonization باسمها الإنجليزي أيضًا
+         ism اسم من أسماء الله الحسنى برقمه في asma.html: [[ism:32|الشكور]]  · atl موضع في الأطلس الإسلامي: [[atl:prophets/nuh|نوح]]
          in موضع في هذا القسم: [[in:safavids/wars|النص]]
          page صفحة أخرى في الموقع: [[page:notebook|النص]]
      يُربط الاسم عند أول ذكر له في القسم، وبعد التأكد من وجود بطاقته.
@@ -280,7 +282,8 @@
         { no: 25, id: "quraysh", file: "in-depth-quraysh.js", cat: "history", ar: "مكانة قريش", en: "Quraysh", icon: "fa-kaaba", min: 40, emp: ["rashidun", "umayyad", "abbasid"], hook: "منزلتها في الجاهلية والإسلام، وفي الدين والشعر والأمثال" },
         { no: 26, id: "khaldun", file: "in-depth-khaldun.js", cat: "culture", ar: "خلدونيات", en: "Ibn Khaldun's Sayings", icon: "fa-book-open", min: 36, emp: ["hafsid", "marinid"], hook: "أشهر أقوال ابن خلدون: نصها وموضعها ومعناها" },
         { no: 27, id: "taqwa", file: "in-depth-taqwa.js", cat: "muslim", ar: "التقوى", en: "Taqwa", icon: "fa-shield-heart", min: 39, hook: "معناها ومواضعها في القرآن والسنة، وأقوال السلف والمفسرين" },
-        { no: 28, id: "reading", file: "in-depth-reading.js", cat: "culture", ar: "القراءة", en: "Reading", icon: "fa-book-open-reader", min: 39, hook: "الأمم القارئة قديمًا وحديثًا، وأثر القراءة، وما قيل فيها" }
+        { no: 28, id: "reading", file: "in-depth-reading.js", cat: "culture", ar: "القراءة", en: "Reading", icon: "fa-book-open-reader", min: 39, hook: "الأمم القارئة قديمًا وحديثًا، وأثر القراءة، وما قيل فيها" },
+        { no: 29, id: "gratitude", file: "in-depth-gratitude.js", cat: "muslim", ar: "الشكر", en: "Gratitude", icon: "fa-hands-praying", min: 43, hook: "شكر الله وشكر الناس: معناه ومنزلته وأثره وما قيل فيه" }
     ];
 
     // أسماء السور بترتيب المصحف، لمواضع الكلمات في القرآن. ويقرؤها البحث الشامل أيضًا

@@ -751,6 +751,8 @@
             rel: (id) => 'religions.html#' + id, civ: (id) => 'civilizations.html#' + id,
             land: (name) => 'travel-open.html#' + slug(name),
             col: (name) => 'colonization.html#' + slug(name),
+            ism: (n) => 'asma.html#ism/' + n,
+            atl: (path) => 'atlas.html#' + path,
             in: (path) => PAGE + '#' + path,
             page: (name) => slug(name) + '.html'
         };
@@ -815,6 +817,9 @@
             people: (a) => `<div class="folk">${a.map(p => `<article ${UNIT}><h4>${rich(p.ar)}</h4>${p.role ? `<p class="role">${rich(p.role)}</p>` : ''}${p.life ? `<p class="life">${p.life.map(esc).join(' · ')}</p>` : ''}<p style="margin-top:6px">${rich(p.text)}</p>${p.fact ? `<p class="fact">${rich(p.fact)}</p>` : ''}</article>`).join('')}</div>`,
             quote: (q) => `<blockquote class="quote" ${UNIT}><p>«${rich(q.q)}»</p><p>${[q.by, q.on].filter(Boolean).map(rich).join('، ')}</p></blockquote>`,
             verses: (v) => `<div class="verses" ${UNIT}>${v.lines.map(([x, y]) => `<p class="bayt"><span>${rich(x)}</span><span>${rich(y)}</span></p>`).join('')}${v.by ? `<p class="by">${[v.by, v.on].filter(Boolean).map(rich).join('، ')}</p>` : ''}</div>`,
+            phrases: (a) => `<div>${a.map(([t, x, more]) => `<article class="battle say" ${UNIT}>
+                <button type="button" class="say-copy" data-phrase-copy="${esc(plain(x))}" title="نسخ الصيغة" aria-label="نسخ صيغة: ${esc(plain(t))}"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                <h4 style="padding-left:34px">${rich(t)}</h4><p class="say-q">${rich(x)}</p>${more ? `<p style="font-size:17px;line-height:1.8;color:var(--ink-soft)">${rich(more)}</p>` : ''}</article>`).join('')}</div>`,
             proverbs: (a) => `<ul class="know" ${UNIT}>${a.map(([p, x]) => `<li><b>«${rich(p)}»</b><p>${rich(x)}</p></li>`).join('')}</ul>`,
             map: (m) => `<div ${UNIT} data-map>
                 <div class="legend">${mapLegend(m)}</div>
@@ -1803,6 +1808,7 @@
             if (d.zodGo) { pickSign(d.zodGo, 'card'); return; }
             if (d.reck) { reckAct(d.reck); return; }
             if (d.sayCopy) { const x = now.says.items.find(x => x.id === d.sayCopy); copyText(sayCopy(x)).then(() => toast('نُسخ القول وموضعه'), () => toast('تعذر النسخ. ظلّل النص وانسخه')); return; }
+            if (d.phraseCopy) { copyText(d.phraseCopy).then(() => toast('نُسخت الصيغة'), () => toast('تعذر النسخ. ظلّل النص وانسخه')); return; }
             if (d.stop) { scalesTo(+d.stop, true); return; }
             if (d.take) { takeBody(d.take); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
