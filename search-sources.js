@@ -220,21 +220,23 @@
                 ...((w.IN_DEPTH_INDEX[t.id] || {}).heads || []).map(([id, ar]) => ({ id: `${t.id}/${id}`, ar, kind: 'قسم في ' + t.ar }))
             ]) },
 
-        { key: 'geography', ar: 'الجغرافيا', en: 'Geography', group: 'other', page: 'geography.html', kind: 'معلم', files: ['geography-map.js', 'geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-minerals.js'], deep: ['geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-minerals.js'],
+        { key: 'geography', ar: 'الجغرافيا', en: 'Geography', group: 'other', page: 'geography.html', kind: 'معلم', files: ['geography-map.js', 'geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-minerals.js', 'geography-languages.js'], deep: ['geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-minerals.js', 'geography-languages.js'],
             // ملف الخارطة كبير وليس فيه نص، فلا يُحمّل للبحث داخل النصوص، وتؤخذ أسماء الدول من الفهرس
             before: (w) => {
                 w.GEOGRAPHY = { list: [], add(b) { this.list.push(b); } };
                 if (!w.GEO_MAP && w.SEARCH_INDEX) w.GEO_MAP = { zones: [], countries: Object.fromEntries(w.SEARCH_INDEX.geography.filter(x => /^country-/.test(x[0])).map(x => [x[0].slice(8), { ar: x[1], en: x[2] }])) };
             },
-            cards: (w) => { const M = w.GEO_MAP, gems = w.GEOGRAPHY.list.find(b => b.key === 'minerals'); return [
+            cards: (w) => { const M = w.GEO_MAP, gems = w.GEOGRAPHY.list.find(b => b.key === 'minerals'), talk = w.GEOGRAPHY.list.find(b => b.key === 'languages'); return [
                 ...w.GEOGRAPHY.list.flatMap(b => b.items.map(i => ({
-                    id: i.id, ref: 'geo:' + i.id, ar: i.ar, en: i.en, aka: [].concat(i.aka || [], i.al || [], b.key === 'us' ? [i.cap, i.big].filter(Array.isArray).flatMap(c => [c[0], c[1]]) : []), kind: i.page ? 'موضوع في المعادن' : i.k === 'ores' ? 'معدن' : (b.layers.find(l => l.id === i.k) || {}).one,
-                    sum: b.key === 'us' ? [i.cap && `العاصمة ${i.cap[0]}`, i.nick].filter(Boolean).join('. ') : i.fame || i.imp || i.what || i.hook || i.now,
-                    refs: M && b.key !== 'us' ? String(i.c || '').split(' ').map(c => M.countries[c]).filter(c => c && c.t).map(c => 'land:' + c.t) : [],
+                    id: i.id, ref: 'geo:' + i.id, ar: i.ar, en: i.en, aka: [].concat(i.aka || [], i.al || [], b.key === 'us' ? [i.cap, i.big].filter(Array.isArray).flatMap(c => [c[0], c[1]]) : []), kind: i.page ? b.key === 'languages' ? 'موضوع في اللغات' : 'موضوع في المعادن' : i.k === 'ores' ? 'معدن' : (b.layers.find(l => l.id === i.k) || {}).one,
+                    sum: i.sum ? i.sum : b.key === 'us' ? [i.cap && `العاصمة ${i.cap[0]}`, i.nick].filter(Boolean).join('. ') : i.fame || i.imp || i.what || i.hook || i.now,
+                    refs: M && b.key !== 'us' ? (i.ppl ? ['ppl:' + i.ppl] : []).concat(String(i.c || '').split(' ').map(c => M.countries[c]).filter(c => c && c.t).map(c => 'land:' + c.t)) : [],
                     years: i.adm ? [[+i.adm.slice(0, 4), `انضمام ${i.ar} إلى الولايات المتحدة`]] : i.start ? [[i.start, `${i.ar}: ${i.start}`]] : [],
-                    body: i.page ? b.below(i, { fmt: (t) => t, back: '', date: () => '' }).split('</article>')[0].split(/<\/(?:p|li|dd|h2|h3|tr)>/).map(untag).filter(Boolean) : { ...i, c: 0, v: 0, near: 0, reg: 0, ab: 0, k: 0, adm: 0, group: 0, hue: 0, shape: 0 }
+                    body: i.page ? b.below(i, { fmt: (t) => t, back: '', date: () => '' }).split('</article>')[0].split(/<\/(?:p|li|dd|h2|h3|tr)>/).map(untag).filter(Boolean) : { ...i, c: 0, v: 0, near: 0, reg: 0, ab: 0, k: 0, adm: 0, group: 0, hue: 0, shape: 0, code: 0, codes: 0, set: 0, ppl: 0, sum: 0, spread: 0, wash_: 0, branch: 0, layer: 0 }
                 }))),
                 ...riches(gems, M),
+                // لغات كل دولة
+                ...(M && talk ? talk.lands().map(x => ({ id: 'speaks-' + x.iso, ref: M.countries[x.iso].t ? 'land:' + M.countries[x.iso].t : 'geo:speaks-' + x.iso, ar: 'لغات ' + M.countries[x.iso].ar, kind: 'لغات الدولة', sum: x.sum, body: [x.note] })) : []),
                 ...(M ? Object.entries(M.countries).map(([iso, c]) => ({ id: 'country-' + iso, ref: c.t ? 'land:' + c.t : 'geo:country-' + iso, ar: c.ar, en: c.en, kind: 'بلد على الخارطة' })) : []),
                 ...(M ? M.zones.filter(z => !M.countries[z.id]).map(z => ({ id: 'country-' + z.id, ar: z.ar, kind: 'منطقة متنازع عليها', sum: z.note })) : [])
             ]; } },
