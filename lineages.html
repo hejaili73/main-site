@@ -274,7 +274,7 @@
 
         /* ------------------------------ تحميل ملفات التبويبات ------------------------------ */
 
-        const loaded = {};
+        const loaded = { 'lineages-data.js': Promise.resolve() };
         const script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.async = false; s.onload = ok; s.onerror = () => { delete loaded[f]; no(new Error(f)); }; document.body.appendChild(s); }));
         const need = (t) => Promise.all(t.files.map(script));
         const needAll = () => Promise.all(L.TABS.map(need));
@@ -288,10 +288,11 @@
         const PATH = { btl: 'battles.html#', emp: 'empires.html#', city: 'cities.html#', in: 'in-depth.html#', ppl: 'peoples.html#', atlas: 'atlas.html#', civ: 'civilizations.html#' };
         const ICON = { btl: 'fa-shield-halved', emp: 'fa-crown', city: 'fa-city', in: 'fa-layer-group', ppl: 'fa-users', atlas: 'fa-map', ln: 'fa-sitemap', civ: 'fa-scroll' };
         const lnHref = (id) => { if (id.includes('/') || tribe(id) || tabOf(id)) return '#' + id; const p = L.pages.find(p => p.id === id); return p ? `#${p.tab}/${id}` : '#' + id; };
+        const lnKnown = (id) => { const [a, b] = id.split('/'); return !!tribe(a) || L.pages.some(p => b ? p.tab === a && p.id === b : p.id === a) || !b && !!tabOf(a); };   // ما لم يُكتب بعد يظهر نصًا بلا رابط
         const href = (k, id) => k === 'ln' ? lnHref(id) : (PATH[k] || '#') + id;
-        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => `<a class="ln-link" href="${href(k, id)}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/﴿[^﴾]*﴾/g, (m) => `<span class="aya-in">${m}</span>`);
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'ln' && !lnKnown(id) ? s : `<a class="ln-link" href="${href(k, id)}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/﴿[^﴾]*﴾/g, (m) => `<span class="aya-in">${m}</span>`);
         const bare = (t) => String(t ?? '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\*\*/g, '');
-        const pill = (key) => { const i = key.indexOf(':'), k = key.slice(0, i), id = key.slice(i + 1), name = k === 'ln' ? (tribe(id) || L.pages.find(p => p.id === id.split('/').pop()) || {}).ar : L.NAMES[key]; return name ? `<a class="pill" href="${href(k, id)}"><i class="fa-solid ${ICON[k] || 'fa-link'}" aria-hidden="true"></i><span>${esc(name)}</span></a>` : ''; };
+        const pill = (key) => { const i = key.indexOf(':'), k = key.slice(0, i), id = key.slice(i + 1), name = k === 'ln' && !lnKnown(id) ? '' : k === 'ln' ? (tribe(id) || L.pages.find(p => p.id === id.split('/').pop()) || {}).ar : L.NAMES[key]; return name ? `<a class="pill" href="${href(k, id)}"><i class="fa-solid ${ICON[k] || 'fa-link'}" aria-hidden="true"></i><span>${esc(name)}</span></a>` : ''; };
         const GR = L.GRADES;
         const grade = (g, t) => g || t ? `<span class="gr gr${g || 0}">${esc(t || GR[g][0])}</span>` : '';
         const srcLine = (s, pre = '') => s && s.length ? `<p class="src">${pre}${s.map(x => Array.isArray(x) ? `<a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a>` : esc(x)).join(' · ')}</p>` : '';
@@ -435,7 +436,7 @@
             view.innerHTML = `<div class="text-center mb-6 ar-name" dir="rtl" lang="ar"><p class="font-bold" style="color:${rootOf(t).c}">${esc(rootOf(t).ar)}${t.gr ? ` · ${esc(L.GROUPS[t.gr] || '')}` : ''}</p><h1 class="text-3xl md:text-5xl font-extrabold text-slate-800 leading-tight mt-1">${esc(t.ar)}</h1><p class="text-slate-500 text-lg mt-1" dir="ltr">${esc(t.en)}</p><p class="text-slate-600 mt-3 max-w-3xl mx-auto text-lg leading-loose">${rich(t.sum)}</p></div>
                 <div class="with-toc" dir="rtl"><nav class="panel side-toc p-2" aria-label="أقسام البطاقة">${have.map(f => `<a href="#${t.id}/${f[0]}">${f[1]}</a>`).join('')}</nav>
                 <div class="grid gap-4 min-w-0">${t.facts ? `<section class="sect ar" lang="ar"><dl class="facts" style="--n:${t.facts.length > 3 ? 2 : t.facts.length}">${t.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${rich(b)}</dd></div>`).join('')}</dl>
-                    <div class="flex flex-wrap gap-2 mt-4"><a class="ln-btn" href="#ancient/tree/${t.node || t.id}"><i class="fa-solid fa-sitemap"></i>موضعها في الشجرة</a><a class="ln-btn" href="#ancient/map/${t.id}"><i class="fa-solid fa-map-location-dot"></i>ديارها على الخارطة</a><a class="ln-btn" href="#ancient/compare/${t.id}"><i class="fa-solid fa-scale-balanced"></i>قارنها بغيرها</a></div></section>` : ''}
+                    <div class="flex flex-wrap gap-2 mt-4">${[['tree', t.node || t.id, 'fa-sitemap', 'موضعها في الشجرة'], ['map', t.id, 'fa-map-location-dot', 'ديارها على الخارطة'], ['compare', t.id, 'fa-scale-balanced', 'قارنها بغيرها']].filter(([p, i]) => { const x = pageOf(t.tab, p); return x && (p !== 'tree' || x.nodes.some(n => n[0] === i)) && (p !== 'map' || x.tribes.some(n => n[0] === i)); }).map(([p, i, ic, n]) => `<a class="ln-btn" href="#${t.tab}/${p}/${i}"><i class="fa-solid ${ic}"></i>${n}</a>`).join('')}</div></section>` : ''}
                 ${have.map(f => sect(f[2], f[1], f[3], 's-' + f[0])).join('')}
                 ${t.links && t.links.length ? `<section class="sect ar" lang="ar"><div class="flex flex-wrap items-center gap-2"><b class="text-sm text-slate-500">في صفحات أخرى:</b>${t.links.map(pill).join('')}</div></section>` : ''}
                 <nav class="flex gap-3" lang="ar" aria-label="السابق والتالي">${[[i - 1, 'السابقة', 'text-right'], [i + 1, 'التالية', 'text-left']].map(([n, w, c]) => list[n] ? `<a class="panel ar-name flex-1 min-w-0 px-4 py-3 ${c}" href="#${list[n].id}"><span class="block text-xs font-bold text-slate-500">${w}</span><b class="text-lg">${esc(list[n].ar)}</b></a>` : '<span class="flex-1"></span>').join('')}</nav></div></div>`;

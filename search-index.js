@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "746084703eaa";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "02aeaf82e97c";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -753,6 +753,28 @@ window.SEARCH_INDEX = {
 ["peoples.html?author=roosevelt","ثيودور روزفلت","","","قائل"]
 ],
 "lineages":[
+["quraysh","قريش","Quraysh"],
+["kinana","كنانة","Kinana","بنو ليث|غفار|ضمرة|الدئل|مدلج|فراس"],
+["asad","بنو أسد","Banu Asad","أسد بن خزيمة|فقعس|والبة|غاضرة|نصر بن قعين"],
+["hudhayl","هذيل","Hudhayl","لحيان|بنو لحيان"],
+["tamim","تميم","Tamim","بنو سعد|بنو دارم|يربوع|العنبر|مازن|منقر|حنظلة|مجاشع|كليب"],
+["ribab","ضبة والرباب","Dabba and al-Ribab","ضبة|عكل|تيم|عدي الرباب|ثور"],
+["muzayna","مزينة","Muzayna"],
+["sulaym","بنو سليم","Banu Sulaym","سليم|عصية|رعل|ذكوان|بهز|الشريد"],
+["hawazin","هوازن","Hawazin","جشم|نصر بن معاوية|سلول"],
+["thaqif","ثقيف","Thaqif","قسي|الأحلاف|بنو مالك"],
+["amir","عامر بن صعصعة","Amir ibn Sa‘sa‘a","كلاب|كعب|عقيل|قشير|نمير|جعدة|الحريش|العجلان|الضباب|البكاء|المنتفق|خفاجة|عبادة"],
+["hilal","بنو هلال","Banu Hilal","رياح|زغبة|الأثبج|قرة"],
+["sad-bakr","سعد بن بكر","Sa‘d ibn Bakr"],
+["ghatafan","غطفان","Ghatafan","عبد الله بن غطفان|أنمار"],
+["abs","عبس","Banu Abs"],
+["dhubyan","ذبيان","Dhubyan","مرة بن عوف|ثعلبة بن سعد"],
+["fazara","فزارة","Fazara"],
+["ashja","أشجع","Ashja‘"],
+["bahila","باهلة","Bahila"],
+["ghani","غنيّ","Ghani"],
+["adwan","عدوان","‘Adwan"],
+["fahm","فهم","Fahm"],
 ["about/ayah","الآية ومعناها (الأنساب)","The Verse","","باب"],
 ["about/quran","النسب في القرآن","In the Quran","","باب"],
 ["about/sunnah","النسب في السنة","In the Sunnah","","باب"],
@@ -769,7 +791,10 @@ window.SEARCH_INDEX = {
 ["about/dna","الحمض النووي (الأنساب)","DNA","","باب"],
 ["about/pride","بين الفخر والعلم (الأنساب)","Pride or Knowledge?","","باب"],
 ["about/myths","ما لا يصح (الأنساب)","Not Authentic","","باب"],
-["about/howto","كيف تقرأ هذا القسم؟ (الأنساب)","How to Read","","باب"]
+["about/howto","كيف تقرأ هذا القسم؟ (الأنساب)","How to Read","","باب"],
+["ancient/tribes","القبائل القديمة","Tribes","","باب"],
+["ancient/then-now","من القديم إلى اليوم (الأنساب)","Then to Now","","باب"],
+["ancient/compare","المقارنة بين قبيلتين (الأنساب)","Compare","","باب"]
 ],
 "revolutions":[
 ["neolithic","الثورة الزراعية الأولى","Neolithic Revolution"],
