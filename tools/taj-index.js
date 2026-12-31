@@ -7,7 +7,8 @@
 
    يستدعيه tools/search-index.js تلقائيًا، فالأمر الواحد يكفي.
    ويتوقف إذا وجد: معرّفًا مكررًا، أو رسالة واحدة في رفين، أو حقلًا ناقصًا، أو رمزًا غير معروف، أو ملفًا أكبر من الحد،
-   أو ملف رسائل ليس في taj-shelves.js، أو نقصت رسائل غير العرب عن النصف.
+   أو ملف رسائل ليس في taj-shelves.js.
+   الرسائل العربية أكثر من النصف، وتبقى كل الأمم حاضرة. وإن نقصت العربية عن النصف نبّه ولم يتوقف.
    ===================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -69,7 +70,7 @@ if (fs.existsSync(path.join(ROOT, 'taj-art.js'))) { load('taj-art.js'); [...(T.A
 (T.SEE_USED = all.flatMap(({ l }) => l.see || [])).forEach(k => { if (!/^taj:/.test(k) && !(T.SEE || {})[k]) wrong.push(`الرابط ${k} بلا اسم في SEE داخل taj-data.js`); });
 
 const arab = all.filter(({ l }) => (T.NATIONS[l.na] || [])[1]).length;
-if (all.length > 10 && arab * 2 > all.length) wrong.push(`رسائل غير العرب أقل من النصف: ${all.length - arab} من ${all.length}`);
+if (all.length > 10 && arab * 2 <= all.length) warn.push(`الرسائل العربية أقل من النصف: ${arab} من ${all.length}`);
 if (warn.length) console.log('تاج الرسائل، للمراجعة:\n  ' + warn.join('\n  '));
 if (wrong.length) { console.error('لم يُكتب فهرس تاج الرسائل:\n  ' + [...new Set(wrong)].join('\n  ')); process.exit(1); }
 
@@ -87,7 +88,7 @@ ${rows.map(r => JSON.stringify(r)).join(',\n')}
 `;
 const was = fs.existsSync(path.join(ROOT, 'taj-index.js')) ? read('taj-index.js') : '';
 if (CHECK) { if (was !== out) { console.error('فهرس تاج الرسائل قديم. شغّل الأداة دون --check'); process.exit(1); } } else if (was !== out) fs.writeFileSync(path.join(ROOT, 'taj-index.js'), out);
-console.log(`تاج الرسائل: ${all.length} رسالة، منها ${all.length - arab} لغير العرب، و${(T.TAWQIAT || []).length} توقيعًا.`);
+console.log(`تاج الرسائل: ${all.length} رسالة، منها ${arab} عربية (${Math.round(arab / all.length * 100)}%) و${all.length - arab} لغير العرب، و${(T.TAWQIAT || []).length} توقيعًا.`);
 if (STATS) {
     const count = (f, name) => { const n = {}; all.forEach(({ l, s }) => one(f(l, s)).forEach(k => { n[k] = (n[k] || 0) + 1; })); return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${name(k)} ${v}`).join('، '); };
     console.log('الثبوت: ' + count(l => l.g, k => T.GRADES[k][0])); console.log('الأمم: ' + count(l => l.na, k => T.NATIONS[k][0])); console.log('اللغات: ' + count(l => l.lang, k => T.LANGS[k][0]));
