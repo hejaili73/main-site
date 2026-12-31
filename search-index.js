@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "e61fc6774022";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "d0898282f998";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -2842,6 +2842,28 @@ window.SEARCH_INDEX = {
 ["muslim-legacy/list=balkans","مدن البلقان وجسورها","Ottoman towns","","إسهام في فضل المسلمين على الأمم","",1],
 ["muslim-legacy/list=china-obs","المرصد الإسلامي في بكين","Islamic observatory in Beijing","","إسهام في فضل المسلمين على الأمم","",1],
 ["muslim-legacy/list=america","اكتشاف أمريكا","Discovering America","","إسهام في فضل المسلمين على الأمم","",1],
+["peace-of-mind/ayat=2:248","البقرة 248","","","آية في راحة البال"],
+["peace-of-mind/ayat=2:260","البقرة 260","","","آية في راحة البال"],
+["peace-of-mind/ayat=3:126","آل عمران 126","","","آية في راحة البال"],
+["peace-of-mind/ayat=4:103","النساء 103","","","آية في راحة البال"],
+["peace-of-mind/ayat=5:113","المائدة 113","","","آية في راحة البال"],
+["peace-of-mind/ayat=8:10","الأنفال 10","","","آية في راحة البال"],
+["peace-of-mind/ayat=9:26","التوبة 26","","","آية في راحة البال"],
+["peace-of-mind/ayat=9:40","التوبة 40","","","آية في راحة البال"],
+["peace-of-mind/ayat=10:7","يونس 7","","","آية في راحة البال"],
+["peace-of-mind/ayat=12:50","يوسف 50","","","آية في راحة البال"],
+["peace-of-mind/ayat=13:28","الرعد 28","","","آية في راحة البال"],
+["peace-of-mind/ayat=16:106","النحل 106","","","آية في راحة البال"],
+["peace-of-mind/ayat=16:112","النحل 112","","","آية في راحة البال"],
+["peace-of-mind/ayat=17:95","الإسراء 95","","","آية في راحة البال"],
+["peace-of-mind/ayat=20:51","طه 51","","","آية في راحة البال"],
+["peace-of-mind/ayat=22:11","الحج 11","","","آية في راحة البال"],
+["peace-of-mind/ayat=47:2","محمد 2","","","آية في راحة البال"],
+["peace-of-mind/ayat=47:5","محمد 5","","","آية في راحة البال"],
+["peace-of-mind/ayat=48:4","الفتح 4","","","آية في راحة البال"],
+["peace-of-mind/ayat=48:18","الفتح 18","","","آية في راحة البال"],
+["peace-of-mind/ayat=48:26","الفتح 26","","","آية في راحة البال"],
+["peace-of-mind/ayat=89:27","الفجر 27","","","آية في راحة البال"],
 ["spread-of-islam/countries=indonesia","إندونيسيا","Indonesia","","التحول في بلد في انتشار الإسلام","",1],
 ["spread-of-islam/countries=malaysia","ماليزيا","Malaysia","","التحول في بلد في انتشار الإسلام","",1],
 ["spread-of-islam/countries=singapore","سنغافورة","Singapore","","التحول في بلد في انتشار الإسلام","",1],
