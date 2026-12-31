@@ -1,19 +1,32 @@
 # -*- coding: utf-8 -*-
 """أداة نصوص «القصائد والشعراء»  ·  hejaili.com
-تستخرج القصيدة من كتابها بلفظه وصفحته، وتلبسها تشكيلًا، وتزن كل شطر على بحره. فلا يُكتب بيت من الذاكرة.
+تستخرج القصيدة من كتابها بلفظه وصفحته، وتلبسها تشكيلًا، وتزن كل شطر على بحره، ثم تكتب بطاقتها في ملف رفها. فلا يُكتب بيت من الذاكرة.
 
-    python3 tools/poems-text.py setup                      مرة واحدة: تنزيل الكتب وبناء القاعدتين (نحو عشر دقائق)
-    python3 tools/poems-text.py show  "أول المطلع" [الكتاب] [عدد]     القصيدة مشكولة، ورقم الصفحة، وعلامات المراجعة
-    python3 tools/poems-text.py where "أول المطلع"                 كل كتاب ورد فيه، وعدد أبياتها فيه
-    python3 tools/poems-text.py inv   ملف                          الجرد: سطور «رف|شاعر|مطلع|غرض|درجة|معرّف[|الكتاب]»
+    python3 tools/poems-text.py setup                 مرة واحدة: تنزيل الكتب وبناء القاعدتين (نحو عشر دقائق)
+    python3 tools/poems-text.py pull  معرّف [معرّف …]     أبيات القصيدة مرقمة مشكولة. والمعرّف من tools/poems-candidates.tsv
+    python3 tools/poems-text.py add   ملف.js           يضيف بطاقاته إلى رفها (اسم الملف: الرف-أي شيء.js)، ويغيّر حالها في القائمة
+    python3 tools/poems-text.py show  "أول المطلع" [الكتاب] [عدد]
+    python3 tools/poems-text.py where "أول المطلع"        كل كتاب ورد فيه، وعدد أبياتها فيه
+    python3 tools/poems-text.py inv   ملف              الجرد: سطور «رف|شاعر|مطلع|غرض|درجة|معرّف[|الكتاب]»
 
-من أين تأتي؟ اللفظ من OpenITI (الدواوين والمختارات وكتب الأدب، بلا تشكيل). والحركات من مدونة الشعر المشكول APCD على GitHub إذا وافقت الكلمة حروفها، ثم يفحصها tools/poems-wazn.js.
-العلامات بعد البيت:  ~1 أو ~2 رُدّت حركة في الشطر الأول أو الثاني بالوزن، فتُقرأ بعين.   ✗1 أو ✗2 لم يستقم، فيُكتب بيدك.   ؟كلمة لم تُعرف حركاتها.
+صيغة pull:  المعرّف[:1-9,14][=مطلع آخر][@اسم الكتاب]
+    muallaqat-labid:1-20      shawqi-nil@H:Shawqiyyat.Hindawi      naji-awda=هذه الكعبة كنا طائفيها@H:Naji.Shicr
+    و@H: لكتب هنداوي: كل شطر فيها فقرة وحدها.
+
+صيغة add:  module.exports = [ { id, po, y, date, era, pu, why, story, g, gw, T: {…}, sec, gl, bt, pk, fam, fx, cr, see } ]
+    T: { r: '1-5,9', n: عددها كلها, w: { 6: 'في ماذا الأبيات المتروكة بعد 5' }, set: { 2: ['الصدر مشكولًا', 'العجز'] }, fix: { 3: 'خطأ>صواب' },
+         drop: [أرقام ما ليس منها], q: 'مطلع آخر', f: 'اسم الكتاب', pre: عدد ما قبلها }      وغير العربية: v و orig و by و src كما في poems-data.js
+    وset يُقابل بلفظ الكتاب، فإن خالفه طُبع «يخالف المصدر» لتراجعه: أهو تصحيح تصحيف أم سهو؟ وgl يكفي فيها لفظ الكلمة ورقم بيتها في المعروض.
+    والشاعر الجديد يُضاف قبلها في poems-poets.js. ثم node tools/search-index.js.
+
+من أين تأتي؟ اللفظ من OpenITI (الدواوين والمختارات وكتب الأدب، بلا تشكيل). والحركات من مدونة الشعر المشكول APCD على GitHub: يُؤخذ منها تشكيل البيت نفسه، أو تشكيل كلماته.
+العلامات:  ~1 أو ~2 رُدّت حركة في الشطر الأول أو الثاني بالوزن، فتُقرأ بعين.   ✗1 أو ✗2 لم يستقم، فيُكتب تشكيله باليد في set.   ؟كلمة: لا تشكيل لها.
 والوزن لا يكشف كل خطأ في الإعراب (مرفوع مكان منصوب)، فاقرأ القصيدة كلها قبل إضافتها.
 المجلد: متغير البيئة POEMS_WORK، وأصله /home/claude/poems-work خارج الموقع.
 """
-import re,os,sqlite3,sys
-WORK=os.environ.get('POEMS_WORK','/home/claude/poems-work'); SRC=WORK+'/t'; DB=WORK+'/v.db'; VOC=WORK+'/voc.db'
+import re,os,sqlite3,sys,json,glob,subprocess
+WORK=os.environ.get('POEMS_WORK','/home/claude/poems-work'); SRC=WORK+'/t'; DB=WORK+'/v.db'; VOC=WORK+'/voc.db'; SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import collections
 MARK=re.compile('[\u0610-\u061a\u064b-\u065f\u0670\u0640]')
 def fold(s):
     s=MARK.sub('',s)
@@ -67,8 +80,6 @@ def parse(path):
                 if len(x)==2: add(x[0].lstrip('#'),x[1],p)
                 break
     return out
-
-import json,subprocess
 A='\u064e\u064f\u0650\u064b\u064c\u064d'; SUN='تثدذرزسشصضطظلن'
 def norm(t):
     """توحيد التشكيل: الشدة قبل الحركة، ولا كسرة على همزة الوصل، وشدة الحرف الشمسي، والسكون على ما خلا"""
@@ -129,11 +140,9 @@ def sukun(t):
         o.append(r)
     return ' '.join(o).replace('الل\u0651\u064e\u0647','اللَّه')
 def check(rows):
-    p=subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'poems-wazn.js'),'-'],input=json.dumps(rows),capture_output=True,text=True)
+    p=subprocess.run(['node',SITE+'/tools/poems-wazn.js','-'],input=json.dumps(rows),capture_output=True,text=True)
     if p.returncode: print(p.stderr[:800]); return []
     return json.loads(p.stdout)
-
-import re
 N={'SharhDiwanHamasa':'شرح ديوان الحماسة، المرزوقي','0468IbnAhmadWahidi':'شرح ديوان المتنبي، الواحدي','Mufaddaliyyat':'المفضليات، المفضل الضبي','MuntahaTalab':'منتهى الطلب من أشعار العرب، ابن ميمون','1363CabdRahmanBarquqi':'شرح ديوان المتنبي، البرقوقي','NafhTib':'نفح الطيب، المقري','0659SadrDinBasri':'الحماسة البصرية، صدر الدين البصري','JamharatAshcarCarab':'جمهرة أشعار العرب، أبو زيد القرشي','AshcarShucara':'أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري','ShucaraNasraniyya':'شعراء النصرانية، لويس شيخو','1093CabdQadir':'خزانة الأدب، عبد القادر البغدادي','SharhMucallaqat':'شرح المعلقات السبع، الزوزني','JawahirAdab':'جواهر الأدب، أحمد الهاشمي','AmaliFiLugha':'الأمالي، أبو علي القالي','Asmaciyyat':'الأصمعيات، الأصمعي','ShucaraWataniyya':'شعراء الوطنية، عبد الرحمن الرافعي','FawatWafayat':'فوات الوفيات، ابن شاكر الكتبي','WafayatAcyan':'وفيات الأعيان، ابن خلكان','MukhtaratShucara':'مختارات شعراء العرب، ابن الشجري','0609AbuCabbas':'الحماسة المغربية، الجراوي','0542IbnBassam':'الذخيرة في محاسن أهل الجزيرة، ابن بسام','ZahrAdab':'زهر الآداب، الحصري','0213IbnHisham':'السيرة النبوية، ابن هشام','MadamicCushshaq':'مدامع العشاق، زكي مبارك','Shawqiyyat':'الشوقيات، أحمد شوقي','MajaniAdab':'مجاني الأدب، لويس شيخو','Mustatraf':'المستطرف، الأبشيهي','NihayatArab':'نهاية الأرب، النويري','CiqdFarid':'العقد الفريد، ابن عبد ربه','MucjamUdaba':'معجم الأدباء، ياقوت الحموي','ShicrWaShucara':'الشعر والشعراء، ابن قتيبة','ZuhrIslam':'ظهر الإسلام، أحمد أمين','DuhaIslam':'ضحى الإسلام، أحمد أمين','MadaihNabawiyya':'المدائح النبوية، زكي مبارك','0837IbnHijja':'خزانة الأدب، ابن حجة الحموي','DiwanHudhaliyyin':'ديوان الهذليين','0616MuhibbDin':'شرح ديوان المتنبي، العكبري','CumdaFiMahasin':'العمدة، ابن رشيق','YatimatDahr':'يتيمة الدهر، الثعالبي','DiwanMacani':'ديوان المعاني، أبو هلال العسكري','MucjamShucara':'معجم الشعراء، المرزباني','AshbahWaNazair':'الأشباه والنظائر، الخالديان','KamilFiLugha':'الكامل، المبرد','DarTiraz':'دار الطراز، ابن سناء الملك','MutribMin':'المطرب من أشعار أهل المغرب، ابن دحية','QalaidCiqyan':'قلائد العقيان، الفتح بن خاقان','0647CabdWahid':'المعجب، عبد الواحد المراكشي','MasaricCushshaq':'مصارع العشاق، السراج','DhammHawa':'ذم الهوى، ابن الجوزي','RawdatMuhibbin':'روضة المحبين، ابن القيم','0502IbnCali':'شرح ديوان الحماسة، التبريزي','0297IbnDawud':'الزهرة، ابن داود الأصبهاني','0284Buhturi.Hamasa':'الحماسة، البحتري','CuyunAkhbar':'عيون الأخبار، ابن قتيبة','TabaqatFuhul':'طبقات فحول الشعراء، ابن سلام','1299IbnMuham':'الحماسة، النجفي القرشي','FiAdabHadith':'في الأدب الحديث، عمر الدسوقي','WahyQalam':'وحي القلم، الرافعي','TarikhAdabCarab.':'تاريخ آداب العرب، الرافعي','ShicrIrahimNaji':'ديوان إبراهيم ناجي','KafiyaShafiya':'الكافية الشافية، ابن القيم','BayanWaTabyin':'البيان والتبيين، الجاحظ','0808IbnKhaldun':'مقدمة ابن خلدون','QasidaMunfarija':'القصيدة المنفرجة (نسخة مخطوطة)','Muqaddima':'المقدمة','0356AbuFaraj':'الأغاني، أبو الفرج الأصفهاني','Tasawwuf':'التصوف الإسلامي، زكي مبارك','FaydKhatir':'فيض الخاطر، أحمد أمين','0751IbnQayyimJawziyya.K':'الكافية الشافية، ابن القيم','QasidatCunwan':'قصيدة عنوان الحكم، البستي','MuwashshahX':''}
 P={'ImruQays':'امرئ القيس','NabighaDh':'النابغة الذبياني','Zuhayr':'زهير بن أبي سلمى','Tarafa':'طرفة بن العبد','Cantara':'عنترة','Muhalhil':'المهلهل','Labid':'لبيد','HatimTai':'حاتم الطائي','CurwaIbnWard':'عروة بن الورد','Taabbata':'تأبط شرًا','Acsha':'الأعشى','CamirIbnTufayl':'عامر بن الطفيل','Khansa':'الخنساء','KacbIbnZ':'كعب بن زهير','CurwaIbnHizam':'عروة بن حزام','CaliIbnAbi':'المنسوب إلى علي بن أبي طالب','Hutaya':'الحطيئة','HassanIbn':'حسان بن ثابت','IbnDharih':'قيس بن ذريح','Majnun':'مجنون ليلى','LaylaAkh':'ليلى الأخيلية','Jamil':'جميل بثينة','RaciNum':'الراعي النميري','Waddah':'وضاح اليمن','IbnAbiRabica':'عمر بن أبي ربيعة','CadiIbnRiq':'عدي بن الرقاع','Kuthayyir':'كثير عزة','Jarir':'جرير','Farazdaq':'الفرزدق','DhuRumma':'ذي الرمة','Udhayna':'عروة بن أذينة','Bashshar':'بشار بن برد','IbnMubarak.':'عبد الله بن المبارك','Marwan':'مروان بن أبي حفصة','IbnAhnaf':'العباس بن الأحنف','Nuwas':'أبي نواس','Shafici':'المنسوب إلى الشافعي','Culayya':'علية بنت المهدي','AbuCatahiya':'أبي العتاهية','AbuTamam':'أبي تمام','Dicbil':'دعبل','IbnRumi':'ابن الرومي','0284Buhturi.D':'البحتري','IbnMuctazz':'ابن المعتز','0354Mut':'المتنبي','AbuFirasH':'أبي فراس الحمداني','IbnHani':'ابن هانئ','Sari':'السري الرفاء','WaWa':'الوأواء الدمشقي','SharifRadi':'الشريف الرضي','Tihami':'التهامي','IbnShuhayd':'ابن شهيد','Mihyar':'مهيار الديلمي','Macarri':'أبي العلاء المعري (سقط الزند واللزوميات)','Ilbiri':'أبي إسحاق الإلبيري','0463IbnRashiq':'ابن رشيق','IbnZaydun':'ابن زيدون','Abiwardi':'الأبيوردي','IbnHamdis':'ابن حمديس','Khafaja':'ابن خفاجة','0548IbnQays':'ابن القيسراني','Rusafi':'الرصافي','IbnFarid':'ابن الفارض','IbnSahl':'ابن سهل','BahaDinZ':'البهاء زهير','ShabZ':'الشاب الظريف','Busiri':'البوصيري','Hilli':'صفي الدين الحلي','IbnNubata':'ابن نباتة المصري','LisanDin':'لسان الدين بن الخطيب','IbnZumruq':'ابن زمرك','Mushrif':'ابن مشرف','AbuHuda':'أبي الهدى الصيادي','Yaziji':'إبراهيم اليازجي','Barudi':'البارودي','Sabri':'إسماعيل صبري','ShawqiX':'','1351AhmadShawqi.Diwan':'أحمد شوقي (الشوقيات)','CaliJarim':'علي الجارم','Tuqan':'إبراهيم طوقان (الأعمال الكاملة)','CaliMahmud':'علي محمود طه','Sukkari':'أبي الأسود الدؤلي','Buraci':'البرعي','Bahlani':'أبي مسلم البهلاني','AwsIbnHajar':'أوس بن حجر','Calqama':'علقمة الفحل','Samawal':'السموأل','Shanfara':'الشنفرى','Tirimmah':'الطرماح','Akhtal':'الأخطل','QaysIbnKh':'قيس بن الخطيم','AbuTalib':'أبي طالب','CamrZ':'عمرو بن معدي كرب','Muslim':'مسلم'}
 def name(f):
@@ -151,9 +160,6 @@ def cite(f,p1,p2=''):
     return s
 MULTI=('Nafh','Khizanat','Hamasa.','Dhakhira','Yatima','Wafayat','Fawat','Udaba','Ciqd','Kamil','Amali','SiraNab','Aghani','Nihayat','Marzuqi','Cuyun','JawahirAdab','Hudhal','ShicrWaS')
 def multi(f): return any(x in f for x in MULTI)
-
-import collections
-D=W=None
 def rhyme(b):
     x=re.sub('[^\u0621-\u064a]','',MARK.sub('',b)); 
     if re.search('اءه?ا?$|ائ(ي|ه|ها|هم|ك)$',x): return 'ء'
@@ -213,7 +219,7 @@ def dress(src,t):
     ka=[key(x) or x for x in A]; kb=[key(x) or x for x in B]; out=[None]*len(A)
     for tag,i1,i2,j1,j2 in difflib.SequenceMatcher(None,ka,kb,autojunk=False).get_opcodes():
         if tag=='equal':
-            for i,j in zip(range(i1,i2),range(j1,j2)): out[i]=wear(A[i],B[j])
+            for i,j in zip(range(i1,i2),range(j1,j2)): out[i]=B[j] if full(B[j]) else None
         elif ''.join(ka[i1:i2])==''.join(kb[j1:j2]):      # فصل ووصل
             out[i1]=' '.join(B[j1:j2]); 
             for i in range(i1+1,i2): out[i]=''
@@ -229,6 +235,10 @@ def voc(rows,meter=None):
         L=lookup(ka,kb); C.append(L); 
         for t,m,d in L[:1]: ms[m]+=1
     if not meter: meter=(ms.most_common(1) or [('?',0)])[0][0]
+    if meter in('?','نثر') and rows:      # لا بيت منها في المدونة: يُعرف البحر بالتجربة
+        a,b=[' '.join('؟'+w for w in re.sub(r'[^\u0621-\u0652 ]',' ',x).split()) for x in rows[0][:2]]
+        for m in ('الطويل','الوافر','الكامل','البسيط','الخفيف','المتقارب','الرمل','السريع','الرجز','المنسرح','المجتث','المديد','الهزج','المتدارك'):
+            if repair(a,m) and repair(b,m): meter=m; break
     out=[];Q=[];own=[]
     for n,((a,b,ka,kb),L) in enumerate(zip(rows,C)):
         for t,m,d in (L or [('',0,0)]):
@@ -243,6 +253,11 @@ def voc(rows,meter=None):
     for q,r,n in zip(Q,R,own):
         un=(q[1]+q[2]).count('؟'); sc=(bool(r[0]),-un)
         if n not in best or sc>best[n][0]: best[n]=(sc,q,r)
+    fin=collections.Counter()
+    for n in best:
+        sc,q,r=best[n]
+        if r[0] and '؟' not in q[2]: fin[q[2][-1:]]+=1
+    fin=(fin.most_common(1) or [('',0)])[0][0]
     for n in range(len(rows)):
         sc,q,r=best[n]; f=''
         if '؟' in q[1]+q[2] or not r[0]:
@@ -250,14 +265,21 @@ def voc(rows,meter=None):
             for z in (0,1):
                 if ok[z] and not ok[1-z] or not ok[z]:
                     if ok[z]: continue
-                    g=repair(h[z],meter)
+                    g=repair(h[z],meter,fin if z else '')
                     if g: h[z]=g; f+='~%d'%(z+1); ok[z]=True
                     else: f+='✗%d'%(z+1)
             q=[meter,h[0],h[1]]
         out.append((q[1],q[2],f))
     return meter,out
+def full(x):
+    L=split(sukun(x)); 
+    if not L: return False
+    if L[0][0]!='ا' and L[0][0]!='آ' and not re.search('[\u064b-\u0650]',L[0][1]): return False
+    for (a,m),(b,k) in zip(L,L[1:]):
+        if m=='\u0652' and k=='\u0652' : return False
+    return True
 def forms(w,n=5):
-    r=W.execute('select t from lex where k=? order by n desc limit ?',(key(w),n)).fetchall(); return [x[0] for x in r]
+    r=W.execute('select t from lex where k=? order by n desc limit 60',(key(w),)).fetchall(); return [x[0] for x in r if full(x[0])][:n]
 def swaps(w):
     L=split(w); o=[]
     for i in range(len(L)-1):
@@ -267,7 +289,7 @@ def swaps(w):
         if re.search('[\u064e-\u0650]',b) and a in ('\u0652',''): 
             M=[x[:] for x in L]; v=re.search('[\u064e-\u0650]',b).group(0); M[i+1][1]=b.replace(v,'')or'\u0652'; M[i][1]=v; o.append(''.join(x+y for x,y in M))
     return o
-def repair(h,meter):
+def repair(h,meter,fin=''):
     ws=h.split(' '); opts=[]
     for w in ws:
         if w.startswith('؟'): opts.append(forms(w[1:],7) or [w[1:]])
@@ -277,14 +299,17 @@ def repair(h,meter):
     def tryall(O,cap=600):
         T=[' '.join(x) for x in itertools.islice(itertools.product(*O),cap)]
         R=check([[meter,x,''] for x in T])
-        for x,r in zip(T,R):
-            if r[1]: return x
-    g=tryall(opts)
-    if g: return g
-    for i,w in enumerate(ws):      # حركة واحدة في غير موضعها، أو كلمة أخطأ ناقلها
-        O=[o[:1] if len(unk)>2 else o[:3] for o in opts]; z=swaps(w.lstrip('؟')); fr={x:k for k,x in enumerate(forms(w,40))}; z=sorted([x for x in z if x in fr],key=lambda x:fr[x])+[x for x in fr if x!=w][:6]+[x for x in z if x not in fr]; O[i]=list(dict.fromkeys(z)) or [w]
-        g=tryall(O,200)
-        if g: return g
+        ok=[x for x,r in zip(T,R) if r[1]]
+        if ok: return next((x for x in ok if not fin or x[-1:]==fin),None if fin and fin in '\u064e\u064f\u0650' and not last[0] else ok[0])
+    last=[0]
+    if fin and fin in '\u064e\u064f\u0650' and ws: opts[-1]=[x for x in forms(ws[-1].lstrip('؟'),12) if x[-1:]==fin][:5] or opts[-1]
+    for last[0] in (0,1):
+      g=tryall(opts)
+      if g: return g
+      for i,w in enumerate(ws):      # حركة واحدة في غير موضعها، أو كلمة أخطأ ناقلها
+          O=[o[:1] if len(unk)>2 else o[:3] for o in opts]; z=swaps(w.lstrip('؟')); fr={x:k for k,x in enumerate(forms(w,40))}; z=sorted([x for x in z if x in fr],key=lambda x:fr[x])+[x for x in fr if x!=w][:6]+[x for x in z if x not in fr]; O[i]=list(dict.fromkeys(z)) or [w]
+          g=tryall(O,200)
+          if g: return g
 def show(frag,want='',n=0,upto=''):
     g,L=best(frag,want)
     if not g: print('لا يوجد',frag); return
@@ -292,12 +317,11 @@ def show(frag,want='',n=0,upto=''):
     if n: rows=rows[:n]
     m,v=voc([(r[3],r[4],r[5],r[6]) for r in rows]); print(f'== {g[1]} ص {rows[0][1]}–{rows[-1][1]} · {m} · {len(rows)}')
     for i,((a,b,f),r) in enumerate(zip(v,rows)): print(f'{i+1}. {a} | {b} {f}')
-
 def fetch():
     """ينزّل كتب الشعر والأدب من OpenITI إلى WORK/t ، والمدونة المشكولة إلى WORK"""
     import subprocess
     os.makedirs(SRC,exist_ok=True); os.makedirs(WORK+'/git',exist_ok=True); run=lambda c: subprocess.run(c,shell=True,capture_output=True,text=True).stdout
-    PAT=re.compile(r'\.(Diwan|Mucallaqa|Shawqiyyat|SharhDiwan\w*|DiwanHudhaliyyin|DiwanAbiAswadDuali|Mufaddaliyyat|Asmaciyyat|JamharatAshcarCarab|SharhMucallaqat|AshcarShucara|MukhtaratShucara|MuntahaTalab|Hamasa|HamasaMaghribiyya|SharhHamasa|AshbahWaNazair|ShicrWaShucara|TabaqatFuhulShucara|Aghani|AmaliFiLugha|KamilFiLugha|CiqdFarid|CuyunAkhbar|BayanWaTabyin|ZahrAdab|YatimatDahr|Dhakhira|NafhTib|WafayatAcyan|FawatWafayat|MucjamUdaba|MucjamShucara|NihayatArab|KhizanatAdab|QalaidCiqyan|MutribMinAshcar|Mucjib|DarTiraz|Zahra|MasaricCushshaq|DhammHawa|RawdatMuhibbin|SiraNabawiyya|CumdaFiMahasinShicr|DiwanMacani|ShucaraNasraniyya|MajaniAdab|JawahirAdab|ShucaraWataniyya|MadaihNabawiyya|MadamicCushshaq|FiAdabHadith|KafiyaShafiya|Tarikh|Mustatraf|\w*Shicriyya\w*|ShicrIrahimNaji|Diwan(?:Cali|Mazini|Fawzi)\w*)\.(?:JK|Sham|Hindawi)')
+    PAT=re.compile(r'\.(Diwan|AcmalShicriyyaKamila|ShicrIrahimNaji|DiwanCali\w*|Mucallaqa|Shawqiyyat|SharhDiwan\w*|DiwanHudhaliyyin|DiwanAbiAswadDuali|Mufaddaliyyat|Asmaciyyat|JamharatAshcarCarab|SharhMucallaqat|AshcarShucara|MukhtaratShucara|MuntahaTalab|Hamasa|HamasaMaghribiyya|SharhHamasa|AshbahWaNazair|ShicrWaShucara|TabaqatFuhulShucara|Aghani|AmaliFiLugha|KamilFiLugha|CiqdFarid|CuyunAkhbar|BayanWaTabyin|ZahrAdab|YatimatDahr|Dhakhira|NafhTib|WafayatAcyan|FawatWafayat|MucjamUdaba|MucjamShucara|NihayatArab|KhizanatAdab|QalaidCiqyan|MutribMinAshcar|Mucjib|DarTiraz|Zahra|MasaricCushshaq|DhammHawa|RawdatMuhibbin|SiraNabawiyya|CumdaFiMahasinShicr|DiwanMacani|ShucaraNasraniyya|MajaniAdab|JawahirAdab|ShucaraWataniyya|MadaihNabawiyya|MadamicCushshaq|FiAdabHadith|KafiyaShafiya|Tarikh|Mustatraf|\w*Shicriyya\w*|ShicrIrahimNaji|Diwan(?:Cali|Mazini|Fawzi)\w*)\.(?:JK|Sham|Hindawi)')
     for y in [*range(25,875,25),900,1050,1100,1200,1250,1300,1325,1350,1375,1400]:
         r='%04dAH'%y; g=WORK+'/git/'+r
         if not os.path.exists(g): run(f'git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/OpenITI/{r}.git {g}')
@@ -348,12 +372,186 @@ def inventory(path):
         if len(x)<6: continue
         g,L=best(x[2],x[6] if len(x)>6 else '')
         print('\t'.join([x[5],x[0],x[1],g[4]+' / '+g[5],str(g[0]),x[3],cite(g[1],g[3])+' · '+'.'.join(g[1].split('.')[:3]),x[4],'مرشحة']) if g else 'لم يوجد: '+ln.strip())
+def hin(rx,q,n=60,skip=0):
+    fs=[p for p in glob.glob(SRC+'/*') if re.search(rx,p)]
+    for p in fs:
+        L=open(p,encoding='utf8').read().split('\n')
+        hits=[i for i,l in enumerate(L) if l.startswith('# ') and key(q) in key(l)]
+        if not hits: continue
+        i=hits[-1] if skip==0 else hits[skip-1]; o=[]; num=False
+        while i<len(L) and len(o)<2*n:
+            l=L[i]; i+=1
+            if not l.strip(): continue
+            if l.startswith('# |') or l.startswith('###'): break
+            if l.startswith('~~'):
+                if len(l)>50 or not (L[i-2].startswith('# ') and len(L[i-2])<50): continue
+                l='# '+l[2:]; num=len(re.sub(r'[^\u0621-\u064A]','',l+L[i-2]))<=25
+            t=l.lstrip('# ').strip().replace('«','').replace('»','')
+            if re.fullmatch(r'[\d٠-٩ ()\[\]]+',t): num=True; continue
+            if len(t)>70 or not re.search('[\u0621-\u064A]',t): continue
+            if num and o and len(re.sub(r'[^\u0621-\u064A]','',t))+len(re.sub(r'[^\u0621-\u064A]','',o[-1]))<=23: o[-1]+=' '+t
+            else: o.append(t)
+            num=False
+        return p,[(o[k],o[k+1]) for k in range(0,len(o)-1,2)]
+    return None
+C=json.load(open(WORK+'/texts.json')) if os.path.exists(WORK+'/texts.json') else {}
+TS={}
+for l in open(SITE+'/tools/poems-candidates.tsv',encoding='utf8'):
+    if l[0]!='#': r=l.rstrip('\n').split('\t'); TS[r[0]]=r
+def rng(s,n):
+    if not s: return list(range(1,n+1))
+    o=[]
+    for p in s.split(','):
+        a,b=(p.split('-')+[p])[:2] if '-' in p else (p,p); o+=range(int(a),(int(b) if b else n)+1)
+    return o
+def text(i,q='',f='',ids=None):
+    k=f'{i}|{q}|{f}'+(str(ids) if ids else '')
+    if k in C: return C[k]
+    if f.startswith('H:'):
+        r=TS.get(i); g=hin(f[2:],q or r[3].split(' / ')[0])
+        if not g: return None
+        rows=[(a,b,key(a),key(b)) for a,b in g[1]]; m,v=voc(rows); C[k]={'f':os.path.basename(g[0]),'m':m,'pg':['']*len(rows),'v':[[a,b,fl] for a,b,fl in v]}; return C[k]
+    if ids:
+        rows=D.execute('select id,pg,pos,a,b,ka,kb,sec,f from v where id between ? and ?',ids).fetchall(); m,v=voc([(x[3],x[4],x[5],x[6]) for x in rows])
+        C[k]={'f':rows[0][8],'m':m,'pg':[x[1] for x in rows],'v':[[a,b,fl] for a,b,fl in v]}; return C[k]
+    r=TS.get(i); q=q or r[3].split(' / ')[0]; f=f or (re.escape(r[6].split(' · ')[-1]) if ' · ' in r[6] else '')
+    g,L=best(q,f)
+    if not g: g,L=best(q,'')
+    if not g: return None
+    rows=runlen(g[1],g[2],0,0); m,v=voc([(x[3],x[4],x[5],x[6]) for x in rows])
+    C[k]={'f':g[1],'m':m.replace('ال','ال'),'pg':[x[1] for x in rows],'v':[[a,b,fl] for a,b,fl in v]}; return C[k]
+def pull(args):
+    for a in args:
+        a,_,f=a.partition('@'); a,_,q=a.partition('='); i,_,r=a.partition(':'); ids=None
+        if q and re.fullmatch(r'\d+-\d+',q): ids=[int(x) for x in q.split('-')]; q=''
+        t=text(i,q,f,ids)
+        if not t: print('✗✗ لا يوجد',i); continue
+        N=rng(r,len(t['v'])); print(f"\n== {i} · {TS[i][2] if i in TS else ''} · {cite(t['f'],t['pg'][0],t['pg'][-1])} · {t['m']} · {len(t['v'])}")
+        for n in N[:60]:
+            if n<=len(t['v']): x=t['v'][n-1]; print(f"{n}. {x[0]} | {x[1]} {x[2]}")
+    json.dump(C,open(WORK+'/texts.json','w'),ensure_ascii=False)
+def canon(x):
+    if isinstance(x,str): return re.sub('([\u064b-\u0650\u0652])\u0651','\u0651\\1',x)
+    if isinstance(x,list): return [canon(y) for y in x]
+    if isinstance(x,dict): return {k:canon(v) for k,v in x.items()}
+    return x
+def strip(s): return MARK.sub('',s)
+def locate(w,line):
+    """الكلمة كما هي في البيت، ولو اختلف تشكيلها"""
+    W=strip(w).split(); L=line.split(' ')
+    for i in range(len(L)-len(W)+1):
+        S=[strip(z) for z in L[i:i+len(W)]]
+        if S==W or (S[1:]==W[1:] and S[0][:1] in 'وفبكل' and S[0][1:]==W[0]): return ' '.join(L[i:i+len(W)])
+def gloss(p):
+    V=[x if isinstance(x,list) else [x] for x in p['v'] if not isinstance(x,dict)]; out=[]
+    for i,w,m in p.get('gl',[]):
+        if m=='x': continue
+        hit=None
+        for j in [i]+[k for d in range(1,len(V)) for k in(i-d,i+d)]:
+            if 1<=j<=len(V):
+                for h in V[j-1]:
+                    z=locate(w,h)
+                    if z: hit=[j,z,m]; break
+            if hit: break
+        if hit: out.append(hit)
+        else: print('! غريب لم يوجد',p['id'],i,w)
+    if out: p['gl']=out
+def bare(x): return re.sub('[\u064B-\u0652\u0640؟]','',x)
+def skel(x):
+    x=re.sub('[^\u0621-\u064A]','',bare(x)); x=re.sub('[أإآٱ]','ا',x).replace('ى','ي').replace('ة','ه').replace('ؤ','و').replace('ئ','ي').replace('ء','')
+    return x
+ORDER=['id','ar','nm','po','y','date','era','mt','fm','pu','na','lang','n','why','story','g','gw','v','sec','gl','bt','pk','fam','orig','by','fx','cr','var','src','wz','see','ls','cp']
+def js(x):
+    if isinstance(x,str): return "'"+x.replace('\\','\\\\').replace("'","\\'").replace('\n','\\n')+"'"
+    if isinstance(x,bool): return '1'
+    if isinstance(x,(int,float)): return str(x)
+    if isinstance(x,list): return '['+', '.join(js(y) for y in x)+']'
+    return '{ '+', '.join((k if re.match(r'^[a-z]\w*$|^\d+$',k) else js(k))+': '+js(v) for k,v in x.items())+' }'
+def load(f):
+    return json.loads(subprocess.run(['node','-e','const w={};new Function("window",require("fs").readFileSync(process.argv[1],"utf8"))(w);process.stdout.write(JSON.stringify(Object.values(w.POEMS_FILES)[0]))',f],capture_output=True,text=True,check=True).stdout)
+def put(path,sh,L):
+    names={m[0]:m[1] for m in re.findall(r"id: '(\w+)', ar: '([^']+)'",open(SITE+'/poems-shelves.js',encoding='utf8').read())}; f=os.path.basename(path); k=re.search(r'(\d+)\.js',f).group(1)
+    o=f"/* القصائد والشعراء · رف «{names[sh]}» ({k})\n   الحقول وطريقة الإضافة في أول poems-data.js. وبعد كل تعديل: node tools/search-index.js */\n(window.POEMS_FILES = window.POEMS_FILES || {{}})['{f}'] = [\n"
+    for p in L:
+        ks=[k for k in ORDER if k in p]; ex=[k for k in p if k not in ORDER]
+        if ex: print('حقل غريب',p['id'],ex)
+        o+='    {\n'
+        for k in ks:
+            v=p[k]
+            if k in('v','sec','gl','bt','story','fx','cr','fam') and isinstance(v,list): o+=f"        {k}: [\n"+',\n'.join('            '+js(x) for x in v)+'\n        ],\n'
+            else: o+=f'        {k}: {js(v)},\n'
+        o=o.rstrip(',\n')+'\n    },\n'
+    o=o.rstrip(',\n')+'\n];\n'; open(path,'w',encoding='utf8').write(o)
+def add(path):
+    """يقرأ ملف البطاقات، ويبني نص كل قصيدة من كتابها، ويكتبها في ملف رفها"""
+    specs=json.loads(subprocess.run(['node','-e','const L=require(require("path").resolve(process.argv[1]));process.stdout.write(JSON.stringify(L))',path],capture_output=True,text=True,check=True).stdout)
+    specs=[{'file':os.path.basename(path),'p':p} for p in specs]; shelf={}; bad=0
+    for s in specs:
+        p=canon(s['p']); sh=s['file'].split('-')[0]; T=p.pop('T',None); cs=None
+        if T is not None:
+            t=text(p['id'],T.get('q',''),T.get('f',''),T.get('ids'))
+            if not t: print('لا نص',p['id']); bad+=1; continue
+            for h in T.get('flat',[]):   # إدخال شطر فارغ قبل الشطر h لضبط المحاذاة
+                F=[x for w in t['v'] for x in w[:2]]; F.insert(h,''); t=dict(t,v=[[F[z],F[z+1],''] for z in range(0,len(F)-1,2)],pg=['']*(len(F)//2))
+            N=rng(T.get('r',''),len(t['v'])); fix={int(k):v for k,v in T.get('fix',{}).items()}; st={int(k):v for k,v in T.get('set',{}).items()}; W={int(k):v for k,v in T.get('w',{}).items()}
+            dr=set(T.get('drop',[])); pos={}; c=T.get('pre',0)
+            for z in range(1,len(t['v'])+1):
+                if z not in dr: c+=1; pos[z]=c
+            total=T.get('n',c); v=[]; last=0; lz=0
+            for n in N:
+                if pos[n]>last+1: v.append({'gap':pos[n]-last-1,'w':W.get(lz+1,'') or next((W[z] for z in range(lz+1,n) if z in W),'')})
+                a,b,fl=t['v'][n-1]
+                if n in st:
+                    if skel(' '.join(st[n]))!=skel(a+b): print('~ يخالف المصدر',p['id'],n,'|',bare(a+' / '+b),'|',bare(' / '.join(st[n])))
+                    a,b=st[n]
+                a,b=canon(a),canon(b)
+                for r in filter(None,'' if n in st else fix.get(n,'').split(';')):
+                    x,y=[z.strip() for z in r.split('>')]
+                    if x==y: pass
+                    elif x in a: a=a.replace(x,y,1)
+                    elif x in b: b=b.replace(x,y,1)
+                    else: print('! لا توجد للتصحيح',p['id'],n,x,'|',a,'|',b); bad+=1
+                v.append([a.replace('؟',''),b.replace('؟','')]); last=pos[n]; lz=n
+            if last<total: v.append({'gap':total-last,'w':W.get(lz+1,'')})
+            for n in T.get('drop',[]): pass
+            p['v']=v; p.setdefault('n',total); m='ال'+t['m'].replace('ال','',1) if not t['m'].startswith('ال') else t['m']; p.setdefault('mt',m)
+            p.setdefault('src',cite(t['f'],t['pg'][N[0]-1],t['pg'][N[-1]-1])+T.get('src+',''))
+        p.setdefault('lang','ar'); p.setdefault('na','arab')
+        gloss(p)
+        if 'n' not in p: p['n']=len([x for x in p['v'] if not isinstance(x,dict)])
+        shelf.setdefault(sh,[]).append(p)
+    for sh,N in shelf.items():
+        fs=sorted(glob.glob(SITE+f'/poems-{sh}-*.js'),key=lambda f:int(re.search(r'(\d+)\.js',f).group(1))); L=[]; new={p['id']:p for p in N}
+        for f in fs:                                  # الموجودة تُستبدل في موضعها، والجديدة في آخر ملف
+            cur=[new.pop(p['id']) if p['id'] in new else p for p in load(f)]
+            if f==fs[-1]: L=cur
+            else: put(f,sh,cur)
+        k=len(fs) or 1; last=SITE+f'/poems-{sh}-{k}.js'
+        if fs and new and os.path.getsize(last)>400000: put(last,sh,L); L=[]; k+=1; last=SITE+f'/poems-{sh}-{k}.js'
+        put(last,sh,L+list(new.values()))
+    json.dump(C,open(WORK+'/texts.json','w'),ensure_ascii=False)
+    # الحال في القائمة
+    tp=SITE+'/tools/poems-candidates.tsv'; done={p['id'] for L in shelf.values() for p in L}; out=[]
+    for l in open(tp,encoding='utf8').read().split('\n'):
+        r=l.split('\t')
+        if len(r)>=9 and r[0] in done: r[8]='مكتوبة'; l='\t'.join(r)
+        out.append(l)
+    open(tp,'w',encoding='utf8').write('\n'.join(out)); print('كُتبت',len(done),'· أخطاء',bad)
+
+    # الرفوف: ما له ملف وحده
+    sp=SITE+'/poems-shelves.js'; x=open(sp,encoding='utf8').read()
+    def shelf_files(m):
+        fs=sorted((f for f in os.listdir(SITE) if re.fullmatch('poems-'+m.group(1)+r'-\d+\.js',f)),key=lambda f:int(re.search(r'(\d+)\.js',f).group(1)))
+        return m.group(0)[:m.group(0).index('files: [')]+'files: ['+', '.join("'"+f+"'" for f in fs)+'] }'
+    x=re.sub(r"\{ id: '(\w+)', ar: [^\n]*?files: \[[^\]]*\] \}",shelf_files,x); open(sp,'w',encoding='utf8').write(x)
 if __name__=='__main__':
-    c=sys.argv[1] if len(sys.argv)>1 else ''
+    c=sys.argv[1] if len(sys.argv)>1 else ''; args=sys.argv[2:]
     if c=='setup': fetch(); build_verses(); build_voc(); build_lex()
-    elif c in('show','where','inv'):
+    elif c in('show','where','inv','pull','add') and args:
         D=sqlite3.connect(DB); W=sqlite3.connect(VOC)
-        if c=='show': show(sys.argv[2],sys.argv[3] if len(sys.argv)>3 else '',int(sys.argv[4]) if len(sys.argv)>4 else 0)
-        elif c=='where': where(sys.argv[2])
-        else: inventory(sys.argv[2])
+        if c=='show': show(args[0],args[1] if len(args)>1 else '',int(args[2]) if len(args)>2 else 0)
+        elif c=='where': where(args[0])
+        elif c=='inv': inventory(args[0])
+        elif c=='pull': pull(args)
+        else: [add(a) for a in args]
     else: print(__doc__)
