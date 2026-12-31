@@ -34,7 +34,7 @@ const LIMIT = { first: 250 * 1024, later: 400 * 1024 };
 const SKIP = {
     'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'islamic.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',
-    'crusades-map.js': 'رسم الخارطة، ونصوصها في crusades-data.js',
+    'crusades-map.js': 'رسم الخارطة، ونصوصها في crusades-data.js', 'lineages-map.js': 'رسم الخارطة، ونصوصها في lineages-ancient.js',
     'login.html': 'صفحة الدخول', 'search.html': 'صفحة البحث نفسها',
     'auth-guard.js': 'برنامج لا بيانات', 'site-sync.js': 'برنامج لا بيانات', 'notebook-clip.js': 'برنامج لا بيانات', 'to-top.js': 'برنامج لا بيانات',
     'search-sources.js': 'برنامج لا بيانات', 'search-button.js': 'برنامج لا بيانات', 'search-jump.js': 'برنامج لا بيانات',

@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "e8b9e0d5ae54";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "0d4c24988598";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -751,6 +751,25 @@ window.SEARCH_INDEX = {
 ["peoples.html?author=darwin","تشارلز داروين","","","قائل"],
 ["peoples.html?author=cgraham","كننغهام غراهام","","","قائل"],
 ["peoples.html?author=roosevelt","ثيودور روزفلت","","","قائل"]
+],
+"lineages":[
+["about/ayah","الآية ومعناها (الأنساب)","The Verse","","باب"],
+["about/quran","النسب في القرآن","In the Quran","","باب"],
+["about/sunnah","النسب في السنة","In the Sunnah","","باب"],
+["about/ruling","حكم تعلمه وفائدته (الأنساب)","Why Learn It?","","باب"],
+["about/levels","طبقات النسب","Levels","","باب"],
+["about/division","أقسام العرب","Divisions","","باب"],
+["about/adnan","ما بين عدنان وإسماعيل (الأنساب)","Before Adnan","","باب"],
+["about/qudaa","قضاعة: من معد أم من حمير؟ (الأنساب)","Qudaa","","باب"],
+["about/memory","كيف حُفظت الأنساب؟","How It Was Kept","","باب"],
+["about/genealogists","النسابون","Genealogists","","باب"],
+["about/library","مكتبة الأنساب","Library","","باب"],
+["about/joining","كيف يدخل قوم في نسب غيرهم؟ (الأنساب)","Joining","","باب"],
+["about/scholars","الباحثون المعاصرون (الأنساب)","Modern Scholars","","باب"],
+["about/dna","الحمض النووي (الأنساب)","DNA","","باب"],
+["about/pride","بين الفخر والعلم (الأنساب)","Pride or Knowledge?","","باب"],
+["about/myths","ما لا يصح (الأنساب)","Not Authentic","","باب"],
+["about/howto","كيف تقرأ هذا القسم؟ (الأنساب)","How to Read","","باب"]
 ],
 "revolutions":[
 ["neolithic","الثورة الزراعية الأولى","Neolithic Revolution"],

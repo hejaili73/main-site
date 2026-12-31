@@ -203,6 +203,14 @@
                 ...list.filter(a => !a.hide && P.peoples.some(p => JSON.stringify(p).includes(`"a":"${a.key}"`))).map(a => ({ u: 'peoples.html?author=' + a.key, ref: 'aut:' + a.key, ar: a.ar, kind: 'قائل', sum: [a.who, a.date].filter(Boolean).join('، ') }))
             ]; } },
 
+        { key: 'lineages', ar: 'الأنساب', en: 'Lineages', group: 'history', page: 'lineages.html', kind: 'قبيلة', files: ['lineages-data.js'],
+            cards: (w) => { const L = w.LINEAGES, cut = ({ line, lineS, node, gr, root, tab, links, ...r }) => r; return [
+                ...L.tribes.map(t => ({ id: t.id, ar: t.ar, en: t.en, aka: t.aka || [], sum: plain(t.sum), names: (t.names || []).map(n => [n[0], `${n[1]}، ${t.ar}`]), body: { ...cut(t), men: (L.men.by[t.id] || {}).top, rest: ((L.men.by[t.id] || {}).rest || []).join('، ') } })),
+                ...L.pages.map(p => ({ id: `${p.tab}/${p.id}`, ar: /الأنساب|النسب|القبائل|العرب|النساب/.test(p.ar) ? p.ar : `${p.ar} (الأنساب)`, en: p.en, kind: 'باب', sum: plain(p.sum || ''),
+                    names: [...(p.body || []).flatMap(b => (b.cards || []).map(c => [c.ar, 'نسّابة'])), ...(p.nodes || []).map(n => [n[2], (n[3] && n[3].k) || 'في شجرة الأنساب'])], body: { ...p, days: 0, nodes: (p.nodes || []).map(n => [n[2], (n[3] || {}).s || ''].join(': ')), tribes: 0, places: (p.places || []).map(x => [x[1], x[4], x[5]]) } })),
+                ...L.pages.flatMap(p => (p.days || []).map(d => ({ id: `${p.tab}/${p.id}/${d.id}`, ar: d.ar, kind: 'يوم من أيام العرب', sum: `${plain(d.sides)}. ${plain(d.end)}`, body: d })))
+            ]; } },
+
         { key: 'revolutions', ar: 'الثورات الكبرى', en: 'Revolutions', group: 'history', page: 'revolutions.html', kind: 'ثورة', files: ['revolutions-data.js'],
             cards: (w) => w.REVOLUTIONS.revolutions.map(r => ({
                 id: r.id, ref: 'rev:' + r.id, ar: r.ar, en: r.en, sum: r.sum, refs: [...as('emp', (r.states || []).map(s => s[0])), ...as('ppl', r.people), ...lands(r.colony), ...as('rev', r.inspired.map(x => x[0]).filter(x => w.REVOLUTIONS.byId[x]))],
