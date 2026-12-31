@@ -334,7 +334,7 @@
                 ...H.items.map(x => ({ id: x.id, ar: x.ar, en: x.en, aka: [...(x.aka || []), ...(x.alt || []).map(a => a.ar)], kind: one[x.tab].one, sum: plain(x.sum), refs: as('city', (x.links || []).filter(l => l.startsWith('city:')).map(l => l.slice(5))), body: cut(x) })),
                 ...H.ASK.map(k => ({ id: 'find/' + k, ar: H.NUT[k].ar, aka: [H.NUT[k].aka.split(' ').slice(0, 2).join(' ')], kind: 'عنصر غذائي', sum: `أين أجده؟ أغنى الأطعمة به: ${H.rank(k).filter(r => !r.x.alt || !r.x.alt.some(a => a.ar === r.ar)).slice(0, 5).map(r => r.ar).join('، ')}`, body: H.NUT[k].why })),
                 ...Object.entries(H.intro).flatMap(([t, I]) => I.parts.map(p => ({ id: `${t}/before/${p.id}`, ar: p.ar, kind: I.ar, sum: '', body: p.body }))),
-                { id: 'seasons', ar: 'تقويم مواسم الفواكه والخضروات في المملكة', kind: 'أداة', sum: 'ما الذي في موسمه اليوم؟' }, { id: 'compare', ar: 'مقارنة الأطعمة', kind: 'أداة', sum: 'مقارنة القيمة الغذائية بين صنفين أو ثلاثة من الفواكه والخضروات والحبوب والمكسرات.' }, { id: 'habits/before/week', ar: 'قائمتي الأسبوعية للعادات', kind: 'أداة', sum: 'علّم ما فعلت كل يوم. وتُحفظ العلامات في الجهاز وحده.' }
+                { id: 'seasons', ar: 'تقويم مواسم الفواكه والخضروات في المملكة', kind: 'أداة', sum: 'ما الذي في موسمه اليوم؟' }, { id: 'compare', ar: 'مقارنة الأطعمة', kind: 'أداة', sum: 'مقارنة القيمة الغذائية بين صنفين أو ثلاثة من الفواكه والخضروات والحبوب والمكسرات.' }
             ]; } },
 
         { key: 'travel', ar: 'السفر', en: 'Travel', group: 'other', page: 'travel-open.html', kind: 'دولة', files: ['colonization-data.js'], html: 'travel.html', only: 'index',
