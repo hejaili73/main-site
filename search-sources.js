@@ -153,6 +153,20 @@
                 names: b.sides.flatMap(s => (s.lead || []).map(l => [l[0], l[1]])), years: [[b.date || b.y, b.ar, 'b!']].map(x => [x[0], x[1]]), body: { ...b, y: 0 }
             })) },
 
+        { key: 'crusades', ar: 'الحروب الصليبية', en: 'Crusades', group: 'history', page: 'crusades.html', kind: 'حملة صليبية', files: ['crusades-data.js', 'crusades-battles.js'],
+            cards: (w) => { const C = w.CRUSADES, B = w.CRUSADES_BATTLES, tab = (id, ar, sum, body) => ({ id, ar, kind: 'باب', sum, body }); return [
+                ...B.battles.map(b => ({
+                    id: b.id, ar: b.ar, en: b.en, aka: b.aka, sum: b.sum, kind: /^(معركة|غزوة)/.test(b.ar) ? 'معركة' : 'حصار', refs: [...lands(b.lands), ...as('emp', b.sides.flatMap(s => (s.states || []).map(x => x[0])))],
+                    names: b.sides.flatMap(s => (s.lead || []).map(l => [l[0], l[1]])), years: [[b.date, b.ar]], body: { ...b, y: 0, y0: 0, map: 0, side: 0 }
+                })),
+                ...C.campaigns.map(c => ({ id: c.id, ar: c.ar, en: c.en, aka: c.aka, sum: `${c.when.join(' · ')}. ${plain(c.result)}`, names: c.lead.map(l => [l[0], plain(l[1])]), body: { ...c, y: 0, y2: 0, routes: 0 } })),
+                ...C.states.map(s => ({ id: s.id, ar: s.ar, en: s.en, kind: 'إمارة صليبية', sum: `${s.span}. ${plain(s.sum)}`, names: s.rulers.map(r => [r[0], `${r[1]}، ${strip(s.ar)}`]), years: [[[s.from, s.to], s.ar, 'p']], body: { ...s, from: 0, to: 0, at: 0, year: 0 } })),
+                ...C.story.parts.map(p => ({ id: 'story/' + p.id, ar: `قصة الحروب الصليبية: ${p.ar}`, kind: 'باب', sum: `${p.span} · ${p.h}`, body: p.text })),
+                tab('why', 'لماذا جاء الصليبيون؟', 'دوافع الفرنج، وحال المسلمين قبل الحملة الأولى', C.why),
+                tab('map', 'خارطة الحروب الصليبية', 'شريط سنوات من 1095 إلى 1302م، ومسار كل حملة', C.years.map(y => y[1])),
+                tab('campaigns', C.numbering.title, 'ترقيم الحملات الصليبية ومن وضعه', C.numbering.text)
+            ]; } },
+
         { key: 'civilizations', ar: 'الحضارات', en: 'Civilizations', group: 'history', page: 'civilizations.html', kind: 'حضارة', files: ['civilizations-data.js'],
             cards: (w) => { const C = w.CIVILIZATIONS; return [
                 ...C.civs.map(c => ({

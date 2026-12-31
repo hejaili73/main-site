@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Crusades | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+
+        /* ===== Crusades ===== */
+        :root { --cr-bg: #ECE8DE; --cr-bd: #D3CBB8; --cr-tx: #5C5030; --m: #1f7a4d; --m-bg: #dcefe2; --f: #b03a2e; --f-bg: #f8e2dd; --o: #6d63a8; }
+        .ar { font-family: 'Inter', 'Tajawal', sans-serif; direction: rtl; text-align: right; }
+        .ar-name { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .scroll-row { display: flex; gap: 6px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+        .scroll-row::-webkit-scrollbar { display: none; }
+        .cr-tab { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 13px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; }
+        .cr-tab:hover { background: var(--surface-alt); }
+        .cr-tab[aria-current="page"] { background: var(--cr-bg); border-color: var(--cr-bd); color: var(--cr-tx); }
+        .cr-link { color: #6d5410; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #cbbd92; }
+        .cr-link:hover { text-decoration-color: currentColor; }
+        .cr-btn { background: var(--surface); border: 1px solid var(--border); color: var(--ink); min-height: 44px; border-radius: 12px; padding: 0 14px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+        .cr-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+        .cr-btn[aria-pressed="true"] { background: var(--cr-bg); border-color: var(--cr-tx); color: var(--cr-tx); }
+        .cr-chip { background: var(--cr-bg); border: 1px solid var(--cr-bd); color: var(--cr-tx); border-radius: 10px; padding: 3px 10px; font-weight: 700; font-size: 13.5px; font-family: 'Tajawal', 'Inter', sans-serif; display: inline-block; }
+        .cr-pill { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 2px 13px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface-alt); font-family: 'Tajawal', 'Inter', sans-serif; font-weight: 700; font-size: 14.5px; color: var(--ink); }
+        .cr-pill:hover { border-color: var(--cr-tx); background: var(--surface); }
+        .cr-pill i { color: var(--cr-tx); font-size: 12px; } .cr-pill small { color: var(--ink-soft); font-weight: 600; }
+        .panel { border: 1px solid var(--border); border-radius: 22px; background: var(--surface); box-shadow: 0 1px 3px var(--shadow); }
+        .sect { border: 1px solid var(--border); border-radius: 22px; background: var(--surface); padding: 20px 22px; scroll-margin-top: 76px; box-shadow: 0 1px 3px var(--shadow); min-width: 0; }
+        .sect h2, .h2 { font-family: 'Tajawal', 'Inter', sans-serif; font-size: 21px; font-weight: 800; color: var(--ink-strong); display: flex; align-items: center; gap: 10px; margin-bottom: 12px; line-height: 1.5; }
+        .sect h2 i, .h2 i { color: var(--cr-tx); font-size: 16px; width: 20px; text-align: center; flex: none; }
+        .sect p, .sect li { line-height: 2; overflow-wrap: anywhere; }
+        .sect p + p { margin-top: 10px; }
+        ul.list { display: grid; gap: 8px; } ul.list > li { position: relative; padding-right: 17px; line-height: 1.95; }
+        ul.list > li::before { content: ""; position: absolute; right: 0; top: .82em; width: 6px; height: 6px; border-radius: 50%; background: var(--cr-tx); }
+        .facts { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+        @media (min-width: 700px) { .facts { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); } }
+        .facts > div { background: var(--surface-alt); padding: 12px 18px; } .facts dt { font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-bottom: 2px; } .facts dd { line-height: 1.85; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; } .facts dd small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 14px; }
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.12em; color: #17503a; }
+        .card { display: flex; flex-direction: column; border: 1px solid var(--border); border-top: 4px solid var(--c, var(--cr-bd)); border-radius: 18px; background: var(--surface); padding: 15px 17px; box-shadow: 0 1px 3px var(--shadow); transition: transform .25s, box-shadow .25s; height: 100%; }
+        a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -6px var(--shadow); }
+        .note { border: 1px dashed var(--border-strong); background: var(--surface-alt); border-radius: 18px; padding: 14px 18px; }
+        .note p, .note li { line-height: 1.95; }
+        .badge { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 8px; padding: 1px 9px; line-height: 1.7; border: 1px solid; font-family: 'Tajawal', 'Inter', sans-serif; }
+        .b-m { background: var(--m-bg); color: #175c3a; border-color: #a9d3b8; } .b-f { background: var(--f-bg); color: #8d2b21; border-color: #e6b8b0; } .b-n { background: var(--cr-bg); color: var(--cr-tx); border-color: var(--cr-bd); }
+
+        /* الخارطة */
+        .stage-grid { display: grid; gap: 14px; } .stage-grid > * { min-width: 0; }
+        @media (min-width: 1024px) { .stage-grid { grid-template-columns: minmax(0, 1fr) 350px; align-items: start; } }
+        .map-box { position: relative; height: min(68vh, 660px); min-height: 400px; border: 1px solid var(--border-strong); border-radius: 22px; overflow: hidden; background: #e9e4d6; }
+        .map-box svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; display: block; }
+        .map-box svg.is-drag { cursor: grabbing; }
+        .map-box svg:focus-visible { outline: 3px solid var(--cr-tx); outline-offset: -3px; border-radius: 22px; }
+        .map-box path { vector-effect: non-scaling-stroke; }
+        .mk text { font: 700 12.5px 'Tajawal', 'Inter', sans-serif; paint-order: stroke; stroke: rgba(253, 251, 246, .92); stroke-width: 3.5px; stroke-linejoin: round; fill: #2c2823; pointer-events: none; }
+        .mk.r1 text { font-size: 14px; } .mk circle { stroke: #fff; stroke-width: 1.5px; } .mk { cursor: pointer; } .mk .hit { fill: transparent; stroke: none; }
+        .mk.is-new circle.dot { stroke: #2c2823; stroke-width: 2.5px; } .mk.is-on circle.dot { stroke: #2c2823; stroke-width: 3px; }
+        .st text { font: 800 13px 'Tajawal', 'Inter', sans-serif; paint-order: stroke; stroke: #fffdf8; stroke-width: 4px; stroke-linejoin: round; fill: #3a1b12; pointer-events: none; } .st tspan { font-weight: 600; font-size: 11.5px; fill: #6b4a3e; }
+        .st circle { fill: #fffdf8; stroke-width: 3px; }
+        .map-tools { position: absolute; left: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .map-tools button { width: 44px; height: 44px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); box-shadow: 0 2px 8px var(--shadow); }
+        .map-tools button:hover { background: var(--surface-alt); }
+        .map-year { position: absolute; right: 12px; top: 10px; background: rgba(253, 251, 246, .93); border: 1px solid var(--border-strong); border-radius: 14px; padding: 4px 14px; font-family: 'Tajawal', 'Inter', sans-serif; pointer-events: none; line-height: 1.3; text-align: center; }
+        .map-year b { font-size: 25px; font-weight: 800; color: var(--ink-strong); font-variant-numeric: tabular-nums; } .map-year span { display: block; font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+        .time-bar { margin-top: 10px; padding: 12px 16px; }
+        .time-bar input { width: 100%; height: 40px; direction: rtl; accent-color: var(--cr-tx); display: block; touch-action: pan-y; }
+        .time-marks { position: relative; height: 18px; font-size: 12px; color: var(--ink-soft); margin: 0 8px; } .time-marks span { position: absolute; transform: translateX(50%); }
+        .legend { display: flex; flex-wrap: wrap; gap: 5px 15px; font-size: 13.5px; font-weight: 600; color: var(--ink); } .legend span { display: inline-flex; align-items: center; gap: 6px; } .legend i.sw { width: 14px; height: 14px; border-radius: 4px; background: var(--c); border: 1px solid rgba(0,0,0,.18); } .legend i.ln { width: 20px; height: 0; border-top: 4px solid var(--c); border-radius: 2px; }
+        .side { max-height: none; } @media (min-width: 1024px) { .side { max-height: min(88vh, 860px); overflow-y: auto; } }
+        .steps { position: relative; } .steps > li { position: relative; padding: 0 20px 13px 0; line-height: 1.7; } .steps > li::before { content: ""; position: absolute; right: 4px; top: 11px; bottom: -11px; width: 2px; background: var(--border-strong); } .steps > li:last-child::before { display: none; } .steps > li::after { content: ""; position: absolute; right: 0; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--cr-tx)); }
+        .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--c); flex: none; }
+
+        /* الخط الزمني */
+        .tl { position: relative; } .tl > li { position: relative; } .tl > li::before { content: ""; position: absolute; right: 19px; top: 0; bottom: 0; width: 2px; background: var(--border-strong); } .tl > li:first-child::before { top: 24px; } .tl > li:last-child::before { bottom: auto; height: 24px; }
+        .tl a.row, .tl div.row { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; padding: 13px 8px; border-radius: 16px; } .tl a.row:hover { background: var(--surface-alt); }
+        .tl .pt { position: relative; width: 16px; height: 16px; border-radius: 50%; background: var(--c); border: 3px solid var(--surface); box-shadow: 0 0 0 1.5px var(--c); margin: 6px 4px 0 0; }
+        @media (min-width: 768px) { .tl a.row, .tl div.row { grid-template-columns: 24px 150px minmax(0, 1fr); } .tl .tx { grid-column: 3; } } @media (max-width: 767px) { .tl .dt, .tl .tx { grid-column: 2; } }
+        .tl a.row:hover .tt { text-decoration: underline; text-underline-offset: 4px; }
+        .side-by { display: grid; } @media (min-width: 768px) { .side-by { grid-template-columns: 1fr 1fr; } .side-by > div + div { border-right: 1px solid var(--border); } } @media (max-width: 767px) { .side-by > div + div { border-top: 1px solid var(--border); } }
+        .is-target { box-shadow: 0 0 0 3px #cbb26a !important; }
+        .tbl { width: 100%; border-collapse: collapse; } .tbl th, .tbl td { padding: 11px 14px; text-align: right; vertical-align: top; border-top: 1px solid var(--border); line-height: 1.8; } .tbl tr:first-child > * { border-top: 0; } .tbl th { font-weight: 700; color: var(--ink-strong); }
+        @media (max-width: 640px) { .tbl, .tbl tbody, .tbl tr, .tbl th, .tbl td { display: block; } .tbl tr { padding: 10px 0; border-top: 1px solid var(--border); } .tbl tr:first-child { border-top: 0; } .tbl th, .tbl td { border: 0; padding: 1px 4px; } .sect { padding: 17px 16px; border-radius: 18px; } .map-box { height: 50vh; min-height: 330px; border-radius: 18px; } }
+        a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--cr-tx); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+        <header id="hero" class="text-center mb-5 ar-name" dir="rtl" lang="ar">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">الحروب الصليبية</h1>
+            <p class="text-slate-500 mt-3 max-w-2xl mx-auto text-lg leading-relaxed">لماذا جاؤوا، وماذا فعلوا، وكيف اجتمع المسلمون، وكيف خرجوا. من 1095 إلى 1302م في المشرق.</p>
+        </header>
+        <div id="tabs" class="mb-5" role="navigation" aria-label="Crusades"></div>
+        <div id="view"></div>
+    </main>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | History · Crusades</p>
+        </div>
+    </footer>
+
+    <script src="crusades-map.js"></script>
+    <script src="crusades-data.js"></script>
+    <script src="crusades-battles.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const D = window.CRUSADES, B = window.CRUSADES_BATTLES, MAP = window.CRUSADES_MAP;
+        const $ = (id) => document.getElementById(id);
+        const view = $('view'), PAGE = 'crusades.html';
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+        /* ------------------------------ الروابط والنص ------------------------------ */
+
+        const PATH = { cr: '#', btl: 'battles.html#', emp: 'empires.html#', city: 'cities.html#', trv: 'travelers.html#', pope: 'popes.html#', in: 'in-depth.html#', day: 'on-this-day.html#', ppl: 'peoples.html#', cq: 'atlas.html#' };
+        const ICON = { cr: 'fa-chess-rook', btl: 'fa-shield-halved', emp: 'fa-crown', city: 'fa-city', trv: 'fa-route', pope: 'fa-church', in: 'fa-layer-group', day: 'fa-calendar-day', ppl: 'fa-users', cq: 'fa-map' };
+        const NAMES = { 'emp:seljuk': 'السلاجقة', 'emp:rum': 'سلاجقة الروم', 'emp:fatimid': 'الدولة الفاطمية', 'emp:zengid': 'الدولة الزنكية', 'emp:ayyubid': 'الدولة الأيوبية', 'emp:mamluk': 'دولة المماليك', 'emp:byzantine': 'الإمبراطورية البيزنطية', 'emp:hafsid': 'الدولة الحفصية', 'emp:ottoman': 'الدولة العثمانية', 'emp:french': 'فرنسا', 'emp:holy-roman': 'الإمبراطورية الرومانية المقدسة', 'emp:mongol': 'إمبراطورية المغول', 'emp:ilkhanate': 'الدولة الإيلخانية', 'emp:abbasid': 'الدولة العباسية',
+            'city:jerusalem': 'القدس', 'city:damascus': 'دمشق', 'city:aleppo': 'حلب', 'city:cairo': 'القاهرة', 'city:venice': 'البندقية', 'city:istanbul': 'إسطنبول', 'city:mosul': 'الموصل', 'city:alexandria': 'الإسكندرية', 'trv:ibn-jubayr': 'ابن جبير', 'in:nations-of-cross': 'أمم الصليب', 'in:batini': 'الفرق الباطنية', 'in:words': 'الكلمات المهاجرة', 'btl:hattin': 'معركة حطين', 'btl:mansura': 'معركة المنصورة', 'btl:ain-jalut': 'معركة عين جالوت', 'pope:crusades': 'جدول الحملات في معجم الباباوات' };
+        const href = (type, id) => (PATH[type] || '#') + id;
+        const known = (id) => CARD[id] || TABS.some(t => t[0] === id.split('/')[0]);
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'cr' && !known(id) ? s : `<a class="cr-link" href="${href(k, id)}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/﴿[^﴾]*﴾/g, (m) => `<span class="aya">${m}</span>`);
+        const bare = (t) => String(t ?? '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\*\*/g, '');
+        const titleOf = (id) => { const i = CARD[id]; return i ? i.ar : id; };
+        const chip = (key) => {
+            const [k, id] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
+            const name = k === 'day' ? `${id.split('-')[1]} ${MONTHS[id.split('-')[0] - 1]} <small>حدث في مثل هذا اليوم</small>` : k === 'cr' ? esc(titleOf(id)) : NAMES[key] || esc(id);
+            return `<a class="cr-pill" href="${href(k, id)}"><i class="fa-solid ${ICON[k]}" aria-hidden="true"></i><span>${name}</span></a>`;
+        };
+        const chips = (all, title = 'في صفحات أخرى', list = (all || []).filter(k => !k.startsWith('cr:') || known(k.slice(3)))) => list.length ? `<div class="flex flex-wrap items-center gap-2 mt-5 pt-5 border-t border-slate-200"><span class="text-sm font-bold text-slate-500">${title}:</span>${list.map(chip).join('')}</div>` : '';
+        const ul = (items) => `<ul class="list">${items.map(t => `<li>${rich(t)}</li>`).join('')}</ul>`;
+        const paras = (t) => [].concat(t).map(x => `<p>${rich(x)}</p>`).join('');
+        const sect = (icon, title, body, cls = '') => body ? `<section class="sect ar ${cls}" lang="ar"><h2><i class="fa-solid ${icon}" aria-hidden="true"></i>${title}</h2>${body}</section>` : '';
+        const facts = (rows, n) => `<dl class="facts" style="--n:${n || rows.length}">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+        const intro = (title, text) => `<div class="ar text-center max-w-3xl mx-auto mb-7" lang="ar" style="text-align:center"><h2 class="ar-name text-2xl sm:text-3xl font-extrabold text-slate-800">${title}</h2>${text ? `<p class="text-slate-600 mt-2 leading-relaxed text-lg">${rich(text)}</p>` : ''}</div>`;
+        const badge = (side) => side === 'm' ? '<span class="badge b-m">انتصر المسلمون</span>' : side === 'f' ? '<span class="badge b-f">انتصر الفرنج</span>' : '<span class="badge b-n">بلا حسم</span>';
+        const COL = { m: 'var(--m)', f: 'var(--f)', o: 'var(--o)', undefined: 'var(--cr-tx)' };
+
+        /* ------------------------------ الخارطة ------------------------------ */
+
+        // حدود الدول: لكل موضع ما هو أقرب إليه من غيره، ثم تُجمع مواضع الدولة الواحدة. وتُموّج الحدود لأنها تقريبية
+        const TERRAIN = (() => {
+            const P = D.places.map(p => ({ id: p[0], ar: p[1], rank: p[4], own: p[5], since: p[6] || 0, raw: p, at: MAP.at(p[2], p[3]) }));
+            const a = MAP.at(24, 43.8), b = MAP.at(46, 25.2), box = [[a[0], a[1], -1], [b[0], a[1], -1], [b[0], b[1], -1], [a[0], b[1], -1]];
+            const noise = (s) => { let t = s % 2147483647; return () => (t = t * 48271 % 2147483647) / 2147483647 - .5; };
+            const edges = {}, key = (i, j) => i < j ? i + '-' + j : j + '-' + i;
+            const wave = (i, j, p, q) => {   // الحد نفسه للجارين، فيُحسب مرة واحدة
+                const k = key(i, j); if (edges[k]) return edges[k].pts;
+                const [s, e] = p[0] < q[0] || p[0] === q[0] && p[1] < q[1] ? [p, q] : [q, p], r = noise((Math.min(i, j) + 7) * 1009 + (Math.max(i, j) + 3) * 9176);
+                const split = (u, v, n) => { const L = Math.hypot(v[0] - u[0], v[1] - u[1]); if (!n || L < 70) return [u]; const w = r() * L * .3, m = [(u[0] + v[0]) / 2 - (v[1] - u[1]) / L * w, (u[1] + v[1]) / 2 + (v[0] - u[0]) / L * w]; return [...split(u, m, n - 1), ...split(m, v, n - 1)]; };
+                const pts = [...split(s, e, 4), e]; edges[k] = { i, j, pts }; return pts;
+            };
+            P.forEach((p, i) => {
+                let poly = box.map(v => v.slice());   // كل رأس: x, y، ورقم الجار على الضلع الذي يبدأ منه
+                P.forEach((q, j) => {
+                    if (i === j || !poly.length) return;
+                    const mx = (p.at[0] + q.at[0]) / 2, my = (p.at[1] + q.at[1]) / 2, dx = q.at[0] - p.at[0], dy = q.at[1] - p.at[1], f = (v) => (v[0] - mx) * dx + (v[1] - my) * dy;
+                    const out = [];
+                    poly.forEach((v, n) => {
+                        const w = poly[(n + 1) % poly.length], a = f(v), b = f(w), cut = () => { const t = a / (a - b); return [v[0] + (w[0] - v[0]) * t, v[1] + (w[1] - v[1]) * t]; };
+                        if (a <= 0) { out.push(v); if (b > 0) out.push([...cut(), j]); } else if (b <= 0) out.push([...cut(), v[2]]);
+                    });
+                    poly = out;
+                });
+                p.ring = poly.flatMap((v, n) => {
+                    const w = poly[(n + 1) % poly.length]; if (v[2] < 0) return [[v[0], v[1]]];
+                    const e = wave(i, v[2], v, w), same = Math.hypot(e[0][0] - v[0], e[0][1] - v[1]) < Math.hypot(e[0][0] - w[0], e[0][1] - w[1]);
+                    return (same ? e : [...e].reverse()).slice(0, -1);
+                });
+            });
+            const line = (pts) => 'M' + pts.map(v => Math.round(v[0]) + ' ' + Math.round(v[1])).join('L');
+            P.forEach(p => { p.d = line(p.ring) + 'Z'; });
+            return { P, edges: Object.values(edges).map(e => ({ i: e.i, j: e.j, d: line(e.pts) })) };
+        })();
+        const whose = (p, y) => D.ownerOf(p.raw, y);
+        const yearLine = (y) => { let t = D.years[0]; for (const r of D.years) if (r[0] <= y) t = r; return t; };
+        // السنة الهجرية في أول السنة الميلادية (بالتقويم اليولياني) وآخرها، بالحساب
+        const hijri = (y) => { const at = (m, d) => { const a = m < 3 ? 1 : 0, j = d + Math.floor((153 * (m + 12 * a - 3) + 2) / 5) + 365 * (y + 4800 - a) + Math.floor((y + 4800 - a) / 4) - 32083; return Math.floor((30 * (j - 1948440) + 10646) / 10631); }, h = at(1, 1), z = at(12, 31); return h === z ? h + 'هـ' : `${h} – ${z}هـ`; };
+        const RC = ['#7a1f12', '#8a5a00', '#4a2b7a', '#0b4f6c', '#5b3a1e'], rc = (r, n) => r.side === 'm' ? '#14613c' : RC[n % 5];
+
+        // خط يمر بالنقاط بانحناء لطيف
+        const curve = (pts) => {
+            const n = pts.length, at = (i) => pts[Math.max(0, Math.min(n - 1, i))], o = [];
+            for (let i = 0; i < n - 1; i++) {
+                const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
+                for (let s = 0; s < 8; s++) { const t = s / 8, t2 = t * t, t3 = t2 * t; o.push([0, 1].map(k => (2 * t3 - 3 * t2 + 1) * b[k] + (t3 - 2 * t2 + t) * (c[k] - a[k]) * .4 + (3 * t2 - 2 * t3) * c[k] + (t3 - t2) * (d[k] - b[k]) * .4)); }
+            }
+            o.push(pts[n - 1]); return o;
+        };
+        const ROUTES = Object.fromEntries(D.campaigns.map(c => [c.id, c.routes.map((r, n) => { const p = r.pts.map(q => MAP.at(q[0], q[1])); return { ar: r.ar, c: rc(r, n), main: r.main, d: 'M' + curve(p).map(v => Math.round(v[0]) + ' ' + Math.round(v[1])).join('L'), p, stops: r.pts.map((q, i) => ({ ar: q[2], when: q[3], at: p[i] })).filter(s => s.ar) }; })]));
+
+        const FRAME = { levant: [[33.0, 38.0], [39.6, 30.6]], wide: [[29.2, 39.6], [42.2, 28.6]], europe: [[-9.5, 54.5], [42, 28.5]] };
+        const ui = { year: 1099, camp: '', place: '', play: 0 };
+        try { const s = JSON.parse(sessionStorage.getItem('crusades') || '{}'); if (s.year >= D.from && s.year <= D.to) ui.year = s.year; } catch (e) { }
+        const keep = () => { try { sessionStorage.setItem('crusades', JSON.stringify({ year: ui.year })); } catch (e) { } };
+
+        const M = { k: 0, x: 0, y: 0, w: 0, h: 0 };
+        const textW = (() => { const c = document.createElement('canvas').getContext('2d'), m = {}; return (t, f) => m[f + t] ??= (c.font = f, c.measureText(t).width); })();
+        const apply = () => {
+            if (!M.svg) return;
+            M.world.setAttribute('transform', `translate(${M.x} ${M.y}) scale(${M.k})`);
+            const deg = M.k * 1000, boxes = [], S = (p) => [p[0] * M.k + M.x, p[1] * M.k + M.y];
+            const hit = (b) => boxes.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+            const place = (el, at, w, h, r) => {   // موضع الاسم: فوق، ثم تحت، ثم يمين، ثم يسار
+                const t = el.querySelector('text'); if (!t) return true;
+                for (const [dx, dy, anchor] of [[0, -r - 5, 0], [0, r + h - 2, 0], [r + 4, h / 2 - 3, 1], [-r - 4, h / 2 - 3, -1]]) {
+                    const l = at[0] + dx + (anchor === 0 ? -w / 2 : anchor > 0 ? 0 : -w), b = [l - 1, at[1] + dy - h + 3, l + w + 1, at[1] + dy + 3];
+                    if (b[0] < 2 || b[2] > M.w - 2 || b[1] < 2 || hit(b)) continue;
+                    boxes.push(b); t.setAttribute('x', dx + (anchor === 0 ? 0 : anchor > 0 ? w / 2 : -w / 2)); t.setAttribute('y', dy); return true;
+                }
+                return false;
+            };
+            boxes.push([M.w - 130, 0, M.w, 66]);
+            const inside = (s) => s[0] > -20 && s[0] < M.w + 20 && s[1] > -20 && s[1] < M.h + 20;
+            M.stops.forEach(s => { const at = S(s.at), ok = inside(at); s.el.style.display = ok ? '' : 'none'; if (!ok) return; s.el.setAttribute('transform', `translate(${at[0]} ${at[1]})`); boxes.push([at[0] - 6, at[1] - 6, at[0] + 6, at[1] + 6]); });
+            M.stops.forEach(s => { if (s.el.style.display) return; const t = s.el.querySelector('text'), ok = place(s.el, S(s.at), textW(s.ar + (s.when && deg > 40 ? ' ' + s.when : ''), "800 13px Tajawal") + 4, 17, 6); t.style.display = ok ? '' : 'none'; const w = t.querySelector('tspan'); if (w) w.style.display = deg > 40 ? '' : 'none'; });
+            const need = { 1: M.stops.length ? 34 : 14, 2: M.stops.length ? 95 : 48, 3: M.stops.length ? 190 : 105 };
+            M.marks.forEach(m => {
+                const at = S(m.p.at), show = inside(at) && ui.year >= m.p.since && (deg >= need[m.p.rank] || m.fresh || m.p.id === ui.place) && !M.stops.some(s => { const q = S(s.at); return Math.hypot(q[0] - at[0], q[1] - at[1]) < 7; });
+                m.el.style.display = show ? '' : 'none'; if (show) m.el.setAttribute('transform', `translate(${at[0]} ${at[1]})`);
+                m.at = at; m.show = show;
+            });
+            [...M.marks].sort((a, b) => (b.p.id === ui.place) - (a.p.id === ui.place) || b.fresh - a.fresh || a.p.rank - b.p.rank).forEach(m => {
+                if (!m.show) return; const big = m.p.rank === 1;
+                m.el.querySelector('text').style.display = place(m.el, m.at, textW(m.p.ar, `700 ${big ? 14 : 12.5}px Tajawal`) + 4, 16, big ? 5.5 : 4) ? '' : 'none';
+            });
+        };
+        const limit = () => { const lo = M.w / MAP.W; M.k = Math.max(lo, Math.min(.75, M.k)); const fit = (p, s, v) => s < v ? (v - s) / 2 : Math.min(0, Math.max(v - s, p)); M.x = fit(M.x, MAP.W * M.k, M.w); M.y = fit(M.y, MAP.H * M.k, M.h); };
+        const fly = (k, x, y) => {
+            cancelAnimationFrame(M.fly); const a = { k: M.k, x: M.x, y: M.y }; Object.assign(M, { k, x, y }); limit(); const z = { k: M.k, x: M.x, y: M.y };
+            if (!a.k || calm() || document.hidden) return apply();
+            const c = (v) => [(M.w / 2 - v.x) / v.k, (M.h / 2 - v.y) / v.k], A = c(a), Z = c(z), t0 = performance.now();
+            const step = (t1) => { const p = Math.min(1, Math.max(0, (t1 - t0) / 450)), e = p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2, q = a.k * (z.k / a.k) ** e, f = Math.abs(z.k / a.k - 1) < .001 ? e : (1 / q - 1 / a.k) / (1 / z.k - 1 / a.k); M.k = q; M.x = M.w / 2 - (A[0] + (Z[0] - A[0]) * f) * q; M.y = M.h / 2 - (A[1] + (Z[1] - A[1]) * f) * q; if (p === 1) Object.assign(M, z); apply(); if (p < 1) M.fly = requestAnimationFrame(step); };
+            M.fly = requestAnimationFrame(step);
+        };
+        const frame = (a, b, gap = 30) => { const w = Math.max(b[0] - a[0], 1), h = Math.max(b[1] - a[1], 1), k = Math.min((M.w - gap * 2) / w, (M.h - gap * 2) / h, .32); fly(k, M.w / 2 - (a[0] + b[0]) / 2 * k, M.h / 2 - (a[1] + b[1]) / 2 * k); };
+        const frameTo = (name) => { const f = FRAME[name]; frame(MAP.at(...f[0]), MAP.at(...f[1]), 4); };
+        const home = () => {
+            if (!ui.camp) return frameTo(M.w > 620 ? 'wide' : 'levant');
+            const p = ROUTES[ui.camp].flatMap(r => r.p), xs = p.map(v => v[0]), ys = p.map(v => v[1]); frame([Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)], M.w > 620 ? 60 : 40);
+        };
+
+        const paintYear = () => {
+            const y = ui.year, T = TERRAIN, own = T.P.map(p => whose(p, y)), old = T.P.map(p => y > D.from ? whose(p, y - 1) : whose(p, y));
+            M.cells.forEach((el, i) => { const o = own[i]; el.setAttribute('fill', o ? D.owners[o].c : 'none'); el.setAttribute('stroke', o ? D.owners[o].c : 'none'); });
+            M.lines.setAttribute('d', T.edges.filter(e => own[e.i] !== own[e.j] && own[e.i] && own[e.j]).map(e => e.d).join(''));
+            M.outer.setAttribute('d', T.edges.filter(e => !own[e.i] !== !own[e.j]).map(e => e.d).join(''));
+            M.marks.forEach(m => { const o = own[m.i]; m.fresh = o !== old[m.i] && !!old[m.i]; m.el.classList.toggle('is-new', m.fresh); m.el.classList.toggle('is-on', m.p.id === ui.place); m.el.querySelector('.dot').setAttribute('fill', o ? D.owners[o].c : '#8a8272'); });
+            $('yr').textContent = y + 'م'; $('yh').textContent = hijri(y); $('range').value = y; $('range').setAttribute('aria-valuetext', y + ' ميلادي');
+            const seen = [...new Set(own.filter(Boolean))], group = (s, t) => { const l = seen.filter(o => D.owners[o].s === s); return l.length ? `<div class="legend"><b class="text-slate-500">${t}:</b>${l.map(o => `<span><i class="sw" style="--c:${D.owners[o].c}"></i>${D.owners[o].ar}</span>`).join('')}</div>` : ''; };
+            $('legend').innerHTML = group('f', 'الفرنج') + group('m', 'المسلمون') + group('o', 'غيرهم') + (ui.camp ? `<div class="legend"><b class="text-slate-500">المسار:</b>${ROUTES[ui.camp].map(r => `<span><i class="ln" style="--c:${r.c}"></i>${esc(r.ar)}</span>`).join('')}</div>` : '');
+            const moved = T.P.map((p, i) => ({ p, a: old[i], b: own[i] })).filter(m => m.p.ar && m.a && m.a !== m.b), row = (m) => `<li class="flex items-center gap-2 flex-wrap py-1"><button class="cr-link font-bold" data-place="${m.p.id}">${m.p.ar}</button><span class="text-slate-500">من</span><span class="dot" style="--c:${D.owners[m.a].c}"></span>${D.owners[m.a].ar}<span class="text-slate-500">إلى</span><span class="dot" style="--c:${D.owners[m.b].c}"></span>${D.owners[m.b].ar}</li>`;
+            const line = yearLine(y), near = [...D.campaigns.filter(c => c.y <= y && c.y2 >= y).map(c => c.id), ...[...B.battles, ...B.refs].filter(b => b.y === y || b.y0 && b.y0 <= y && b.y >= y).map(b => b.id)];
+            const c = ui.camp && D.campaignById[ui.camp], pl = ui.place && T.P.find(p => p.id === ui.place);
+            $('panel').innerHTML = `${pl ? `
+                <div class="mb-5 pb-5 border-b border-slate-200"><div class="flex justify-between items-start gap-2"><h3 class="ar-name text-xl font-extrabold text-slate-800">${pl.ar}: بيد من كانت؟</h3><button class="cr-btn" data-place="" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
+                <ol class="steps mt-3">${pl.own.map(([yy, o], n) => `<li style="--c:${D.owners[o].c}"><button class="cr-link font-bold" data-year="${yy}">${yy}م</button> ${D.owners[o].ar}${n === 0 ? ' <span class="text-slate-500 text-sm">(أول ما تعرضه الخارطة)</span>' : ''}</li>`).join('')}</ol></div>` : ''}
+                ${c ? `<div class="mb-5 pb-5 border-b border-slate-200"><div class="flex justify-between items-start gap-2"><h3 class="ar-name text-xl font-extrabold text-slate-800">${c.ar}</h3><button class="cr-btn" data-camp="" aria-label="إخفاء المسار"><i class="fa-solid fa-xmark"></i></button></div>
+                <p class="text-sm text-slate-500 font-semibold">${c.when.join(' · ')}</p><p class="mt-2 leading-relaxed">${rich(c.path)}</p>
+                ${ROUTES[c.id].map(r => `<p class="font-bold mt-4 mb-1.5 flex items-center gap-2" style="color:${r.c}"><i class="fa-solid fa-route text-xs"></i>${esc(r.ar)}</p><ol class="steps">${r.stops.map(s => `<li style="--c:${r.c}"><b>${esc(s.ar)}</b>${s.when ? ` <span class="text-slate-500 text-sm">${esc(s.when)}</span>` : ''}</li>`).join('')}</ol>`).join('')}
+                <a class="cr-btn mt-3" href="#${c.id}"><i class="fa-solid fa-book-open"></i>بطاقة الحملة</a></div>` : ''}
+                <p class="ar-name font-extrabold text-2xl text-slate-800" aria-live="polite">${y}م</p>
+                ${line[0] !== y ? `<p class="text-sm text-slate-500 font-semibold mt-1">آخر ما جرى، سنة ${line[0]}م:</p>` : ''}
+                <p class="leading-loose mt-1">${rich(line[1])}</p>
+                ${moved.length ? `<p class="text-sm font-bold text-slate-500 mt-4 mb-1">ما انتقل هذه السنة</p><ul class="leading-relaxed text-[15px]">${moved.slice(0, 14).map(row).join('')}</ul>${moved.length > 14 ? `<p class="text-sm text-slate-500">ومواضع أخرى (${moved.length - 14})</p>` : ''}` : ''}
+                ${near.length ? `<p class="text-sm font-bold text-slate-500 mt-4 mb-2">بطاقات هذه السنة</p><div class="flex flex-wrap gap-2">${near.map(id => chip('cr:' + id)).join('')}</div>` : ''}`;
+            keep(); apply();
+        };
+        const setYear = (y, stay) => { ui.year = Math.max(D.from, Math.min(D.to, +y)); if (!stay) stop(); paintYear(); };
+        const stop = () => { clearInterval(ui.play); ui.play = 0; const b = $('play'); if (b) { b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>شغّل'; } };
+        const play = () => {
+            if (ui.play) return stop();
+            if (ui.year >= D.to) ui.year = D.from;
+            $('play').setAttribute('aria-pressed', 'true'); $('play').innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i>أوقف';
+            const stops = [...new Set([D.from, ...D.years.map(r => r[0]), D.to])];   // ينتقل بين السنوات التي تغيّر فيها شيء
+            ui.play = setInterval(() => { const n = stops.find(s => s > ui.year); if (!n || !$('range')) return stop(); setYear(n, true); if (n === D.to) stop(); }, 1500);
+        };
+        const drawRoute = () => {
+            const R = ui.camp ? ROUTES[ui.camp] : [];
+            M.routes.innerHTML = R.map(r => `<path d="${r.d}" fill="none" stroke="#fffdf8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`).join('') + R.map(r => `<path d="${r.d}" fill="none" stroke="${r.c}" stroke-width="${r.main ? 4.5 : 3.5}" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+            M.stopLayer.innerHTML = ''; M.stops = [];
+            R.forEach(r => r.stops.forEach(s => { if (M.stops.some(o => o.ar === s.ar && Math.hypot(o.at[0] - s.at[0], o.at[1] - s.at[1]) < 200)) return; const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'st'); g.innerHTML = `<circle r="5" stroke="${r.c}"></circle><text text-anchor="middle">${esc(s.ar)}${s.when ? `<tspan> ${esc(s.when)}</tspan>` : ''}</text>`; M.stopLayer.append(g); M.stops.push({ ...s, el: g }); }));
+            document.querySelectorAll('[data-camp]').forEach(b => { if (b.classList.contains('camp')) b.setAttribute('aria-pressed', b.dataset.camp === ui.camp); });
+        };
+        const pick = (id) => { ui.camp = id; ui.place = ''; stop(); if (id) ui.year = D.campaignById[id].y; drawRoute(); paintYear(); home(); history.replaceState(null, '', id ? '#map/' + id : '#map'); };
+
+        const mapView = (arg) => {
+            stop();
+            if (/^\d{4}$/.test(arg || '')) { ui.year = Math.max(D.from, Math.min(D.to, +arg)); ui.camp = ''; ui.place = ''; } else if (D.campaignById[arg]) { ui.camp = arg; ui.year = D.campaignById[arg].y; ui.place = ''; } else if (TERRAIN.P.some(p => p.id === arg && p.ar)) { ui.place = arg; ui.camp = ''; } else { ui.camp = ''; ui.place = ''; }
+            const J = [1095, 1100, 1124, 1144, 1174, 1187, 1192, 1229, 1244, 1268, 1291, 1302];
+            view.innerHTML = `
+                <div class="ar mb-3" lang="ar"><p class="font-bold text-slate-600 mb-2 text-[15px]">اختر حملة ليظهر مسارها وحده:</p>
+                <div class="scroll-row lg:flex-wrap"><button class="cr-btn camp" data-camp="" aria-pressed="${!ui.camp}">بلا مسار</button>${D.campaigns.map(c => `<button class="cr-btn camp" data-camp="${c.id}" aria-pressed="${ui.camp === c.id}">${c.ar.replace('الحملة ', '')} <small class="text-slate-500 font-semibold">${c.y}</small></button>`).join('')}</div></div>
+                <div class="stage-grid" dir="rtl">
+                    <div>
+                        <div class="map-box" dir="ltr">
+                            <svg id="map" tabindex="0" role="application" aria-label="خارطة الحروب الصليبية: اسحب للتحريك، وكبّر بالعجلة أو بإصبعين أو بمفتاحي + و -">
+                                <g id="world"><rect x="0" y="0" width="${MAP.W}" height="${MAP.H}" fill="#f1ead9"/><g id="cells" opacity=".62">${TERRAIN.P.map(p => `<path d="${p.d}" stroke-width="1.2" stroke-linejoin="round"/>`).join('')}</g>
+                                <path id="outer" fill="none" stroke="#fffdf8" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/><path id="lines" fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="${MAP.rivers}" fill="none" stroke="#7fa9bd" stroke-width="1.3" transform="scale(1)"/><path d="${MAP.lakes}" fill="#cfe0e4" stroke="#7fa9bd" stroke-width=".8"/>
+                                <path d="M0 0H${MAP.W}V${MAP.H}H0Z${MAP.land}" fill="#d3e2e6" fill-rule="evenodd" stroke="#8b9fa3" stroke-width=".9" stroke-linejoin="round"/><g id="routes"></g></g>
+                                <g id="marks">${TERRAIN.P.map((p, i) => p.ar && p.rank ? `<g class="mk r${p.rank}" data-mark="${i}"><circle class="hit" r="13"></circle><circle class="dot" r="${p.rank === 1 ? 5.5 : 4}"></circle><text text-anchor="middle">${p.ar}</text></g>` : '').join('')}</g><g id="stops"></g>
+                            </svg>
+                            <div class="map-year" dir="rtl"><b id="yr"></b><span id="yh"></span></div>
+                            <div class="map-tools"><button data-zoom="1.7" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button><button data-zoom="0.588" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button><button data-frame="home" aria-label="موضع البداية"><i class="fa-solid fa-expand"></i></button></div>
+                        </div>
+                        <div class="panel time-bar ar" lang="ar">
+                            <div class="flex items-center gap-2 flex-wrap mb-1"><button id="play" class="cr-btn" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i>شغّل</button><button class="cr-btn" data-step="-1" aria-label="السنة السابقة"><i class="fa-solid fa-chevron-right"></i></button><button class="cr-btn" data-step="1" aria-label="السنة التالية"><i class="fa-solid fa-chevron-left"></i></button><span class="flex-grow"></span><button class="cr-btn" data-frame="levant">الشام</button><button class="cr-btn" data-frame="wide">المشرق</button><button class="cr-btn" data-frame="europe">أوروبا والمشرق</button></div>
+                            <input id="range" type="range" min="${D.from}" max="${D.to}" step="1" aria-label="السنة، الأقدم يمينًا">
+                            <div class="time-marks" aria-hidden="true">${[1100, 1150, 1200, 1250, 1300].map(y => `<span style="right:${(y - D.from) / (D.to - D.from) * 100}%">${y}</span>`).join('')}</div>
+                            <div class="scroll-row mt-2 pt-2 border-t border-slate-200">${J.map(y => `<button class="cr-btn" data-year="${y}">${y}</button>`).join('')}</div>
+                        </div>
+                        <div id="legend" class="ar mt-3 grid gap-1.5" lang="ar"></div>
+                        <p class="ar text-sm text-slate-500 leading-relaxed mt-3" lang="ar">الحدود تقريبية: لم تكن للدول يومئذ حدود مرسومة، بل قلاع وقرى تُقسم غلالها أحيانًا بين الطرفين. ويُنسب كل موضع إلى من كان بيده في آخر السنة. والسواحل بصورتها اليوم. اضغط أي مدينة لترى من تعاقب عليها.</p>
+                    </div>
+                    <div id="panel" class="panel side ar p-5" lang="ar"></div>
+                </div>`;
+            Object.assign(M, { svg: $('map'), world: $('world'), lines: $('lines'), outer: $('outer'), routes: $('routes'), stopLayer: $('stops'), cells: [...$('cells').children], stops: [], k: 0 });
+            M.marks = [...$('marks').children].map(el => ({ el, i: +el.dataset.mark, p: TERRAIN.P[+el.dataset.mark], fresh: false }));
+            const r = M.svg.getBoundingClientRect(); M.w = r.width; M.h = r.height;
+            drawRoute(); home(); paintYear(); gestures();
+        };
+        const gestures = () => {
+            const el = M.svg, pt = new Map(); let moved = 0, pinch = 0;
+            const at = (e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+            const zoom = (f, c) => { const k = M.k; M.k *= f; limit(); const q = M.k / k; M.x = c[0] - (c[0] - M.x) * q; M.y = c[1] - (c[1] - M.y) * q; limit(); apply(); };
+            M.zoom = (f) => { const k = M.k * f; fly(k, M.w / 2 - (M.w / 2 - M.x) * f, M.h / 2 - (M.h / 2 - M.y) * f); };
+            el.addEventListener('pointerdown', (e) => { cancelAnimationFrame(M.fly); pt.set(e.pointerId, at(e)); if (pt.size === 1) moved = 0; el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); });
+            el.addEventListener('pointermove', (e) => {
+                if (!pt.has(e.pointerId)) return; const a = pt.get(e.pointerId), b = at(e); pt.set(e.pointerId, b); moved += Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]);
+                if (pt.size === 1) { M.x += b[0] - a[0]; M.y += b[1] - a[1]; limit(); apply(); }
+                else { const [p, q] = [...pt.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch) zoom(d / pinch, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]); pinch = d; }
+            });
+            const up = (e) => {
+                const one = pt.size === 1, p = pt.get(e.pointerId); pt.delete(e.pointerId); pinch = 0; if (!pt.size) el.classList.remove('is-drag');
+                if (e.type === 'pointerup' && one && moved < 8 && p) { const m = M.marks.filter(m => m.show).map(m => [m, Math.hypot(m.at[0] - p[0], m.at[1] - p[1])]).sort((a, b) => a[1] - b[1])[0]; ui.place = m && m[1] < 24 ? m[0].p.id : ''; paintYear(); if (ui.place && innerWidth < 1024) $('panel').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' }); }
+            };
+            el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+            el.addEventListener('wheel', (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0016), at(e)); }, { passive: false });
+            el.addEventListener('keydown', (e) => { const s = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (s) { M.x += s[0]; M.y += s[1]; limit(); apply(); e.preventDefault(); } else if (e.key === '+' || e.key === '=') M.zoom(1.5); else if (e.key === '-') M.zoom(.667); });
+            $('range').addEventListener('input', (e) => setYear(e.target.value));
+        };
+        addEventListener('resize', () => { if (!M.svg || !M.svg.isConnected) return; const r = M.svg.getBoundingClientRect(); if (r.width === M.w && r.height === M.h) return; M.w = r.width; M.h = r.height; home(); });
+        if (document.fonts) document.fonts.ready.then(() => { if (M.svg && M.svg.isConnected) apply(); });
+
+        /* ------------------------------ القصة والدوافع ------------------------------ */
+
+        const mapBtn = (y, text) => `<a class="cr-btn" href="#map/${y}"><i class="fa-solid fa-map" aria-hidden="true"></i>${text || `الخارطة سنة ${y}م`}</a>`;
+        const storyView = (arg) => {
+            const S = D.story;
+            view.innerHTML = `${intro('القصة في عشر دقائق', S.lead)}
+                <div class="scroll-row lg:justify-center lg:flex-wrap mb-6 ar" lang="ar">${S.parts.map((p, i) => `<a class="cr-btn" href="#story/${p.id}">${i + 1}. ${p.ar}</a>`).join('')}</div>
+                <div class="max-w-3xl mx-auto grid gap-5" dir="rtl">${S.parts.map((p, i) => `
+                    <section id="story-${p.id}" class="sect ar" lang="ar"><p class="text-sm font-bold text-slate-500">${p.span} <span class="font-medium">· ${p.h}</span></p>
+                    <h2 class="!mb-3"><span class="cr-chip">${i + 1}</span>${p.ar}</h2><div class="text-[17.5px] text-slate-800">${paras(p.text)}</div>
+                    <div class="flex flex-wrap gap-2 mt-5">${mapBtn(p.year)}${p.cards.map(id => id === 'why' ? `<a class="cr-pill" href="#why"><i class="fa-solid fa-circle-question"></i>لماذا جاؤوا؟</a>` : chip('cr:' + id)).join('')}</div></section>`).join('')}
+                    ${sect('fa-list-check', 'الخلاصة', ul(S.sum))}</div>`;
+        };
+        const whyView = () => {
+            const W = D.why, group = (l) => `<div class="grid md:grid-cols-3 gap-4" dir="rtl">${l.map(g => sect(g.icon, g.ar, ul(g.items))).join('')}</div>`;
+            view.innerHTML = `${intro('لماذا جاؤوا؟', W.lead)}<h2 class="h2 ar" lang="ar"><i class="fa-solid fa-ship"></i>دوافع الفرنج</h2>${group(W.them)}
+                <div class="mt-4">${sect('fa-scale-balanced', 'ماذا يقول المؤرخون؟', paras(W.debate))}</div>
+                <h2 class="h2 ar mt-9" lang="ar"><i class="fa-solid fa-moon"></i>حال المسلمين قبلها</h2>${group(W.us)}
+                <div class="mt-4 grid lg:grid-cols-3 gap-4" dir="rtl"><div class="lg:col-span-2">${sect('fa-people-arrows', W.between.ar, paras(W.between.text))}</div><div class="note ar self-start" lang="ar"><p class="font-bold mb-1">في التاريخ</p><p>${rich(W.dateNote)}</p></div></div>
+                <div class="flex flex-wrap justify-center gap-2 mt-6" dir="rtl">${mapBtn(1095, 'المشرق سنة 1095م')}${chip('emp:seljuk')}${chip('emp:fatimid')}${chip('emp:byzantine')}${chip('in:nations-of-cross')}</div>`;
+        };
+
+        /* ------------------------------ الحملات ------------------------------ */
+
+        const campaignsView = () => {
+            const N = D.numbering;
+            view.innerHTML = `${intro('الحملات إلى المشرق', `${D.campaigns.length} حملة، منها ثمان لها أرقام في الترقيم الشائع، والباقي سقط من الترقيم أو لم يُتفق عليه.`)}
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" dir="rtl">${D.campaigns.map(c => `<a class="card ar" lang="ar" href="#${c.id}" style="--c:${/^(الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة)$/.test(c.num) ? '#a98f3c' : 'var(--border-strong)'}">
+                    <span class="flex items-start justify-between gap-2"><b class="ar-name text-xl font-extrabold text-slate-800">${c.ar}</b><span class="badge b-n shrink-0">${c.num}</span></span>
+                    <span class="text-sm font-bold text-slate-500 mt-0.5">${c.when[0]} <span class="font-medium">· ${c.when[1]}</span></span>
+                    <span class="mt-2 leading-relaxed"><b>الهدف:</b> ${rich(c.goal)}</span><span class="mt-1.5 leading-relaxed text-slate-600">${bare(c.result)}</span></a>`).join('')}</div>
+                <div class="mt-6 max-w-4xl mx-auto">${sect('fa-list-ol', N.title, paras(N.text))}</div>
+                <div class="flex justify-center gap-2 mt-5 flex-wrap" dir="rtl">${chip('pope:crusades')}</div>`;
+        };
+        const step = (list, i) => `<nav class="flex gap-3 mt-6" dir="rtl" lang="ar" aria-label="السابق والتالي">${[[i - 1, 'fa-arrow-right', 'قبلها', 'text-right'], [i + 1, 'fa-arrow-left', 'بعدها', 'text-left']].map(([n, ic, t, cl]) => list[n] ? `<a class="panel ar-name flex-1 min-w-0 px-4 py-3 ${cl} hover:brightness-95" href="#${list[n].id}"><span class="block text-xs font-bold text-slate-500"><i class="fa-solid ${ic} mx-1"></i>${t}</span><b class="block text-slate-800">${esc(list[n].ar)}</b></a>` : '<span class="flex-1"></span>').join('')}</nav>`;
+        const head = (title, en, extra) => `<div class="text-center mb-6"><h1 class="ar-name text-3xl md:text-4xl font-extrabold text-slate-800 leading-tight" dir="rtl" lang="ar">${esc(title)}</h1><p class="text-lg text-slate-500 mt-1">${esc(en)}</p>${extra ? `<div class="flex flex-wrap justify-center gap-2 mt-3" dir="rtl">${extra}</div>` : ''}</div>`;
+
+        const campaignCard = (c) => {
+            view.innerHTML = `${head(c.ar, c.en, `<span class="cr-chip">الترقيم: ${c.num}</span>`)}
+                <div class="grid gap-4" dir="rtl"><section class="sect ar" lang="ar">${facts([['التاريخ', `${c.when[0]}<small>${c.when[1]}</small>`], ['الهدف', rich(c.goal)], ['من دعا إليها', `<span class="font-medium">${rich(c.caller)}</span>`]])}
+                    <p class="mt-5"><b>المسار:</b> ${rich(c.path)}</p><div class="flex flex-wrap gap-2 mt-4">${mapBtn(c.id, 'مسارها على الخارطة')}</div>${chips(c.links)}</section>
+                <div class="grid lg:grid-cols-2 gap-4">
+                    ${sect('fa-user-shield', 'القادة', `<ul class="space-y-1.5">${c.lead.map(([n, t]) => `<li><b class="text-slate-800">${esc(n)}</b>: ${rich(t)}</li>`).join('')}</ul>`)}
+                    ${sect('fa-flag-checkered', 'النتيجة', paras(c.result))}
+                    ${sect('fa-timeline', 'ما جرى', ul(c.what))}
+                    ${sect('fa-moon', 'ماذا فعل المسلمون؟', paras(c.muslims))}
+                    ${c.note ? `<div class="note ar lg:col-span-2" lang="ar"><p>${rich(c.note)}</p></div>` : ''}</div></div>${step(D.campaigns, D.campaigns.indexOf(c))}`;
+        };
+
+        /* ------------------------------ المعارك ------------------------------ */
+
+        const LANDS = { Turkey: ['تركيا', 'turkey'], Syria: ['سوريا', 'syria'], Egypt: ['مصر', 'egypt'] };
+        const ALLB = [...B.refs, ...B.battles].sort((a, b) => a.y - b.y);
+        let bf = '';
+        const battlesView = () => {
+            const list = ALLB.filter(b => !bf || b.side === bf), n = (s) => ALLB.filter(b => b.side === s).length;
+            view.innerHTML = `${intro('المعارك والحصارات', `${ALLB.length} معركة وحصارًا من نيقية إلى عكا. وحطين والمنصورة بطاقتاهما في صفحة المعارك الفاصلة.`)}
+                <div class="flex flex-wrap justify-center gap-2 mb-5" dir="rtl" role="group" aria-label="المنتصر">${[['', `الكل (${ALLB.length})`], ['m', `انتصر المسلمون (${n('m')})`], ['f', `انتصر الفرنج (${n('f')})`]].map(([k, t]) => `<button class="cr-btn" data-side="${k}" aria-pressed="${bf === k}">${t}</button>`).join('')}</div>
+                <ol class="tl panel p-2 sm:p-4 ar" lang="ar">${list.map(b => `<li><a class="row" id="b-${b.id}" href="${b.ref ? 'battles.html#' + b.ref : '#' + b.id}" style="--c:${COL[b.side]}"><span class="pt" aria-hidden="true"></span><span class="dt ar-name font-bold pt-0.5">${b.ref ? b.y + 'م' : b.date[0].match(/\d{4}/g).pop() + 'م'} <span class="text-sm font-medium text-slate-500">· ${b.h}</span></span>
+                    <span class="tx min-w-0"><b class="tt ar-name text-lg font-extrabold text-slate-800">${b.ar}</b> ${badge(b.side)}${b.ref ? ' <span class="badge b-n"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> البطاقة في Battles</span>' : ''}<span class="block text-slate-600 leading-relaxed mt-0.5">${esc(b.sum)}</span></span></a></li>`).join('')}</ol>`;
+        };
+        const sideHtml = (b, i) => { const s = b.sides[i]; return `<div class="p-5 sm:p-6 min-w-0"><h3 class="ar-name text-lg font-extrabold text-slate-800">${esc(s.name)}${b.win === i ? ' <span class="badge b-n">المنتصر</span>' : ''}</h3>
+            ${s.states ? `<div class="flex flex-wrap gap-2 mt-2.5">${s.states.map(([id, n]) => `<a class="cr-pill" href="empires.html#${id}"><i class="fa-solid fa-crown"></i>${n || NAMES['emp:' + id]}</a>`).join('')}</div>` : ''}
+            <p class="text-xs font-bold text-slate-500 mt-4 mb-1.5">القادة</p><ul class="space-y-1.5">${s.lead.map(([n, t]) => `<li class="leading-relaxed"><b class="text-slate-800">${esc(n)}</b>: ${esc(t)}</li>`).join('')}</ul>
+            <p class="text-xs font-bold text-slate-500 mt-4 mb-1">القوات (تقدير)</p><p class="leading-relaxed">${esc(s.force)}</p><p class="text-xs font-bold text-slate-500 mt-4 mb-1">الخسائر (تقدير)</p><p class="leading-relaxed">${esc(s.loss)}</p></div>`; };
+        const battleCard = (b) => {
+            const place = `${esc(b.place)}<small>${b.lands.map(l => LANDS[l] ? `<a class="cr-link" href="travel-open.html#${LANDS[l][1]}">${LANDS[l][0]}</a>` : l).join('، ')} · <a class="cr-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${b.map}">الموقع${b.approx ? ' (تقريبي)' : ''}</a></small>`;
+            view.innerHTML = `${head(b.ar, b.en, badge(b.side) + (b.aka.length ? `<span class="text-slate-600 ar-name">تُعرف أيضًا: ${esc(b.aka.join('، '))}</span>` : ''))}
+                <div class="grid gap-4" dir="rtl"><section class="sect ar" lang="ar"><p class="text-lg text-slate-800">${esc(b.sum)}</p><div class="mt-4">${facts([['التاريخ', `${b.date[0]}<small>${b.date[1]}</small>`], ['المكان', place], ['المنتصر', esc(b.winner)]])}</div>
+                    <div class="flex flex-wrap gap-2 mt-4">${mapBtn(Math.min(D.to, b.y))}</div>${chips((b.otd || []).map(k => 'day:' + k))}</section>
+                <section class="panel overflow-hidden ar" lang="ar"><div class="side-by">${sideHtml(b, 0)}${sideHtml(b, 1)}</div></section>
+                <div class="grid lg:grid-cols-2 gap-4">${sect('fa-magnifying-glass-chart', 'السبب', paras(b.cause))}
+                    ${sect('fa-timeline', 'سير المعركة', `<ol class="steps">${b.stages.map(([d, t]) => `<li><b style="color:var(--cr-tx)">${esc(d)}</b><br>${rich(t)}</li>`).join('')}</ol>`, 'lg:row-span-2')}
+                    ${sect('fa-bolt', 'لحظة الحسم', paras(b.key))}${sect('fa-flag-checkered', 'النتائج القريبة', ul(b.near))}${sect('fa-seedling', 'النتائج البعيدة', ul(b.far))}
+                    ${sect('fa-shuffle', 'ماذا لو انتهت بالعكس؟ <span class="badge b-n">افتراض لا تاريخ</span>', paras(b.whatif))}${sect('fa-lightbulb', 'معلومة لافتة', paras(b.fact))}
+                    ${b.note ? sect('fa-scale-balanced', 'اختلاف الروايات', paras(b.note), 'lg:col-span-2') : ''}</div></div>${step(ALLB, ALLB.indexOf(b))}`;
+        };
+        const refCard = (b) => { view.innerHTML = `${head(b.ar, b.id === 'hattin' ? 'Battle of Hattin' : 'Battle of Mansurah', badge(b.side))}<section class="sect ar max-w-2xl mx-auto" lang="ar"><p class="text-lg">${esc(b.sum)}</p><p class="mt-3 text-slate-500">${b.y}م · ${b.h} · ${b.place}</p><div class="flex flex-wrap gap-2 mt-5"><a class="cr-btn" href="battles.html#${b.ref}"><i class="fa-solid fa-shield-halved"></i>البطاقة كاملة في Battles</a>${mapBtn(b.y)}</div></section>${step(ALLB, ALLB.indexOf(b))}`; };
+
+        /* ------------------------------ الإمارات ------------------------------ */
+
+        const statesView = () => {
+            const a = 1095, b = 1300, pc = (y) => (y - a) / (b - a) * 100;
+            view.innerHTML = `${intro('الإمارات الأربع، وقبرص', 'أربع دول قامت في عشر سنين، وسقطت واحدة بعد أخرى في 150 سنة.')}
+                <div class="panel p-5 mb-5 ar" lang="ar">${D.states.map(s => `<a href="#${s.id}" class="block py-2"><span class="flex justify-between gap-2 font-bold"><span>${s.ar}</span><span class="text-slate-500 text-sm">${s.span}</span></span><span class="block relative h-4 mt-1 rounded bg-slate-100 border border-slate-200 overflow-hidden"><i class="absolute top-0 bottom-0 rounded" style="right:${pc(s.from)}%;width:${Math.min(100, pc(s.to)) - pc(s.from)}%;background:${D.owners[s.owner].c}"></i></span></a>`).join('')}<p class="text-sm text-slate-500 mt-1 flex justify-between"><span>1095م</span><span>1300م</span></p></div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" dir="rtl">${D.states.map(s => `<a class="card ar" lang="ar" href="#${s.id}" style="--c:${D.owners[s.owner].c}"><b class="ar-name text-xl font-extrabold text-slate-800">${s.ar}</b><span class="text-sm font-bold text-slate-500">${s.span} <span class="font-medium">· ${s.h}</span></span><span class="mt-2 leading-relaxed">${esc(s.sum)}</span><span class="mt-2 text-slate-600"><b>أسقطها:</b> ${s.by}</span></a>`).join('')}</div>`;
+        };
+        const stateCard = (s) => {
+            view.innerHTML = `${head(s.ar, s.en, `<span class="cr-chip">${s.span}</span><span class="cr-chip">${s.h}</span>`)}<div class="grid gap-4" dir="rtl"><section class="sect ar" lang="ar"><p class="text-lg text-slate-800">${rich(s.sum)}</p><div class="mt-4">${facts([['الحدود', `<span class="font-medium">${rich(s.borders)}</span>`], ['القلاع', `<span class="font-medium">${rich(s.castles)}</span>`], ['من أسقطها', s.by]])}</div><div class="flex flex-wrap gap-2 mt-4">${mapBtn(s.year)}</div>${chips(s.links)}</section>
+                <div class="grid lg:grid-cols-2 gap-4">${sect('fa-seedling', 'القيام', paras(s.rise))}${sect('fa-flag', 'السقوط', paras(s.fall))}
+                ${sect('fa-crown', 'الحكام', `<table class="tbl"><tbody>${s.rulers.map(r => `<tr><th>${esc(r[0])}</th><td class="whitespace-nowrap text-slate-600">${r[1]}</td><td>${rich(r[2])}</td></tr>`).join('')}</tbody></table>`, 'lg:col-span-2')}
+                ${s.note ? `<div class="note ar lg:col-span-2" lang="ar"><p>${rich(s.note)}</p></div>` : ''}</div></div>${step(D.states, D.states.indexOf(s))}`;
+        };
+        /* ------------------------------ التبويبات والمسار ------------------------------ */
+
+        const TABS = [
+            ['map', 'Map', 'fa-map', mapView], ['story', 'Story', 'fa-book-open', storyView], ['why', 'Why', 'fa-circle-question', whyView],
+            ['campaigns', 'Campaigns', 'fa-route', campaignsView], ['battles', 'Battles', 'fa-shield-halved', battlesView], ['states', 'States', 'fa-chess-rook', statesView]
+        ];
+        // كل بطاقة: عنوانها، وتبويبها، وطريقة عرضها. ومن بطاقته داخل صفحة تبويبه فلا show له
+        const CARD = {};
+        D.campaigns.forEach(c => CARD[c.id] = { ar: c.ar, en: c.en, tab: 'campaigns', show: () => campaignCard(c) });
+        ALLB.forEach(b => CARD[b.id] = { ar: b.ar, en: b.en || b.ar, tab: 'battles', show: () => (b.ref ? refCard : battleCard)(b) });
+        D.states.forEach(s => CARD[s.id] = { ar: s.ar, en: s.en, tab: 'states', show: () => stateCard(s) });
+
+        const paintTabs = (on) => { $('tabs').innerHTML = `<div class="scroll-row xl:flex-wrap xl:justify-center">${TABS.map(([id, t, ic]) => `<a class="cr-tab" href="#${id}" ${on === id ? 'aria-current="page"' : ''}><i class="fa-solid ${ic} text-xs" aria-hidden="true"></i>${t}</a>`).join('')}</div>`; const c = $('tabs').querySelector('[aria-current]'), r = $('tabs').firstChild; if (c) r.scrollLeft = c.offsetLeft - r.offsetLeft - (r.clientWidth - c.clientWidth) / 2; };
+        const crumb = (tab, name) => {
+            const sep = '<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>', t = TABS.find(x => x[0] === tab);
+            $('breadcrumb').innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>${sep}<a href="history.html" class="hover:text-slate-900 transition font-medium">History</a>${sep}<a href="${PAGE}#map" class="hover:text-slate-900 transition">Crusades</a>${sep}<a href="#${tab}" class="hover:text-slate-900 transition">${t[1]}</a>${name ? `${sep}<span class="text-slate-800" dir="auto">${esc(name)}</span>` : ''}`;
+            $('breadcrumb').scrollLeft = 9999; document.title = `${name ? name + ' · ' : ''}${t[1]} · Crusades | hejaili.com`;
+        };
+        const spot = (el) => { if (!el) return; el.classList.add('is-target'); el.scrollIntoView({ block: el.offsetHeight > innerHeight * .7 ? 'start' : 'center' }); setTimeout(() => el.classList.remove('is-target'), 2600); };
+
+        let last = '', deep = false; const pos = {};
+        const route = () => {
+            stop(); let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
+            if (last) pos[last] = deep;
+            const [a, b] = h.split('/'), tab = TABS.find(t => t[0] === (a || 'map')), card = CARD[a];
+            M.svg = null; $('hero').style.display = tab ? '' : 'none';
+            if (tab) {
+                paintTabs(tab[0]); crumb(tab[0]); tab[3](b);
+                const el = b && $(`${tab[0]}-${b}`); if (el) spot(el); else scrollTo(0, pos[h] || 0);
+            } else if (card) {
+                paintTabs(card.tab); crumb(card.tab, card.ar);
+                if (card.show) { card.show(); scrollTo(0, 0); } else { TABS.find(t => t[0] === card.tab)[3](a); $('hero').style.display = ''; spot($('i-' + a)); }
+            } else {
+                paintTabs(''); crumb('map'); view.innerHTML = `<div class="panel p-12 text-center max-w-2xl mx-auto"><p class="ar-name text-slate-600 mb-5" dir="rtl" lang="ar">لا توجد بطاقة بهذا الاسم.</p><a href="#map" class="cr-link font-semibold">Crusades</a></div>`;
+            }
+            last = h;
+        };
+        addEventListener('scroll', () => { deep = scrollY; }, { passive: true });
+        addEventListener('hashchange', route);
+        document.addEventListener('click', (ev) => {
+            const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.camp !== undefined) pick(d.camp);
+            else if (d.year) setYear(d.year);
+            else if (d.step) setYear(ui.year + +d.step);
+            else if (d.place !== undefined) { ui.place = d.place; paintYear(); }
+            else if (d.zoom) M.zoom(+d.zoom);
+            else if (d.frame) d.frame === 'home' ? home() : frameTo(d.frame);
+            else if (b.id === 'play') play();
+            else if (d.side !== undefined) { bf = d.side; battlesView(); }
+        });
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
