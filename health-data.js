@@ -58,6 +58,7 @@
      • أكثر دراسات الطعام رصدية، فيُكتب «ارتبط» لا «يسبب» ولا «يعالج». ولا يُكتب أن طعامًا يعالج مرضًا أو يغني عن دواء، ولا جرعة علاجية.
      • الآيات من نص المصحف في saah.html ، والحديث بلفظه ومن أخرجه، والبيت من ديوان أو كتاب قديم. وما لم يوجد له شيء تُترك خانته.
      • لا تُكتب المصادر هنا، ولا حالة صحية لأحد.
+     • العادات (health-habits.js) والنصوص (health-sunnah.js) لا قيمة غذائية لها. وحقولها الزائدة مشروحة في أول كل ملف. ونص الآية والحديث وشرحه في تبويب sunnah، والنفع والمقدار في بطاقة الصنف، فلا يُكرر.
    ===================================================================== */
 
 (() => {
@@ -70,7 +71,8 @@
             { id: 'grains', en: 'Grains, Legumes & Nuts', ar: 'الحبوب والبقوليات والمكسرات', one: 'صنف', icon: 'fa-wheat-awn', files: ['health-grains.js'], noSeason: 'يُخزن طول السنة' },
             { id: 'pharmacy', en: 'Kitchen Pharmacy', ar: 'الصيدلية المنزلية', one: 'عشبة', icon: 'fa-mortar-pestle', files: ['health-pharmacy.js', 'health-pharmacy-2.js', 'health-pharmacy-3.js'], noSeason: 'يُجفف ويُخزن طول السنة' },
             { id: 'vitamins', en: 'Vitamins & Supplements', ar: 'الفيتامينات والمكملات', one: 'مكمل', icon: 'fa-capsules', files: ['health-vitamins.js', 'health-vitamins-2.js', 'health-vitamins-3.js', 'health-vitamins-4.js'], noSeason: 'مكمل لا طعام' },
-            { id: 'habits', en: 'Healthy Habits', ar: 'العادات الصحية', one: 'عادة', icon: 'fa-person-running', files: ['health-habits.js', 'health-habits-2.js'], noSeason: 'عادة لا طعام' }
+            { id: 'habits', en: 'Healthy Habits', ar: 'العادات الصحية', one: 'عادة', icon: 'fa-person-running', files: ['health-habits.js', 'health-habits-2.js'], noSeason: 'عادة لا طعام' },
+            { id: 'sunnah', en: 'Quran & Sunnah', ar: 'في القرآن والسنة', one: 'نص', icon: 'fa-book-quran', files: ['health-sunnah.js', 'health-sunnah-2.js'], noSeason: 'نص لا طعام' }
         ],
         // درجات الدليل: الاسم، والرمز (ترسمه الصفحة: دائرة ممتلئة، ونصفها، وفارغة)، ومعناها
         GRADES: {
