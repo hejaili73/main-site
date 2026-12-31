@@ -97,7 +97,7 @@ ${rows.map(r => JSON.stringify(r)).join(',\n')}
 const was = has('books-index.js') ? read('books-index.js') : '';
 if (CHECK) { if (was !== out) { console.error('فهرس الكتب قديم. شغّل الأداة دون --check'); process.exit(1); } } else if (was !== out) fs.writeFileSync(path.join(ROOT, 'books-index.js'), out);
 const own = all.filter(({ b }) => B.NATIONS[b.na][1]).length;
-console.log(`الكتب: ${all.length} كتابًا، منها ${own} من التراث العربي والإسلامي، في ${new Set(all.map(x => x.si)).size} رفًا.`);
+console.log(`الكتب: ${all.length}، منها ${own} من التراث العربي والإسلامي، في ${new Set(all.map(x => x.si)).size} رفًا.`);
 if (STATS) {
     const count = (f, name) => { const n = {}; all.forEach(x => { const k = f(x); n[k] = (n[k] || 0) + 1; }); return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${name(k)} ${v}`).join('، '); };
     console.log('الرفوف: ' + box.BOOKS_SHELVES.map((s, i) => [s.ar, all.filter(x => x.si === i).length]).sort((a, b) => a[1] - b[1]).map(x => x.join(' ')).join('، '));
