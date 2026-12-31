@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Health | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            color-scheme: light;
+            --page-bg: #f4efe6; --surface: #fdfbf6; --surface-alt: #f9f5ec; --ink: #3f3a33; --ink-strong: #2c2823; --ink-soft: #655e54; --border: #e7e0d3; --border-strong: #d8cfbe; --shadow: rgba(80, 60, 30, .12);
+            /* أخضر ورق الشجر للقسم، وبرتقالي الثمرة لما يُبرز */
+            --leaf: #4a662b; --leaf-bg: #e8eedb; --leaf-bd: #c8d5ae; --peel: #b4541a; --peel-bg: #fbe9d8; --peel-bd: #eccba8;
+            --g1: #1f6b42; --g1b: #dff1e4; --g2: #7a5600; --g2b: #f8ecc9; --g3: #6b5e52; --g3b: #ece5da; --bad: #9f2f2f; --bad-bg: #fbeae6; --bad-bd: #efcfc6;
+            --ar: 'Tajawal', 'Inter', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body { font-family: 'Inter', 'Tajawal', sans-serif; background: var(--page-bg); color: var(--ink); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+        button, input, select { font: inherit; color: inherit; } button { cursor: pointer; background: none; border: 0; } a { color: inherit; text-decoration: none; } ul, ol { list-style: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; } @media (min-width: 640px) { .wrap { padding: 0 24px; } }
+        nav.top { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav.top > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb::-webkit-scrollbar { display: none; } #breadcrumb a:hover { color: var(--leaf); } #tools { margin-top: 5px; margin-bottom: 18px; } #breadcrumb i.sep { font-size: 10px; opacity: .5; } #breadcrumb b { color: var(--ink-strong); }
+        main { flex: 1; padding-top: 22px !important; padding-bottom: 60px !important; } [dir=rtl] { text-align: right; }
+        footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 0; text-align: center; color: var(--ink-soft); font-size: 14px; font-weight: 500; }
+
+        .hero { text-align: center; font-family: var(--ar); margin-bottom: 18px; } .hero h1 { font-size: clamp(34px, 7vw, 50px); font-weight: 800; color: var(--ink-strong); line-height: 1.25; } .hero p { font-size: 17px; line-height: 1.8; color: var(--ink-soft); max-width: 660px; margin: 6px auto 0; } .hero .care { font-size: 14.5px; margin-top: 4px; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; } .scroll { display: flex; gap: 7px; overflow-x: auto; padding: 3px; scrollbar-width: none; } .scroll::-webkit-scrollbar { display: none; } .scroll > * { flex: none; }
+        .tab { min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 700; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; color: var(--ink-soft); } .tab[aria-current] { background: var(--leaf-bg); border-color: var(--leaf-bd); color: var(--leaf); }
+        .btn { min-height: 44px; padding: 4px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font: 700 15px/1.5 var(--ar); display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; } .btn:hover { border-color: var(--leaf); } .btn[aria-pressed=true], .btn[aria-current] { background: var(--leaf-bg); border-color: var(--leaf); color: var(--leaf); } .btn i { font-size: 14px; color: var(--leaf); }
+        .in { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 14px; font: 600 16px var(--ar); } select.in { padding: 0 10px; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, .xs:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 1px 3px var(--shadow); } .pad { padding: 18px 20px; }
+        .h2 { font: 800 21px/1.5 var(--ar); color: var(--ink-strong); display: flex; align-items: baseline; gap: 10px; } .h2 small { font-size: 15px; font-weight: 600; color: var(--ink-soft); } .soft { color: var(--ink-soft); font-size: 15px; line-height: 1.8; } .mt { margin-top: 16px; } .mt2 { margin-top: 28px; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+        /* الموسم وفاكهة اليوم */
+        .lead { display: grid; gap: 14px; } @media (min-width: 900px) { .lead { grid-template-columns: 1fr 1.35fr; } }
+        .day { display: flex; gap: 16px; align-items: center; } .day svg, .card svg, .pill svg, .rank svg { flex: none; } .day:hover b { color: var(--leaf); } .day b { font: 800 23px/1.4 var(--ar); color: var(--ink-strong); display: block; } .day p { font: 500 16px/1.75 var(--ar); } .eyb { font: 700 14px/1.6 var(--ar); color: var(--peel); }
+        .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 2px 13px 2px 10px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px/1.5 var(--ar); } .pill:hover { border-color: var(--leaf); } .pill i { color: var(--leaf); font-size: 13px; }
+
+        /* قائمة العناصر */
+        .filters { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .filters .q { grid-column: 1 / -1; } @media (min-width: 900px) { .filters { grid-template-columns: 2fr repeat(4, 1fr); } .filters .q { grid-column: auto; } }
+        .cards { display: grid; gap: 10px; margin-top: 12px; } @media (min-width: 620px) { .cards { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+        .card { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 13px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 1px 3px var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; } .card:hover { transform: translateY(-2px); border-color: var(--leaf-bd); box-shadow: 0 10px 22px -8px var(--shadow); }
+        .card b { font: 800 19px/1.4 var(--ar); color: var(--ink-strong); } .card .en { font-size: 13px; color: var(--ink-soft); font-weight: 600; margin-inline-start: 7px; } .card p { font: 500 15.5px/1.7 var(--ar); color: var(--ink); margin-top: 2px; } .card .nums { font: 600 13.5px/1.7 var(--ar); color: var(--ink-soft); margin-top: 5px; } .card .now { color: var(--leaf); font-weight: 700; }
+
+        /* البطاقة */
+        .head { display: grid; justify-items: center; text-align: center; font-family: var(--ar); margin-bottom: 18px; } .head h1 { font-size: clamp(34px, 7vw, 50px); font-weight: 800; color: var(--ink-strong); line-height: 1.3; } .head .en { font-size: 16px; color: var(--ink-soft); } .head p { font-size: 18px; line-height: 1.85; max-width: 720px; margin-top: 8px; }
+        .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 14px; width: 100%; max-width: 560px; } .quick > div { background: var(--surface); padding: 9px 6px; } .quick b { font: 800 21px/1.3 'Inter', var(--ar); color: var(--ink-strong); display: block; } .quick span { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+        .cols { display: grid; gap: 14px; } @media (min-width: 1000px) { .cols { grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: start; } }
+        .toc { display: none; } @media (min-width: 1000px) { .toc { display: block; position: sticky; top: 64px; padding: 8px; max-height: calc(100vh - 80px); overflow: auto; } .toc a { display: block; padding: 7px 12px; border-radius: 10px; font: 700 15px/1.6 var(--ar); color: var(--ink-soft); } .toc a:hover { background: var(--surface-alt); color: var(--leaf); } }
+        .sec { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 1px 3px var(--shadow); scroll-margin-top: 62px; min-width: 0; } .sec + .sec { margin-top: 12px; }
+        .sec > summary { list-style: none; cursor: pointer; padding: 13px 20px; min-height: 54px; display: flex; align-items: center; gap: 11px; font: 800 20px/1.5 var(--ar); color: var(--ink-strong); border-radius: 20px; } .sec > summary::-webkit-details-marker { display: none; } .sec > summary i:first-child { color: var(--leaf); font-size: 16px; width: 20px; text-align: center; } .sec > summary .chev { margin-inline-start: auto; font-size: 13px; color: var(--ink-soft); transition: transform .2s; } .sec[open] > summary .chev { transform: rotate(180deg); } .sec.w > summary i:first-child { color: var(--bad); }
+        .sec > .body { padding: 0 20px 19px; }
+        .body > * + * { margin-top: 12px; } .body p, .body li { font: 500 17px/1.95 var(--ar); overflow-wrap: anywhere; } .body h3 { font: 800 18.5px/1.6 var(--ar); color: var(--leaf); margin-top: 20px; } .body > h3:first-child { margin-top: 0; } .body strong { color: var(--ink-strong); font-weight: 700; }
+        .list { display: grid; gap: 7px; } .list > li { position: relative; padding-inline-start: 17px; } .list > li::before { content: ""; position: absolute; inset-inline-start: 0; top: .83em; width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); }
+        .good, .warn, .use { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .good li, .warn li, .use > div { background: var(--surface-alt); padding: 11px 15px; display: grid; gap: 3px 14px; } @media (min-width: 720px) { .good li { grid-template-columns: 172px minmax(0, 1fr); } .warn li, .use > div { grid-template-columns: 150px minmax(0, 1fr); } }
+        .gd { display: inline-flex; align-items: center; gap: 6px; justify-self: start; align-self: start; margin-top: 3px; padding: 1px 10px; border-radius: 9px; font: 700 14px/1.8 var(--ar); } .gd i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; flex: none; } .g1 i { background: currentColor; } .g2 i { background: linear-gradient(to left, currentColor 50%, transparent 50%); } .g1 { color: var(--g1); background: var(--g1b); } .g2 { color: var(--g2); background: var(--g2b); } .g3 { color: var(--g3); background: var(--g3b); }
+        .warn b, .use dt { font: 800 16px/1.9 var(--ar); color: var(--bad); } .use dt { color: var(--leaf); } .warn b i { width: 22px; font-size: 14px; } .warn li.none b { color: var(--g1); grid-column: 1 / -1; } .use dd { font: 500 17px/1.9 var(--ar); }
+        .link { color: var(--peel); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--peel-bd); } .link:hover { text-decoration-color: currentColor; }
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.42rem !important; line-height: 2.25 !important; color: #17503a; } .had, .old, .say { border: 1px solid var(--border); background: var(--surface-alt); border-radius: 16px; padding: 12px 17px; } .had .t1, .say .t1, .old .t1 { font-family: 'Amiri', serif; font-size: 1.27rem; line-height: 2; color: var(--ink-strong); } .meta { font-size: 15.5px !important; line-height: 1.8 !important; color: var(--ink-soft); } .meta b { color: var(--ink); }
+        .verse { border-inline-start: 3px solid var(--leaf-bd); padding-inline-start: 15px; } .verse .ln { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; font-family: 'Amiri', serif; font-size: 1.25rem; line-height: 1.95; color: var(--ink-strong); } @media (max-width: 560px) { .verse .ln { grid-template-columns: 1fr; padding: 3px 0; } .verse .ln + .ln { border-top: 1px dashed var(--border); } .verse .ln span + span { padding-inline-start: 22px; } }
+        .note { border: 1px dashed var(--border-strong); background: var(--surface-alt); border-radius: 16px; padding: 11px 16px; } .story { border-inline-start: 3px solid var(--peel-bd); padding-inline-start: 15px; } .story h4 { font: 800 18px/1.6 var(--ar); color: var(--peel); } .story > * + * { margin-top: 8px; }
+        .tb { width: 100%; border-collapse: collapse; } .tb th, .tb td { text-align: start; vertical-align: top; padding: 9px 12px; border-top: 1px solid var(--border); font: 500 16.5px/1.8 var(--ar); } .tb thead th { border-top: 0; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); } .tb tbody th { font-weight: 700; color: var(--ink-strong); } .xs { overflow-x: auto; }
+        @media (max-width: 600px) { .tb.st, .tb.st tbody, .tb.st tr, .tb.st th, .tb.st td { display: block; } .tb.st thead { display: none; } .tb.st tr { padding: 9px 0; border-top: 1px solid var(--border); } .tb.st tr:first-child { border-top: 0; } .tb.st th, .tb.st td { border: 0; padding: 1px 2px; } .tb.st td[data-h]:not([data-h=""])::before { content: attr(data-h) ": "; color: var(--ink-soft); font-weight: 700; font-size: 14.5px; } }
+        .myth { display: grid; gap: 10px; } .myth li { border: 1px solid var(--border); border-radius: 16px; background: var(--surface-alt); padding: 11px 16px; } .myth b { display: block; font: 700 17px/1.8 var(--ar); color: var(--bad); } .myth b i { font-size: 13px; margin-inline-end: 7px; }
+        .factb { background: var(--peel-bg); border-color: var(--peel-bd); } .factb > summary i:first-child { color: var(--peel); }
+
+        /* أعمدة الأرقام */
+        .bars { display: grid; gap: 7px; } .bar { display: grid; grid-template-columns: 112px minmax(0, 1fr) 74px 50px; gap: 10px; align-items: center; font: 600 15.5px/1.5 var(--ar); } .bar .tr { height: 12px; border-radius: 6px; background: #ebe4d6; overflow: hidden; } .bar .tr i { display: block; height: 100%; border-radius: 6px; background: var(--c, var(--leaf)); min-width: 2px; } .bar .v { font-size: 14.5px; color: var(--ink); white-space: nowrap; } .bar .p { font-size: 14px; color: var(--ink-soft); text-align: end; } .bar a:hover { color: var(--leaf); text-decoration: underline; }
+        @media (max-width: 520px) { .bar { grid-template-columns: 96px minmax(0, 1fr) 66px 42px; gap: 7px; font-size: 14.5px; } }
+        .rank { counter-reset: r; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .rank li { counter-increment: r; background: var(--surface); padding: 9px 14px; display: grid; grid-template-columns: 28px 34px minmax(110px, 190px) minmax(0, 1fr) 108px; gap: 11px; align-items: center; font: 600 16px/1.5 var(--ar); } .rank li::before { content: counter(r); color: var(--ink-soft); font-size: 14px; } .rank .nm b { font-weight: 800; color: var(--ink-strong); } .rank .nm small { display: block; font-size: 13.5px; color: var(--ink-soft); font-weight: 500; } .rank .tr { height: 12px; border-radius: 6px; background: #ebe4d6; overflow: hidden; } .rank .tr i { display: block; height: 100%; background: var(--leaf); border-radius: 6px; min-width: 2px; } .rank .v { text-align: end; white-space: nowrap; font-size: 15px; } .rank .v small { display: block; color: var(--ink-soft); font-size: 13.5px; }
+        @media (max-width: 640px) { .rank li { grid-template-columns: 22px 30px minmax(0, 1fr) auto; } .rank .tr { grid-column: 3 / -1; height: 8px; } }
+
+        /* الجداول الكبيرة */
+        .big { border-collapse: separate; border-spacing: 0; width: 100%; } .big th, .big td { padding: 8px 10px; border-bottom: 1px solid var(--border); font: 600 15px/1.5 var(--ar); text-align: center; white-space: nowrap; } .big thead th { position: sticky; top: 0; background: var(--surface-alt); z-index: 2; padding: 0; } .big thead th button, .big thead th > span { min-height: 46px; padding: 4px 10px; font: 700 14.5px/1.35 var(--ar); width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 5px; } .big thead th[aria-sort] button { color: var(--leaf); } .big tbody th, .big thead th:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); z-index: 1; text-align: start; font-weight: 700; } .big thead th:first-child { z-index: 3; background: var(--surface-alt); } .big tbody th a { display: flex; align-items: center; gap: 8px; } .big tbody th a:hover { color: var(--leaf); } .big tbody tr:hover > * { background: var(--surface-alt); } .big td.na { color: var(--ink-soft); }
+        .box { max-height: 76vh; overflow: auto; border-radius: 18px; } .cal td { padding: 5px 3px; } .cal td i { display: block; height: 20px; min-width: 38px; border-radius: 6px; background: var(--leaf-bd); } .cal .cur { background: var(--peel-bg) !important; } .cal td.cur i { background: var(--leaf); } .cal thead .cur > span { color: var(--peel); }
+        .cmp td.best { background: var(--g1b); font-weight: 800; color: var(--g1); } .cmp td, .cmp th { white-space: normal; }
+        .nav2 { display: flex; gap: 10px; margin-top: 16px; } .nav2 > * { flex: 1; min-width: 0; padding: 10px 16px; font-family: var(--ar); } .nav2 small { display: block; font-weight: 700; color: var(--ink-soft); font-size: 14px; } .nav2 b { font-size: 18px; } .nav2 a:last-child { text-align: left; }
+        .is-target { box-shadow: 0 0 0 3px var(--leaf-bd) !important; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+        @media print { nav.top, #tabs, #tools, .toc, .nav2 { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <nav class="top"><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <header id="hero" class="hero" dir="rtl" lang="ar">
+            <h1>الصحة</h1>
+            <p>ما في الطعام، وما ثبت من نفعه، ومتى يُحذر منه، وما قيل فيه.</p>
+            <p class="care">معلومات عامة لا تغني عن الطبيب. ومن يتناول دواء فليسأل طبيبه أو الصيدلي.</p>
+        </header>
+        <div id="tabs" class="scroll" role="navigation" aria-label="Health"></div>
+        <div id="tools" class="scroll" dir="rtl" lang="ar" role="navigation" aria-label="الأدوات"></div>
+        <div id="view" dir="rtl" lang="ar"></div>
+    </main>
+
+    <footer><div class="wrap">© <span id="currentYear"></span> hejaili.com | Health</div></footer>
+
+    <!-- ملفات كل تبويب تُحمّل من قائمة TABS في health-data.js. فلا يُضاف هنا شيء -->
+    <script src="health-data.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const H = window.HEALTH, $ = (id) => document.getElementById(id), view = $('view'), N = H.NUT;
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const wide = () => innerWidth >= 1000, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // توحيد الحروف للبحث داخل القسم
+        const fold = (s) => String(s ?? '').replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().trim();
+        const words = (s) => fold(s).split(/\s+/).filter(Boolean).map(w => w.length > 4 ? w.replace(/^(وال|بال|ال)/, '') : w);
+        const month = () => new Date().getMonth() + 1;
+        const round = (v) => v >= 100 ? Math.round(v) : v >= 10 ? Math.round(v * 10) / 10 : v >= 1 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100;
+        const amt = (v, k) => v == null ? '—' : `${round(v)} ${N[k].u}`, pct = (v, k) => N[k].d && v != null ? Math.round(v / N[k].d * 100) : null;
+
+        /* ------------------------------ تحميل ملفات التبويبات ------------------------------ */
+
+        const loaded = {}, script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.async = false; s.onload = ok; s.onerror = () => { delete loaded[f]; no(new Error(f)); }; document.body.appendChild(s); }));
+        const needAll = () => Promise.all(H.TABS.flatMap(t => t.files).map(script));
+        const tabOf = (id) => H.TABS.find(t => t.id === id), item = (id) => H.byId[id];
+
+        /* ------------------------------ النص والكتل ------------------------------ */
+
+        const PATH = { in: 'in-depth.html#', city: 'cities.html#', emp: 'empires.html#', h: '#', go: '#' };
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'h' && !item(id.split('/')[0]) ? s : `<a class="link" href="${(PATH[k] || '#') + id}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        const gd = (g) => `<span class="gd g${g}"><i aria-hidden="true"></i>${H.GRADES[g][0]}</span>`;
+        const verse = (b) => `<div class="verse">${b.v.map(x => `<div class="ln"><span>${esc(x[0])}</span>${x[1] ? `<span>${esc(x[1])}</span>` : ''}</div>`).join('')}<p class="meta"><b>${esc(b.by || '')}</b>${b.on ? ` · ${rich(b.on)}` : ''}</p></div>`;
+        const table = (t) => `<table class="tb st">${t.h ? `<thead><tr>${t.h.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.r.map(r => `<tr>${r.map((c, i) => i ? `<td data-h="${esc(t.h ? t.h[i] : '')}">${rich(c)}</td>` : `<th scope="row">${rich(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+        const block = (b) => {
+            if (typeof b === 'string') return `<p>${rich(b)}</p>`;
+            if (b.h) return `<h3>${esc(b.h)}</h3>`;
+            if (b.ul) return `<ul class="list">${b.ul.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`;
+            if (b.ol) return `<ol class="list">${b.ol.map(x => `<li>${rich(x)}</li>`).join('')}</ol>`;
+            if (b.note) return `<div class="note"><p>${rich(b.note)}</p></div>`;
+            if (b.story) return `<div class="story"><h4>${esc(b.story)}</h4>${b.x.map(block).join('')}</div>`;
+            if (b.aya) return `<div><p class="aya">﴿${esc(b.aya)}﴾</p><p class="meta"><b>${esc(b.at)}</b>${b.t ? ` · ${rich(b.t)}` : ''}</p></div>`;
+            if (b.d) return `<div class="had">${b.n ? `<p class="meta">عن ${esc(b.n)}:</p>` : ''}<p class="t1">«${esc(b.d)}»</p><p class="meta"><b>${esc(b.by)}</b>${b.gr ? `. ${esc(b.gr)}` : ''}</p>${b.t ? `<p>${rich(b.t)}</p>` : ''}</div>`;
+            if (b.v) return verse(b);
+            if (b.old) return `<div class="old"><p class="t1">«${esc(b.old)}»</p><p class="meta"><b>${esc(b.by)}</b>${b.w ? ' (باختصار)' : ''} · من تاريخ الطب، لا علاج</p></div>`;
+            if (b.say) return `<div class="say"><p class="t1">«${esc(b.say)}»</p><p class="meta"><b>${esc(b.by)}</b>${b.t ? ` · ${rich(b.t)}` : ''}</p></div>`;
+            if (b.tb) return table(b.tb);
+            if (b.grades) return `<ul class="good">${Object.entries(H.GRADES).map(([k, g]) => `<li>${gd(k)}<p>${esc(g[2])}</p></li>`).join('')}</ul>`;
+            if (b.terms) return `<h3>معجم صغير</h3>${table({ r: H.TERMS })}`;
+            return '';
+        };
+        const blocks = (x) => [].concat(x || []).map(block).join('');
+
+        /* رسم مقطع الثمرة من ألوانها: قشر ولب ونقش */
+        const disc = ([rind, flesh, kind] = ['#bbb', '#eee'], size = 56) => {
+            const ray = (n, r1, r2, w, c) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return `<line x1="${50 + r1 * Math.cos(a)}" y1="${50 + r1 * Math.sin(a)}" x2="${50 + r2 * Math.cos(a)}" y2="${50 + r2 * Math.sin(a)}" stroke="${c}" stroke-width="${w}"/>`; }).join('');
+            const dots = (n, r, s, c) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n + .3; return `<ellipse cx="${50 + r * Math.cos(a)}" cy="${50 + r * Math.sin(a)}" rx="${s}" ry="${s * 1.6}" fill="${c}" transform="rotate(${a * 180 / Math.PI + 90} ${50 + r * Math.cos(a)} ${50 + r * Math.sin(a)})"/>`; }).join('');
+            const in_ = { seg: `<circle cx="50" cy="50" r="39" fill="#fff" fill-opacity=".75"/><circle cx="50" cy="50" r="36" fill="${flesh}"/>${ray(10, 4, 36, 2.6, '#fff')}`, pit: `<ellipse cx="50" cy="50" rx="12" ry="17" fill="${rind}" stroke="#5a3a22" stroke-opacity=".5" stroke-width="2.5"/>`, seeds: dots(9, 24, 3, '#3b2a1c'), core: `<circle cx="50" cy="50" r="17" fill="none" stroke="${rind}" stroke-opacity=".55" stroke-width="2"/>${dots(5, 9, 2.6, '#5a3a22')}`, ring: `<circle cx="50" cy="50" r="22" fill="${rind}" fill-opacity=".13"/><circle cx="50" cy="50" r="22" fill="none" stroke="${rind}" stroke-opacity=".3" stroke-width="2"/>` }[kind] || '';
+            return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="${rind}"/><circle cx="50" cy="50" r="41" fill="${flesh}"/>${in_}</svg>`;
+        };
+
+        /* ------------------------------ القائمة والتصفية ------------------------------ */
+
+        const F = { q: '', gr: '', m: '', s: '', f: '' };
+        const SUGAR = { low: ['قليل: دون 8 غ', (v) => v < 8], mid: ['متوسط: 8 إلى 13 غ', (v) => v >= 8 && v <= 13], high: ['كثير: فوق 13 غ', (v) => v > 13] };
+        const FIBER = { hi: ['كثيرة: 3 غ فأكثر', (v) => v >= 3], mid: ['متوسطة: 1.5 إلى 3 غ', (v) => v >= 1.5 && v < 3], lo: ['قليلة: دون 1.5 غ', (v) => v < 1.5] };
+        const inSeason = (x, m = month()) => !!x.months && x.months.includes(m);
+        const text = (x) => x._t || (x._t = fold([x.ar, x.en, x.sci, ...(x.aka || []), x.sum, ...(x.alt || []).map(a => a.ar), H.groups[x.gr] && H.groups[x.gr].ar].join(' ')));
+        const found = (tab) => H.items.filter(x => {
+            if (x.tab !== tab.id || F.gr && x.gr !== F.gr || F.m && !inSeason(x, +F.m)) return false; const n = H.numbers(x);
+            if (F.s && !(n && n.sugar != null && SUGAR[F.s][1](n.sugar)) || F.f && !(n && n.fiber != null && FIBER[F.f][1](n.fiber))) return false;
+            return words(F.q).every(w => text(x).includes(w));
+        });
+        const card = (x) => { const n = H.numbers(x); return `<a class="card" href="#${x.id}">${disc(x.c)}<div><b>${esc(x.ar)}</b><span class="en" dir="ltr" lang="en">${esc(x.en)}</span><p>${esc(x.sum)}</p><p class="nums">${[n && !x.nearOf && `${round(n.kcal)} سعرة`, n && !x.nearOf && n.sugar != null && `سكر ${round(n.sugar)} غ`, n && !x.nearOf && n.fiber != null && `ألياف ${round(n.fiber)} غ`, inSeason(x) && '<span class="now">في موسمه الآن</span>'].filter(Boolean).join(' · ')}</p></div></a>`; };
+        const listHtml = (tab) => { const l = found(tab), gs = Object.entries(H.groups).filter(([, g]) => g.tab === tab.id); return l.length ? gs.map(([k, g]) => { const a = l.filter(x => x.gr === k); return a.length ? `<h2 class="h2 mt2">${esc(g.ar)} <small>${a.length}</small></h2><div class="cards">${a.map(card).join('')}</div>` : ''; }).join('') : '<p class="soft mt2" style="text-align:center">لا نتيجة. خفف التصفية أو غيّر الكلمة.</p>'; };
+        const opt = (o, v, all) => `<option value="">${all}</option>` + Object.entries(o).map(([k, a]) => `<option value="${k}"${String(v) === k ? ' selected' : ''}>${esc(Array.isArray(a) ? a[0] : a)}</option>`).join('');
+        const today = (tab) => { const l = H.items.filter(x => x.tab === tab.id && !x.var), d = new Date(), n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5); return l[((n * 17) % l.length + l.length) % l.length]; };
+        const homeView = (tab) => {
+            const d = today(tab), now = H.items.filter(x => x.tab === tab.id && !x.var && inSeason(x)), some = H.items.some(x => x.tab === tab.id && x.months), I = H.intro[tab.id];
+            view.innerHTML = `<div class="lead">
+                ${d ? `<a class="panel pad day" href="#${d.id}">${disc(d.c, 84)}<div><span class="eyb">${esc(tab.one)} اليوم</span><b>${esc(d.ar)}</b><p>${esc(d.fact || d.sum)}</p></div></a>` : ''}
+                ${some ? `<div class="panel pad"><p class="eyb">في موسمه الآن في المملكة: ${H.MONTHS[month() - 1]}</p><div class="row" style="margin-top:9px">${now.map(x => `<a class="pill" href="#${x.id}">${disc(x.c, 24)}${esc(x.ar)}</a>`).join('') || '<p class="soft">لا شيء مما في هذه الصفحة. وأكثر ما في السوق مستورد.</p>'}<a class="pill" href="#seasons"><i class="fa-solid fa-calendar-days"></i>التقويم كاملًا</a></div></div>` : ''}</div>
+                ${I ? `<section class="panel pad mt"><a href="#${tab.id}/before"><h2 class="h2">${esc(I.ar)}</h2><p class="soft">${esc(I.sum)}</p></a><div class="row mt" style="margin-top:11px">${I.parts.map(p => `<a class="pill" href="#${tab.id}/before/${p.id}">${esc(p.ar)}</a>`).join('')}</div></section>` : ''}
+                <div class="filters mt2"><label class="q"><span class="sr">ابحث</span><input id="f-q" class="in" type="search" placeholder="ابحث باسم أو لقب" value="${esc(F.q)}" autocomplete="off"></label>
+                    <label><span class="sr">المجموعة</span><select id="f-gr" class="in">${opt(Object.fromEntries(Object.entries(H.groups).filter(([, g]) => g.tab === tab.id).map(([k, g]) => [k, g.ar])), F.gr, 'كل المجموعات')}</select></label>
+                    <label><span class="sr">الموسم</span><select id="f-m" class="in">${opt(Object.fromEntries(H.MONTHS.map((a, i) => [i + 1, 'موسم ' + a])), F.m, 'كل المواسم')}</select></label>
+                    <label><span class="sr">السكر</span><select id="f-s" class="in">${opt(SUGAR, F.s, 'السكر: الكل')}</select></label>
+                    <label><span class="sr">الألياف</span><select id="f-f" class="in">${opt(FIBER, F.f, 'الألياف: الكل')}</select></label></div>
+                <div id="list" aria-live="polite">${listHtml(tab)}</div>`;
+        };
+        const beforeView = (tab, sub) => {
+            const I = H.intro[tab.id];
+            view.innerHTML = `<div class="head"><h1>${esc(I.ar)}</h1><p>${esc(I.sum)}</p></div><div class="cols"><nav class="panel toc" aria-label="الأبواب">${I.parts.map(p => `<a href="#${tab.id}/before/${p.id}">${esc(p.ar)}</a>`).join('')}</nav><div>${I.parts.map((p, i) => sec('p-' + p.id, 'fa-circle-question', p.ar, blocks(p.body), true)).join('')}</div></div>`;
+            if (sub) jump('p-' + sub);
+        };
+
+        /* ------------------------------ البطاقة ------------------------------ */
+
+        const sec = (id, icon, title, body, open, cls = '') => body ? `<details class="sec ${cls}" id="${id}"${open ? ' open' : ''}><summary><i class="fa-solid ${icon}" aria-hidden="true"></i>${esc(title)}<i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i></summary><div class="body">${body}</div></details>` : '';
+        let per = '100';
+        const barsHtml = (x) => {
+            const n = H.numbers(x); if (!n) return ''; const k = per === 'serv' && x.serv ? x.serv[0] / 100 : 1;
+            const top = Object.keys(N).filter(i => N[i].g !== 'main' && !N[i].max && n[i] != null).map(i => [i, n[i] / N[i].d]).sort((a, b) => b[1] - a[1]), pick = top.filter(t => t[1] >= .05).slice(0, 9).map(t => t[0]);
+            top.slice(0, 4).forEach(t => pick.includes(t[0]) || pick.push(t[0])); if (n.pot != null && !pick.includes('pot')) pick.push('pot'); if (n.na > 200) pick.push('na');
+            const line = (i) => { const v = n[i] == null ? null : n[i] * k, p = pct(v, i), w = p != null ? p : i === 'sugar' ? v / 50 * 100 : i === 'kcal' ? v / 2000 * 100 : 0; return `<div class="bar"><a href="#find/${i}" title="من أغنى به؟">${N[i].ar}</a><span class="tr"><i style="width:${Math.min(100, w || 0)}%;${i === 'sugar' ? '--c:#c98a2b' : i === 'na' ? '--c:#9f2f2f' : ''}"></i></span><span class="v">${amt(v, i)}</span><span class="p">${p != null ? p + '%' : ''}</span></div>`; };
+            return `<div class="row"><button class="btn" data-per="100" aria-pressed="${per === '100'}">في 100 غرام</button>${x.serv ? `<button class="btn" data-per="serv" aria-pressed="${per === 'serv'}">في الحصة: ${esc(x.serv[1])} (${x.serv[0]} غ)</button>` : ''}</div>
+                <div class="bars">${['kcal', 'sugar', 'fiber', ...(n.prot >= 2 ? ['prot'] : []), ...(n.fat >= 2 ? ['fat'] : []), ...pick].map(line).join('')}</div>
+                <p class="soft">النسبة من حاجة بالغ في اليوم. ${n.sugar == null ? 'والسكر غير مقيس في سجل هذه الثمرة. ' : ''}${n.na > 200 ? 'والصوديوم حد أعلى لا حاجة. ' : ''}والأرقام متوسطات، وتختلف بالصنف والنضج.</p>`;
+        };
+        const altHtml = (x) => (x.alt || []).length && x.n ? `<h3>وصورها الأخرى في 100 غرام</h3>${table({ h: ['', 'سعرات', 'سكر', 'ألياف', 'فيتامين سي', 'بوتاسيوم'], r: [{ ar: x.ar, n: x.n }, ...x.alt].map(a => [a.ar, amt(a.n.kcal, 'kcal'), amt(a.n.sugar, 'sugar'), amt(a.n.fiber, 'fiber'), amt(a.n.c, 'c'), amt(a.n.pot, 'pot')]) })}` : '';
+        const FIELDS = [
+            ['about', 'نبذة', 'fa-seedling', 1, (x) => blocks(x.about)], ['name', 'الاسم', 'fa-signature', 0, (x) => blocks(x.name)],
+            ['nut', 'القيمة الغذائية', 'fa-chart-simple', 0, (x) => (x.near ? `<div class="note"><p>${rich(x.near)}</p></div>` : '') + (H.numbers(x) ? `<div id="bars" class="body">${barsHtml(x)}</div>` : '') + altHtml(x)],
+            ['good', 'الفوائد ودرجة دليلها', 'fa-leaf', 1, (x) => (x.good || []).length ? `<ul class="good">${x.good.map(([g, t]) => `<li>${gd(g)}<p>${rich(t)}</p></li>`).join('')}</ul>` : ''],
+            ['warn', 'متى تحذر منها؟', 'fa-triangle-exclamation', 1, (x) => `<ul class="warn">${(x.warn || []).map(([k, t], i, a) => `<li${k === 'none' ? ' class="none"' : ''}><b>${i && a[i - 1][0] === k ? '' : `<i class="fa-solid ${H.WARN[k][1]}" aria-hidden="true"></i>${H.WARN[k][0]}`}</b>${t ? `<p>${rich(t)}</p>` : ''}</li>`).join('')}</ul>`, 'w'],
+            ['use', 'كيف تختارها وتحفظها وتأكلها؟', 'fa-basket-shopping', 0, (x) => (x.use || []).length ? `<dl class="use">${x.use.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${rich(b)}</dd></div>`).join('')}</dl>` : ''],
+            ['season', 'الموسم والمناطق', 'fa-calendar-days', 0, (x) => (x.months ? `<div class="xs"><div style="display:grid;grid-template-columns:repeat(12,minmax(44px,1fr));gap:4px;min-width:560px">${H.MONTHS.map((m, i) => `<span style="text-align:center;padding:5px 2px;border-radius:8px;font:700 13.5px/1.5 var(--ar);${x.months.includes(i + 1) ? 'background:var(--leaf-bg);color:var(--leaf)' : 'color:#8a8175'}${i + 1 === month() ? ';outline:2px solid var(--peel)' : ''}">${m}</span>`).join('')}</div></div>` : '') + blocks(x.season)],
+            ['story', 'قصتها', 'fa-book-open', 0, (x) => blocks(x.story)], ['said', 'ما قيل عنها', 'fa-feather', 0, (x) => blocks(x.said)],
+            ['myths', 'ما لا يصح عنها', 'fa-ban', 0, (x) => (x.myths || []).length ? `<ul class="myth">${x.myths.map(([a, b]) => `<li><b><i class="fa-solid fa-xmark" aria-hidden="true"></i>${rich(a)}</b><p>${rich(b)}</p></li>`).join('')}</ul>` : ''],
+            ['fact', 'معلومة لافتة', 'fa-lightbulb', 0, (x) => x.fact ? `<p>${rich(x.fact)}</p>` : '', 'factb']
+        ];
+        const linkPill = (key) => { const i = key.indexOf(':'), k = key.slice(0, i), id = key.slice(i + 1), x = k === 'h' && item(id), name = k === 'h' ? x && x.ar : k === 'city' ? H.NAMES[key] || { madinah: 'المدينة المنورة', cordoba: 'قرطبة', seville: 'إشبيلية', granada: 'غرناطة', damascus: 'دمشق', isfahan: 'أصفهان', bukhara: 'بخارى', samarkand: 'سمرقند', jerusalem: 'القدس', nizwa: 'نزوى', athens: 'أثينا' }[id] : H.NAMES[key]; return name ? `<a class="pill" href="${PATH[k]}${id}">${x ? disc(x.c, 24) : `<i class="fa-solid ${k === 'city' ? 'fa-city' : 'fa-layer-group'}" aria-hidden="true"></i>`}${esc(name)}</a>` : ''; };
+        const itemView = (x, sub) => {
+            const have = FIELDS.map(f => [...f.slice(0, 4), f[4](x), f[5]]).filter(f => f[4]), list = H.items.filter(i => i.tab === x.tab), i = list.indexOf(x), n = x.nearOf ? null : x.n;
+            view.innerHTML = `<div class="head">${disc(x.c, 104)}<h1>${esc(x.ar)}</h1><p class="en" dir="ltr" lang="en" style="margin:0;font-size:16px">${esc(x.en)}${x.sci ? ` · <i>${esc(x.sci)}</i>` : ''}</p><p>${esc(x.sum)}</p>
+                ${n ? `<div class="quick"><div><b>${round(n.kcal)}</b><span>سعرة</span></div><div><b>${n.sugar == null ? '—' : round(n.sugar)}</b><span>غ سكر</span></div><div><b>${n.fiber == null ? '—' : round(n.fiber)}</b><span>غ ألياف</span></div></div><p class="soft" style="font-size:14.5px;margin-top:4px">في 100 غرام</p>` : ''}</div>
+                <div class="cols"><nav class="panel toc" aria-label="أقسام البطاقة">${have.map(f => `<a href="#${x.id}/${f[0]}">${f[1]}</a>`).join('')}</nav><div style="min-width:0">${have.map(f => sec('s-' + f[0], f[2], f[1], f[4], f[3] || wide() || sub === f[0], f[5])).join('')}
+                <div class="row mt">${n ? `<a class="btn" href="#compare/${x.id}"><i class="fa-solid fa-scale-balanced"></i>قارنها بغيرها</a>` : ''}${(x.links || []).map(linkPill).join('')}</div>
+                <nav class="nav2" aria-label="السابق والتالي">${[[i - 1, 'السابق'], [i + 1, 'التالي']].map(([j, w]) => list[j] ? `<a class="panel" href="#${list[j].id}"><small>${w}</small><b>${esc(list[j].ar)}</b></a>` : '<span></span>').join('')}</nav></div></div>`;
+            if (sub) jump('s-' + sub);
+        };
+
+        /* ------------------------------ أين أجد؟ ------------------------------ */
+
+        const D = { key: 'c', by: '100', all: false, tab: '', more: false, miss: '' };
+        const findHtml = () => {
+            const k = D.key, c = N[k], l = H.rank(k, D.by === 'serv').filter(r => (D.all || !(r.x.alt || []).some(a => a.ar === r.ar)) && (!D.tab || r.tab === D.tab)), max = l.length ? l[0].val : 1, show = D.more ? l : l.slice(0, 20);
+            return `<div class="panel pad mt"><h2 class="h2">${c.ar}</h2><p class="soft">${esc(c.why)}${c.d ? ` ${c.max ? 'والحد الأعلى للبالغ' : 'وحاجة البالغ'} في اليوم نحو ${c.d} ${c.u}.` : ''}</p>
+                <div class="row" style="margin-top:12px"><button class="btn" data-by="100" aria-pressed="${D.by === '100'}">في 100 غرام</button><button class="btn" data-by="serv" aria-pressed="${D.by === 'serv'}">في الحصة</button><button class="btn" data-dry aria-pressed="${D.all}">مع المجفف والعصير</button></div></div>
+                <ol class="rank mt">${show.map(r => { const p = pct(r.val, k); return `<li>${disc(r.x.c, 32)}<a class="nm" href="#${r.id}"><b>${esc(r.ar)}</b>${r.serv ? `<small>${D.by === 'serv' ? `${esc(r.serv[1])}، ${r.serv[0]} غ` : ''}</small>` : ''}</a><span class="tr"><i style="width:${max ? r.val / max * 100 : 0}%"></i></span><span class="v">${amt(r.val, k)}${p != null ? `<small>${p}% من ${c.max ? 'الحد' : 'الحاجة'}</small>` : ''}</span></li>`; }).join('')}</ol>${l.length > show.length ? `<button class="btn mt" data-more style="width:100%">البقية (${l.length - show.length})</button>` : ''}`;
+        };
+        const guess = (q) => { const f = fold(q).replace(/^(اين اجد|اين|ما اغني|اغني)\s*/, '').replace(/[؟?]/g, '').trim(); if (!f) return ''; const keys = Object.keys(N), w = words(f); return keys.find(k => fold(N[k].ar) === f || fold(N[k].aka).split(' ').includes(f)) || keys.find(k => w.every(x => fold(N[k].ar + ' ' + N[k].aka).split(' ').some(y => y.replace(/^ال/, '') === x))) || keys.find(k => w.every(x => fold(N[k].ar + ' ' + N[k].aka).includes(x))) || ''; };
+        const findView = (key) => {
+            if (N[key]) D.key = key; D.more = false; const tabs = H.TABS.filter(t => H.items.some(x => x.tab === t.id && x.n));
+            view.innerHTML = `<div class="head"><h1>أين أجد؟</h1><p>اختر عنصرًا غذائيًا، تظهر الثمار مرتبة بما فيها منه.</p></div>
+                <label style="display:block;max-width:560px;margin:0 auto"><span class="sr">ما الذي تبحث عنه؟</span><input id="d-q" class="in" type="search" placeholder="مثل: أين أجد فيتامين سي؟" autocomplete="off"></label><p id="d-miss" class="soft" style="text-align:center" aria-live="polite"></p>
+                <div class="row mt" style="justify-content:center" id="d-keys">${[...H.ASK, ...Object.keys(N).filter(k => !H.ASK.includes(k) && !['kcal', 'carb'].includes(k))].map(k => `<a class="btn" href="#find/${k}"${k === D.key ? ' aria-current="true"' : ''}>${N[k].ar}</a>`).join('')}</div>
+                ${tabs.length > 1 ? `<div class="row mt" style="justify-content:center">${[{ id: '', ar: 'الكل' }, ...tabs].map(t => `<button class="btn" data-dtab="${t.id}" aria-pressed="${D.tab === t.id}">${t.ar}</button>`).join('')}</div>` : ''}<div id="found">${findHtml()}</div>`;
+        };
+
+        /* ------------------------------ المقارنة ------------------------------ */
+
+        const C = ['orange', 'apple', ''];
+        const compareView = (ids) => {
+            const ok = (i) => item(i) && item(i).n; if (ids.length) { const a = ids.filter(ok).slice(0, 3); C.splice(0, 3, a[0] || '', a[1] || '', a[2] || ''); }
+            const pool = H.items.filter(x => x.n); if (!ok(C[0])) C[0] = pool[0].id; if (!ok(C[1]) || C[1] === C[0]) C[1] = (pool.find(x => x.id === 'apple' && x.id !== C[0]) || pool.find(x => x.id !== C[0])).id; if (C[2] === C[0] || C[2] === C[1]) C[2] = '';
+            const L = C.filter(Boolean).map(item), sel = (i) => `<label><span class="sr">الاختيار ${i + 1}</span><select class="in" data-cmp="${i}">${i === 2 ? '<option value="">ثالثة (اختياري)</option>' : ''}${Object.entries(H.groups).map(([g, o]) => { const l = pool.filter(x => x.gr === g); return l.length ? `<optgroup label="${esc(o.ar)}">${l.map(x => `<option value="${x.id}"${x.id === C[i] ? ' selected' : ''}>${esc(x.ar)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>`;
+            const rows = Object.keys(N).filter(k => L.some(x => x.n[k] != null && (N[k].g === 'main' || N[k].max ? x.n[k] > 0 : x.n[k] / N[k].d >= .02))).map(k => { const v = L.map(x => x.n[k]), have = v.filter(a => a != null), hi = Math.max(...have), plain = ['kcal', 'carb', 'sugar', 'water', 'na', 'fat'].includes(k) || have.length < 2 || have.every(a => a === hi); return `<tr><th scope="row">${N[k].ar}</th>${v.map(a => `<td class="${!plain && a === hi ? 'best' : a == null ? 'na' : ''}">${amt(a, k)}${!plain && a === hi ? ' ▲' : ''}${pct(a, k) != null ? `<br><small class="soft">${pct(a, k)}%</small>` : ''}</td>`).join('')}</tr>`; });
+            const words3 = (f) => `<tr>${`<th scope="row">${f[0]}</th>`}${L.map(x => `<td style="text-align:start;vertical-align:top;font-weight:500">${f[1](x)}</td>`).join('')}</tr>`;
+            view.innerHTML = `<div class="head"><h1>مقارنة</h1><p>اختر ثمرتين أو ثلاثًا. الأرقام في 100 غرام، والسهم على الأكثر.</p></div><div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[0, 1, 2].map(sel).join('')}</div>
+                <div class="panel xs mt" tabindex="0"><table class="big cmp"><thead><tr><th><span></span></th>${L.map(x => `<th><span><a class="link" href="#${x.id}" style="display:grid;justify-items:center;gap:4px;font-size:17px;padding:8px 0">${disc(x.c, 44)}${esc(x.ar)}</a></span></th>`).join('')}</tr></thead><tbody>${rows.join('')}
+                ${words3(['الموسم', (x) => x.months ? x.months.length === 12 ? 'طول السنة' : esc(spans(x.months)) : 'مستورد'])}${words3(['يُحذر منها', (x) => esc([...new Set(x.warn.map(w => H.WARN[w[0]][0]))].join('، '))])}${words3(['فوائد ثابتة', (x) => x.good.filter(g => g[0] === 1).map(g => `<p style="margin-bottom:6px">${rich(g[1])}</p>`).join('') || '—'])}</tbody></table></div>`;
+            history.replaceState(null, '', '#compare/' + C.filter(Boolean).join('/'));
+        };
+        // أشهر متصلة: «من نوفمبر إلى فبراير»
+        const spans = (m) => { const s = new Set(m), st = m.find(i => !s.has(i === 1 ? 12 : i - 1)) || m[0], out = []; let i = st, run = null; for (let c = 0; c < 12; c++, i = i % 12 + 1) { if (s.has(i)) run = run ? [run[0], i] : [i, i]; else if (run) { out.push(run); run = null; } } if (run) out.push(run); return out.map(([a, b]) => a === b ? H.MONTHS[a - 1] : `من ${H.MONTHS[a - 1]} إلى ${H.MONTHS[b - 1]}`).join('، و'); };
+
+        /* ------------------------------ التقويم والجدول ------------------------------ */
+
+        let cm = 0;
+        const seasonsView = () => {
+            const m = cm || month(), l = H.items.filter(x => x.months), on = l.filter(x => inSeason(x, m)), now = month();
+            view.innerHTML = `<div class="head"><h1>تقويم المواسم في المملكة</h1><p>ما الذي في موسمه؟ والشهر الحالي مُبرز. وأوائل المناطق الحارة تسبق، والمرتفعات تتأخر.</p></div>
+                <div class="scroll" role="group" aria-label="الشهر">${H.MONTHS.map((a, i) => `<button class="btn" data-cm="${i + 1}" aria-pressed="${i + 1 === m}">${a}</button>`).join('')}</div>
+                <div class="panel pad mt"><h2 class="h2">${H.MONTHS[m - 1]} <small>${on.length}</small></h2><div class="row" style="margin-top:10px">${on.map(x => `<a class="pill" href="#${x.id}">${disc(x.c, 24)}${esc(x.ar)}</a>`).join('')}</div></div>
+                <div class="panel box mt" tabindex="0"><table class="big cal"><thead><tr><th><span></span></th>${H.MONTHS.map((a, i) => `<th class="${i + 1 === now ? 'cur' : ''}"><span>${a}</span></th>`).join('')}</tr></thead><tbody>${[...l].sort((a, b) => (a.months.length > 9) - (b.months.length > 9)).map(x => `<tr><th scope="row"><a href="#${x.id}">${disc(x.c, 24)}${esc(x.ar)}</a></th>${H.MONTHS.map((a, i) => `<td class="${i + 1 === now ? 'cur' : ''}">${x.months.includes(i + 1) ? `<i title="${esc(x.ar)}: ${a}"></i><span class="sr">في موسمه</span>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+            const s = view.querySelector('.scroll [aria-pressed=true]'); if (s) s.scrollIntoView({ block: 'nearest', inline: 'center' });
+            const b = view.querySelector('.box'), c = b.querySelector('thead .cur'), f = b.querySelector('thead th'); if (b.scrollWidth > b.clientWidth) b.scrollLeft += c.getBoundingClientRect().right - f.getBoundingClientRect().left + 60;
+        };
+        const COLS = ['kcal', 'sugar', 'fiber', 'water', 'c', 'a', 'k', 'e', 'fol', 'b6', 'pot', 'mg', 'ca', 'fe', 'cu', 'mn']; let S = { k: 'ar', d: 1, alt: false };
+        const tableHtml = () => {
+            const l = H.items.flatMap(x => x.n ? [{ x, id: x.id, ar: x.ar, n: x.n }, ...(S.alt ? (x.alt || []).map(a => ({ x, id: x.id, ar: a.ar, n: a.n })) : [])] : []), v = (r) => S.k === 'ar' ? r.ar : r.n[S.k];
+            l.sort((a, b) => S.k === 'ar' ? S.d * a.ar.localeCompare(b.ar, 'ar') : (v(a) == null) - (v(b) == null) || S.d * (v(a) - v(b)));
+            const th = (k, a, u) => `<th${S.k === k ? ` aria-sort="${S.d > 0 ? 'ascending' : 'descending'}"` : ''}><button data-sort="${k}">${a}${u ? `<small>${u}</small>` : ''}${S.k === k ? (S.d > 0 ? ' ▲' : ' ▼') : ''}</button></th>`;
+            return `<table class="big"><thead><tr>${th('ar', 'الاسم')}${COLS.map(k => th(k, N[k].ar, N[k].u)).join('')}</tr></thead><tbody>${l.map(r => `<tr><th scope="row"><a href="#${r.id}">${disc(r.x.c, 24)}${esc(r.ar)}</a></th>${COLS.map(k => `<td class="${r.n[k] == null ? 'na' : ''}">${r.n[k] == null ? '—' : round(r.n[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        };
+        const tableView = () => { view.innerHTML = `<div class="head"><h1>الجدول الجامع</h1><p>في 100 غرام مما يؤكل. اضغط عنوان العمود لترتب به، ثم اضغطه لتعكس.</p></div><div class="row" style="margin-bottom:12px"><button class="btn" data-alt aria-pressed="${S.alt}">مع المجفف والعصير</button></div><div id="tbl" class="panel box" tabindex="0">${tableHtml()}</div>`; };
+
+        /* ------------------------------ المسارات ------------------------------ */
+
+        const TOOLS = [['find', 'أين أجد؟', 'fa-magnifying-glass'], ['compare', 'مقارنة', 'fa-scale-balanced'], ['seasons', 'المواسم', 'fa-calendar-days'], ['table', 'الجدول', 'fa-table']];
+        const chrome = (tab, tool, name, en) => {
+            const sep = '<i class="fa-solid fa-chevron-right sep" aria-hidden="true"></i>';
+            $('breadcrumb').innerHTML = `<a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>${sep}<a href="health.html">Health</a>${tab ? `${sep}<a href="#${tab.id}">${tab.en}</a>` : ''}${en ? `${sep}<b>${esc(en)}</b>` : ''}`; $('breadcrumb').scrollLeft = 9999;
+            $('tabs').innerHTML = H.TABS.map(t => `<a class="tab" href="#${t.id}"${tab && t.id === tab.id ? ' aria-current="page"' : ''}><i class="fa-solid ${t.icon}" aria-hidden="true"></i>${t.en}</a>`).join('');
+            $('tools').innerHTML = TOOLS.map(t => `<a class="btn" href="#${t[0]}"${t[0] === tool ? ' aria-current="page"' : ''}><i class="fa-solid ${t[2]}" aria-hidden="true"></i>${t[1]}</a>`).join('');
+            $('hero').hidden = !!name; document.title = `${name ? name + ' · ' : ''}${tab ? tab.en + ' · ' : ''}Health | hejaili.com`;
+        };
+        const jump = (id) => { const e = $(id); if (!e) return; if (e.tagName === 'DETAILS') e.open = true; const go = () => e.isConnected && e.scrollIntoView({ block: 'start', behavior: 'auto' }); go(); setTimeout(go, 120); e.classList.add('is-target'); setTimeout(() => e.classList.remove('is-target'), 1800); };
+        let last = '';
+        const route = async () => {
+            const [a, b, ...c] = (decodeURIComponent(location.hash.slice(1)) || H.TABS[0].id).split('/');
+            try { await needAll(); } catch (e) { view.innerHTML = '<p class="soft" style="text-align:center;padding:40px">تعذر تحميل البيانات. تحقق من الاتصال ثم أعد المحاولة.</p>'; return; }
+            const x = item(a), t = tabOf(a), same = last === a; last = a;
+            if (x) { chrome(tabOf(x.tab), '', x.ar, x.en); itemView(x, b); if (b) return; }
+            else if (a === 'find') { chrome(null, a, 'أين أجد؟', 'Find'); findView(b); if (same) return; }
+            else if (a === 'compare') { chrome(null, a, 'مقارنة', 'Compare'); compareView([b, ...c].filter(Boolean)); if (same) return; }
+            else if (a === 'seasons') { chrome(null, a, 'المواسم', 'Seasons'); seasonsView(); }
+            else if (a === 'table') { chrome(null, a, 'الجدول', 'Table'); tableView(); }
+            else { const tab = t || H.TABS[0]; if (b === 'before' && H.intro[tab.id]) { chrome(tab, '', H.intro[tab.id].ar, 'Before'); beforeView(tab, c[0]); if (c[0]) return; } else { chrome(tab); homeView(tab); } }
+            scrollTo({ top: 0, behavior: 'instant' });
+        };
+        addEventListener('hashchange', route);
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.per) { per = d.per; const x = item(last); if (x) $('bars').innerHTML = barsHtml(x); view.querySelector(`[data-per="${per}"]`).focus({ preventScroll: true }); }
+            else if (d.by) { D.by = d.by; $('found').innerHTML = findHtml(); } else if ('dry' in d) { D.all = !D.all; $('found').innerHTML = findHtml(); } else if ('more' in d) { D.more = true; $('found').innerHTML = findHtml(); } else if ('dtab' in d) { D.tab = d.dtab; findView(D.key); }
+            else if (d.sort) { S = { ...S, k: d.sort, d: S.k === d.sort ? -S.d : d.sort === 'ar' ? 1 : -1 }; $('tbl').innerHTML = tableHtml(); view.querySelector(`[data-sort="${d.sort}"]`).focus({ preventScroll: true }); } else if ('alt' in d) { S.alt = !S.alt; tableView(); }
+            else if (d.cm) { cm = +d.cm; const y = scrollY; seasonsView(); scrollTo({ top: y, behavior: 'instant' }); }
+        });
+        document.addEventListener('input', (e) => { const x = e.target, tab = tabOf(last) || H.TABS[0]; if (x.id === 'f-q') { F.q = x.value; $('list').innerHTML = listHtml(tab); } else if (x.id === 'd-q') { const k = guess(x.value); $('d-miss').textContent = x.value.trim().length > 2 && !k ? 'لم أعرف هذا العنصر. اختر من القائمة.' : ''; if (k && k !== D.key) { D.key = k; D.more = false; $('found').innerHTML = findHtml(); $('d-keys').querySelectorAll('a').forEach(a => a.hash === '#find/' + k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); history.replaceState(null, '', '#find/' + k); } } });
+        document.addEventListener('change', (e) => { const x = e.target, m = /^f-(gr|m|s|f)$/.exec(x.id); if (m) { F[m[1]] = x.value; $('list').innerHTML = listHtml(tabOf(last) || H.TABS[0]); } else if (x.dataset.cmp) { C[+x.dataset.cmp] = x.value; compareView([]); } });
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
