@@ -67,6 +67,16 @@ if (POETS.size !== box.POEMS_POETS.length) wrong.push('poems-poets.js: شاعر 
 box.POEMS_LINES.forEach((l, i) => { const at = `poems-lines.js / ${i + 1}`; if (!(l.t && (l.po || l.n) && l.when && l.src)) wrong.push(`${at}: ناقص`); if (l.po && !POETS.has(l.po)) wrong.push(`${at}: شاعر ${l.po}`); if (l.mt && !fits(l.mt, l.t[0], l.t[1])) wrong.push(`${at}: لا يستقيم على ${l.mt}: ${l.t.join(' … ')}`); if (l.p && !ids.has(l.p)) later.add(l.p); });
 box.POEMS_CRAFT.forEach(c => { scanLinks(`poems-craft.js / ${c.id}`, c); (c.body || []).forEach(b => { if (b.bahr && !fits(b.bahr, b.t[0], b.t[1])) wrong.push(`poems-craft.js / ${c.id}: مثال ${b.bahr} لا يستقيم`); }); });
 if (later.size) warn.push(`روابط إلى قصائد لم تُكتب بعد، فتظهر نصًا: ${[...later].join('، ')}`);
+/* الآيات: كل ﴿ … ﴾ (السورة رقم) تُقابل بنص المصحف في saah.html */
+{
+    const m = has('saah.html') && read('saah.html').match(/<script type="application\/json" id="quran-data">([\s\S]*?)<\/script>/), Q = m ? JSON.parse(m[1]) : null;
+    const SURA = 'الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس'.split(' ').map(x => x.replace('_', ' '));
+    const bones = x => x.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640\u200A\u2060]/g, '').replace(/[ٱأإآاءويىی]/g, '').replace(/ک/g, 'ك').replace(/[ؤئ]/g, '').replace(/ة/g, 'ه').replace(/\s+/g, '');
+    if (Q) all.forEach(({ p, f }) => { const t = JSON.stringify(p); [...t.matchAll(/﴿([^﴾]*)﴾/g)].forEach(x => {
+        const r = t.slice(x.index + x[0].length).match(/^ *\(([^)\d]+?) (\d+)\)/); if (!r) return wrong.push(`${f} / ${p.id}: آية بلا سورة ورقم: ${x[1]}`);
+        const n = SURA.indexOf(r[1]), a = n < 0 ? null : (Q[n] || [])[r[2] - 1]; if (!a || !bones(a).includes(bones(x[1]))) wrong.push(`${f} / ${p.id}: ليست في ${r[1]} ${r[2]}: ${x[1]}`);
+    }); });
+}
 const ar = all.filter(x => arab(x.p)).length; if (all.length > 20 && ar * 2 <= all.length) wrong.push(`العربية ${ar} من ${all.length}، والشرط أكثر من النصف`);
 /* القائمة */
 const cand = has('tools/poems-candidates.tsv') ? read('tools/poems-candidates.tsv').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('\t')) : [], state = new Map(cand.map(r => [r[0], r[8] || '']));
