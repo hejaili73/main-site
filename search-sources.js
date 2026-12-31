@@ -325,7 +325,7 @@
                 ...sections('africa', { ...M.africa, ar: 'أفريقيا: كيف تغيّر دينها؟' })
             ]; } },
 
-        { key: 'health', ar: 'الصحة', en: 'Health', group: 'other', page: 'health.html', kind: 'فاكهة', files: ['health-data.js', 'health-fruits.js', 'health-vegetables.js', 'health-grains.js'],
+        { key: 'health', ar: 'الصحة', en: 'Health', group: 'other', page: 'health.html', kind: 'فاكهة', files: ['health-data.js', 'health-fruits.js', 'health-vegetables.js', 'health-grains.js', 'health-pharmacy.js'],
             cards: (w) => { const H = w.HEALTH, cut = ({ n, alt, c, tab, gr, db, ...r }) => ({ ...r, alt: (alt || []).map(a => a.ar) }), one = Object.fromEntries(H.TABS.map(t => [t.id, t])); return [
                 ...H.items.map(x => ({ id: x.id, ar: x.ar, en: x.en, aka: [...(x.aka || []), ...(x.alt || []).map(a => a.ar)], kind: one[x.tab].one, sum: plain(x.sum), refs: as('city', (x.links || []).filter(l => l.startsWith('city:')).map(l => l.slice(5))), body: cut(x) })),
                 ...H.ASK.map(k => ({ id: 'find/' + k, ar: H.NUT[k].ar, aka: [H.NUT[k].aka.split(' ').slice(0, 2).join(' ')], kind: 'عنصر غذائي', sum: `أين أجده؟ أغنى الأطعمة به: ${H.rank(k).filter(r => !r.x.alt || !r.x.alt.some(a => a.ar === r.ar)).slice(0, 5).map(r => r.ar).join('، ')}`, body: H.NUT[k].why })),
