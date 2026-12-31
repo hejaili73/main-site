@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>كرة القدم | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== كرة القدم ===== */
+        :root { --fb-bg: #DFEBDD; --fb-bd: #B9D2B5; --fb-tx: #24572F; }
+        html { color-scheme: light; scroll-padding-top: 70px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--fb-tx); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main.wrap { flex: 1 0 auto; padding-top: 22px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; }
+        .hero { text-align: center; padding-top: 18px; margin-bottom: 16px; } .hero h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.25; } .hero p { color: var(--ink-soft); font-size: 16.5px; margin-top: 6px; line-height: 1.7; } .hero b { color: var(--fb-tx); }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 14px; scrollbar-width: none; justify-content: safe center; } .tabs::-webkit-scrollbar, .scroll::-webkit-scrollbar { display: none; }
+        .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 13px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--fb-bg); border-color: var(--fb-bd); color: var(--fb-tx); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); white-space: nowrap; }
+        .btn:hover { border-color: var(--fb-tx); background: var(--surface-alt); } .btn[aria-pressed="true"], .btn[aria-current] { background: var(--fb-bg); border-color: var(--fb-tx); color: var(--fb-tx); } .btn i { font-size: 14px; } .btn small { font-weight: 600; opacity: .75; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, .pt:focus-visible { outline: 2px solid var(--fb-tx); outline-offset: 2px; }
+        .lnk { color: var(--fb-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--fb-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .panel { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); padding: 18px 20px; box-shadow: 0 1px 3px var(--shadow); }
+        .in { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; }
+        .none, .wait { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; } .said { color: var(--ink-soft); font-size: 15px; font-weight: 600; margin: 2px 2px 10px; line-height: 1.8; }
+        .tools { display: grid; gap: 9px; margin: 4px 0 14px; } .tools .f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } @media (min-width: 760px) { .tools .f { grid-template-columns: 2fr 1fr 1fr; } .tools .f .in:first-child { grid-column: auto; } } @media (max-width: 759px) { .tools .f .in:first-child { grid-column: 1 / -1; } }
+
+        .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+        /* القميص */
+        .kit { width: var(--k, 64px); height: auto; flex: none; display: block; filter: drop-shadow(0 2px 3px rgba(60, 45, 20, .25)); }
+
+        /* البطاقات */
+        .grid { display: grid; gap: 12px; } @media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1020px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .card { display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px 15px; box-shadow: 0 1px 3px var(--shadow); min-width: 0; } .card:hover { border-color: var(--fb-bd); box-shadow: 0 12px 24px -10px var(--shadow); } .card > div { min-width: 0; } .card h3 { font-size: 18px; line-height: 1.45; } .card p { font-size: 15.5px; line-height: 1.7; } .card .meta { font-size: 14px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0 12px; font-weight: 500; }
+        .card .ic { width: 46px; height: 46px; border-radius: 13px; background: var(--fb-bg); color: var(--fb-tx); display: grid; place-items: center; font-size: 19px; flex: none; }
+        .part { font-size: 21px; margin: 26px 0 10px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; } .part small { font-size: 14.5px; color: var(--ink-soft); font-weight: 600; } .part:first-child { margin-top: 4px; }
+
+        /* صفحة مفردة */
+        .one { max-width: 900px; margin: 0 auto; } .top { display: flex; gap: 22px; align-items: center; border-top: 6px solid var(--c, var(--fb-tx)); } .top .kit { --k: 132px; } .top h1 { font-size: clamp(27px, 5vw, 40px); line-height: 1.3; } .top .o { font-size: 16px; color: var(--ink-soft); font-weight: 600; } .top .line { font-size: 18px; line-height: 1.8; margin-top: 6px; font-weight: 500; color: var(--ink-strong); } .top .nick { font-weight: 700; color: var(--fb-tx); font-size: 16px; line-height: 1.7; }
+        @media (max-width: 560px) { .top { gap: 14px; padding: 15px; align-items: flex-start; } .top .kit { --k: 84px; } .top .line { font-size: 16.5px; } }
+        .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 14px; } .facts > div { background: var(--surface-alt); padding: 10px 15px; } .facts .w { grid-column: 1 / -1; } @media (min-width: 760px) { .facts.f3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 759px) { .facts > div:last-child:nth-child(odd):not(.w) { grid-column: 1 / -1; } } .facts dt { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); } .facts dd { font-size: 16.5px; line-height: 1.75; font-weight: 500; overflow-wrap: anywhere; margin: 0; }
+        .jump { margin: 14px 0 0; } .jump button { font-size: 14.5px; min-height: 40px; padding: 0 13px; }
+        .sec { margin-top: 28px; scroll-margin-top: 70px; } .sec > h2 { font-size: 22px; margin-bottom: 8px; display: flex; gap: 10px; align-items: center; } .sec > h2 i { color: var(--fb-tx); font-size: 16px; width: 22px; text-align: center; }
+        .txt p, .txt li { font-size: 17.5px; line-height: 2; overflow-wrap: anywhere; } .txt p + p { margin-top: 10px; } .txt h3 { font-size: 19px; color: var(--fb-tx); margin: 18px 0 2px; } .txt h3:first-child { margin-top: 0; }
+        ul.pts { list-style: none; padding: 0; } ul.pts li { position: relative; padding-right: 18px; font-size: 17.5px; line-height: 1.95; } ul.pts li + li { margin-top: 5px; } ul.pts li::before { content: ""; position: absolute; right: 0; top: .85em; width: 7px; height: 7px; border-radius: 50%; background: var(--fb-tx); }
+        .names { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; } @media (min-width: 680px) { .names { grid-template-columns: repeat(2, minmax(0, 1fr)); } } .names > div { background: var(--surface); padding: 9px 14px; font-size: 16px; line-height: 1.75; } .names b { color: var(--ink-strong); display: block; font-size: 16.5px; } .names > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+        /* الجداول */
+        .tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); } table { width: 100%; border-collapse: collapse; } th, td { padding: 9px 13px; text-align: right; font-size: 16px; line-height: 1.7; border-top: 1px solid var(--border); vertical-align: top; } thead th { border-top: 0; background: var(--surface-alt); font-size: 14.5px; color: var(--ink-soft); font-weight: 700; white-space: nowrap; } td.n { font-weight: 800; color: var(--fb-tx); font-size: 18px; text-align: center; width: 64px; } th.n { text-align: center; } td.y { white-space: nowrap; font-weight: 700; } td small { color: var(--ink-soft); font-size: 14px; display: block; line-height: 1.6; } td .lnk { font-weight: 700; } tr.sum td { background: var(--surface-alt); font-weight: 800; } tr.mine td { background: var(--fb-bg); }
+        .bars { display: grid; gap: 7px; } .bars > a, .bars > div { display: grid; grid-template-columns: minmax(136px, 178px) minmax(0, 1fr); gap: 10px; align-items: center; font-size: 15.5px; font-weight: 700; } .bars .b { display: flex; align-items: center; gap: 8px; min-width: 0; } .bars .b i { height: 20px; border-radius: 5px; background: var(--c, var(--fb-tx)); display: block; min-width: 4px; box-shadow: inset 0 0 0 1px rgba(60, 45, 20, .25); } .bars .b span { font-size: 15px; font-weight: 800; white-space: nowrap; } .bars small { font-weight: 500; color: var(--ink-soft); }
+        .yrs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; } .yrs > * { background: var(--surface); padding: 6px 11px; font-size: 15.5px; line-height: 1.6; display: flex; gap: 8px; } .yrs b { color: var(--ink-soft); font-size: 14px; min-width: 36px; padding-top: 1px; } .yrs .on { background: var(--fb-bg); font-weight: 800; }
+        details.box { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); margin-top: 12px; } details.box > summary { cursor: pointer; min-height: 50px; padding: 8px 17px; font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 10px; list-style: none; color: var(--fb-tx); } details.box > summary::-webkit-details-marker { display: none; } details.box > summary::after { content: "+"; margin-right: auto; font-size: 22px; } details.box[open] > summary::after { content: "–"; } details.box > div { padding: 0 14px 14px; }
+        .note { border-right: 4px solid #c39a4d; background: #fbf5e6; border-radius: 10px; padding: 10px 15px; font-size: 16px; line-height: 1.85; margin-top: 10px; } .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 32px; } .steps .btn { white-space: normal; padding: 8px 14px; line-height: 1.5; max-width: 48%; }
+
+        /* المقارنة والخارطة */
+        .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; } .vs > div { padding: 10px 8px; text-align: center; border-top: 1px solid var(--border); font-size: 17px; line-height: 1.6; font-weight: 700; overflow-wrap: anywhere; } .vs .m { font-size: 14px; color: var(--ink-soft); background: var(--surface-alt); display: grid; place-items: center; max-width: 150px; } .vs .win { color: var(--fb-tx); background: var(--fb-bg); } .vs .h { border-top: 0; } .vs .h .kit { margin: 0 auto 6px; --k: 84px; }
+        .map { position: relative; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: #e3ecef; } .map svg { display: block; width: 100%; height: min(62vh, 560px); min-height: 330px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .map .land { fill: #f6f0e2; stroke: #cfc4ac; stroke-width: 4; } .map .pt { cursor: pointer; stroke: #2c2823; } .map .pt.on { stroke-width: 3; } .map text { font-family: 'Tajawal', sans-serif; font-weight: 700; fill: #2c2823; paint-order: stroke; stroke: #fdfbf6; pointer-events: none; text-anchor: middle; } .zoom { position: absolute; bottom: 12px; left: 12px; display: grid; gap: 6px; } .zoom button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .steps, .jump, .tools { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <header id="hero" class="hero ar" lang="ar"></header>
+        <div id="tabs" class="tabs" role="navigation" aria-label="Football"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Entertainment · Football</footer>
+
+    <!-- الأرقام والتعريفات وحدها عند الفتح. والقصص تُحمّل عند فتحها -->
+    <script src="football-numbers.js"></script>
+    <script src="football-data.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const F = window.FB, N = window.FB_NUM, $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const few = (n, one, two, some, many) => n === 0 ? `لا ${some}` : n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`;
+        const titles = (n) => few(n, 'لقب واحد', 'لقبان', 'ألقاب', 'لقبًا'), clubs = (n) => few(n, 'ناد واحد', 'ناديان', 'أندية', 'ناديًا');
+        const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        const dateAr = (d) => { const [y, m, x] = d.split('-').map(Number); return `${x} ${MONTHS[m - 1]} ${y}م`; };
+        const ui = { q: '', reg: '', sort: 'group', a: 'hilal', b: 'nassr', topOf: 'all' };
+
+        /* ------------------------------ التحميل والنص ------------------------------ */
+
+        const loaded = {};
+        const script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        const PATH = { club: '#', comp: '#comp/', team: '#team/', story: '#story/', btl: 'battles.html#', emp: 'empires.html#', city: 'cities.html#', in: 'in-depth.html#', geo: 'geography.html#', page: '' };
+        const ICON = { club: 'fa-shirt', comp: 'fa-trophy', team: 'fa-flag', story: 'fa-book-open', btl: 'fa-shield-halved', emp: 'fa-crown', city: 'fa-city', in: 'fa-layer-group', geo: 'fa-earth-africa', page: 'fa-file-lines' };
+        const href = (k, id) => (PATH[k] ?? '#') + id;
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'club' && !F.by[id] ? s : `<a class="lnk" href="${href(k, id)}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        const table = (t) => `<div class="tw"><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' style="font-weight:700"'}>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        const prose = (l) => `<div class="txt">${l.map(p => p.table ? table(p.table) : p.startsWith('# ') ? `<h3>${rich(p.slice(2))}</h3>` : `<p>${rich(p)}</p>`).join('')}</div>`;
+        const pts = (l) => `<ul class="pts">${l.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`;
+        const names = (l) => `<div class="names">${l.map(([a, b]) => `<div><b>${esc(a)}</b>${rich(b)}</div>`).join('')}</div>`;
+        const sec = (id, icon, h, body) => body ? `<section class="sec" id="s-${id}"><h2><i class="fa-solid ${icon}"></i>${h}</h2>${body}</section>` : '';
+        const see = (l) => l && l.length ? sec('see', 'fa-link', 'في الموقع', `<div class="row">${l.map(([k, t]) => { const i = k.indexOf(':'), a = k.slice(0, i); return `<a class="btn" href="${href(a, k.slice(i + 1))}"><i class="fa-solid ${ICON[a]}"></i>${esc(t)}</a>`; }).join('')}</div>`) : '';
+        const who = (id) => F.by[id] ? `<a class="lnk" href="#${id}">${F.by[id].ar}</a>` : esc(F.name(id));
+
+        /* ------------------------------ القميص: رسم مبسط من تصميم الموقع، بلا شعار ولا راعٍ ------------------------------ */
+
+        let kitNo = 0;
+        const kit = (c, cls = '') => {
+            const [p, a, b, s] = c.kit || ['solid', '#d9d2c4', '#c9c0ae', '#c9c0ae'], id = 'k' + (++kitNo), body = 'M30 8 L40 4 Q50 12 60 4 L70 8 L94 26 L84 44 L74 38 L74 88 L26 88 L26 38 L16 44 L6 26 Z';
+            const R = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+            const art = { solid: '', stripes: [30, 44, 58, 72].map(x => R(x - 2, 0, 7, 90, b)).join('') + R(12, 0, 7, 60, b) + R(86, 0, 7, 60, b), hoops: [16, 34, 52, 70].map(y => R(0, y, 100, 9, b)).join(''), halves: R(50, 0, 50, 90, b), sash: `<path d="M26 14 L40 6 L76 66 L76 88 Z" fill="${b}"/>`, band: R(0, 44, 100, 15, b), band2: R(0, 40, 100, 6, b) + R(0, 51, 100, 6, b), band3: R(0, 38, 100, 7, b) + R(0, 47, 100, 7, '#17171a'), centre: R(37, 0, 26, 90, b), sleeves: `<path d="M30 8 L6 26 L16 44 L26 38 Z M70 8 L94 26 L84 44 L74 38 Z" fill="${b}"/>` }[p] || '';
+            const band = c.id === 'psg' ? R(38, 0, 24, 90, '#ffffff') + R(42, 0, 16, 90, b) : art;
+            return `<svg class="kit ${cls}" viewBox="0 0 100 118" role="img" aria-label="${c.kit ? 'قميص بألوان ' + esc(c.ar) : 'قميص بلا لون: لم تُثبت الألوان'}"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><path d="M28 86 H72 L74 114 H53 L50 100 L47 114 H26 Z" fill="${s}" stroke="#4a4238" stroke-width="1.4"/><g clip-path="url(#${id})">${R(0, 0, 100, 90, a)}${band}<path d="M74 38 L74 88 L66 88 Q72 60 66 20 Z" fill="#000" opacity=".07"/></g><path d="${body}" fill="none" stroke="#4a4238" stroke-width="1.6" stroke-linejoin="round"/><path d="M40 4 Q50 14 60 4" fill="none" stroke="#4a4238" stroke-width="2.2"/>${c.kit ? '' : '<text x="50" y="60" text-anchor="middle" font-size="26" fill="#8a8070" font-family="Inter">?</text>'}</svg>`;
+        };
+        const hue = (c) => { if (!c || !c.kit) return '#a59a83'; const light = (h) => parseInt(h.slice(1, 3), 16) * .3 + parseInt(h.slice(3, 5), 16) * .59 + parseInt(h.slice(5, 7), 16) * .11; return light(c.kit[1]) > 235 ? (light(c.kit[2]) > 235 ? '#a59a83' : c.kit[2]) : c.kit[1]; };
+        const card = (c, extra) => `<a class="card" href="#${c.id}">${kit(c)}<div><h3>${esc(c.ar)}</h3><span class="meta"><span>${esc(c.city)}، ${F.NATIONS[c.na][0]}</span><span>${c.y}م</span></span><span class="meta" style="color:var(--fb-tx);font-weight:700">${extra ?? (big(c) || '&nbsp;')}</span></div></a>`;
+        const big = (c) => { const h = F.honours(c.id), top = h.find(x => ['ucl', 'acl', 'caf', 'lib'].includes(x.k)), lg = h.find(x => x.type === 'lg'); return [top && `${{ ucl: 'أبطال أوروبا', acl: 'أبطال آسيا', caf: 'أبطال أفريقيا', lib: 'ليبرتادوريس' }[top.k]} ${top.n}`, lg && `الدوري ${lg.n}`].filter(Boolean).join(' · '); };
+
+        /* ------------------------------ الأندية ------------------------------ */
+
+        const SORT = { group: 'حسب البلد', y: 'الأقدم تأسيسًا', n: 'الأكثر بطولات', ar: 'الاسم' };
+        const viewClubs = () => {
+            view.innerHTML = `<div class="tools"><div class="scroll" role="group" aria-label="المنطقة"><button class="btn" data-reg="" aria-pressed="${!ui.reg}">الكل <small>${F.CLUBS.length}</small></button>${Object.entries(F.REGIONS).map(([k, ar]) => `<button class="btn" data-reg="${k}" aria-pressed="${ui.reg === k}">${ar} <small>${F.CLUBS.filter(c => F.NATIONS[c.na][1] === k).length}</small></button>`).join('')}</div>
+                <div class="f"><input class="in" id="q" type="search" placeholder="اسم ناد أو مدينة أو بلد" value="${esc(ui.q)}" aria-label="بحث في الأندية"><select class="in" id="sort" aria-label="الترتيب">${Object.entries(SORT).map(([k, t]) => `<option value="${k}"${ui.sort === k ? ' selected' : ''}>${t}</option>`).join('')}</select><a class="btn" href="#compare"><i class="fa-solid fa-scale-balanced"></i>قارن ناديين</a></div></div><div id="list"></div>`;
+            drawClubs();
+        };
+        const drawClubs = () => {
+            const q = fold(ui.q), rows = F.CLUBS.filter(c => (!ui.reg || F.NATIONS[c.na][1] === ui.reg) && (!q || fold([c.ar, c.full, c.en, c.city, F.NATIONS[c.na][0]].join(' ')).includes(q)));
+            if (!rows.length) { $('list').innerHTML = '<p class="none">لا نادي بهذا الاسم هنا. جرّب اسم المدينة أو البلد.</p>'; return; }
+            if (ui.sort !== 'group') {
+                const by = { y: (a, b) => a.y - b.y, n: (a, b) => F.sum(b.id) - F.sum(a.id), ar: (a, b) => a.ar.localeCompare(b.ar, 'ar') }[ui.sort];
+                $('list').innerHTML = (ui.sort === 'n' ? '<p class="said">مجموع ما في جدول كل ناد: قارية ومحلية، بلا الودية والإقليمية. والكثرة من كثرة بطولات البلد أيضًا.</p>' : '') + `<div class="grid g3">${[...rows].sort(by).map(c => card(c, ui.sort === 'n' ? `${F.sum(c.id)} بطولة` : undefined)).join('')}</div>`; return;
+            }
+            const g = new Map(); rows.forEach(c => { const k = c.na === 'sa' ? (N.SPL.includes(c.id) ? 'sa' : 'sa2') : c.na; g.set(k, [...(g.get(k) || []), c]); });
+            $('list').innerHTML = [...g].map(([k, l]) => `<h2 class="part">${k === 'sa' ? 'الدوري السعودي' : k === 'sa2' ? 'خارج الممتاز هذا الموسم' : F.NATIONS[k][0]} <small>${k === 'sa' ? N.season : clubs(l.length)}</small></h2><div class="grid g3">${l.map(c => card(c)).join('')}</div>`).join('');
+        };
+
+        const honourTable = (c) => {
+            const h = F.honours(c.id), base = N.SAUDI_BASE[c.id], after = N.SAUDI_AFTER[c.id] || [];
+            const T = { cont: 'قارية وعالمية', lg: 'الدوري', cup: 'الكؤوس', sup: 'السوبر', reg: 'إقليمية' };
+            let out = h.length ? `<div class="tw"><table><thead><tr><th>البطولة</th><th class="n">العدد</th><th>آخرها</th></tr></thead><tbody>${h.map(x => `<tr><td>${{ worldcup: 1, ucl: 1, uel: 1, cwc: 1, acl: 1, king: 1, cpc: 1, ssc: 1, lib: 1, caf: 1, eng: 1, esp: 1, ita: 1, ger: 1, fra: 1 }[x.k] ? `<a class="lnk" href="#comp/${x.k}">${x.ar}</a>` : x.k === 'spl' ? `<a class="lnk" href="#saudi">${x.ar}</a>` : x.ar}${x.ys && x.ys.length > 1 && x.ys.length < 9 ? `<small>${x.ys.join('، ')}</small>` : ''}</td><td class="n">${x.n}</td><td class="y">${x.last}م</td></tr>`).join('')}<tr class="sum"><td>مجموع ما في الجدول</td><td class="n">${F.sum(c.id)}</td><td></td></tr></tbody></table></div>` : `<p class="said">لم يفز بعد ببطولة من البطولات الكبرى المسجلة هنا.</p>`;
+            const notes = [];
+            if (base) notes.push(`**عدد مشروع التوثيق:** ${base} بطولة حتى 31 أغسطس 2025م${after.length ? `، ثم أضاف ${after.map(a => `${a[0]} ${a[1]}م`).join(' و')}، فصارت **${base + after.length}**` : '، ولم يُضف إليها لقب كبير بعدها'}. وهو أكبر من مجموع الجدول، لأنه يشمل كذلك كأس الأمير فيصل بن فهد (كأس الاتحاد)، وبطولات عربية أخرى، وبطولات المناطق المعتمدة. واقرأ [[page:#saudi/counts|لماذا تختلف الأعداد؟]]`);
+            if (c.na !== 'sa' && h.length) notes.push('العدد هنا للبطولات الرسمية الوطنية والقارية والعالمية، ولا يشمل الودية' + (h.some(x => x.type === 'reg') ? '، ومعها الإقليمية المذكورة في الجدول' : ' ولا الإقليمية') + '. وسنة الدوري سنة نهاية الموسم.');
+            if (N.CHECKED_2025.includes(c.id)) notes.push('البطولات المحلية هنا حتى صيف 2025م، والقارية حتى آخر تحديث.');
+            if (N.HON_NOTES[c.id]) notes.push(N.HON_NOTES[c.id]);
+            return out + (notes.length ? `<div class="note">${notes.map(rich).join('<br>')}</div>` : '');
+        };
+        const viewClub = async (c) => {
+            view.innerHTML = '<p class="wait">يُحمّل…</p>';
+            await script(F.FILE[c.na]); const x = window.FB_CLUBS.find(k => k.id === c.id), s = F.stadium(c), at = F.where(c);
+            const mates = c.st ? F.CLUBS.filter(k => k.st === c.st && k !== c) : [], owner = N.OWNERS[c.id] || (c.na === 'sa' ? N.OWNERS._sa : ''), i = F.CLUBS.indexOf(c), P = F.CLUBS[i - 1], X = F.CLUBS[i + 1];
+            const facts = [['الاسم الكامل', c.full], ['بالإنجليزية', `<span dir="ltr">${esc(c.en)}</span>`], ['المدينة', `${c.city}، ${F.NATIONS[c.na][0]}`], ['التأسيس', c.y + 'م'],
+                ['الملعب', s ? esc(s.ar) + (mates.length ? ` <small style="color:var(--ink-soft)">مع ${mates.map(m => m.ar).join(' و')}</small>` : '') : 'في مدينته، ولم تُثبت سعته هنا'], ['السعة والافتتاح', s ? [s.cap ? F.fmt(s.cap) : 'السعة لم تُدرج', s.y ? s.y + 'م' : ''].filter(Boolean).join('، ') : '—']];
+            const parts = [['honours', 'fa-trophy', 'بطولاته', honourTable(c)], ['crest', 'fa-shield', 'شعاره وألوانه', `<div class="txt"><p>${rich(x.crest)}</p>${x.kit ? `<p>${rich(x.kit)}</p>` : ''}</div>`], ['story', 'fa-book-open', 'قصته', prose(x.story)], ['men', 'fa-users', 'أبرز لاعبيه', x.men.length ? names(x.men) + (x.top || x.apps ? `<dl class="facts">${x.top ? `<div><dt>الهداف التاريخي</dt><dd>${esc(x.top)}</dd></div>` : ''}${x.apps ? `<div><dt>الأكثر مشاركة</dt><dd>${esc(x.apps)}</dd></div>` : ''}</dl>` : '') : ''], ['boss', 'fa-clipboard', 'أبرز مدربيه', x.boss ? names(x.boss) : ''], ['rival', 'fa-people-arrows', 'منافسوه', names(x.rival)], ['school', 'fa-graduation-cap', 'مدرسته', x.school ? `<div class="txt"><p>${rich(x.school)}</p></div>` : ''], ['owner', 'fa-building-columns', 'لمن هو؟', owner ? `<div class="txt"><p>${rich(owner)}.</p></div>` : ''], ['fun', 'fa-face-smile', 'طرائف', pts(x.fun)]];
+            view.innerHTML = `<article class="one"><header class="panel top" style="--c:${hue(c)}">${kit(c)}<div><h1>${esc(c.ar)}</h1>${x.nick.length ? `<div class="nick">${x.nick.map(esc).join(' · ')}</div>` : ''}<p class="line">${rich(x.line)}</p></div></header>
+                <dl class="facts f3">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${x.by ? `<div class="w"><dt>من أسسه؟</dt><dd>${rich(x.by)}</dd></div>` : ''}${x.yn ? `<div class="w"><dt>عن التأسيس</dt><dd>${rich(x.yn)}</dd></div>` : ''}${s && s.note ? `<div class="w"><dt>عن الملعب</dt><dd>${esc(s.note)}</dd></div>` : ''}</dl>
+                <div class="jump scroll" role="group" aria-label="أقسام البطاقة">${parts.filter(p => p[3]).map(p => `<button class="btn" data-go="s-${p[0]}">${p[2]}</button>`).join('')}</div>
+                ${parts.map(p => sec(...p)).join('')}
+                <section class="sec"><div class="row">${c.site ? `<a class="btn" href="${c.site}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>الموقع الرسمي</a>` : ''}<a class="btn" href="#compare/${c.id}/${c.id === ui.b ? ui.a : ui.b}"><i class="fa-solid fa-scale-balanced"></i>قارنه بناد آخر</a>${at ? `<a class="btn" href="#map/${c.id}"><i class="fa-solid fa-location-dot"></i>على الخارطة</a>` : ''}</div></section>${see(x.see)}
+                <div class="steps">${P ? `<a class="btn" href="#${P.id}"><i class="fa-solid fa-arrow-right"></i>${esc(P.ar)}</a>` : '<span></span>'}${X ? `<a class="btn" href="#${X.id}">${esc(X.ar)}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ البطولات ------------------------------ */
+
+        const NAT = new Set(['worldcup', 'euro', 'copa', 'asian', 'gulf', 'afcon', 'arabcup']), TEAM = {};
+        const nation = (n) => TEAM[n] ? `<a class="lnk" href="#team/${TEAM[n]}">${n}</a>` : esc(n);
+        const winner = (k, id) => NAT.has(k) ? nation(id) : who(id);
+        const bars = (k, max) => { const t = F.tally(k), top = t[0].ys.length, few_ = t.slice(0, max); return `<div class="bars">${few_.map(e => { const c = F.by[e.w]; return `<div><span>${winner(k, e.w)}</span><span class="b"><i style="width:${Math.max(2, e.ys.length / top * 82)}%;--c:${c ? hue(c) : 'var(--fb-tx)'}"></i><span>${e.ys.length}</span></span></div>`; }).join('')}</div>${t.length > max ? `<details class="box"><summary>بقية الأبطال (${t.length - max})</summary><div class="yrs">${t.slice(max).map(e => `<span><b>${e.ys.length}</b><span>${winner(k, e.w)}</span></span>`).join('')}</div></details>` : ''}`; };
+        const years = (k) => {
+            const l = [...F.champs(k)].reverse();
+            if (l.some(c => c.r)) return `<div class="tw"><table><thead><tr><th>السنة</th><th>البطل</th><th>الوصيف</th><th>النتيجة</th><th>${NAT.has(k) ? 'المكان' : 'مكان النهائي'}</th></tr></thead><tbody>${l.map(c => `<tr><td class="y">${c.y}</td><td>${winner(k, c.w)}${c.note ? `<small>${esc(c.note)}</small>` : ''}</td><td>${c.r ? winner(k, c.r) : ''}</td><td class="y" dir="ltr" style="text-align:right">${esc(c.s)}</td><td>${esc(c.at)}</td></tr>`).join('')}</tbody></table></div>`;
+            return `<div class="yrs">${l.map(c => `<span><b>${c.y}</b><span>${c.w === 'none' ? '<small style="color:var(--ink-soft)">لم يُمنح</small>' : winner(k, c.w)}</span></span>`).join('')}</div>`;
+        };
+        const needNat = async () => { await script('football-teams.js'); window.FB_TEAMS.forEach(t => TEAM[t.ar] = t.id); };
+        const viewComps = async () => {
+            await script('football-comps.js'); await needNat(); const C = window.FB_COMPS;
+            view.innerHTML = Object.entries(C.GROUPS).map(([g, ar]) => `<h2 class="part">${ar}</h2><div class="grid">${C.list.filter(c => c.g === g).map(c => { const l = F.champs(c.id), z = l[l.length - 1], t = F.tally(c.id)[0]; return `<a class="card" href="#comp/${c.id}"><span class="ic"><i class="fa-solid ${c.nat ? 'fa-flag' : 'fa-trophy'}"></i></span><div><h3>${c.ar}</h3><p>${rich(c.line)}</p><span class="meta"><span>آخر بطل: ${NAT.has(c.id) ? z.w : F.name(z.w)} (${z.y})</span><span>الأكثر: ${NAT.has(c.id) ? t.w : F.name(t.w)} ${t.ys.length}</span></span></div></a>`; }).join('')}</div>`).join('');
+        };
+        const viewComp = async (id) => {
+            view.innerHTML = '<p class="wait">يُحمّل…</p>'; await script('football-comps.js'); await needNat(); const C = window.FB_COMPS, c = C.list.find(x => x.id === id); if (!c) return viewComps();
+            const l = F.champs(id), z = l[l.length - 1], real = l.filter(x => x.w !== 'none').length, i = C.list.indexOf(c), P = C.list[i - 1], X = C.list[i + 1], R = N.RECORDS[id];
+            const boots = id === 'worldcup' ? `<details class="box"><summary>هداف كل نسخة</summary><div class="tw"><table><tbody>${Object.entries(N.WC_BOOTS).reverse().map(([y, b]) => `<tr><td class="y">${y}</td><td>${b[0]}${b[2] ? `<small>${b[2]}</small>` : ''}</td><td class="n">${b[1]}</td></tr>`).join('')}</tbody></table></div></details><details class="box"><summary>أكثر من سجل في تاريخها</summary><div class="tw"><table><tbody>${N.WC_ALLTIME.map((b, j) => `<tr><td class="y">${j + 1}</td><td>${b[0]}<small>${b[1]}</small></td><td class="n">${b[2]}</td></tr>`).join('')}</tbody></table></div></details>` : '';
+            const parts = [['born', 'fa-seedling', 'كيف نشأت؟', prose(c.born)], ['now', 'fa-gear', 'نظامها الحالي', prose(c.now)], ['most', 'fa-ranking-star', 'الأكثر فوزًا', bars(id, 10)], ['rec', 'fa-stopwatch', 'أرقام قياسية', R ? names(R) + boots : ''], ['tales', 'fa-fire', 'أشهر ما حدث فيها', names(c.tales)], ['years', 'fa-list-ol', 'الأبطال سنة بسنة', (c.lost ? `<div class="note" style="margin:0 0 10px">${rich(c.lost)}</div>` : '') + years(id)]];
+            view.innerHTML = `<article class="one"><header class="panel top"><span class="ic" style="width:74px;height:74px;border-radius:20px;background:var(--fb-bg);color:var(--fb-tx);display:grid;place-items:center;font-size:32px;flex:none"><i class="fa-solid ${c.nat ? 'fa-flag' : 'fa-trophy'}"></i></span><div><h1>${c.ar}</h1><div class="o" dir="ltr" style="text-align:right">${c.en}</div><p class="line">${rich(c.line)}</p></div></header>
+                <dl class="facts f3"><div><dt>آخر بطل</dt><dd>${winner(id, z.w)}، ${z.y}م</dd></div><div><dt>نسخ لها بطل</dt><dd>${real}</dd></div><div><dt>أبطال مختلفون</dt><dd>${F.tally(id).length}</dd></div></dl>
+                <div class="jump scroll">${parts.filter(p => p[3]).map(p => `<button class="btn" data-go="s-${p[0]}">${p[2]}</button>`).join('')}</div>${parts.map(p => sec(...p)).join('')}
+                <div class="steps">${P ? `<a class="btn" href="#comp/${P.id}"><i class="fa-solid fa-arrow-right"></i>${P.ar}</a>` : '<span></span>'}${X ? `<a class="btn" href="#comp/${X.id}">${X.ar}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ الدوري السعودي ------------------------------ */
+
+        const viewSaudi = async (go) => {
+            view.innerHTML = '<p class="wait">يُحمّل…</p>'; await script('football-saudi.js'); const S = window.FB_SAUDI, part = (id) => S.PARTS.find(p => p.id === id);
+            const season = (y) => `${y - 1}–${y}م`, l = F.champs('spl'), z = l[l.length - 1], totals = Object.keys(N.SAUDI_BASE).map(id => [id, F.saudiTotal(id)]).sort((a, b) => b[1] - a[1]), top = totals[0][1];
+            const jumps = [['clubs', 'الأندية'], ['most', 'الأكثر فوزًا'], ['years', 'الأبطال سنة بسنة'], ...S.PARTS.map(p => [p.id, p.ar]), ['boots', 'الهدافون']];
+            view.innerHTML = `<div class="one"><header class="panel top"><div><h1>الدوري السعودي</h1><p class="line">حامل اللقب ${who(z.w)}، موسم ${season(z.y)}. والأكثر فوزًا به ${who(F.tally('spl')[0].w)}، ${titles(F.tally('spl')[0].ys.length)}.</p></div></header>
+                <div class="jump scroll">${jumps.map(j => `<button class="btn" data-go="s-${j[0]}">${j[1]}</button>`).join('')}</div>
+                ${sec('clubs', 'fa-shirt', `أندية ${N.season}`, `<div class="grid">${N.SPL.map(id => card(F.by[id], N.SPL_NEW.includes(id) ? 'صاعد هذا الموسم' : undefined)).join('')}</div>`)}
+                ${sec('most', 'fa-ranking-star', 'الأكثر فوزًا بالدوري', bars('spl', 8) + `<h3 style="margin:22px 0 8px;font-size:19px">مجموع البطولات الرسمية</h3><div class="bars">${totals.map(([id, n]) => `<div><span>${who(id)}</span><span class="b"><i style="width:${n / top * 82}%;--c:${hue(F.by[id])}"></i><span>${n}</span></span></div>`).join('')}</div><div class="note">أرقام مشروع التوثيق في 31 أغسطس 2025م، ومعها ما بعدها: ${Object.entries(N.SAUDI_AFTER).map(([id, a]) => `${F.name(id)} (${a.map(x => x[0] + ' ' + x[1] + 'م').join('، ')})`).join('، ')}. والأرقام القديمة المنتشرة تخالفها، لأن المشروع احتسب الدوري من 1957م.</div>`)}
+                ${sec('years', 'fa-list-ol', 'الأبطال سنة بسنة', `<p class="said">السنة سنة نهاية الموسم: 2026 تعني موسم 2025–2026م.</p>` + years('spl'))}
+                ${S.PARTS.map(p => sec(p.id, { counts: 'fa-calculator', eras: 'fa-clock-rotate-left', now: 'fa-gear', money: 'fa-coins', moments: 'fa-fire' }[p.id], p.ar, prose(p.body))).join('')}
+                ${sec('boots', 'fa-futbol', 'الهدافون', `<h3 style="font-size:19px;margin-bottom:8px">عبر التاريخ</h3><div class="tw"><table><thead><tr><th>اللاعب</th><th class="n">الأهداف</th><th>الأندية</th></tr></thead><tbody>${N.SPL_ALLTIME.map(r => `<tr><td><b>${r[0]}</b><small>${r[3]}</small></td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><h3 style="font-size:19px;margin:20px 0 8px">هداف كل موسم</h3><div class="tw"><table><thead><tr><th>الموسم</th><th>اللاعب</th><th class="n">الأهداف</th></tr></thead><tbody>${[...N.SPL_SCORERS].reverse().map(r => `<tr><td class="y">${season(r[0])}</td><td>${r[1]}، ${who(r[2])}${r[4] ? `<small>${r[4]}</small>` : ''}</td><td class="n">${r[3]}</td></tr>`).join('')}</tbody></table></div><p class="said" style="margin-top:8px">المواسم التي ليست في الجدول لم يثبت هدافها أو عدد أهدافه بعد.</p>`)}
+                <section class="sec"><div class="row"><a class="btn" href="#comp/king"><i class="fa-solid fa-trophy"></i>كأس الملك</a><a class="btn" href="#comp/ssc"><i class="fa-solid fa-trophy"></i>السوبر</a><a class="btn" href="#comp/cpc"><i class="fa-solid fa-trophy"></i>كأس ولي العهد</a><a class="btn" href="#team/saudi"><i class="fa-solid fa-flag"></i>المنتخب</a><a class="btn" href="#comp/acl"><i class="fa-solid fa-trophy"></i>أبطال آسيا</a></div></section></div>`;
+            jump(go);
+        };
+
+        /* ------------------------------ المنتخبات ------------------------------ */
+
+        const CUPS = ['worldcup', 'euro', 'copa', 'asian', 'afcon', 'gulf', 'arabcup'], CUPN = { worldcup: 'كأس العالم', euro: 'أمم أوروبا', copa: 'كوبا أمريكا', asian: 'كأس آسيا', afcon: 'أمم أفريقيا', gulf: 'كأس الخليج', arabcup: 'كأس العرب' };
+        const cups = (n) => CUPS.map(k => [k, F.champs(k).filter(c => c.w === n).map(c => c.y)]).filter(x => x[1].length);
+        const viewTeams = async () => {
+            await needNat(); const T = window.FB_TEAMS, box = (t) => `<a class="card" href="#team/${t.id}"><span class="ic"><i class="fa-solid fa-flag"></i></span><div><h3>${t.ar}</h3><p>${rich(t.line)}</p><span class="meta" style="color:var(--fb-tx);font-weight:700">${cups(t.ar).map(([k, y]) => `${CUPN[k]} ${y.length}`).join(' · ')}</span></div></a>`;
+            const rows = T.map(t => [t, N.TEAM_STATS[t.id]]).filter(x => x[1]).sort((a, b) => b[1][1] - a[1][1]);
+            view.innerHTML = `<h2 class="part">السعودية</h2><div class="grid">${T.filter(t => t.g === 'sa').map(box).join('')}</div><h2 class="part">أبطال العالم الثمانية</h2><div class="grid">${T.filter(t => t.g === 'wc').sort((a, b) => cups(b.ar)[0][1].length - cups(a.ar)[0][1].length).map(box).join('')}</div><h2 class="part">منتخبات عربية</h2><div class="grid">${T.filter(t => t.g === 'ar').map(box).join('')}</div>
+                <h2 class="part">سجلهم في كأس العالم <small>محسوب من نتائج كل المباريات حتى 2026م، وركلات الترجيح تعادل</small></h2><div class="tw"><table><thead><tr><th>المنتخب</th><th>شارك</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th></tr></thead><tbody>${rows.map(([t, s]) => `<tr${t.g === 'sa' ? ' class="mine"' : ''}><td>${nation(t.ar)}</td>${s.map(n => `<td>${n}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        };
+        const viewTeam = async (id) => {
+            view.innerHTML = '<p class="wait">يُحمّل…</p>'; await needNat(); const T = window.FB_TEAMS, t = T.find(x => x.id === id); if (!t) return viewTeams();
+            const s = N.TEAM_STATS[id], w = cups(t.ar), i = T.indexOf(t), P = T[i - 1], X = T[i + 1];
+            const parts = [['cups', 'fa-trophy', 'ألقابه', w.length ? `<div class="tw"><table><tbody>${w.map(([k, y]) => `<tr><td><a class="lnk" href="#comp/${k}">${CUPN[k]}</a><small>${y.join('، ')}</small></td><td class="n">${y.length}</td></tr>`).join('')}</tbody></table></div>` : ''], ['wc', 'fa-earth-africa', 'في كأس العالم', s ? `<dl class="facts f3">${[['شارك', few(s[0], 'مرة', 'مرتين', 'مرات', 'مرة')], ['لعب', s[1]], ['فاز', s[2]], ['تعادل', s[3]], ['خسر', s[4]], ['الأهداف', `${s[5]} له، ${s[6]} عليه`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''], ['story', 'fa-book-open', 'قصته', prose(t.story)], ['men', 'fa-users', 'أبرز لاعبيه', names(t.men)], ['boss', 'fa-clipboard', 'أبرز مدربيه', names(t.boss)], ['fun', 'fa-face-smile', 'طرائف', pts(t.fun)]];
+            view.innerHTML = `<article class="one"><header class="panel top"><div><h1>${t.ar}</h1><div class="nick">${esc(t.nick)}</div><p class="line">${rich(t.line)}</p></div></header><div class="jump scroll">${parts.filter(p => p[3]).map(p => `<button class="btn" data-go="s-${p[0]}">${p[2]}</button>`).join('')}</div>${parts.map(p => sec(...p)).join('')}${see(t.see)}<div class="steps">${P ? `<a class="btn" href="#team/${P.id}"><i class="fa-solid fa-arrow-right"></i>${P.ar}</a>` : '<span></span>'}${X ? `<a class="btn" href="#team/${X.id}">${X.ar}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ السجلات والمقارنة ------------------------------ */
+
+        const SUBS = [['records', 'الأكثر تتويجًا', 'fa-ranking-star'], ['compare', 'قارن ناديين', 'fa-scale-balanced'], ['map', 'خارطة الملاعب', 'fa-map-location-dot'], ['oldest', 'أقدم الأندية', 'fa-hourglass'], ['stadiums', 'أكبر الملاعب', 'fa-landmark']];
+        const subs = (on) => `<div class="scroll" style="margin-bottom:12px">${SUBS.map(([k, t, i]) => `<a class="btn" href="#${k}"${k === on ? ' aria-current="page"' : ''}><i class="fa-solid ${i}"></i>${t}</a>`).join('')}</div>`;
+        const TOPS = { all: ['كل البطولات', null], cont: ['القارية والعربية والعالمية', ['cont']], lg: ['الدوري المحلي', ['lg']], cup: ['الكؤوس المحلية', ['cup']] };
+        const viewRecords = () => {
+            const rows = F.CLUBS.map(c => [c, F.sum(c.id, TOPS[ui.topOf][1])]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 25), top = rows[0][1];
+            view.innerHTML = subs('records') + `<div class="row" role="group" aria-label="نوع البطولات" style="margin-bottom:10px">${Object.entries(TOPS).map(([k, [t]]) => `<button class="btn" data-top="${k}" aria-pressed="${ui.topOf === k}">${t}</button>`).join('')}</div><p class="said">محسوب من بطاقات الأندية الأربعة والسبعين هنا وحدها، بلا ودية ولا إقليمية. والمقارنة بين بلدين غير عادلة: عدد البطولات في السنة يختلف من بلد إلى بلد. وكأس الملك وما معها بحساب مشروع التوثيق.</p><div class="panel"><div class="bars">${rows.map(([c, n], i) => `<div><span>${i + 1}. ${who(c.id)}</span><span class="b"><i style="width:${n / top * 80}%;--c:${hue(c)}"></i><span>${n}</span></span></div>`).join('')}</div></div>
+                <h2 class="part">الأكثر فوزًا في كل بطولة</h2><div class="tw"><table><thead><tr><th>البطولة</th><th>الأول</th><th>الثاني</th></tr></thead><tbody>${[['ucl', 'دوري أبطال أوروبا'], ['uel', 'الدوري الأوروبي'], ['cwc', 'كأس العالم للأندية'], ['acl', 'دوري أبطال آسيا'], ['caf', 'دوري أبطال أفريقيا'], ['lib', 'ليبرتادوريس'], ['spl', 'الدوري السعودي'], ['king', 'كأس الملك'], ['eng', 'الدوري الإنجليزي'], ['esp', 'الدوري الإسباني'], ['ita', 'الدوري الإيطالي'], ['ger', 'الدوري الألماني'], ['fra', 'الدوري الفرنسي']].map(([k, ar]) => { const t = F.tally(k), a = t.filter(e => e.ys.length === t[0].ys.length), b = t.filter(e => e.ys.length === (t.find(z => z.ys.length < t[0].ys.length) || { ys: [] }).ys.length), f = (l) => `${l.length > 3 ? few(l.length, '', '', 'أندية', 'ناديًا') : l.map(e => who(e.w)).join(' و')} <b>${l[0].ys.length}</b>`; return `<tr><td><a class="lnk" href="#${k === 'spl' ? 'saudi' : 'comp/' + k}">${ar}</a></td><td>${f(a)}</td><td>${b.length ? f(b) : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+        };
+        const viewCompare = async (a, b) => {
+            if (F.by[a]) ui.a = a; if (F.by[b]) ui.b = b; const A = F.by[ui.a], B = F.by[ui.b], ha = F.honours(A.id), hb = F.honours(B.id), of = (h, k) => (h.find(x => x.k === k) || { n: 0 }).n, sa = F.stadium(A), sb = F.stadium(B);
+            const pick = (id, v) => `<select class="in" data-pick="${id}" aria-label="اختر ناديًا">${Object.entries(F.NATIONS).map(([k, [ar]]) => `<optgroup label="${ar}">${F.CLUBS.filter(c => c.na === k).map(c => `<option value="${c.id}"${c.id === v ? ' selected' : ''}>${c.ar}</option>`).join('')}</optgroup>`).join('')}</select>`;
+            const r = (m, x, y, w) => `<div class="${w === 1 ? 'win' : ''}">${x}</div><div class="m">${m}</div><div class="${w === 2 ? 'win' : ''}">${y}</div>`, num = (m, x, y, low) => r(m, x ?? '—', y ?? '—', x == null || y == null || x === y ? 0 : (x > y) !== !!low ? 1 : 2);
+            const keys = Object.keys(F.HON).filter(k => of(ha, k) || of(hb, k)), same = A.na === B.na, shared = keys.filter(k => F.HON[k][1] === 'cont' || same), T = ['lg', 'cup', 'sup'];
+            view.innerHTML = subs('compare') + `<div class="tools"><div class="duo">${pick('a', A.id)}${pick('b', B.id)}</div></div><div class="panel" style="padding:0;overflow:hidden"><div class="vs"><div class="h"><a href="#${A.id}">${kit(A)}<span class="lnk">${A.ar}</span></a></div><div class="m h">و</div><div class="h"><a href="#${B.id}">${kit(B)}<span class="lnk">${B.ar}</span></a></div>
+                ${num('سنة التأسيس', A.y, B.y, 1)}${r('المدينة', esc(A.city), esc(B.city))}${r('سعة الملعب', sa && sa.cap ? F.fmt(sa.cap) : '—', sb && sb.cap ? F.fmt(sb.cap) : '—', sa && sb && sa.cap && sb.cap && sa.cap !== sb.cap ? (sa.cap > sb.cap ? 1 : 2) : 0)}
+                ${F.saudiTotal(A.id) && F.saudiTotal(B.id) ? num('كل البطولات الرسمية بحساب مشروع التوثيق وما بعده', F.saudiTotal(A.id), F.saudiTotal(B.id)) : ''}${num(F.saudiTotal(A.id) && F.saudiTotal(B.id) ? 'منها ما في جداول هذه الصفحة' : 'مجموع البطولات', F.sum(A.id), F.sum(B.id))}${num('القارية والعربية والعالمية', F.sum(A.id, ['cont']), F.sum(B.id, ['cont']))}${same ? '' : num('الدوري المحلي', F.sum(A.id, ['lg']), F.sum(B.id, ['lg'])) + num('الكؤوس والسوبر المحلية', F.sum(A.id, T.slice(1)), F.sum(B.id, T.slice(1)))}
+                ${shared.map(k => num(F.HON[k][0], of(ha, k), of(hb, k))).join('')}</div></div><p class="said" style="margin-top:10px">العدد لا يحسم من الأفضل: يختلف عمر الناديين، وعدد بطولات البلدين، وقوة الخصوم.</p>`;
+        };
+        const viewOldest = () => { const l = [...F.CLUBS].sort((a, b) => a.y - b.y); view.innerHTML = subs('oldest') + `<p class="said">أقدم ناد لكرة القدم ما زال قائمًا هو شيفيلد الإنجليزي، من 1857م. وهذه أندية هذه الصفحة. وعمر كل ناد محسوب من سنة تأسيسه المشهورة، وفي بطاقته خلافها إن كان.</p><div class="tw"><table><thead><tr><th>السنة</th><th>النادي</th><th class="n">العمر</th></tr></thead><tbody>${l.map(c => `<tr${c.na === 'sa' ? ' class="mine"' : ''}><td class="y">${c.y}م</td><td>${who(c.id)}<small>${esc(c.city)}، ${F.NATIONS[c.na][0]}</small></td><td class="n">${new Date().getFullYear() - c.y}</td></tr>`).join('')}</tbody></table></div>`; };
+        const viewStadiums = () => {
+            const l = [...Object.entries(N.STADIUMS).filter(([, s]) => s[1]).map(([k, s]) => ({ ar: s[0], cap: s[1], y: s[2], note: s[5], who: F.CLUBS.filter(c => c.st === k) })), ...N.BIG.map(b => ({ ar: b[0], cap: b[1], nat: b[2] }))].sort((a, b) => b.cap - a.cap);
+            view.innerHTML = subs('stadiums') + `<p class="said">سعة الملاعب بالأرقام المعلنة في آخر تحديث. وتختلف بين مصدر وآخر بحسب الوقوف والجلوس والتوسعات. وليست قائمة بكل ملاعب العالم: ملاعب أندية هذه الصفحة، ومعها أكبر الملاعب الأوروبية وأكبر ملعب في العالم. وملاعب لم تثبت سعتها تُركت.</p><div class="tw"><table><thead><tr><th>#</th><th>الملعب</th><th class="n">السعة</th></tr></thead><tbody>${l.map((s, i) => `<tr${s.who && s.who.some(c => c.na === 'sa') ? ' class="mine"' : ''}><td class="y">${i + 1}</td><td><b>${esc(s.ar)}</b><small>${s.who ? s.who.map(c => who(c.id)).join(' و') + '، ' + F.NATIONS[s.who[0].na][0] : esc(s.nat)}${s.y ? `، ${s.y}م` : ''}${s.note ? `. ${esc(s.note)}` : ''}</small></td><td class="n">${F.fmt(s.cap)}</td></tr>`).join('')}</tbody></table></div>`;
+        };
+
+        /* ------------------------------ الخارطة ------------------------------ */
+
+        const M = { box: null, dots: [], on: -1 };
+        const VIEWS = { sa: ['الجزيرة', 24.5, 45.5, 60], eu: ['أوروبا', 47, 8, 110], ar: ['المغرب ومصر', 31, 14, 130], am: ['أمريكا الجنوبية', -28, -52, 120], world: ['العالم', 20, 0, 1000] };
+        const viewMap = async (id) => {
+            view.innerHTML = subs('map') + '<p class="wait">تُحمّل الخارطة…</p>'; await script('taj-map.js'); const Z = window.TAJ_MAP;
+            const g = new Map(); F.CLUBS.forEach(c => { const p = F.where(c); if (!p) return; const k = p.join(); if (!g.has(k)) g.set(k, { p, cs: [] }); g.get(k).cs.push(c); }); M.dots = [...g.values()].map(d => { const [x, y] = Z.at(...d.p); return { ...d, x, y }; });
+            view.innerHTML = subs('map') + `<div class="scroll" style="margin-bottom:10px">${Object.entries(VIEWS).map(([k, v]) => `<button class="btn" data-view="${k}">${v[0]}</button>`).join('')}</div><div class="map" dir="ltr"><svg id="svg" role="img" aria-label="ملاعب الأندية على خارطة العالم"><path class="land" transform="scale(.1)" d="${Z.land}"/><g id="pts">${M.dots.map((d, i) => `<circle class="pt" data-i="${i}" cx="${d.x.toFixed(2)}" cy="${d.y.toFixed(2)}" fill="${hue(d.cs[0])}" tabindex="0" role="button" aria-label="${d.cs.map(c => esc(c.ar)).join(' و')}"/>`).join('')}${M.dots.map((d, i) => `<text data-i="${i}" x="${d.x.toFixed(2)}">${d.cs.map(c => esc(c.ar)).join(' · ')}</text>`).join('')}</g></svg><div class="zoom"><button data-z="1.7" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button><button data-z="0.59" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button></div></div><p class="said" style="margin-top:8px">اسحب الخارطة، وكبّرها بإصبعين أو بالزر. واضغط على الدائرة لترى النادي.</p><div id="spot"></div>`;
+            const i = id ? M.dots.findIndex(d => d.cs.some(c => c.id === id)) : -1;
+            if (i >= 0) { aim(M.dots[i].p[0], M.dots[i].p[1], 26); spot(i); } else aim(...VIEWS[innerWidth < 700 ? 'sa' : 'eu'].slice(1));
+        };
+        const aim = (lat, lon, w) => { const [x, y] = window.TAJ_MAP.at(lat, lon), r = $('svg').getBoundingClientRect(), h = w * r.height / r.width; M.box = [x - w / 2, y - h / 2, w, h]; frame(); };
+        const frame = () => {
+            const svg = $('svg'); if (!svg || !M.box) return; const r = svg.getBoundingClientRect(), B = M.box; B[2] = Math.max(1.2, Math.min(1000, B[2])); B[3] = B[2] * r.height / r.width; B[0] = Math.max(-20, Math.min(1020 - B[2], B[0])); B[1] = Math.max(-80, Math.min(Math.max(-80, 620 - B[3]), B[1])); svg.setAttribute('viewBox', B.map(n => n.toFixed(3)).join(' '));
+            const k = B[2] / r.width, put = []; svg.querySelector('.land').style.strokeWidth = Math.min(4, k * 9);
+            svg.querySelectorAll('.pt').forEach(c => { c.setAttribute('r', ((+c.dataset.i === M.on ? 10 : 7) * k).toFixed(3)); c.style.strokeWidth = (+c.dataset.i === M.on ? 3 : 1.4) * k; });
+            [...svg.querySelectorAll('text')].sort((a, b) => (+b.dataset.i === M.on) - (+a.dataset.i === M.on)).forEach(t => { const d = M.dots[t.dataset.i], x = (d.x - B[0]) / k, y = (d.y - B[1]) / k, w = t.textContent.length * 7.4 / 2 + 4, b = [x - w, y + 6, x + w, y + 25], out = x < -20 || y < -20 || x > r.width + 20 || y > r.height + 20, hit = out || put.some(p => p[0] < b[2] && p[2] > b[0] && p[1] < b[3] && p[3] > b[1]); t.style.display = hit ? 'none' : ''; if (hit) return; put.push(b); t.setAttribute('y', (d.y + 20 * k).toFixed(3)); t.setAttribute('font-size', (13.5 * k).toFixed(3)); t.style.strokeWidth = 3 * k; });
+        };
+        const zoom = (f, cx = .5, cy = .5) => { const B = M.box, w = Math.max(1.2, Math.min(1000, B[2] / f)), h = w * B[3] / B[2]; B[0] += (B[2] - w) * cx; B[1] += (B[3] - h) * cy; B[2] = w; B[3] = h; frame(); };
+        const spot = (i) => { M.on = i; frame(); const d = M.dots[i]; $('spot').innerHTML = `<div class="grid">${d.cs.map(c => { const s = F.stadium(c); return card(c, s ? esc(s.ar) + (s.cap ? `، ${F.fmt(s.cap)}` : '') : esc(c.city)); }).join('')}</div>`; };
+        const hands = new Map(); let moved = 0;
+        view.addEventListener('pointerdown', (e) => { if (!e.target.closest('#svg')) return; hands.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; });
+        addEventListener('pointermove', (e) => {
+            const svg = $('svg'), was = hands.get(e.pointerId); if (!was || !svg) return; const r = svg.getBoundingClientRect(), k = M.box[2] / r.width;
+            if (hands.size === 1) { M.box[0] -= (e.clientX - was[0]) * k; M.box[1] -= (e.clientY - was[1]) * k; }
+            else { const o = [...hands].find(([id]) => id !== e.pointerId)[1], a = Math.hypot(was[0] - o[0], was[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (a > 5) zoom(b / a, ((o[0] + e.clientX) / 2 - r.left) / r.width, ((o[1] + e.clientY) / 2 - r.top) / r.height); }
+            moved += Math.abs(e.clientX - was[0]) + Math.abs(e.clientY - was[1]); hands.set(e.pointerId, [e.clientX, e.clientY]); frame();
+        });
+        ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, (e) => hands.delete(e.pointerId)));
+        view.addEventListener('wheel', (e) => { const s = e.target.closest('#svg'); if (!s || !(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const r = s.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.2 : 1 / 1.2, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }, { passive: false });
+        addEventListener('resize', () => { if ($('svg')) frame(); });
+
+        /* ------------------------------ القصص ------------------------------ */
+
+        const viewStories = async () => { await script('football-stories.js'); const S = window.FB_STORIES; view.innerHTML = Object.entries(S.GROUPS).map(([g, [ar, ic]]) => `<h2 class="part">${ar}</h2><div class="grid">${S.list.filter(s => s.g === g).map(s => `<a class="card" href="#story/${s.id}"><span class="ic"><i class="fa-solid ${ic}"></i></span><div><h3>${esc(s.ar)}</h3><p>${rich(s.line)}</p></div></a>`).join('')}</div>`).join(''); };
+        const viewStory = async (id) => {
+            view.innerHTML = '<p class="wait">يُحمّل…</p>'; await script('football-stories.js'); const S = window.FB_STORIES, s = S.list.find(x => x.id === id); if (!s) return viewStories(); const i = S.list.indexOf(s), P = S.list[i - 1], X = S.list[i + 1];
+            view.innerHTML = `<article class="one"><header class="panel top"><div><div class="nick">${S.GROUPS[s.g][0]}</div><h1>${esc(s.ar)}</h1><p class="line">${rich(s.line)}</p></div></header><section class="sec">${prose(s.body)}</section>${see(s.see)}<div class="steps">${P ? `<a class="btn" href="#story/${P.id}"><i class="fa-solid fa-arrow-right"></i>${esc(P.ar)}</a>` : '<span></span>'}${X ? `<a class="btn" href="#story/${X.id}">${esc(X.ar)}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const TABS = [['clubs', 'Clubs', 'fa-shirt'], ['saudi', 'Saudi League', 'fa-star'], ['competitions', 'Competitions', 'fa-trophy'], ['teams', 'National Teams', 'fa-flag'], ['records', 'Records & Compare', 'fa-ranking-star'], ['stories', 'Stories', 'fa-book-open']];
+        const jump = (id) => { const e = id && $('s-' + id); if (e) e.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+        const show = async () => {
+            const [h, a, b] = decodeURIComponent(location.hash.slice(1)).split('/'), c = F.by[h];
+            const tab = c ? 'clubs' : h === 'comp' ? 'competitions' : h === 'team' ? 'teams' : h === 'story' ? 'stories' : ['compare', 'map', 'oldest', 'stadiums'].includes(h) ? 'records' : TABS.some(t => t[0] === h) ? h : 'clubs', home = !c && !a && tab === (h || 'clubs');
+            $('hero').innerHTML = home && tab === 'clubs' ? `<h1>كرة القدم</h1><p><b>${F.CLUBS.length}</b> ناديًا من ${new Set(F.CLUBS.map(c => c.na)).size} بلدًا. آخر تحديث للأرقام: <b>${dateAr(N.updated)}</b></p>` : `<p style="margin:0;font-size:14.5px">آخر تحديث للأرقام: ${dateAr(N.updated)}</p>`;
+            $('tabs').innerHTML = TABS.map(([k, t, i]) => `<a href="#${k}"${k === tab ? ' aria-current="page"' : ''}><i class="fa-solid ${i}"></i>${t}</a>`).join('');
+            const on = $('tabs').querySelector('[aria-current]'), bar = $('tabs'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2;
+            const sep = '<i class="fa-solid fa-chevron-right sep"></i>', T = TABS.find(t => t[0] === tab);
+            $('breadcrumb').innerHTML = `<a href="index.html" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house"></i> Home</a>${sep}<a href="entertainment.html">Entertainment</a>${sep}<a href="#clubs">Football</a>${home && tab === 'clubs' ? '' : `${sep}<a href="#${tab}">${T[1]}</a>`}`;
+            document.title = (c ? c.ar : 'كرة القدم') + ' | hejaili.com'; scrollTo({ top: 0, behavior: 'instant' });
+            try {
+                if (c) await viewClub(c); else if (h === 'saudi') await viewSaudi(a); else if (h === 'comp') await viewComp(a); else if (h === 'competitions') await viewComps(); else if (h === 'team') await viewTeam(a); else if (h === 'teams') await viewTeams(); else if (h === 'records') viewRecords(); else if (h === 'compare') viewCompare(a, b); else if (h === 'map') await viewMap(a); else if (h === 'oldest') viewOldest(); else if (h === 'stadiums') viewStadiums(); else if (h === 'story') await viewStory(a); else if (h === 'stories') await viewStories(); else viewClubs();
+            } catch (e) { console.error(e); view.innerHTML = '<p class="none">تعذر التحميل. تحقق من الاتصال ثم <button class="btn" onclick="location.reload()">أعد المحاولة</button></p>'; }
+        };
+        view.addEventListener('click', (e) => {
+            const b = e.target.closest('button, .pt'); if (!b) return; const d = b.dataset;
+            if (d.reg !== undefined) { ui.reg = d.reg; document.querySelectorAll('[data-reg]').forEach(x => x.setAttribute('aria-pressed', x.dataset.reg === ui.reg)); drawClubs(); }
+            else if (d.go) { const s = $(d.go); s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); }
+            else if (d.top) { ui.topOf = d.top; viewRecords(); }
+            else if (d.view) aim(...VIEWS[d.view].slice(1)); else if (d.z) zoom(+d.z); else if (d.i !== undefined && moved < 12) spot(+d.i);
+        });
+        view.addEventListener('keydown', (e) => { const p = e.target.closest && e.target.closest('.pt'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); spot(+p.dataset.i); } });
+        view.addEventListener('input', (e) => { if (e.target.id === 'q') { ui.q = e.target.value; drawClubs(); } });
+        view.addEventListener('change', (e) => { if (e.target.id === 'sort') { ui.sort = e.target.value; drawClubs(); } const p = e.target.dataset.pick; if (p) { ui[p] = e.target.value; history.replaceState(null, '', `#compare/${ui.a}/${ui.b}`); viewCompare(); } });
+        addEventListener('hashchange', show); show();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
