@@ -263,6 +263,10 @@
                 { files: ['taj-art.js'], cards: (w) => w.TAJ.ART.map(a => ({ id: 'art/' + a.id, ar: a.ar, kind: 'باب', sum: a.sum, body: a.body })) }
             ] },
 
+        // الكتب: في الفهرس العنوان والمؤلف وسطر واحد. ونص الكتاب يُحمّل ملفه وحده عند البحث داخل النصوص. والرف الجديد يدخل من books-shelves.js بلا تعديل هنا
+        { key: 'books', ar: 'الكتب', en: 'Books', group: 'literature', page: 'books.html', kind: 'كتاب', late: true, files: ['books-data.js', 'books-shelves.js'],
+            units: (w) => w.BOOKS_SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.BOOKS_FILES[f].map(b => ({ id: b.id, ref: 'book:' + b.id, ar: b.ar, en: b.orig && /[a-z]/i.test(b.orig[1]) ? b.orig[1] : '', aka: [b.au.n], sum: `${b.au.n}. ${b.line}`, body: { ...b, y: 0, ca: 0, h: 0, lv: 0, na: 0, f: 0, lang: 0, md: 0, see: 0, pre: 0, next: 0, cr: 0, orig: b.orig ? b.orig[1] : 0 } })) }))) },
+
         { key: 'geography', ar: 'الجغرافيا', en: 'Geography', group: 'other', page: 'geography.html', kind: 'معلم', files: ['geography-map.js', 'geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'], deep: ['geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'],
             // ملف الخارطة كبير وليس فيه نص، فلا يُحمّل للبحث داخل النصوص، وتؤخذ أسماء الدول من الفهرس
             before: (w) => {

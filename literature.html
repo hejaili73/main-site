@@ -200,10 +200,11 @@
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
         /* فروع Literature: لإضافة فرع انسخ سطرًا وعدّل قيمه. ولا تُضاف بطاقة فرع قبل أن يُرفع.
-           القادم: الكتب، والقصائد والشعراء، والحكم والأمثال، والخطب والوصايا، والنوادر والمناظرات.
+           القادم: القصائد والشعراء، والحكم والأمثال، والخطب والوصايا، والنوادر والمناظرات.
            icon من Font Awesome، والألوان: bg للخلفية وbd للإطار وtx للأيقونة. */
         const SECTIONS = [
-            { title: "Letters", ar: "تاج الرسائل: أجمل ما كتبه الناس بعضهم إلى بعض", desc: "The finest letters of every nation", href: "taj.html", icon: "fa-envelope-open-text", bg: "#F7E6E1", bd: "#E6C6BD", tx: "#8C3226" }
+            { title: "Letters", ar: "تاج الرسائل: أجمل ما كتبه الناس بعضهم إلى بعض", desc: "The finest letters of every nation", href: "taj.html", icon: "fa-envelope-open-text", bg: "#F7E6E1", bd: "#E6C6BD", tx: "#8C3226" },
+            { title: "Books", ar: "الكتب: خلاصة ما كتبه الناس", desc: "Great books of every field and nation, in brief", href: "books.html", icon: "fa-book", bg: "#DDEBE4", bd: "#B7D3C6", tx: "#1F5D50" }
         ];
 
         document.getElementById('sections-grid').innerHTML = SECTIONS.map(s => `

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>الكتب | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== الكتب ===== */
+        :root { --bk-bg: #DDEBE4; --bk-bd: #B7D3C6; --bk-tx: #1F5D50; --wood: #b98e5e; --wood-2: #8f6a42; }
+        html { color-scheme: light; scroll-padding-top: 70px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--bk-tx); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main { flex: 1 0 auto; padding-top: 22px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; }
+        .hero { text-align: center; padding-top: 24px; margin-bottom: 18px; } .hero h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.25; } .hero p { color: var(--ink-soft); font-size: 18px; margin-top: 6px; line-height: 1.7; }
+        .count { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 12px; font-weight: 700; font-size: 15px; color: var(--ink-soft); } .count b { color: var(--bk-tx); font-size: 19px; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 14px; scrollbar-width: none; justify-content: center; } @media (max-width: 480px) { .tabs { justify-content: flex-start; } .tabs a { padding: 0 11px !important; } }
+        .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--bk-bg); border-color: var(--bk-bd); color: var(--bk-tx); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); white-space: nowrap; }
+        .btn:hover { border-color: var(--bk-tx); background: var(--surface-alt); } .btn.main { background: var(--bk-tx); border-color: var(--bk-tx); color: #fff; } .btn.main:hover { background: #174a40; } .btn[aria-pressed="true"] { background: var(--bk-bg); border-color: var(--bk-tx); color: var(--bk-tx); } .btn i { font-size: 14px; } .btn small { font-weight: 600; opacity: .75; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--bk-tx); outline-offset: 2px; }
+        .lnk { color: var(--bk-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--bk-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .panel { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); padding: 18px 20px; box-shadow: 0 1px 3px var(--shadow); }
+        .in { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; } select.in.on { border-color: var(--bk-tx); background: var(--bk-bg); color: var(--bk-tx); }
+        .none { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; } .more { display: flex; justify-content: center; margin-top: 18px; } .said { color: var(--ink-soft); font-size: 15px; font-weight: 600; margin: 2px 2px 10px; }
+
+        /* الغلاف: قماش ملون وزخرف وعنوان. من تصميم الموقع، لا محاكاة لغلاف حقيقي */
+        .cv { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; width: var(--w, 112px); aspect-ratio: 2 / 3; flex: none; border-radius: 3px 7px 7px 3px; direction: rtl; color: #fbf3df; overflow: hidden; padding: calc(var(--w, 112px) * .12) calc(var(--w, 112px) * .1) calc(var(--w, 112px) * .12) calc(var(--w, 112px) * .18); background-color: var(--c); background-image: linear-gradient(90deg, rgba(0,0,0,.3), rgba(255,255,255,.14) 5%, rgba(0,0,0,.2) 8%, transparent 13%), var(--p); background-size: 100% 100%, var(--ps, 100% 100%); box-shadow: 0 1px 2px rgba(50,35,15,.35), 0 6px 12px -5px rgba(50,35,15,.5); }
+        .cv::after { content: ""; position: absolute; inset: 5% 5% 5% 13%; border: 1px solid rgba(251, 236, 196, .55); border-radius: 2px; pointer-events: none; }
+        .cv b { font-family: 'Reem Kufi', 'Tajawal', sans-serif; font-weight: 600; font-size: calc(var(--w, 112px) * var(--s, .15)); line-height: 1.38; text-shadow: 0 1px 2px rgba(0,0,0,.45); overflow-wrap: break-word; max-width: 100%; position: relative; z-index: 1; background: color-mix(in srgb, var(--c) 82%, transparent); border-radius: 6px; padding: 3px 4px; }
+        .cv .mk { position: absolute; top: 0; left: 16%; width: 13%; height: 21%; background: var(--m); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); z-index: 2; }
+        .p0 { --p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' fill='none' stroke='%23fbecc4' stroke-opacity='.4'%3E%3Cpath d='M56 20c22 14 30 34 30 55s-8 41-30 55c-22-14-30-34-30-55s8-41 30-55z'/%3E%3Cpath d='M56 32c15 11 21 26 21 43s-6 32-21 43c-15-11-21-26-21-43s6-32 21-43z'/%3E%3C/svg%3E"); }
+        .p1 { --p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23fbecc4' stroke-opacity='.27'%3E%3Cpath d='M20 4l5 11 11 5-11 5-5 11-5-11-11-5 11-5zM0 0l8 8M40 0l-8 8M0 40l8-8M40 40l-8-8'/%3E%3C/svg%3E"); --ps: 34% auto; }
+        .p2 { --p: repeating-linear-gradient(180deg, transparent 0 9%, rgba(251,236,196,.26) 9% 9.8%, transparent 9.8% 12%, rgba(251,236,196,.26) 12% 12.6%); }
+        .p3 { --p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' fill='none' stroke='%23fbecc4' stroke-opacity='.3'%3E%3Cpath d='M0 30a15 15 0 0130 0a15 15 0 0130 0M8 30a7 7 0 0114 0M38 30a7 7 0 0114 0M-15 15a15 15 0 0130 0a15 15 0 0130 0a15 15 0 0130 0'/%3E%3C/svg%3E"); --ps: 46% auto; }
+        .p4 { --p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' fill='none' stroke='%23fbecc4' stroke-opacity='.33'%3E%3Ccircle cx='56' cy='75' r='12'/%3E%3Ccircle cx='56' cy='75' r='24'/%3E%3Ccircle cx='56' cy='75' r='38'/%3E%3Ccircle cx='56' cy='75' r='54'/%3E%3Ccircle cx='56' cy='75' r='72'/%3E%3C/svg%3E"); }
+        .p5 { --p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' fill='%23fbecc4' fill-opacity='.24'%3E%3Cpath d='M0 150V118l22-20 18 14 26-32 34 38v32zM74 36a10 10 0 110 .1z'/%3E%3C/svg%3E"); }
+        .p6 { --p: repeating-linear-gradient(45deg, transparent 0 11px, rgba(251,236,196,.2) 11px 12px), repeating-linear-gradient(-45deg, transparent 0 11px, rgba(251,236,196,.2) 11px 12px); }
+        .p7 { --p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' fill='none' stroke='%23fbecc4' stroke-opacity='.4'%3E%3Cpath d='M22 142V62a34 34 0 0168 0v80M30 142V64a26 26 0 0152 0v78'/%3E%3C/svg%3E"); }
+
+        /* الرف */
+        .shelf { margin-top: 24px; content-visibility: auto; contain-intrinsic-size: auto 270px; } .shelf > header { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin-bottom: 8px; } .shelf h2 { font-size: 21px; } .shelf h2 a:hover { color: var(--bk-tx); } .shelf header span { font-size: 15px; color: var(--ink-soft); } .shelf header .all { margin-right: auto; font-weight: 700; font-size: 15px; color: var(--bk-tx); padding: 8px 0; }
+        .plank { display: flex; gap: 14px; overflow-x: auto; padding: 10px 14px 0; scrollbar-width: thin; align-items: flex-end; border-bottom: 13px solid var(--wood); border-image: linear-gradient(180deg, #d6b083, var(--wood) 30%, var(--wood-2)) 1; box-shadow: 0 12px 14px -12px rgba(70,45,15,.6); } .plank .cv { transition: transform .2s; } .plank .cv:hover { transform: translateY(-6px); }
+        @media (max-width: 600px) { .plank .cv { --w: 98px; } .plank { gap: 11px; padding-inline: 8px; } }
+
+        /* البطاقات */
+        .grid { display: grid; gap: 12px; } @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1060px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .bk { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px; box-shadow: 0 1px 3px var(--shadow); min-width: 0; } .bk:hover { border-color: var(--bk-bd); box-shadow: 0 12px 24px -10px var(--shadow); } .bk .cv { --w: 74px; align-self: flex-start; } .bk > div { min-width: 0; } .bk h3 { font-size: 18px; line-height: 1.45; } .bk .who { font-weight: 700; font-size: 15px; color: var(--bk-tx); } .bk p { font-size: 15.5px; line-height: 1.75; margin-top: 3px; } .bk .meta { font-size: 14px; color: var(--ink-soft); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+        .today { display: flex; gap: 18px; align-items: center; background: linear-gradient(180deg, #eef5f0, #e0ece5); border: 1px solid var(--bk-bd); border-radius: 20px; padding: 18px 20px; margin-bottom: 14px; } .today .cv { --w: 96px; } .today small { color: var(--bk-tx); font-weight: 800; font-size: 14px; } .today h2 { font-size: 23px; } .today p { font-size: 16.5px; line-height: 1.8; margin-bottom: 10px; } @media (max-width: 480px) { .today { gap: 13px; padding: 15px; align-items: flex-start; } .today .cv { --w: 82px; } .today h2 { font-size: 20px; } }
+        .tools { display: grid; gap: 9px; margin: 14px 0; } .tools .f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } @media (min-width: 760px) { .tools .f { grid-template-columns: repeat(5, minmax(0, 1fr)); } } @media (max-width: 759px) { .tools .f select:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+        /* صفحة الكتاب */
+        .book { max-width: 880px; margin: 0 auto; } .top { display: flex; gap: 26px; align-items: flex-start; } .top .cv { --w: 178px; } .top > div { min-width: 0; } .top h1 { font-size: clamp(27px, 5vw, 40px); line-height: 1.35; } .top .o { font-size: 18px; color: var(--ink-soft); line-height: 1.6; overflow-wrap: anywhere; } .top .by { font-size: 19px; font-weight: 800; color: var(--bk-tx); margin-top: 6px; } .top .w { font-size: 16px; line-height: 1.8; } .top .line { font-size: 18.5px; line-height: 1.85; margin-top: 10px; color: var(--ink-strong); font-weight: 500; }
+        @media (max-width: 640px) { .top { gap: 15px; } .top .cv { --w: 108px; } .top .line { font-size: 17px; } }
+        .marks { margin: 16px 0; } .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } @media (min-width: 760px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .facts > div { background: var(--surface-alt); padding: 10px 15px; } .facts dt { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); } .facts dd { font-size: 16px; line-height: 1.7; font-weight: 500; overflow-wrap: anywhere; }
+        .jump { margin: 14px 0 0; } .jump a { font-weight: 700; font-size: 14.5px; padding: 8px 13px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); min-height: 40px; } .jump a:hover { border-color: var(--bk-tx); }
+        .sec { margin-top: 30px; scroll-margin-top: 70px; } .sec > h2 { font-size: 22px; margin-bottom: 8px; display: flex; gap: 10px; align-items: center; } .sec > h2 i { color: var(--bk-tx); font-size: 16px; width: 20px; text-align: center; } .txt p, .txt li { font-size: 17.5px; line-height: 2; overflow-wrap: anywhere; } .txt p + p, .txt ul + p, .txt p + ul { margin-top: 12px; } .txt h3 { font-size: 19px; color: var(--bk-tx); margin: 20px 0 4px; }
+        .txt ul { padding: 0; list-style: none; } .txt ul li { position: relative; padding-right: 18px; margin-top: 5px; } .txt ul li::before { content: ""; position: absolute; right: 0; top: .9em; width: 7px; height: 7px; border-radius: 50%; background: var(--bk-tx); }
+        .idea { border-right: 5px solid var(--bk-tx); background: var(--bk-bg); border-radius: 12px; padding: 16px 20px; } .idea p { font-size: 19px; line-height: 1.95; font-weight: 500; color: var(--ink-strong); }
+        .ten { list-style: none; padding: 0; counter-reset: t; display: grid; gap: 8px; } .ten li { counter-increment: t; display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 9px 14px 9px 16px; line-height: 1.85 !important; } .ten li::before { content: counter(t); font: 800 20px/1.75 'Reem Kufi', 'Tajawal', sans-serif; color: var(--bk-tx); text-align: center; }
+        .quo { background: #fbf3e0; border: 1px solid #e2d1ab; border-radius: 14px; padding: 15px 20px; } .quo + .quo { margin-top: 10px; } .quo .t { font-family: 'Amiri', serif; font-size: 23px; line-height: 1.95; color: #33281a; } .quo .o { font-size: 18.5px; line-height: 1.7; color: #5f4d30; margin-top: 4px; } .quo .o[dir="ltr"] { text-align: left; } .quo .n { font-size: 14.5px; line-height: 1.75; color: #75603d; margin-top: 5px; }
+        .warn { border: 1px solid #ecd0c0; background: #fbf0e9; border-radius: 16px; padding: 15px 19px; } .spoil { border: 1px dashed #b9803f; border-radius: 16px; background: var(--surface); margin-top: 18px; } .spoil summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 18px; font-weight: 800; font-size: 17px; color: #8a5316; list-style: none; } .spoil summary::-webkit-details-marker { display: none; } .spoil > div { padding: 0 18px 16px; }
+        .aya { font-family: 'Amiri', serif; font-size: 1.12em; color: #17503a; } .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 2px 14px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface-alt); font-weight: 700; font-size: 15px; } .pill:hover { border-color: var(--bk-tx); } .pill i { color: var(--bk-tx); font-size: 13px; }
+        .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 34px; } .steps a { max-width: 48%; min-width: 0; } .steps .btn { white-space: normal; padding: 8px 14px; line-height: 1.5; }
+
+        /* المسارات والقوائم والمقارنة */
+        .tile { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; box-shadow: 0 1px 3px var(--shadow); } .tile:hover { border-color: var(--bk-bd); } .tile h3 { font-size: 19px; } .tile h3 i { color: var(--bk-tx); font-size: 15px; margin-left: 8px; } .tile p { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
+        .way { list-style: none; padding: 0; counter-reset: w; } .way > li { counter-increment: w; position: relative; padding: 0 50px 16px 0; } .way > li::before { content: counter(w); position: absolute; right: 0; top: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--bk-tx); color: #fff; font: 800 16px/34px 'Tajawal', sans-serif; text-align: center; z-index: 1; } .way > li::after { content: ""; position: absolute; right: 16px; top: 14px; bottom: -14px; width: 2px; background: var(--bk-bd); } .way > li:last-child::after { display: none; } .way > li.out::before { background: var(--surface); color: var(--ink-soft); box-shadow: inset 0 0 0 2px var(--border-strong); } .way .out > div { border: 1px dashed var(--border-strong); border-radius: 16px; padding: 12px 16px; } .way .out h3 { font-size: 17.5px; } .way .out p, .way .out span { font-size: 15.5px; line-height: 1.75; } .way .out span { color: var(--ink-soft); font-weight: 700; }
+        .vs { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .vs th, .vs td { padding: 11px 14px; vertical-align: top; text-align: right; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.85; overflow-wrap: anywhere; } .vs thead th { border-top: 0; text-align: center; } .vs thead .cv { margin: 0 auto 8px; --w: 92px; } .vs tbody th { background: var(--surface-alt); text-align: center; color: var(--ink-soft); font-size: 14.5px; padding: 5px; } .vs td + td { border-right: 1px solid var(--border); } @media (max-width: 600px) { .vs th, .vs td { padding: 9px 10px; font-size: 15px; } }
+        .ask { margin-bottom: 14px; } .ask h2 { font-size: 19px; margin-bottom: 10px; } .ask .btn { min-height: 48px; } .ask .st { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+        .cnts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; } .cnts > button { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px 8px; text-align: center; cursor: pointer; font-family: 'Tajawal', sans-serif; font-weight: 700; font-size: 15.5px; } .cnts > button b { display: block; font-size: 30px; line-height: 1.3; color: var(--k); } .cnts > button[aria-pressed="true"] { border-color: var(--k); box-shadow: inset 0 0 0 1px var(--k); }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .marks, .steps, .jump { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <header id="hero" class="hero ar" lang="ar"></header>
+        <div id="tabs" class="tabs" role="navigation" aria-label="Books"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Literature · Books</footer>
+
+    <!-- الصفحة تفتح بالإعدادات والفهرس وحدهما. ونص الكتاب يُحمّل عند فتحه -->
+    <script src="books-data.js"></script>
+    <script src="books-shelves.js"></script>
+    <script src="books-index.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const B = window.BOOKS, SH = window.BOOKS_SHELVES, $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+
+        /* ------------------------------ الفهرس ------------------------------ */
+
+        const ALL = window.BOOKS_INDEX.map((r, i) => ({ i, id: r[0], ar: r[1], au: r[2], y: r[3], ca: r[4] || 0, lang: r[5], na: r[6], f: r[7], lv: r[8], h: r[9], si: r[10] || 0, fi: r[11] || 0, line: r[12] || '', md: (r[13] || '').split(' '), ls: r[14] || {}, orig: r[15] || '' }));
+        const BY = new Map(ALL.map(b => [b.id, b]));
+        const hay = (b) => b.s || (b.s = ' ' + fold([b.ar, b.au, b.line, b.orig, B.NATIONS[b.na][0], B.FIELDS[b.f], SH[b.si].ar, Math.abs(b.y)].join(' ')));
+        const ORD = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر', 'الخامس عشر', 'السادس عشر', 'السابع عشر', 'الثامن عشر', 'التاسع عشر', 'العشرين', 'الحادي والعشرين'];
+        const year = (b) => { const c = Math.ceil(Math.abs(b.y) / 100), e = b.y < 0 ? 'ق.م' : 'م'; return b.ca === 100 ? `القرن ${ORD[c] || c} ${e}` : `${b.ca ? 'نحو ' : ''}${Math.abs(b.y)}${e === 'م' ? 'م' : ' ق.م'}`; };
+        const few = (n, one, two, some, many) => n === 0 ? `لا ${some}` : n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`;
+        const noun = (n, some, many) => n % 100 >= 3 && n % 100 <= 10 ? some : many;
+        const books = (n) => few(n, 'كتاب واحد', 'كتابان', 'كتب', 'كتابًا');
+        const hours = (h) => h < 1 ? 'أقل من ساعة' : few(Math.round(h), 'ساعة واحدة', 'ساعتان', 'ساعات', 'ساعة');
+        const lenOf = (b) => B.LENGTHS.find(l => b.h <= l[2]), eraOf = (b) => (B.ERAS.find(e => b.y >= e[2] && b.y <= e[3]) || B.ERAS[0])[0];
+        const pace = (h) => { const d = Math.ceil(h * 2); return d <= 1 ? 'في يوم واحد بنصف ساعة' : `نصف ساعة في اليوم: ${d < 45 ? few(d, 'يوم', 'يومان', 'أيام', 'يومًا') : d < 330 ? 'نحو ' + few(Math.round(d / 30), 'شهر', 'شهرين', 'أشهر', 'شهرًا') : 'نحو ' + few(Math.max(1, Math.round(d / 365)), 'سنة', 'سنتين', 'سنوات', 'سنة')}`; };
+
+        /* ------------------------------ العلامات ------------------------------ */
+
+        const MARKS = { want: ['أريد قراءته', 'fa-bookmark', '#b7791f'], now: ['أقرؤه الآن', 'fa-book-open', '#2b5f8a'], read: ['قرأته', 'fa-check', '#1f6b42'] };
+        const marks = () => store.get('books_marks', {});
+        const setMark = (id, k) => { const m = marks(); if (!k || m[id] && m[id][0] === k) delete m[id]; else m[id] = [k, Date.now()]; return store.set('books_marks', m); };
+        const markOf = (id, m = marks()) => (m[id] || [])[0] || '';
+
+        /* ------------------------------ الغلاف ------------------------------ */
+
+        const CLOTH = ['#1f4d47', '#7a2e2a', '#24406b', '#6b4a1f', '#4a2f5e', '#2f5a33', '#8a4a1c', '#3b4252', '#74304f', '#1d5a6e', '#5c5a22', '#42302a'];
+        const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+        const cover = (b, m = marks(), tag = 'a') => {
+            const h = hash(b.id), k = markOf(b.id, m), t = b.ar.replace(/\s*[(:].*$/, ''), long = Math.max(...t.split(' ').map(w => w.length)), size = Math.min(t.length > 34 ? .1 : t.length > 22 ? .118 : t.length > 12 ? .135 : .165, 1.25 / long);
+            const p = B.NATIONS[b.na][1] ? [0, 1, 7][h % 3] : [2, 3, 4, 5, 6][h % 5];
+            return `<${tag} class="cv p${p}"${tag === 'a' ? ` href="#${b.id}" title="${esc(b.ar)} · ${esc(b.au)}"` : ' aria-hidden="true"'} style="--c:${CLOTH[(h >>> 4) % CLOTH.length]};--s:${size.toFixed(3)}">${k ? `<span class="mk" style="--m:${MARKS[k][2] === '#1f6b42' ? '#59b27f' : k === 'now' ? '#6fb3ea' : '#f0b84a'}"></span>` : ''}<b>${esc(t)}</b></${tag}>`;
+        };
+        const card = (b, m, note) => `<a class="bk" href="#${b.id}">${cover(b, m, 'span')}<div><h3>${esc(b.ar)}</h3><span class="who">${esc(b.au)}</span><p>${rich(note || b.line)}</p><span class="meta"><span>${year(b)}</span><span>${B.LEVELS[b.lv]}</span><span>${hours(b.h)}</span></span></div></a>`;
+
+        /* ------------------------------ التحميل والنص ------------------------------ */
+
+        const loaded = {};
+        const script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        const full = async (b) => { const f = SH[b.si].files[b.fi]; await script(f); return window.BOOKS_FILES[f].find(x => x.id === b.id); };
+        const fonts = new Set(['Amiri']);
+        const font = (k) => { const f = (B.LANGS[k] || [])[2]; if (f && !fonts.has(f)) { fonts.add(f); const a = document.createElement('link'); a.rel = 'stylesheet'; a.href = `https://fonts.googleapis.com/css2?family=${f.replace(/ /g, '+')}&display=swap`; document.head.append(a); } return `font-family:${f ? `'${f}',` : ''}'Songti TC','Hiragino Mincho ProN','Amiri',Georgia,serif`; };
+        const PATH = { btl: 'battles.html#', emp: 'empires.html#', city: 'cities.html#', ppl: 'peoples.html#', civ: 'civilizations.html#', trv: 'travelers.html#', in: 'in-depth.html#', atlas: 'atlas.html#', cru: 'crusades.html#', exp: 'exploration.html#', rel: 'religions.html#', rev: 'revolutions.html#', taj: 'taj.html#', page: '', book: '#' };
+        const ICON = { btl: 'fa-shield-halved', emp: 'fa-crown', city: 'fa-city', ppl: 'fa-users', civ: 'fa-scroll', trv: 'fa-route', in: 'fa-layer-group', atlas: 'fa-map', cru: 'fa-chess-rook', exp: 'fa-compass', rel: 'fa-place-of-worship', rev: 'fa-fire', taj: 'fa-envelope', page: 'fa-file-lines', book: 'fa-book' };
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'book' && !BY.has(id) ? s : `<a class="lnk" href="${PATH[k] ?? '#'}${id}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/﴿[^﴾]*﴾/g, m => `<span class="aya">${m}</span>`);
+        const paras = (a) => { let out = '', ul = false; [].concat(a || []).forEach(p => { const li = p.startsWith('- '); if (li !== ul) { out += li ? '<ul>' : '</ul>'; ul = li; } out += li ? `<li>${rich(p.slice(2))}</li>` : p.startsWith('# ') ? `<h3>${rich(p.slice(2))}</h3>` : `<p>${rich(p)}</p>`; }); return out + (ul ? '</ul>' : ''); };
+        const fail = '<p class="none">تعذر التحميل. تحقق من الاتصال ثم أعد المحاولة.</p><div class="more"><button class="btn" data-do="again">إعادة المحاولة</button></div>';
+
+        /* ------------------------------ الرأس ------------------------------ */
+
+        const head = (tab, crumb, big = !crumb) => {
+            const sep = '<i class="fa-solid fa-chevron-right sep" aria-hidden="true"></i>';
+            $('breadcrumb').innerHTML = `<a href="index.html" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house"></i> Home</a>${sep}<a href="literature.html">Literature</a>${sep}${crumb ? `<a href="#shelves">Books</a>${sep}<span dir="rtl">${esc(crumb)}</span>` : '<span>Books</span>'}`;
+            $('tabs').innerHTML = B.TABS.map(([id, name, icon]) => `<a href="#${id}"${id === tab ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i>${name}</a>`).join('');
+            $('hero').hidden = !big;
+            if (big) { const n = Object.values(marks()).filter(x => x[0] === 'read').length; $('hero').innerHTML = `<h1>الكتب</h1><p>خلاصة ما كتبه الناس</p><div class="count">${[[ALL.length, noun(ALL.length, 'كتب', 'كتاب')], [...[new Set(ALL.map(b => b.si)).size].map(k => [k, noun(k, 'رفوف', 'رفًا')])[0]], [...[new Set(ALL.map(b => b.na)).size].map(k => [k, noun(k, 'أمم', 'أمة')])[0]], [n, 'قرأتها']].map(x => `<span><b>${x[0]}</b> ${x[1]}</span>`).join('')}</div>`; }
+            document.title = `${crumb ? crumb + ' · ' : ''}الكتب | hejaili.com`;
+        };
+
+        /* ------------------------------ الرفوف ------------------------------ */
+
+        const blank = { q: '', f: '', na: '', era: '', len: '', lv: '', shelf: '', n: 30 };
+        let F = { ...blank }; try { F = { ...blank, ...JSON.parse(sessionStorage.getItem('books_f') || '{}') }; } catch (e) { }
+        const keep = () => { try { sessionStorage.setItem('books_f', JSON.stringify(F)); } catch (e) { } };
+        const active = () => Object.keys(blank).some(k => k !== 'n' && F[k]);
+        const sift = () => { const w = fold(F.q).split(' ').filter(Boolean); return ALL.filter(b => (!F.f || b.f === F.f) && (!F.na || b.na === F.na) && (!F.era || eraOf(b) === F.era) && (!F.len || lenOf(b)[0] === F.len) && (!F.lv || b.lv === +F.lv) && (!F.shelf || SH[b.si].id === F.shelf) && w.every(x => hay(b).includes(x))); };
+        const tally = (f) => { const n = {}; ALL.forEach(b => { const k = f(b); n[k] = (n[k] || 0) + 1; }); return n; };
+        const choice = (key, label, items, n) => `<select class="in${F[key] ? ' on' : ''}" data-f="${key}" aria-label="${label}"><option value="">${label}</option>${items.filter(([k]) => n[k]).map(([k, name]) => `<option value="${k}"${F[key] === k ? ' selected' : ''}>${name} (${n[k]})</option>`).join('')}</select>`;
+        const today = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Riyadh' })), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); let step = 61; while (ALL.length % step === 0) step += 2; return ALL[(n * step) % ALL.length]; };
+        const ROW = 16;
+        const paintList = () => {
+            const m = marks(), on = active(); $('clear').hidden = !on; keep();
+            if (!on) {
+                const by = SH.map(() => []); ALL.forEach(b => by[b.si].push(b)); $('said').textContent = '';
+                $('list').className = ''; $('list').innerHTML = SH.map((s, i) => by[i].length ? `<section class="shelf"><header><h2><a href="#shelf-${s.id}">${s.ar}</a></h2><span>${s.d}</span><a class="all" href="#shelf-${s.id}">${books(by[i].length)}</a></header><div class="plank">${by[i].slice(0, ROW).map(b => cover(b, m)).join('')}</div></section>` : '').join('');
+                $('more').innerHTML = ''; return;
+            }
+            const rows = sift(); $('said').textContent = books(rows.length); $('list').className = 'grid g3';
+            $('list').innerHTML = rows.slice(0, F.n).map(b => card(b, m)).join('') || '<p class="none" style="grid-column:1/-1">لا كتاب بهذه الشروط. خفّف التصفية.</p>';
+            $('more').innerHTML = rows.length > F.n ? `<button class="btn" data-do="more">المزيد (${rows.length - F.n})</button>` : '';
+        };
+        const shelvesView = () => {
+            const s = F.shelf && SH.find(x => x.id === F.shelf); head('shelves', s ? s.ar : '', !s); const d = !s && today(), byName = (o) => Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]).sort((a, b) => a[1].localeCompare(b[1], 'ar'));
+            view.innerHTML = `${s ? `<h1 style="font-size:30px">${s.ar}</h1><p class="said" style="font-size:17px">${s.d}</p>` : ''}${d ? `<div class="today">${cover(d)}<div><small>كتاب اليوم</small><h2>${esc(d.ar)}</h2><p>${esc(d.line)}</p><div class="row"><a class="btn main" href="#${d.id}">افتحه</a><button class="btn" data-do="pick"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>اختر لي كتابًا</button></div></div></div><div id="ask"></div>` : ''}
+                <div class="tools"><input class="in" id="q" type="search" value="${esc(F.q)}" placeholder="ابحث عن كتاب أو مؤلف" aria-label="بحث في الكتب" autocomplete="off" enterkeyhint="search">
+                    <div class="f">${choice('f', 'العلم', byName(B.FIELDS), tally(b => b.f))}${choice('na', 'الأمة', byName(B.NATIONS), tally(b => b.na))}${choice('era', 'العصر', B.ERAS, tally(eraOf))}${choice('len', 'الطول', B.LENGTHS, tally(b => lenOf(b)[0]))}${choice('lv', 'المستوى', Object.entries(B.LEVELS), tally(b => b.lv))}</div></div>
+                <div class="row" style="justify-content:space-between"><p class="said" id="said" role="status"></p><button class="btn" id="clear" data-do="clear" hidden>${s ? 'كل الرفوف' : 'إلغاء التصفية'}</button></div>
+                <div id="list"></div><div class="more" id="more"></div>`;
+            paintList();
+        };
+
+        /* ------------------------------ اختر لي كتابًا ------------------------------ */
+
+        let A = null;
+        const GROUPS = [['any', 'أي علم', null], ['letters', 'الأدب والقصة', ['adab', 'poetry', 'wisdom', 'novel', 'epic', 'lang']], ['past', 'التاريخ والرحلات', ['history', 'travel', 'geo', 'memoir', 'society']], ['faith', 'علوم الشريعة والتزكية', ['sharia', 'tazkiya']], ['mind', 'الفكر والنفس', ['philosophy', 'psych', 'politics', 'lead', 'economy']], ['nature', 'العلوم والطب', ['medicine', 'science', 'nature', 'tech']]];
+        const askView = () => {
+            const box = $('ask'); if (!box) return; if (!A) { box.innerHTML = ''; return; }
+            const step = A.mood === undefined ? 0 : A.len === undefined ? 1 : A.group === undefined ? 2 : 3, opts = [Object.entries(B.MOODS).map(([k, v]) => [k, v[0], v[1]]), [...B.LENGTHS.map(l => [l[0], l[1], 'fa-clock']), ['', 'لا يهم', 'fa-infinity']], GROUPS.map(g => [g[0], g[1], 'fa-shapes'])][step];
+            if (step < 3) { box.innerHTML = `<div class="panel ask"><span class="st">سؤال ${step + 1} من 3</span><h2>${['كيف مزاجك الآن؟', 'كم وقتًا عندك؟', 'في أي علم؟'][step]}</h2><div class="row">${opts.map(o => `<button class="btn" data-ans="${o[0]}"><i class="fa-solid ${o[2]}" aria-hidden="true"></i>${o[1]}</button>`).join('')}</div></div>`; return; }
+            const m = marks(), g = GROUPS.find(x => x[0] === A.group)[2], at = B.LENGTHS.findIndex(l => l[0] === A.len);
+            const score = (b) => (b.md.includes(A.mood) ? 4 : 0) + (at < 0 ? 2 : b.h <= B.LENGTHS[at][2] ? (lenOf(b)[0] === A.len ? 4 : 3) : -3) + (!g || g.includes(b.f) ? 5 : 0) - (markOf(b.id, m) === 'read' ? 6 : 0) - (A.shown.includes(b.id) ? 8 : 0) + Math.random();
+            const best = ALL.map(b => [score(b), b]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]); A.shown.push(...best.map(b => b.id));
+            box.innerHTML = `<div class="panel ask"><h2>ثلاثة اقتراحات</h2><div class="grid g3">${best.map(b => card(b, m)).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" data-do="other">ثلاثة غيرها</button><button class="btn" data-do="pick">أعد الأسئلة</button><button class="btn" data-do="unpick">إغلاق</button></div></div>`;
+        };
+
+        /* ------------------------------ الكتاب ------------------------------ */
+
+        const sec = (id, icon, title, body, cls = 'txt') => body ? `<section class="sec" id="s-${id}"><h2><i class="fa-solid ${icon}" aria-hidden="true"></i>${title}</h2><div class="${cls}">${body}</div></section>` : '';
+        const ways = (list) => (list || []).filter(x => BY.has(x) || !/^[a-z0-9-]+$/.test(x)).map(x => BY.has(x) ? `<a class="pill" href="#${x}"><i class="fa-solid fa-book" aria-hidden="true"></i>${esc(BY.get(x).ar)}</a>` : `<span class="pill">${rich(x)}</span>`).join('');
+        const markBar = (id) => { const k = markOf(id); return Object.entries(MARKS).map(([m, v]) => `<button class="btn" data-mark="${m}" aria-pressed="${k === m}"><i class="fa-solid ${v[1]}" aria-hidden="true"></i>${v[0]}</button>`).join(''); };
+        const bookView = async (m) => {
+            head('', m.ar); view.innerHTML = '<p class="none">يُفتح الكتاب…</p>';
+            let b; try { b = await full(m); } catch (e) { view.innerHTML = fail; return; }
+            if (decodeURIComponent(location.hash.slice(1)) !== m.id) return;
+            const mates = ALL.filter(x => x.si === m.si), at = mates.indexOf(m), prev = mates[at - 1], next = mates[at + 1], peers = ALL.filter(x => x !== m && (x.f === m.f || x.si === m.si)).slice(0, 200), L = B.LANGS[b.lang];
+            const parts = [['why', 'لماذا كُتب؟'], ['sum', 'الملخص'], ['ten', 'عشر فوائد'], ['fx', 'أثره'], ['crit', 'نقده'], ['for', 'لمن يصلح؟']];
+            view.innerHTML = `<article class="book"><div class="top">${cover(m, marks(), 'span')}<div><h1>${esc(b.ar)}</h1>${b.orig ? `<p class="o" lang="${b.orig[0]}" dir="${B.LANGS[b.orig[0]][1]}" style="text-align:right;${font(b.orig[0])}">${esc(b.orig[1])}</p>` : ''}<p class="by">${b.au.u ? `<a class="lnk" href="${PATH[b.au.u.split(':')[0]]}${b.au.u.split(':')[1]}">${esc(b.au.n)}</a>` : esc(b.au.n)}</p><p class="w">${rich(b.au.w)}</p></div></div>
+                <p class="line" style="font-size:19px;line-height:1.85;margin-top:14px;font-weight:500">${rich(b.line)}</p>
+                <div class="row marks" id="marks">${markBar(b.id)}</div>
+                <dl class="facts"><div><dt>زمنه</dt><dd>${rich(b.date)}</dd></div><div><dt>لغته</dt><dd>${L[0]}</dd></div><div><dt>علمه</dt><dd><a class="lnk" href="#shelf-${SH[m.si].id}">${SH[m.si].ar}</a></dd></div><div><dt>حجمه</dt><dd>${rich(b.size)}</dd></div><div><dt>كم يستغرق؟</dt><dd>نحو ${hours(b.h)}<br><small style="font-size:14px;color:var(--ink-soft)">${pace(b.h)}</small></dd></div><div><dt>صعوبته</dt><dd>${B.LEVELS[b.lv]}</dd></div></dl>
+                <div class="scroll jump" role="navigation" aria-label="أقسام الصفحة">${parts.map(p => `<a href="#${b.id}" data-to="s-${p[0]}">${p[1]}</a>`).join('')}</div>
+                ${sec('why', 'fa-feather', 'لماذا كُتب؟', paras(b.why))}
+                ${sec('idea', 'fa-lightbulb', 'الفكرة الكبرى', paras(b.idea), 'idea')}
+                ${sec('sum', 'fa-book-open', 'الملخص', paras(b.sum) + (b.end ? `<details class="spoil"><summary><i class="fa-solid fa-eye-slash" aria-hidden="true"></i>هنا تُكشف النهاية. اضغط إن أردت قراءتها</summary><div>${paras(b.end)}</div></details>` : ''))}
+                ${sec('ten', 'fa-list-ol', 'عشر فوائد تبقى', `<ol class="ten">${b.ten.map(t => `<li><span>${rich(t)}</span></li>`).join('')}</ol>`)}
+                ${b.q && b.q.length ? sec('q', 'fa-quote-right', b.q.length > 1 ? 'عبارات منه' : 'عبارة منه', b.q.map(q => `<div class="quo"><p class="t">${esc(q.t)}</p>${q.o ? `<p class="o" lang="${q.l}" dir="${B.LANGS[q.l][1]}" style="${font(q.l)}">${esc(q.o)}</p>` : ''}${q.n ? `<p class="n">${rich(q.n)}</p>` : ''}</div>`).join(''), '') : ''}
+                ${sec('fx', 'fa-bolt', 'أثره', paras(b.fx))}
+                ${sec('crit', 'fa-scale-balanced', 'نقده وما يُحذر منه', `<div class="warn">${paras(b.crit)}</div>`)}
+                ${b.att ? sec('att', 'fa-fingerprint', 'هل تصح نسبته؟', paras(b.att)) : ''}
+                ${sec('for', 'fa-user-check', 'لمن يصلح؟ وبأي طبعة؟', `<p>${rich(b.for)}</p><p>${rich(b.ed)}</p>`)}
+                ${ways(b.pre) || ways(b.next) ? sec('ways', 'fa-stairs', 'قبله وبعده', `${ways(b.pre) ? `<p style="margin-bottom:6px"><strong>اقرأ قبله</strong></p><div class="row">${ways(b.pre)}</div>` : ''}${ways(b.next) ? `<p style="margin:12px 0 6px"><strong>اقرأ بعده</strong></p><div class="row">${ways(b.next)}</div>` : ''}`) : ''}
+                ${Object.keys(b.ls || {}).length ? sec('ls', 'fa-tags', 'في القوائم', `<ul>${Object.entries(b.ls).map(([k, t]) => `<li><a class="lnk" href="#lists/${k}">${B.LISTS[k].ar}</a>: ${rich(t)}</li>`).join('')}</ul>`) : ''}
+                ${b.see && b.see.length ? sec('see', 'fa-link', 'في الموقع', `<div class="row">${b.see.map(([k, t]) => { const i = k.indexOf(':'), a = k.slice(0, i); return `<a class="pill" href="${PATH[a]}${k.slice(i + 1)}"><i class="fa-solid ${ICON[a]}" aria-hidden="true"></i>${esc(t)}</a>`; }).join('')}</div>`) : ''}
+                ${peers.length ? sec('vs', 'fa-code-compare', 'قارنه بكتاب في بابه', `<div class="row"><select class="in" data-vs="${b.id}" aria-label="اختر كتابًا للمقارنة" style="max-width:420px"><option value="">اختر كتابًا</option>${peers.map(p => `<option value="${p.id}">${esc(p.ar)}، ${esc(p.au)}</option>`).join('')}</select></div>`) : ''}
+                ${b.src ? sec('src', 'fa-box-archive', 'النسخة التي لُخص منها', `<p>${rich(b.src)}</p>`) : ''}
+                <div class="steps">${prev ? `<a class="btn" href="#${prev.id}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>${esc(prev.ar)}</a>` : '<span></span>'}${next ? `<a class="btn" href="#${next.id}">${esc(next.ar)}<i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ المسارات والقوائم ------------------------------ */
+
+        const pathsView = (id) => {
+            const p = B.PATHS.find(x => x.id === id), m = marks(); head('paths', p ? p.ar : '', !p);
+            if (!p) { view.innerHTML = `<p class="said">عشرة كتب متدرجة في كل علم: من الأسهل إلى الأصعب.</p><div class="grid g3">${B.PATHS.map(p => { const own = p.b.filter(r => BY.has(r[0])), done = own.filter(r => markOf(r[0], m) === 'read').length; return `<a class="tile" href="#paths/${p.id}"><h3><i class="fa-solid ${p.icon || 'fa-stairs'}" aria-hidden="true"></i>${p.ar}</h3><p>${p.d}</p><p>${own.length === 10 ? 'كلها في المكتبة' : `في المكتبة منها ${own.length}`}${done ? ` · قرأت ${done}` : ''}</p></a>`; }).join('')}</div>`; return; }
+            view.innerHTML = `<h1 style="font-size:28px">${p.ar}</h1><p class="said" style="font-size:16.5px;margin-bottom:16px">${p.d}</p><ol class="way">${p.b.map(([k, t, a, w]) => BY.has(k) ? `<li>${card(BY.get(k), m, w)}</li>` : `<li class="out"><div><h3>${esc(t)}</h3><span>${esc(a)}</span><p>${rich(w)}</p></div></li>`).join('')}</ol>${p.b.some(r => !BY.has(r[0])) ? '<p class="said">الدائرة الفارغة: كتاب لم تُكتب له صفحة هنا بعد.</p>' : ''}`;
+        };
+        const inList = (k) => k === 'short' ? [...ALL].filter(b => b.h <= B.LENGTHS[0][2]).sort((a, b) => a.h - b.h) : ALL.filter(b => b.ls[k]);
+        const listsView = (id) => {
+            const l = B.LISTS[id], m = marks(); head('lists', l ? l.ar : '', !l);
+            if (!l) { view.innerHTML = `<div class="grid g3">${Object.entries(B.LISTS).map(([k, l]) => `<a class="tile" href="#lists/${k}"><h3><i class="fa-solid ${l.icon}" aria-hidden="true"></i>${l.ar}</h3><p>${books(inList(k).length + (l.more || []).length)}</p></a>`).join('')}</div><h2 style="font-size:21px;margin:26px 0 10px">كتابان في موضوع واحد</h2><div class="grid">${B.PAIRS.filter(p => BY.has(p[0]) && BY.has(p[1])).map(p => `<a class="tile" href="#compare/${p[0]}/${p[1]}"><h3><i class="fa-solid fa-code-compare" aria-hidden="true"></i>${esc(BY.get(p[0]).ar)} و${esc(BY.get(p[1]).ar)}</h3><p>${p[2]}</p></a>`).join('')}</div>`; return; }
+            const rows = inList(id);
+            view.innerHTML = `<h1 style="font-size:28px">${l.ar}</h1><p class="said" style="font-size:16.5px;line-height:1.8">${l.d}</p><div class="grid">${rows.slice(0, 200).map(b => card(b, m, b.ls[id])).join('')}${(l.more || []).map(([t, a, w]) => `<div class="tile"><h3>${esc(t)}</h3>${a ? `<p style="font-weight:700;color:var(--bk-tx)">${esc(a)}</p>` : ''}<p>${rich(w)}</p></div>`).join('')}</div>`;
+        };
+        const compareView = async (a, b) => {
+            const x = BY.get(a), y = BY.get(b); if (!x || !y) return listsView(); head('lists', 'مقارنة'); view.innerHTML = '<p class="none">تُحمّل…</p>';
+            let p, q; try { [p, q] = await Promise.all([full(x), full(y)]); } catch (e) { view.innerHTML = fail; return; }
+            if (location.hash !== `#compare/${a}/${b}`) return; const pair = B.PAIRS.find(r => r.includes(a) && r.includes(b)), m = marks();
+            const row = (t, f) => `<tr><th colspan="2" scope="rowgroup">${t}</th></tr><tr><td>${f(p, x)}</td><td>${f(q, y)}</td></tr>`;
+            view.innerHTML = `${pair ? `<h1 style="font-size:24px;margin-bottom:12px">${pair[2]}</h1>` : ''}<table class="vs"><thead><tr>${[x, y].map(z => `<th scope="col">${cover(z, m)}<a class="lnk" href="#${z.id}">${esc(z.ar)}</a><br><span style="font-weight:500;font-size:15px">${esc(z.au)}</span></th>`).join('')}</tr></thead><tbody>${row('ما هو؟', d => rich(d.line))}${row('زمنه', d => rich(d.date))}${row('الفكرة الكبرى', d => rich([].concat(d.idea).join(' ')))}${row('حجمه ومدته', (d, z) => `${rich(d.size)}<br>نحو ${hours(d.h)}`)}${row('صعوبته', d => B.LEVELS[d.lv])}${row('أثره', d => paras(d.fx))}${row('نقده', d => paras(d.crit))}${row('لمن يصلح؟', d => rich(d.for))}</tbody></table>`;
+        };
+
+        /* ------------------------------ كتبي ------------------------------ */
+
+        let mine = '';
+        const myView = () => {
+            head('my'); const m = marks(), of = (k) => ALL.filter(b => markOf(b.id, m) === k).sort((a, b) => m[b.id][1] - m[a.id][1]), n = Object.fromEntries(Object.keys(MARKS).map(k => [k, of(k)])), show = mine ? [mine] : ['now', 'want', 'read'], total = n.read.reduce((s, b) => s + b.h, 0);
+            view.innerHTML = `<div class="cnts">${Object.entries(MARKS).map(([k, v]) => `<button data-mine="${k}" aria-pressed="${mine === k}" style="--k:${v[2]}"><b>${n[k].length}</b>${v[0]}</button>`).join('')}</div>${total ? `<p class="said">كتبك المقروءة تعادل نحو ${hours(total)} من القراءة.</p>` : ''}
+                ${show.map(k => n[k].length ? `<h2 style="font-size:20px;margin:18px 0 10px">${MARKS[k][0]}</h2><div class="grid g3">${n[k].map(b => card(b, m)).join('')}</div>` : '').join('') || '<p class="none">لا كتب هنا بعد. افتح كتابًا واضغط «أريد قراءته»، فيظهر في هذه الصفحة. والعلامات محفوظة في هذا الجهاز وحده.</p>'}`;
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const spots = {}; let now = null;
+        try { history.scrollRestoration = 'manual'; } catch (e) { }
+        const route = async (back) => {
+            const h = decodeURIComponent(location.hash.slice(1)), [a, b, c] = h.split('/'); if (now !== null) spots[now] = spots.last ?? 0; now = h;
+            const k = BY.get(h);
+            if (k) await bookView(k); else if (a === 'paths') pathsView(b); else if (a === 'lists') listsView(b); else if (a === 'my') myView(); else if (a === 'compare') await compareView(b, c);
+            else { if (a.startsWith('shelf-') && SH.some(s => s.id === a.slice(6))) { if (F.shelf !== a.slice(6)) F = { ...blank, shelf: a.slice(6) }; } else F.shelf = ''; A = null; shelvesView(); }
+            scrollTo({ top: back && spots[h] || 0, behavior: 'instant' });
+        };
+        addEventListener('scroll', () => { spots.last = scrollY; }, { passive: true });
+        let pressed = 0; addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) pressed = Date.now(); }, true);
+        addEventListener('hashchange', () => { const back = Date.now() - pressed > 800; pressed = 0; route(back); });
+
+        view.addEventListener('click', (e) => {
+            const j = e.target.closest('[data-to]'); if (j) { e.preventDefault(); const s = $(j.dataset.to); if (s) s.scrollIntoView(); return; }
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.mark) { const id = now; if (!setMark(id, d.mark)) return; $('marks').innerHTML = markBar(id); const c = view.querySelector('.top .cv'); if (c) c.outerHTML = cover(BY.get(id), marks(), 'span'); }
+            else if ('mine' in d) { mine = mine === d.mine ? '' : d.mine; myView(); }
+            else if ('ans' in d) { if (A.mood === undefined) A.mood = d.ans; else if (A.len === undefined) A.len = d.ans; else A.group = d.ans; askView(); }
+            else if (d.do === 'pick') { A = { shown: [] }; askView(); } else if (d.do === 'other') askView(); else if (d.do === 'unpick') { A = null; askView(); }
+            else if (d.do === 'more') { F.n += 30; paintList(); } else if (d.do === 'clear') { const s = F.shelf; F = { ...blank }; keep(); if (s) { pressed = Date.now(); location.hash = 'shelves'; } else shelvesView(); } else if (d.do === 'again') route();
+        });
+        view.addEventListener('input', (e) => { if (e.target.id === 'q') { F.q = e.target.value; F.n = 30; clearTimeout(paintList.t); paintList.t = setTimeout(paintList, 90); } });
+        view.addEventListener('change', (e) => { const k = e.target.dataset.f; if (k) { F[k] = e.target.value; F.n = 30; e.target.classList.toggle('on', !!F[k]); paintList(); } else if (e.target.dataset.vs && e.target.value) { pressed = Date.now(); location.hash = `compare/${e.target.dataset.vs}/${e.target.value}`; } });
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
