@@ -519,7 +519,7 @@
             } catch (e) { view.innerHTML = '<p class="ar text-center p-10" style="text-align:center">تعذر تحميل البيانات. تحقق من الاتصال ثم أعد المحاولة.</p>'; return; }
             const keep = last === a + '/' + (b || ''); last = a + '/' + (b || '');
             if (!t && tribe(a)) { const x = tribe(a); chrome(tabOf(x.tab), x.en, x); tribeView(x, b); }
-            else { t = t || L.TABS[0]; const p = pageOf(t.id, b); chrome(t, p && p.en); if (p) (TYPES[p.type] || textView)(p, sub); else hubView(t); }
+            else { t = t || L.TABS[0]; const one = pagesOf(t.id), p = pageOf(t.id, b) || (one.length === 1 && !(L.home[t.id] || {}).tribes ? one[0] : null); chrome(t, p && p.en); if (p) (TYPES[p.type] || textView)(p, sub); else hubView(t); }
             if (!keep && !sub && !(tribe(a) && b)) scrollTo(0, 0);
         };
         addEventListener('hashchange', route);

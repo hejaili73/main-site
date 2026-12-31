@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "e9555d3de443";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "2fd69825b629";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -851,6 +851,7 @@ window.SEARCH_INDEX = {
 ["ancient/ayyam","أيام العرب","Battle Days","","باب"],
 ["ancient/titles","ألقاب القبائل وأحلافها","Titles & Alliances","","باب"],
 ["ancient/compare","المقارنة بين قبيلتين (الأنساب)","Compare","","باب"],
+["companions/by-tribe","الصحابة من القبائل","By Tribe","","باب"],
 ["ancient/ayyam/basus","حرب البسوس","","","يوم من أيام العرب"],
 ["ancient/ayyam/dahis","داحس والغبراء","","","يوم من أيام العرب"],
 ["ancient/ayyam/buath","يوم بعاث وحروب الأوس والخزرج","","","يوم من أيام العرب"],
