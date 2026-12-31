@@ -630,6 +630,19 @@
         .colds-out li { padding: 8px 14px; border-inline-start: 4px solid var(--dep-bd); font-size: 16px; line-height: 1.85; }
         .colds-out li.is-now { border-color: var(--dep-tx); background: var(--dep-bg); border-radius: 0 12px 12px 0; }
         [dir="rtl"] .colds-out li.is-now { border-radius: 12px 0 0 12px; }
+        .hours-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; margin-top: 12px; font-size: 17px; line-height: 1.6; }
+        .hours-row label { font-weight: 700; color: var(--ink-strong); }
+        .hours-row label i, .hours-week i.dot { display: inline-block; width: 13px; height: 13px; border-radius: 4px; margin-inline-end: 8px; }
+        .hours-row output { font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+        .hours-row input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--dep-tx); cursor: pointer; touch-action: pan-y; }
+        .hours-out .hours-bar { display: flex; gap: 2px; height: 40px; margin: 0 0 12px; border-radius: 10px; overflow: hidden; }
+        .hours-bar > i { display: block; min-width: 0; }
+        .hours-bar > i.is-gap { background: repeating-linear-gradient(45deg, var(--border-strong) 0 5px, transparent 5px 10px); }
+        .hours-week { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.6; }
+        .hours-week li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+        .hours-week li > span:last-of-type { white-space: nowrap; color: var(--ink-soft); }
+        .hours-week li > b { grid-column: 1 / -1; display: block; height: 9px; border-radius: 5px; }
+        @media (min-width: 640px) { .hours-row { grid-template-columns: 210px minmax(0, 1fr) 150px; } .hours-row label { grid-area: 1 / 1; } .hours-row input { grid-area: 1 / 2; } .hours-row output { grid-area: 1 / 3; } }
         .gauge hr { border: 0; border-top: 1px solid var(--dep-bd); margin: 22px 0 18px; }
         .reck-out .gauge-worlds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
         .gauge-worlds article { padding: 10px 14px; line-height: 1.6; font-size: 15px; }
@@ -1640,6 +1653,44 @@
                 <ul>${T.filter(x => x.a >= show.a && x.a < show.b).map(x => `<li class="${inIt(x) ? 'is-now' : ''}"><b>${esc(x.ar)}</b>، من ${day(x.a)} إلى ${day(x.b - 1)}: «${esc(x.saj)}». ${esc(x.mean)}</li>`).join('')}</ul></div>`;
         };
 
+        /* أين يذهب يومك؟: البنود في hours من ملف الموضوع. لكل نوع من الأيام ساعاته، ومنهما الأسبوع. وما يُكتب يُحفظ في الجهاز وحده */
+        BLOCKS.hours = () => `<div class="reck gauge stride" ${UNIT} data-hours></div>`;
+        const HOURS_KEY = 'in-depth-hours';
+        const hoursStart = (H) => {     // القيم الأولى، وفوقها ما حُفظ. وما ليس رقمًا بين صفر و16 يُهمل
+            let kept; try { kept = JSON.parse(localStorage.getItem(HOURS_KEY) || '{}') || {}; } catch (e) { kept = {}; }
+            return { day: H.days[0][0], mine: Object.keys(kept).length > 0, of: Object.fromEntries(H.days.map(([d], n) => [d, Object.fromEntries(H.items.map(x => { const v = (kept[d] || {})[x[0]]; return [x[0], typeof v === 'number' && v >= 0 && v <= 16 ? v : x[3][n]]; }))])) };
+        };
+        const hourText = (h) => h ? spell(h * 60) : 'لا شيء';
+        const hoursHtml = (H, w) => {
+            const o = w.of[w.day], sum = H.items.reduce((n, x) => n + o[x[0]], 0), left = 24 - sum, week = (k) => H.days.reduce((n, [d, , times]) => n + w.of[d][k] * times, 0), all = H.items.map(x => [x[1], week(x[0]), x[2]]).filter(x => x[1]).sort((a, b) => b[1] - a[1]), top = all.length ? all[0][1] : 1;
+            const gone = H.trim.reduce((n, k) => n + week(k), 0), named = all.reduce((n, x) => n + x[1], 0), full = (h) => { const n = Math.round(h / 24); return n === 1 ? 'يوم كامل' : n === 2 ? 'يومان كاملان' : n + (n % 100 > 2 && n % 100 < 11 ? ' أيام كاملة' : ' يومًا كاملًا'); };
+            return `<div class="hours-bar" aria-hidden="true">${H.items.filter(x => o[x[0]]).map(x => `<i style="flex:${o[x[0]]};background:${x[2]}"></i>`).join('')}${left > 0 ? `<i class="is-gap" style="flex:${left}"></i>` : ''}</div>
+                <h4 class="lead" role="status">${left > 0 ? `الباقي بلا اسم: ${hourText(left)}` : left < 0 ? `زاد المجموع على اليوم: ${hourText(-left)}` : 'اكتمل اليوم: 24 ساعة'}</h4>
+                <div class="gauge-worlds">
+                    <article><b>${full(gone * 365.25 / 7)}</b> في السنة أمام الجوال والتلفاز للتسلية</article>
+                    <article><b>${hourText(week('family'))}</b> للأهل والناس في الأسبوع</article>
+                    <article><b>${full(365)}</b> تعود إليك في السنة إن أنقصت ساعة كل يوم. وهي نحو 45 يوم عمل من ثماني ساعات</article>
+                </div>
+                <h4 style="margin-top:20px">أسبوعك: ${H.days.map(([, ar, times]) => `${ar} × ${times}`).join('، ')}</h4>
+                <ul class="hours-week">${all.map(([ar, h, c]) => `<li><span><i class="dot" style="background:${c}" aria-hidden="true"></i>${esc(ar)}</span><span>${hourText(h)}</span><b style="width:${(h / top * 100).toFixed(1)}%;background:${c}" aria-hidden="true"></b></li>`).join('')}</ul>
+                <p style="margin-top:12px;font-size:15px;line-height:1.8;color:var(--ink-soft)">${named <= 168 ? `المسمى ${hourText(named)} من 168 في الأسبوع.` : 'مجموع الأسبوع أكثر من 168 ساعة، فراجع أرقام اليومين.'}</p>`;
+        };
+        const paintHours = () => {
+            const box = contentEl.querySelector('[data-hours]'); if (!box) return;
+            const H = now.hours, w = now.hs, o = w.of[w.day];
+            box.innerHTML = `<h4 class="lead">أين يذهب يومك؟</h4>
+                <div class="sift-row" role="group" aria-label="نوع اليوم"><span>نوع اليوم</span>${H.days.map(([d, ar]) => `<button type="button" class="opt is-sign" data-hours-day="${d}" aria-pressed="${d === w.day}">${esc(ar)}</button>`).join('')}</div>
+                ${H.items.map(([k, ar, c]) => `<div class="hours-row"><label for="hours-${k}"><i style="background:${c}" aria-hidden="true"></i>${esc(ar)}</label><output for="hours-${k}">${hourText(o[k])}</output><input id="hours-${k}" type="range" min="0" max="16" step="0.5" value="${o[k]}" data-hour="${k}" aria-valuetext="${hourText(o[k])}"></div>`).join('')}
+                <div class="reck-out hours-out">${hoursHtml(H, w)}</div>
+                <p style="margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)">${esc(H.note)}</p>
+                <p style="margin-top:10px"><button type="button" class="opt" data-hours-reset${w.mine ? '' : ' disabled'}>امسح أرقامي</button></p>`;
+        };
+        const hoursSet = (el) => {
+            const w = now.hs, box = el.closest('[data-hours]'), v = +el.value; now.moved = true; w.of[w.day][el.dataset.hour] = v; w.mine = true;
+            const t = hourText(v); el.setAttribute('aria-valuetext', t); el.parentNode.querySelector('output').textContent = t; box.querySelector('.hours-out').innerHTML = hoursHtml(now.hours, w); box.querySelector('[data-hours-reset]').disabled = false;
+            try { localStorage.setItem(HOURS_KEY, JSON.stringify(w.of)); } catch (e) { }
+        };
+
         /* قائمة تُعلَّم بالضغط: { ticks: { id, title, groups } }. العلامات في الجهاز وحده، لكل موضوع وقائمة: { "strong-start/start": ["niyya", ...] } */
         const ticksAll = () => { try { return JSON.parse(localStorage.getItem('in-depth-ticks') || '{}') || {}; } catch (e) { return {}; } };
         BLOCKS.ticks = (c) => `<div class="reck ticks" ${UNIT} data-ticks="${esc(c.id)}">
@@ -1974,7 +2025,7 @@
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), s = store.get(t.id);
             if (!home.seen) home.page = pageOf(t);     // فُتح من رابط مباشر: العودة إلى صفحته
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, chill: d.chill, cold: d.chill && { t: String(Math.abs(d.chill.ready[0][1])), v: String(d.chill.ready[0][2]), below: d.chill.ready[0][1] < 0 }, colds: d.colds, rolls: d.rolls, rs: Object.fromEntries(Object.entries(d.rolls || {}).map(([k, R]) => [k, rollStart(Object.assign(R, { id: k }))])), boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), lots: d.lots, lot: d.lots && { a: d.lots.start[0], b: d.lots.start[1] }, walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, chill: d.chill, cold: d.chill && { t: String(Math.abs(d.chill.ready[0][1])), v: String(d.chill.ready[0][2]), below: d.chill.ready[0][1] < 0 }, colds: d.colds, rolls: d.rolls, rs: Object.fromEntries(Object.entries(d.rolls || {}).map(([k, R]) => [k, rollStart(Object.assign(R, { id: k }))])), boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), lots: d.lots, lot: d.lots && { a: d.lots.start[0], b: d.lots.start[1] }, hours: d.hours, hs: d.hours && hoursStart(d.hours), walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -2011,7 +2062,7 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-chill],[data-colds],[data-lots],[data-board],[data-quiz],[data-roll],[data-lives]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-chill],[data-colds],[data-hours],[data-lots],[data-board],[data-quiz],[data-roll],[data-lives]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
@@ -2025,6 +2076,7 @@
             paintStride();
             paintChill();
             paintColds();
+            paintHours();
             paintLots();
             contentEl.querySelectorAll('[data-ticks]').forEach(paintTicks);
             contentEl.querySelectorAll('[data-board]').forEach(paintBoard);
@@ -2243,6 +2295,8 @@
             if (d.take) { takeBody(d.take); return; }
             if (d.coldSign || d.coldReady) { chillAct(d); return; }
             if (d.coldsPick) { now.moved = true; paintColds(d.coldsPick); contentEl.querySelector(`[data-colds-pick="${d.coldsPick}"]`).focus({ preventScroll: true }); return; }
+            if (d.hoursDay) { now.moved = true; now.hs.day = d.hoursDay; paintHours(); contentEl.querySelector(`[data-hours-day="${d.hoursDay}"]`).focus({ preventScroll: true }); return; }
+            if ('hoursReset' in d) { try { localStorage.removeItem(HOURS_KEY); } catch (e) { } now.hs = hoursStart(now.hours); paintHours(); contentEl.querySelector('[data-hours-day]').focus({ preventScroll: true }); toast('مُسحت أرقامك من هذا الجهاز'); return; }
             if (d.lotDraw != null) { drawLots(); return; }
             if (d.pace) { now.walk.pace = d.pace; strideOut(); return; }
             if (d.steps) { now.walk.steps = d.steps; contentEl.querySelector('[data-walk="steps"]').value = d.steps; strideOut(); return; }
@@ -2281,6 +2335,7 @@
             if (now && ev.target.matches('.scales-range')) { scalesTo(+ev.target.value); return; }
             if (now && ev.target.matches('#gauge-kg')) { now.moved = true; now.take.kg = ev.target.value; contentEl.querySelector('.worlds-out').innerHTML = worldsHtml(now.gauge); return; }
             if (now && ev.target.matches('[data-cold]')) { const w = now.cold, k = ev.target.dataset.cold; w[k] = ev.target.value; if (k === 't' && /[-−–]/.test(w.t)) w.below = true; chillOut(); return; }
+            if (now && ev.target.matches('[data-hour]')) { hoursSet(ev.target); return; }
             if (now && ev.target.matches('[data-walk]')) { now.walk[ev.target.dataset.walk] = ev.target.value; strideOut(); return; }
             if (now && ev.target.matches('[data-cal-menu]')) { calAct(`${ev.target.dataset.calMenu}:${ev.target.value}`); return; }
             if (now && ev.target.matches('[data-board-pick]')) { boardAct(ev.target); return; }
