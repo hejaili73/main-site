@@ -278,11 +278,12 @@
         })();
     </script>
 
-    <!-- مربع البحث: يُحمّل الفهرس عند لمسه، فتظهر النتائج فور فتح صفحته. وبلا كلمة يفتحها فارغة -->
+    <!-- مربع البحث: يُحمّل الفهرس عند لمسه بترتيب الحاجة إليه، ما تظهر به الأسماء ثم الأوصاف ثم البقية، فتظهر النتائج فور فتح صفحته. وبلا كلمة يفتحها فارغة -->
     <script>
         (() => {
             const form = document.getElementById('siteSearch'), box = document.getElementById('site-find');
-            box.addEventListener('focus', () => ['search-sources.js', 'search-index.js', 'search-more.js'].forEach(f => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = f; document.head.append(l); }), { once: true });
+            const ahead = (f) => new Promise(ok => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = f; l.onload = l.onerror = ok; document.head.append(l); });
+            box.addEventListener('focus', () => Promise.all(['search-sources.js', 'search-index.js', 'in-depth-topics.js', 'in-depth-index.js'].map(ahead)).then(() => ahead('search-sums.js')).then(() => ahead('search-more.js')), { once: true });
             form.addEventListener('submit', (e) => { e.preventDefault(); const q = box.value.trim(); location.href = 'search.html' + (q ? '#q=' + encodeURIComponent(q) : ''); });
             addEventListener('pageshow', () => { box.value = ''; });
         })();
