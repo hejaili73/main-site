@@ -376,6 +376,17 @@
                         ...b.items.map(i => ({ id: `${p.id}/${b.id}/${i.id}`, ar: i.ar, kind: b.ar, sum: said(i.r), body: said([i.ol, i.tb && i.tb.r, i.say, i.v, (i.d || []).map(d => d.q || [d.p, d.h, d.src]), i.x, i.k, i.ok, i.s.map(s => s[0] + ': ' + s[1])]) }))])]);
             } },
 
+        { key: 'rizq', ar: 'أبواب الرزق', en: 'Rizq', group: 'islamic', page: 'rizq.html', kind: 'باب رزق', files: ['rizq-data.js'],
+            cards: (w) => {
+                const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾').replace(/<\/?b>/g, '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).map(said) : v;   // الآيات يجدها قسم القرآن
+                const R = w.RIZQ, door = (d) => ({ id: d.id, ar: d.ar, en: d.en, ...(d.g ? { kind: 'باب مغلق' } : {}), sum: said(d.one), body: said([d.hk, d.d, d.m, d.st, d.how, d.now, d.key, d.w]) });
+                return [{ u: 'rizq.html', id: 'rizq-page', ar: 'أبواب الرزق', en: 'Doors of Rizq', kind: 'مرجع', sum: 'ما يفتح الرزق وما يغلقه، كل باب بدليله' },
+                    ...R.open.map(door), ...R.closed.map(door),
+                    ...R.sections.map(s => ({ id: s.id, ar: s.ar, en: s.en, kind: 'عن الرزق', body: s.b.map(x => said([x.x, x.k, x.h, x.src, x.gr, x.who, x.ref, x.t === 'v' ? x.v : ''])) })),
+                    ...R.disputed.map(x => ({ id: 'fihi-kalam/' + x.id, ar: x.ar, kind: 'نص فيه كلام', sum: x.v, body: said(x.x) })),
+                    ...R.weak.map(x => ({ id: 'la-yasih/' + x.id, ar: x.ar, kind: 'لا يصح', sum: x.v, body: said(x.x) }))];
+            } },
+
         { key: 'saah', ar: 'ساعة مع الرحمن', en: 'Saah', group: 'islamic', page: 'saah.html', kind: 'محطة', html: 'saah.html',
             read: (html) => ({ dhikr: literal(html, 'const DHIKR = ', '\n};'), stations: literal(html, 'const STATIONS = ', '\n];') }),
             cards: (w) => w.stations.map(s => ({ id: 'station-' + s.id, ar: s.name, ...(w.dhikr[s.id] ? { sum: `${w.dhikr[s.id].length} من الأذكار والأدعية` } : {}), items: (w.dhikr[s.id] || []).map((x, i) => ({ id: `station-${s.id}-${i + 1}`, text: [x.t, x.s].filter(Boolean).join(JOIN) })) })) },

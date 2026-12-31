@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Doors of Rizq | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+        .ar, main { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .en { font-family: 'Inter', 'Tajawal', sans-serif; }
+        [hidden] { display: none !important; }
+        :root { --rz: #2F4A8A; --rz-soft: #E4E9F6; --rz-bd: #C6D0EA; --aya: #14523b; }
+        .d-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
+        .chip { display: inline-flex; max-width: 100%; align-items: center; gap: 7px; min-height: 42px; padding: 6px 15px; line-height: 1.6; border-radius: 21px; background: var(--surface); border: 1px solid var(--border-strong); font-weight: 700; font-size: 15px; color: var(--ink); }
+        .chip:hover { border-color: var(--rz); }
+        .chip[aria-pressed=true], .chip[aria-current=true] { background: var(--rz); border-color: var(--rz); color: #fff; }
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; color: var(--aya); font-size: 1.1em; line-height: 2; }
+        .txt { font-family: 'Noto Naskh Arabic', 'Amiri', serif; font-weight: 500; font-size: 23px; line-height: 1.95; color: var(--ink-strong); text-wrap: pretty; }
+        .txt .aya { font-size: 1.04em; line-height: 2.15; }
+        .source { color: var(--ink-soft); font-size: 15px; line-height: 1.8; }
+        .find { width: 100%; min-height: 54px; border-radius: 18px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 52px 0 18px; font-weight: 500; font-size: 17px; }
+        .sec-h { font-weight: 800; font-size: 25px; color: var(--ink-strong); scroll-margin-top: 84px; }
+        .lbl { font-weight: 800; font-size: 19px; color: var(--ink-strong); margin-top: 30px; display: flex; align-items: center; gap: 10px; }
+        .lbl i { color: var(--rz); font-size: 18px; width: 22px; text-align: center; }
+        .ev { padding-inline-start: 14px; border-inline-start: 3px solid var(--rz-bd); margin-top: 12px; }
+        .ev .who { font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
+        .more { margin-top: 10px; display: grid; gap: 7px; font-size: 17.5px; line-height: 1.85; padding-inline-start: 22px; list-style: disc; } .more li::marker { color: var(--rz); }
+        .mean { margin-top: 10px; font-size: 17.5px; line-height: 1.9; }
+        .warnbox { background: #FBF1DC; border: 1px solid #EBD6A6; border-radius: 16px; padding: 12px 16px; margin-top: 22px; font-size: 17px; line-height: 1.85; }
+        .keybox { background: #EAF4EC; border: 1px solid #BFDDC6; border-radius: 20px; padding: 18px 20px; margin-top: 30px; } .keybox .lbl { margin-top: 0; } .keybox .lbl i, .keybox .more li::marker { color: #1F6B45; }
+        .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--border); }
+        .acts button { min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 700; font-size: 15px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 7px; }
+        .acts button:hover { background: var(--surface-alt); color: var(--rz); }
+        details.fold { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; scroll-margin-top: 84px; }
+        details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 13px; min-height: 64px; padding: 12px 18px; font-weight: 800; font-size: 19px; color: var(--ink-strong); border-radius: 20px; }
+        details.fold > summary::-webkit-details-marker { display: none; }
+        details.fold > summary > .ic { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--rz-soft); color: var(--rz); font-size: 17px; }
+        details.fold > summary > .fa-chevron-down { margin-inline-start: auto; font-size: 14px; color: var(--ink-soft); transition: transform .2s; }
+        details.fold[open] > summary > .fa-chevron-down { transform: rotate(180deg); }
+        details.fold > .in { padding: 0 20px 22px; } details.fold .in > :first-child { margin-top: 0; }
+        details.fold.sm { border-radius: 16px; margin-top: 14px; background: var(--surface-alt); } details.fold.sm > summary { min-height: 52px; font-size: 17px; padding: 8px 16px; }
+        .in p { font-size: 17.5px; line-height: 1.9; margin-top: 12px; } .in h3 { font-weight: 800; font-size: 18px; color: var(--ink-strong); margin-top: 24px; }
+        .verse { margin-top: 14px; } .verse .bayt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 26px; font-family: 'Noto Naskh Arabic', serif; font-size: 20px; line-height: 2.05; color: var(--ink-strong); }
+        .said { margin-top: 14px; padding-inline-start: 14px; border-inline-start: 3px solid var(--rz-bd); font-size: 17.5px; line-height: 1.9; } .said .source { display: block; }
+        .weak { padding: 16px 0; border-top: 1px solid var(--border); scroll-margin-top: 84px; } .weak:first-child { border-top: 0; padding-top: 4px; } .weak h3 { margin-top: 0; font-size: 18px; line-height: 1.8; }
+        .weak .v { display: inline-block; background: #F6DEDC; color: #8c1d1d; font-weight: 700; font-size: 15px; border-radius: 9px; padding: 2px 10px; margin-top: 5px; } .weak.dis .v { background: #FBF1DC; color: #7a5410; } .weak p { margin-top: 6px; }
+        .weak.is-at { background: #EEF1FA; box-shadow: 0 0 0 11px #EEF1FA; border-radius: 6px; border-color: transparent; }
+
+        /* ---------- الأبواب ---------- */
+        .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 16px 14px; }
+        .tile { position: relative; display: flex; flex-direction: column; align-items: center; padding: 14px 10px 12px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); text-align: center; transition: border-color .2s, box-shadow .2s; }
+        .tile:hover { border-color: var(--c); box-shadow: 0 12px 24px -10px var(--shadow); }
+        .tile .name { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 8px; font-weight: 800; font-size: 17px; line-height: 1.5; color: var(--ink-strong); text-wrap: balance; }
+        .tile .tick { position: absolute; top: 10px; inset-inline-start: 10px; width: 28px; height: 28px; border-radius: 50%; background: #1F6B45; color: #fff; display: grid; place-items: center; font-size: 13px; z-index: 3; }
+        .door { position: relative; width: 100%; max-width: 142px; aspect-ratio: 200 / 236; perspective: 620px; }
+        .door > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .door .leaf { position: absolute; top: 43.2%; height: 54.2%; width: 33.2%; transition: transform .5s cubic-bezier(.35,.05,.25,1); backface-visibility: visible; }
+        .door .leaf svg { width: 100%; height: 100%; display: block; }
+        .door .leaf.a { left: 17%; transform-origin: left center; } .door .leaf.b { right: 17%; transform-origin: right center; } .door .leaf.b svg { transform: scaleX(-1); }
+        .door .em { position: absolute; left: 0; right: 0; top: 19.5%; height: 17%; display: grid; place-items: center; color: #FBE7B2; font-size: 21px; }
+        .door.ajar .leaf.a { transform: rotateY(34deg); } .door.ajar .leaf.b { transform: rotateY(-34deg); }
+        .door.open .leaf.a { transform: rotateY(76deg); } .door.open .leaf.b { transform: rotateY(-76deg); }
+        .door > .lock { position: absolute; inset: 68% auto auto 50%; width: 31%; height: auto; transform: translate(-50%, -50%); z-index: 2; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+        .door .bar { position: absolute; left: 13%; right: 13%; top: 65.3%; height: 5.4%; border-radius: 4px; background: linear-gradient(#8f8a80, #57534b); border: 1px solid #3c3933; z-index: 1; }
+        .door.try .lock { animation: lock .34s ease-in-out; } @keyframes lock { 25% { transform: translate(-50%,-50%) rotate(-9deg); } 60% { transform: translate(-50%,-50%) rotate(8deg); } }
+        .big .door { max-width: none; } .big .door .em { font-size: 30px; }
+        .hero { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 26px; align-items: center; padding: 24px; }
+        .grade { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; line-height: 1.6; border-radius: 12px; padding: 4px 12px; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+        .gh { display: flex; gap: 14px; align-items: flex-start; margin: 26px 0 14px; } .gh .n { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; font-size: 19px; } .gh h3 { font-weight: 800; font-size: 20px; color: var(--ink-strong); line-height: 1.5; } .gh p { color: var(--ink-soft); font-size: 16px; line-height: 1.75; }
+        .mark { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 18px; border-radius: 16px; border: 1.5px solid #9CC7AC; background: #fff; color: #1F6B45; font-weight: 800; font-size: 16px; } .mark:hover { background: #EAF4EC; } .mark[aria-pressed=true] { background: #1F6B45; border-color: #1F6B45; color: #fff; }
+        .go { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 20px; border-radius: 16px; background: var(--rz); color: #fff; font-weight: 800; font-size: 16px; } .go:hover { background: #253c72; }
+
+        /* ---------- العرض المختصر ---------- */
+        .qrow { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 20px; padding: 14px 18px; border-top: 1px solid var(--border); } .qrow:first-child { border-top: 0; }
+        .qrow .nm { font-weight: 800; font-size: 17.5px; line-height: 1.6; color: var(--ink-strong); display: flex; gap: 10px; align-items: flex-start; } .qrow .nm i { color: var(--c); width: 22px; text-align: center; margin-top: 6px; font-size: 16px; }
+        .qrow .one { font-size: 16.5px; line-height: 1.8; } .qrow .txt { font-size: 18.5px; line-height: 1.95; }
+
+        #toast { position: fixed; inset-inline: 0; bottom: 28px; display: flex; justify-content: center; pointer-events: none; z-index: 60; }
+        #toast p { background: var(--ink-strong); color: #fff; padding: 11px 20px; border-radius: 16px; font-weight: 700; font-size: 16px; }
+        :focus-visible { outline: 3px solid var(--rz); outline-offset: 2px; }
+        @media (max-width: 640px) { .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 20px 16px; gap: 14px; } .hero .big { width: 150px; } .qrow { grid-template-columns: 1fr; padding: 14px; } .verse .bayt { grid-template-columns: 1fr; } .verse .bayt span + span { padding-inline-start: 34px; } }
+        @media (max-width: 480px) { .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .txt { font-size: 21.5px; } .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; } .acts button { flex-direction: column; justify-content: center; gap: 3px; padding: 6px 0; font-size: 14px; min-height: 54px; } .acts i { font-size: 18px; } }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover, .door.try .lock { animation: none; } .card-hover, .door .leaf, .tile, details.fold > summary > .fa-chevron-down { transition: none; } }
+        @media print {
+            @page { margin: 13mm; }
+            html, body, .bg-slate-50 { background: #fff !important; } body { display: block; } nav, footer, #dynamic-bg, #toast, .noprint, .to-top, [class*="fab"] { display: none !important; }
+            main { max-width: none !important; padding: 0 !important; } .d-card { border: 0; border-radius: 0; background: #fff; } .fade-in { animation: none; opacity: 1; }
+            .qrow { grid-template-columns: 40mm minmax(0, 1fr); padding: 5px 0; break-inside: avoid; gap: 1px 12px; } .qrow .nm { font-size: 11.5pt; } .qrow .one, .source { font-size: 10pt; line-height: 1.6; } .qrow .txt { font-size: 12pt; line-height: 1.75; } .gh { margin: 12px 0 4px; break-after: avoid; } .gh p { font-size: 10pt; } .sec-h { font-size: 15pt; break-after: avoid; } .gh .n { border: 1px solid #000; color: #000; background: #fff; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" id="app-content"></main>
+    <div id="toast" role="status" dir="rtl"></div>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | Doors of Rizq</p>
+        </div>
+    </footer>
+
+    <!-- الأبواب ونصوصها في rizq-data.js، وطريقة الإضافة مشروحة في أوله -->
+    <script src="rizq-data.js"></script>
+    <script>
+        'use strict';
+        {
+            const R = window.RIZQ, $ = (s) => document.querySelector(s), app = $('#app-content'), DOORS = [...R.open, ...R.closed], byId = Object.fromEntries(DOORS.map(d => [d.id, d]));
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            /* ---------- النصوص ---------- */
+            const SURAHS = "الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس".split('،');
+            const TOKEN = /\{\{(\d+):(\d+)(?:-(\d+))?\|([^}]*)\}\}/g, sura = (s, a, b) => `${SURAHS[s - 1].length < 2 ? 'سورة ' : ''}${SURAHS[s - 1]}: ${a}${b ? '–' + b : ''}`;
+            const html = (t) => esc(t).replace(/&lt;(\/?b)&gt;/g, '<$1>').replace(TOKEN, (m, s, a, b, v) => `<span class="aya">﴿${v.replace(/^۞ ?/, '')}﴾</span> <a class="source underline underline-offset-4 whitespace-nowrap" href="saah.html#surah-${s}-${a}">${sura(s, a, b)}</a>`);
+            const plain = (t) => String(t ?? '').replace(/<\/?b>/g, '').replace(TOKEN, (m, s, a, b, v) => `﴿${v.replace(/^۞ ?/, '')}﴾ (${sura(s, a, b)})`);
+            const fold = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08f0-\u08f3\u0640\u200a-\u200f\u2060]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/[ىیئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').replace(/ء/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim();
+            const count = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`, nDoors = (n) => count(n, 'باب واحد', 'بابان', 'أبواب', 'بابًا');
+            const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let tt = 0; const toast = (m) => { $('#toast').innerHTML = `<p>${esc(m)}</p>`; clearTimeout(tt); tt = setTimeout(() => { $('#toast').innerHTML = ''; }, 2300); };
+
+            /* ---------- «دخلته اليوم»: في هذا الجهاز وحده، وتُمحى مع اليوم الجديد ---------- */
+            const KEY = 'rizq_today_v1', today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };
+            let memo = null;
+            const marks = () => { let m = memo; try { m = JSON.parse(localStorage.getItem(KEY)) || m; } catch (e) { } return m && m.day === today() && Array.isArray(m.ids) ? m.ids : []; };
+            const toggle = (id) => { const a = marks(), on = !a.includes(id); memo = { day: today(), ids: on ? [...a, id] : a.filter(x => x !== id) }; try { localStorage.setItem(KEY, JSON.stringify(memo)); } catch (e) { } return on; };
+            const markBtn = (d) => { const on = marks().includes(d.id), t = d.g ? 'راجعته اليوم' : 'دخلته اليوم'; return `<button class="mark noprint" data-mark="${d.id}" aria-pressed="${on}"><i class="${on ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'}" aria-hidden="true"></i>${t}</button>`; };
+            // باب اليوم: يمر على الأبواب المفتوحة كلها قبل أن يعود
+            const daily = () => { const d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), L = R.open.length; let s = 7; const gcd = (a, b) => b ? gcd(b, a % b) : a; while (gcd(s, L) > 1) s++; return R.open[(n * s) % L]; };
+
+            /* ---------- رسم الباب ---------- */
+            const PAINT = [['#2F4A8A', '#1E3266', '#5470B4'], ['#1F6B62', '#124841', '#46968B'], ['#7C4A24', '#532E12', '#A8733F'], ['#2E6A3F', '#1B4628', '#5B9569'], ['#2B7590', '#184E62', '#589DB6'], ['#6A6A2A', '#454514', '#97974F']], SHUT = { 1: ['#7E2233', '#521320', '#A34C5B'], 2: ['#A1521C', '#6E350D', '#C67B45'], 3: ['#56606E', '#373F4A', '#7F8A99'] };
+            const G = '#E2B95A', stud = (x, y, r = 2.1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${G}"/>`, star = (x, y, r, c) => `<path d="${[0, 1, 2, 3, 4, 5, 6, 7].map(i => [[r, i * 45], [r * .7, i * 45 + 22.5]].map(([q, a]) => `${(x + q * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(y + q * Math.sin(a * Math.PI / 180)).toFixed(1)}`).join('L')).join('L').replace(/^/, 'M')}Z" fill="${c}"/>`;
+            // خمسة نقوش للمصراع، ثم يُعكس للمصراع الآخر
+            const CARVE = [
+                (p) => `<rect x="8" y="9" width="50" height="22" rx="2" fill="${p[1]}"/><rect x="11" y="12" width="44" height="16" fill="${p[2]}"/><rect x="8" y="38" width="50" height="52" rx="2" fill="${p[1]}"/>${star(33, 64, 23, p[2])}${star(33, 64, 13, G)}${star(33, 64, 8, p[1])}<rect x="8" y="97" width="50" height="22" rx="2" fill="${p[1]}"/><rect x="11" y="100" width="44" height="16" fill="${p[2]}"/>`,
+                (p) => `<rect x="8" y="9" width="50" height="110" fill="${p[1]}"/>${[0, 1, 2, 3].map(r => [0, 1].map(c => `<path d="M${20.5 + c * 25} ${11 + r * 27}l11 12.5-11 12.5-11-12.5Z" fill="${p[2]}"/>${stud(20.5 + c * 25, 23.5 + r * 27)}`).join('')).join('')}`,
+                (p) => [[9, 50], [66, 53]].map(([y, h]) => `<path d="M10 ${y + h}V${y + 20}Q10 ${y + 5} 33 ${y} 56 ${y + 5} 56 ${y + 20}V${y + h}Z" fill="${p[1]}"/><path d="M15 ${y + h - 5}V${y + 22}Q15 ${y + 10} 33 ${y + 6} 51 ${y + 10} 51 ${y + 22}V${y + h - 5}Z" fill="${p[2]}"/>${star(33, y + 31, 9, p[1])}${stud(33, y + 31, 2.8)}`).join(''),
+                (p) => `<rect x="8" y="9" width="58" height="110" fill="${p[1]}"/><circle cx="66" cy="64" r="44" fill="${p[2]}"/><circle cx="66" cy="64" r="36" fill="${p[1]}"/><circle cx="66" cy="64" r="30" fill="none" stroke="${G}" stroke-width="2.4"/><circle cx="66" cy="64" r="20" fill="${p[2]}"/>${[112.5, 135, 157.5, 180, 202.5, 225, 247.5].map(a => stud(+(66 + 40 * Math.cos(a * Math.PI / 180)).toFixed(1), +(64 + 40 * Math.sin(a * Math.PI / 180)).toFixed(1))).join('')}${stud(16, 17)}${stud(16, 111)}`,
+                (p) => [12, 37, 62, 87].map(y => `<rect x="8" y="${y}" width="50" height="20" fill="${p[1]}"/>${[0, 1, 2, 3].map(i => `<path d="M${10 + i * 12} ${y + 17}l5.5-13 5.5 13Z" fill="${p[2]}"/>`).join('')}`).join('') + [8, 34.5, 59.5, 84.5, 112].map(y => [14, 27, 40, 53].map(x => stud(x, y, 1.8)).join('')).join('')
+            ];
+            const leaf = (p, n) => `<svg viewBox="0 0 66 128" preserveAspectRatio="none" aria-hidden="true"><rect width="66" height="128" fill="${p[0]}"/><rect x="3" y="3" width="60" height="122" fill="none" stroke="${p[1]}" stroke-width="2"/>${CARVE[n](p)}<path d="M65 0V128" stroke="${p[1]}" stroke-width="2.5"/><circle cx="58" cy="72" r="4.6" fill="none" stroke="${G}" stroke-width="2.4"/><circle cx="58" cy="66" r="2.4" fill="${G}"/></svg>`;
+            const frame = (p, shut) => { const [s1, s2, s3] = shut ? ['#DAD5CB', '#B9B2A4', '#EDE9E1'] : ['#EBDDC0', '#C8B283', '#F8EFDC']; return `<svg viewBox="0 0 200 236" aria-hidden="true"><path d="M8 232V92Q10 26 100 5 190 26 192 92V232Z" fill="${s1}" stroke="${s2}" stroke-width="3"/><path d="M19 232V94Q22 36 100 16 178 36 181 94V232Z" fill="${s3}" stroke="${s2}" stroke-width="1.5"/>${[-62, -46, -30, -14, 14, 30, 46, 62].map(a => { const r = (a - 90) * Math.PI / 180; return `<path d="M${(100 + 71 * Math.cos(r)).toFixed(1)} ${(96 + 67 * Math.sin(r)).toFixed(1)}L${(100 + 82 * Math.cos(r)).toFixed(1)} ${(95 + 79 * Math.sin(r)).toFixed(1)}" stroke="${s2}" stroke-width="2"/>`; }).join('')}<path d="M30 98V94Q34 46 100 28 166 46 170 94V98Z" fill="${p[1]}" stroke="${s2}" stroke-width="2"/>${[-66, -44, -22, 0, 22, 44, 66].map(a => { const r = (a - 90) * Math.PI / 180; return `<path d="M100 98L${(100 + 64 * Math.cos(r)).toFixed(1)} ${(98 + 62 * Math.sin(r)).toFixed(1)}" stroke="${p[2]}" stroke-width="1.6" opacity=".55"/>`; }).join('')}<circle cx="100" cy="66" r="23" fill="${p[0]}" stroke="${G}" stroke-width="2.4"/><rect x="34" y="101" width="132" height="130" fill="${shut ? '#2b2926' : '#FFF4CF'}"/>${shut ? '' : '<path d="M100 104 34 231H166Z" fill="#FFE08A"/><path d="M100 118 62 231H138Z" fill="#FFC94D" opacity=".75"/><circle cx="100" cy="120" r="13" fill="#FFFDF2"/>'}<path d="M4 232H196" stroke="${s2}" stroke-width="7" stroke-linecap="round"/></svg>`; };
+            const padlock = `<svg class="lock" viewBox="0 0 60 74" aria-hidden="true"><path d="M15 34V22a15 15 0 0 1 30 0V34" fill="none" stroke="#8d8778" stroke-width="7"/><rect x="5" y="31" width="50" height="40" rx="8" fill="#D9A93F" stroke="#8a6414" stroke-width="2.5"/><circle cx="30" cy="47" r="5.5" fill="#4a3608"/><path d="M30 48V60" stroke="#4a3608" stroke-width="5" stroke-linecap="round"/></svg>`;
+            const paint = (d) => d.g ? SHUT[d.g] : PAINT[(R.open.indexOf(d) * 5) % PAINT.length], carve = (d) => (d.g ? R.closed.indexOf(d) * 2 : R.open.indexOf(d) * 3) % CARVE.length;
+            const door = (d, cls = '') => { const p = paint(d), n = carve(d); return `<div class="door ${cls}" aria-hidden="true">${frame(p, d.g)}<div class="leaf a">${leaf(p, n)}</div><div class="leaf b">${leaf(p, n)}</div><div class="em"><i class="fa-solid ${d.icon}"></i></div>${d.g ? `<div class="bar"></div>${padlock}` : ''}</div>`; };
+            const tile = (d) => { const on = marks().includes(d.id); return `<a class="tile" href="#${d.id}" data-door="${d.id}" style="--c:${paint(d)[0]}">${door(d, on && !d.g ? 'ajar' : '')}<span class="name">${esc(d.ar)}</span>${on ? `<span class="tick"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="sr-only">${d.g ? 'راجعته اليوم' : 'دخلته اليوم'}</span></span>` : ''}</a>`; };
+
+            /* ---------- القطع المشتركة ---------- */
+            const crumb = (...path) => {
+                const sep = '<i class="fa-solid fa-chevron-right text-[10px] text-slate-300" aria-hidden="true"></i>', all = [['Home', 'index.html'], ['Islamic', 'islamic.html'], ['Rizq', '#'], ...path];
+                $('#breadcrumb').innerHTML = all.map(([t, h], i) => i < all.length - 1 ? `<a class="hover:underline" href="${h}">${esc(t)}</a>${sep}` : `<span class="text-slate-900" aria-current="page">${esc(t)}</span>`).join('');
+                document.title = `${path.length ? path[path.length - 1][0] + ' · ' : ''}Doors of Rizq | hejaili.com`;
+            };
+            const hadith = (x) => `<div class="ev">${x.p ? `<p class="who">${html(x.p)}:</p>` : ''}<p class="txt">«${esc(x.h)}»</p><p class="source">${x.n ? esc(x.n) + '. ' : ''}<b>${esc(x.src)}</b>${x.gr ? `. ${esc(x.gr)}` : ''}</p></div>`;
+            const ayat = (v) => v.map(q => `<div class="ev"><p class="txt">${html(q)}</p></div>`).join('');
+            const chips = (l) => `<div class="flex flex-wrap gap-2 mt-3 noprint">${l.map(([h, t]) => `<a class="chip" href="${esc(h)}">${esc(t)}<i class="fa-solid ${h[0] === '#' ? 'fa-door-open' : 'fa-arrow-left'} text-xs opacity-60" aria-hidden="true"></i></a>`).join('')}</div>`;
+            const said = (x) => `<div class="said">${html(x.x)}<span class="source"><b>${esc(x.who)}</b>${x.ref ? '، ' + esc(x.ref) : ''}</span></div>`;
+            const PART = {
+                p: (x) => `<p>${html(x.x)}</p>`, h: (x) => `<h3>${esc(x.x)}</h3>`, q: (x) => ayat(x.v), d: hadith, s: said, u: (x) => `<ul class="more">${x.x.map(t => `<li>${html(t)}</li>`).join('')}</ul>`, l: (x) => chips(x.l),
+                v: (x) => `<div class="verse">${x.v.map(b => `<div class="bayt"><span>${esc(b[0])}</span><span>${esc(b[1])}</span></div>`).join('')}<p class="source" style="margin-top:2px"><b>${esc(x.who)}</b>، ${esc(x.ref)}</p></div>`,
+                x: (x) => `<details class="fold sm"><summary>${esc(x.k)}<span class="source font-medium whitespace-nowrap">${count(x.v.length, 'موضع واحد', 'موضعان', 'مواضع', 'موضعًا')}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="in">${ayat(x.v)}</div></details>`
+            };
+            const box = (id, icon, ar, inner, n) => `<details class="fold" id="s-${id}"><summary><span class="ic"><i class="fa-solid ${icon}" aria-hidden="true"></i></span><h2>${esc(ar)}</h2>${n ? `<span class="source font-medium">${n}</span>` : ''}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="in">${inner}</div></details>`;
+            const judged = (x, dis) => `<div class="weak${dis ? ' dis' : ''}" id="s-${dis ? 'fihi-kalam' : 'la-yasih'}-${x.id}"><h3>${esc(x.ar)}</h3><span class="v">${esc(x.v)}</span><p>${html(x.x)}</p>${x.l ? `<a class="source underline underline-offset-4" href="${x.l}">${byId[x.l.slice(1)] ? 'باب: ' + esc(byId[x.l.slice(1)].ar) : 'التفصيل'}</a>` : ''}</div>`;
+            const SECS = [...R.sections.map(s => ({ ...s, body: () => s.b.map(x => PART[x.t](x)).join('') })), { id: 'fihi-kalam', ar: 'نصوص فيها كلام', icon: 'fa-scale-unbalanced', n: R.disputed.length, body: () => R.disputed.map(x => judged(x, 1)).join('') }, { id: 'la-yasih', ar: 'ما لا يصح', icon: 'fa-circle-xmark', n: R.weak.length, body: () => R.weak.map(x => judged(x)).join('') }];
+
+            /* ---------- البحث في الصفحة ---------- */
+            const deep = (v) => typeof v === 'string' ? plain(v) : Array.isArray(v) ? v.map(deep).join(' ') : v && typeof v === 'object' ? Object.values(v).map(deep).join(' ') : '';
+            let INDEX = null;
+            const index = () => INDEX ||= [...DOORS.map(d => ({ d, h: d.id, t: d.ar, s: d.one, k: d.g ? 'باب مغلق' : 'باب مفتوح', a: fold(d.ar + ' ' + d.one), b: fold(deep([d.q, d.d, d.m, d.st, d.how, d.now, d.key, d.w, d.hk])) })), ...R.sections.map(s => ({ h: s.id, t: s.ar, s: '', k: 'قسم', a: fold(s.ar), b: fold(deep(s.b)) })), ...[[R.disputed, 'fihi-kalam', 'نص فيه كلام'], [R.weak, 'la-yasih', 'لا يصح']].flatMap(([l, p, k]) => l.map(x => ({ h: `${p}/${x.id}`, t: x.ar, s: x.v, k, a: fold(x.ar), b: fold(x.x) })))];
+            const search = (q) => { const w = fold(q).split(' ').filter(Boolean); if (!w.length) return null; const bare = (t) => t.replace(/^ال(?=..)/, ''); return index().map(r => { let s = 0; for (const x of w) { const y = bare(x); if (new RegExp(`(^| )(ال|وال|بال|لل|و|ب|ل)?${y}( |$)`).test(r.a)) s += 6; else if (r.a.includes(y)) s += 3; else if (r.b.includes(y)) s += 1; else return null; } return [s, r]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1]); };
+            const onFind = () => {
+                const f = $('#find'), r = search(f.value); $('#rest').hidden = !!r; $('#hits').hidden = !r; if (!r) return;
+                $('#hits').innerHTML = r.length ? `<p class="source mt-5 mb-3">${count(r.length, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة')}</p><div class="grid gap-3 sm:grid-cols-2">${r.map(x => `<a class="d-card card-hover p-4 flex gap-4 items-center" href="#${x.h}"><span class="shrink-0 w-11 h-11 rounded-xl grid place-items-center text-lg" style="${x.d ? `background:${paint(x.d)[0]};color:#FBE7B2` : 'background:var(--rz-soft);color:var(--rz)'}"><i class="fa-solid ${x.d ? x.d.icon : 'fa-book-open'}" aria-hidden="true"></i></span><span><span class="source">${x.k}</span><b class="block text-lg leading-snug" style="color:var(--ink-strong)">${esc(x.t)}</b>${x.s ? `<span class="block text-[16px] leading-relaxed mt-1">${esc(x.s)}</span>` : ''}</span></a>`).join('')}</div>` : '<p class="d-card p-6 mt-5 text-lg">لا نتائج. جرّب كلمة أقصر، مثل: صدقة، ربا، دين.</p>';
+            };
+
+            /* ---------- الصفحات ---------- */
+            const tabs = (on) => `<div class="flex flex-wrap gap-2 en noprint" dir="ltr">${[['', 'Doors', 'fa-door-open'], ['list', 'Quick View', 'fa-list-check']].map(([h, t, i]) => `<a class="chip" href="#${h}"${on === h ? ' aria-current="true"' : ''}><i class="fa-solid ${i}" aria-hidden="true"></i>${t}</a>`).join('')}</div>`;
+            const gradeHead = (g) => `<div class="gh" style="--c:${SHUT[g.g][0]}"><span class="n">${g.g}</span><div><h3>${esc(g.ar)}</h3><p>${esc(g.x)}</p></div></div>`;
+            const VERSE = '{{51:22|وَفِی ٱلسَّمَاۤءِ رِزۡقُكُمۡ وَمَا تُوعَدُونَ}}';
+            const home = () => {
+                crumb(); const d = daily(), mine = marks(), nOpen = R.open.filter(x => mine.includes(x.id)).length;
+                app.innerHTML = `<div class="fade-in" dir="rtl" lang="ar">
+                    <header class="text-center mb-7"><h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900">أبواب الرزق</h1><p class="txt mt-3" style="font-size:26px">${html(VERSE)}</p></header>
+                    <div class="flex flex-wrap items-center gap-3 mb-6"><div class="relative flex-1 min-w-[260px]"><i class="fa-solid fa-magnifying-glass absolute right-5 top-[19px] text-slate-400" aria-hidden="true"></i><input id="find" class="find" type="search" autocomplete="off" placeholder="ابحث: صدقة، دين، بركة" aria-label="ابحث في أبواب الرزق"></div>${tabs('')}</div>
+                    <div id="hits" aria-live="polite" hidden></div>
+                    <div id="rest">
+                        <section class="d-card hero" id="daily" style="--c:${paint(d)[0]}"><a class="big block w-full" href="#${d.id}" data-door="${d.id}" tabindex="-1" aria-hidden="true">${door(d, mine.includes(d.id) ? 'ajar' : '')}</a><div class="min-w-0"><p class="source font-bold">باب اليوم</p><h2 class="text-3xl font-extrabold text-slate-900 leading-snug">${esc(d.ar)}</h2><p class="text-[18px] leading-relaxed mt-1">${esc(d.one)}</p>${d.lead === 'q' ? `<p class="txt mt-2">${html(d.q[0])}</p>` : `<p class="txt mt-2">«${esc(d.d[0].h)}»</p><p class="source">${esc(d.d[0].src)}</p>`}<div class="flex flex-wrap gap-3 mt-4 justify-center sm:justify-start"><a class="go" href="#${d.id}" data-door="${d.id}"><i class="fa-solid fa-door-open" aria-hidden="true"></i>ادخل الباب</a>${markBtn(d)}</div></div></section>
+                        <section class="mt-10"><div class="flex flex-wrap items-baseline justify-between gap-2 mb-4"><h2 class="sec-h" id="s-open">الأبواب المفتوحة</h2><p class="source">${nDoors(R.open.length)}${nOpen ? `، دخلت اليوم ${nDoors(nOpen)}` : ''}</p></div><div class="doors">${R.open.map(tile).join('')}</div></section>
+                        <section class="mt-14"><h2 class="sec-h" id="s-closed">الأبواب المغلقة</h2><p class="text-[17px] leading-relaxed mt-1" style="color:var(--ink-soft)">ما يمنع الرزق أو يمحق بركته، في ثلاث درجات بحسب قوة الدليل. وهي ميزان لنفسك، لا تهمة لغيرك.</p>${R.grades.map(g => gradeHead(g) + `<div class="doors">${R.closed.filter(x => x.g === g.g).map(tile).join('')}</div>`).join('')}</section>
+                        <section class="mt-14 grid gap-3"><h2 class="sec-h mb-1">عن الرزق</h2>${SECS.map(s => box(s.id, s.icon, s.ar, s.body(), s.n)).join('')}</section>
+                    </div></div>`;
+                $('#find').addEventListener('input', onFind);
+            };
+            const brief = (d) => `<div class="qrow" style="--c:${paint(d)[0]}"><a class="nm hover:underline" href="#${d.id}"><i class="fa-solid ${d.icon}" aria-hidden="true"></i>${esc(d.ar)}</a><div><p class="one">${esc(d.one)}</p>${d.lead === 'q' ? `<p class="txt">${html(d.q[0])}</p>` : `<p class="txt">«${esc(d.d[0].h)}»</p><p class="source">${esc(d.d[0].src)}${d.d[0].gr ? '. ' + esc(d.d[0].gr) : ''}</p>`}</div></div>`;
+            const list = () => {
+                crumb(['Quick View']);
+                app.innerHTML = `<div class="fade-in" dir="rtl" lang="ar"><div class="flex flex-wrap items-center justify-between gap-3 mb-5"><h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">أبواب الرزق: عرض مختصر</h1><div class="flex flex-wrap gap-2 noprint">${tabs('list')}<button class="chip" data-print><i class="fa-solid fa-print" aria-hidden="true"></i>طباعة</button></div></div>
+                    <h2 class="sec-h mb-3">الأبواب المفتوحة</h2><div class="d-card">${R.open.map(brief).join('')}</div>
+                    <h2 class="sec-h mt-10">الأبواب المغلقة</h2>${R.grades.map(g => gradeHead(g) + `<div class="d-card">${R.closed.filter(x => x.g === g.g).map(brief).join('')}</div>`).join('')}</div>`;
+            };
+            const page = (d) => {
+                crumb([d.en]); const L = d.g ? R.closed : R.open, i = L.indexOf(d), prev = L[(i + L.length - 1) % L.length], next = L[(i + 1) % L.length], g = d.g && R.grades.find(x => x.g === d.g), H = (ic, t) => `<h2 class="lbl"><i class="fa-solid ${ic}" aria-hidden="true"></i>${t}</h2>`, UL = (a) => `<ul class="more">${a.map(t => `<li>${html(t)}</li>`).join('')}</ul>`;
+                app.innerHTML = `<article class="max-w-3xl mx-auto fade-in" dir="rtl" lang="ar">
+                    <header class="d-card hero" style="--c:${paint(d)[0]}"><div class="big w-full">${door(d, d.g ? '' : 'open')}</div><div class="min-w-0"><h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-snug">${esc(d.ar)}</h1><p class="text-[19px] leading-relaxed mt-2">${esc(d.one)}</p>${g ? `<p class="mt-3"><span class="grade"><i class="fa-solid fa-lock" aria-hidden="true"></i>الدرجة ${['', 'الأولى', 'الثانية', 'الثالثة'][d.g]}: ${esc(g.ar)}</span></p>` : ''}<div class="mt-4">${markBtn(d)}</div></div></header>
+                    <div class="d-card p-5 sm:p-7 mt-4 pt-1 sm:pt-1">
+                    ${d.hk ? H('fa-gavel', 'الحكم') + `<p class="mean">${html(d.hk)}</p>` : ''}
+                    ${d.q ? H('fa-book-quran', 'من القرآن') + ayat(d.q) : ''}
+                    ${d.d ? H('fa-scroll', 'من السنة') + d.d.map(hadith).join('') : ''}
+                    ${d.m ? H('fa-lightbulb', 'المعنى') + d.m.map(([x, who, ref]) => who ? said({ x, who, ref }) : `<div class="said">${html(x)}</div>`).join('') : ''}
+                    ${d.g === 3 ? `<details class="fold sm"><summary>الأصل العام في زوال النعم<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="in">${R.sections.find(s => s.id === 'asl').b.map(x => PART[x.t](x)).join('')}</div></details>` : ''}
+                    ${(d.st || []).map(s => `<details class="fold sm"><summary><i class="fa-solid fa-feather" style="color:var(--rz)" aria-hidden="true"></i>قصة: ${esc(s.t)}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="in"><p>${html(s.x)}</p><p class="source"><b>${esc(s.s)}</b></p></div></details>`).join('')}
+                    ${d.how ? H('fa-shoe-prints', 'كيف أدخله اليوم؟') + UL(d.how) : ''}
+                    ${d.now ? H('fa-triangle-exclamation', 'كيف يقع الناس فيه اليوم بلا انتباه؟') + UL(d.now) : ''}
+                    ${d.key ? `<div class="keybox">${H('fa-key', 'المفتاح')}${UL(d.key)}</div>` : ''}
+                    ${d.w ? `<div class="warnbox"><b>تنبيه.</b> ${html(d.w)}</div>` : ''}
+                    ${d.l ? H('fa-link', 'روابط متصلة') + chips(d.l) : ''}
+                    <div class="acts noprint" data-notebook-skip><button data-copy="${d.id}"><i class="fa-regular fa-copy"></i>نسخ</button><button data-share="${d.id}"><i class="fa-solid fa-share-nodes"></i>مشاركة</button><button data-link="${d.id}"><i class="fa-solid fa-link"></i>الرابط</button><button data-clip="${d.id}"><i class="fa-regular fa-bookmark"></i>قُطوف</button></div></div>
+                    <nav class="flex flex-wrap justify-between gap-2 mt-6 noprint" style="background:none;border:0;box-shadow:none;position:static" aria-label="التنقل بين الأبواب"><a class="chip" href="#${prev.id}"><i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>${esc(prev.ar)}</a><a class="chip" href="#"><i class="fa-solid fa-table-cells-large text-xs" aria-hidden="true"></i>كل الأبواب</a><a class="chip" href="#${next.id}">${esc(next.ar)}<i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></a></nav></article>`;
+            };
+
+            /* ---------- التنقل ---------- */
+            const land = (el) => { let on = true; const off = () => { on = false; }, go = () => { if (on && el.isConnected) el.scrollIntoView({ block: 'start' }); }; ['wheel', 'touchmove', 'keydown'].forEach(n => addEventListener(n, off, { once: true, passive: true })); go(); document.fonts?.ready.then(go); setTimeout(go, 350); setTimeout(() => { go(); off(); }, 1000); };
+            let from = null;
+            const route = () => {
+                let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { } const [a, b] = h.split('/'), d = byId[a], back = from; from = null;
+                if (d) { page(d); from = { id: d.id, y: back && back.y }; return window.scrollTo(0, 0); }
+                if (a === 'list') { list(); return window.scrollTo(0, 0); }
+                home(); const s = a && document.getElementById('s-' + a);
+                if (s) { s.open = true; const x = b && document.getElementById(`s-${a}-${b}`); if (x) x.classList.add('is-at'); return land(x || s); }
+                const t = back && !a && app.querySelector(`.tile[data-door="${back.id}"]`);
+                if (t) { t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center' }); } else window.scrollTo(0, 0);
+            };
+
+            /* ---------- الأزرار ---------- */
+            const textOf = (d) => { const x = d.lead === 'q' ? plain(d.q[0]) : `«${d.d[0].h}»`; return `${d.one}\n${x}`; }, srcOf = (d) => d.lead === 'q' ? 'القرآن الكريم' : d.d[0].src + (d.d[0].gr ? '. ' + d.d[0].gr : '');
+            const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } x.remove(); return ok; } };
+            let busy = 0;
+            document.addEventListener('click', async (e) => {
+                const a = e.target.closest('a[data-door]');
+                if (a) {   // ينفتح الباب أولًا، ثم يظهر ما وراءه
+                    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button || still()) return; e.preventDefault(); if (busy) return;
+                    const id = a.dataset.door, el = (a.querySelector('.door') || $('#daily .door')), shut = byId[id].g; el.classList.add(shut ? 'try' : 'open');
+                    busy = setTimeout(() => { busy = 0; location.hash = id; }, shut ? 360 : 470); return;
+                }
+                const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+                if ('print' in s) return window.print();
+                if (s.mark) { const d = byId[s.mark], on = toggle(d.id); b.outerHTML = markBtn(d); app.querySelector(`[data-mark="${d.id}"]`)?.focus(); if (!location.hash.slice(1) || $('#daily')) { const t = app.querySelector(`.tile[data-door="${d.id}"]`); if (t) t.outerHTML = tile(d); $('#daily .door')?.classList.toggle('ajar', on); } return toast(on ? (d.g ? 'راجعته اليوم' : 'دخلته اليوم. تقبل الله') : 'أُزيلت العلامة'); }
+                const d = byId[s.copy || s.share || s.link || s.clip]; if (!d) return; const url = `rizq.html#${d.id}`, full = `${d.ar}\n${textOf(d)}\nالمصدر: ${srcOf(d)}`;
+                if (s.copy) toast(await copy(full) ? 'نُسخ الباب ودليله' : 'تعذر النسخ');
+                else if (s.link) toast(await copy(new URL(url, location.href).href) ? 'نُسخ الرابط' : 'تعذر النسخ');
+                else if (s.share) { if (navigator.share) { try { await navigator.share({ text: full }); } catch (e) { } } else toast(await copy(full) ? 'نُسخ للمشاركة' : 'تعذرت المشاركة'); }
+                else { const t = textOf(d); try { const N = await import('./notebook-clip.js'); if (N.same(t)) return toast('محفوظ في قُطوف من قبل'); if (!N.add({ t, b: srcOf(d), s: 'Rizq', m: d.ar, k: d.g ? 'باب مغلق' : 'باب مفتوح', u: url })) return toast('تعذر الحفظ في هذا الجهاز'); N.connect?.(); b.querySelector('i').className = 'fa-solid fa-bookmark'; toast('حُفظ في قُطوف'); } catch (e) { toast('تعذر الحفظ. حاول بعد قليل'); } }
+            });
+            // الروابط الداخلية إلى القسم المفتوح نفسه لا تغيّر الرابط، فتُعاد
+            addEventListener('hashchange', route); route();
+        }
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
