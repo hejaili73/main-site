@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين الأقسام الكبيرة، وتُحمّل بعد أول نتيجة. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).late = "4ea8b298de48";
+(window.SEARCH_V = window.SEARCH_V || {}).late = "a4e8c7f26e17";
 window.SEARCH_LATE = {
 "in-depth":[
 ["words/lexicon=algebra","algebra","","الجبر|ألجبرا","كلمة في الكلمات المهاجرة"],
@@ -3844,9 +3844,29 @@ window.SEARCH_LATE = {
 ["spirit-laws","روح القوانين","De l’esprit des lois","مونتسكيو"],
 ["kharaj","الخراج","","أبو يوسف"],
 ["amwal","الأموال","","أبو عبيد"],
+["wealth-nations","ثروة الأمم","An Inquiry into the Nature and Causes of the Wealth of Nations","آدم سميث"],
 ["tawq","طوق الحمامة في الألفة والألاف","","ابن حزم"],
+["thinking-fast","التفكير السريع والبطيء","Thinking, Fast and Slow","دانيال كانمان"],
+["mans-search","الإنسان يبحث عن المعنى","… trotzdem Ja zum Leben sagen: Ein Psychologe erlebt das Konzentrationslager","فيكتور فرانكل"],
+["akhlaq-siyar","الأخلاق والسير في مداواة النفوس","","ابن حزم"],
+["how-to-win","كيف تكسب الأصدقاء وتؤثر في الناس","How to Win Friends and Influence People","ديل كارنيجي"],
+["atomic-habits","العادات الذرية","Atomic Habits","جيمس كلير"],
 ["art-of-war","فن الحرب","","سون تزو (ينسب إليه)"],
+["siraj-muluk","سراج الملوك","","الطرطوشي"],
+["good-to-great","من الجيد إلى العظيم","Good to Great","جيم كولنز"],
 ["muqaddima","المقدمة","","ابن خلدون"],
+["hind","تحقيق ما للهند من مقولة","","البيروني"],
+["guns-germs","أسلحة وجراثيم وفولاذ","Guns, Germs, and Steel","جارد دايموند"],
+["qanun","القانون في الطب","","ابن سينا"],
+["man-la-yahduruhu","من لا يحضره الطبيب","","الرازي"],
+["harvey","في حركة القلب والدم","Exercitatio Anatomica de Motu Cordis et Sanguinis in Animalibus","وليم هارفي"],
+["manazir","المناظر","","ابن الهيثم"],
+["jabr","الجبر والمقابلة","","الخوارزمي"],
+["elements","الأصول","","أقليدس"],
+["principia","المبادئ الرياضية للفلسفة الطبيعية","Philosophiæ Naturalis Principia Mathematica","إسحاق نيوتن"],
+["hayawan","الحيوان","","الجاحظ"],
+["origin-species","أصل الأنواع","On the Origin of Species","تشارلز داروين"],
+["silent-spring","الربيع الصامت","Silent Spring","راشيل كارسون"],
 ["itibar","الاعتبار","","أسامة بن منقذ"],
 ["faraj","الفرج بعد الشدة","","التنوخي"],
 ["grimm","حكايات الأخوين غريم","Kinder- und Hausmärchen","يعقوب وفيلهلم غريم"]
