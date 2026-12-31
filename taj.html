@@ -99,6 +99,8 @@
         .lnk { color: var(--tj-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tj-bd); } .lnk:hover { text-decoration-color: currentColor; }
         .panel { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); padding: 18px 20px; box-shadow: 0 1px 3px var(--shadow); } .panel + .panel, .stack > * + * { margin-top: 14px; }
 
+        /* العربية أو من كل الأمم */
+        .who { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 4px; background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 15px; padding: 4px; max-width: 520px; margin: 0 auto 14px; } .who button { border: 0; background: none; min-height: 44px; border-radius: 11px; font: 800 16px 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); cursor: pointer; padding: 0 6px; white-space: nowrap; } .who small { font-weight: 600; font-size: 13.5px; opacity: .85; } .who button:hover { color: var(--tj-tx); } .who button[aria-pressed="true"] { background: var(--tj-tx); color: #fff; box-shadow: 0 1px 4px var(--shadow); }
         /* رسالة اليوم */
         .today { display: grid; gap: 14px; background: linear-gradient(180deg, var(--paper), var(--paper-2)); border: 1px solid var(--paper-bd); border-radius: 20px; padding: 18px 20px; position: relative; margin-bottom: 16px; } @media (min-width: 760px) { .today { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
         .today small { color: var(--tj-tx); font-weight: 800; font-size: 14px; } .today h2 { font-size: 23px; margin: 2px 0; } .today p { color: var(--ink); font-size: 16.5px; line-height: 1.85; }
@@ -227,11 +229,12 @@
 
         /* ------------------------------ القائمة ------------------------------ */
 
-        const blank = { q: '', pur: '', na: '', lang: '', era: '', g: '', shelf: '', pick: '', n: 30 };
+        const blank = { who: '', q: '', pur: '', na: '', lang: '', era: '', g: '', shelf: '', pick: '', n: 30 };
         let F = { ...blank }; try { F = { ...blank, ...JSON.parse(sessionStorage.getItem('taj_f') || '{}') }; } catch (e) { }
         const keep = () => { try { sessionStorage.setItem('taj_f', JSON.stringify(F)); } catch (e) { } };
+        const arab = (l) => !!T.NATIONS[l.na][1], ARABS = ALL.filter(arab).length; // العربية: ما كتبه العرب. ومن كل الأمم: ما سواهم
         const eraOf = (l) => T.ERAS.find(e => l.y >= e[2] && l.y <= e[3])[0];
-        const sift = () => { const w = fold(F.q).split(' ').filter(Boolean); return ALL.filter(l => (!F.pur || l.pur.includes(F.pur)) && (!F.na || l.na === F.na) && (!F.lang || l.lang.includes(F.lang)) && (!F.era || eraOf(l) === F.era) && (!F.g || l.g === F.g) && (!F.shelf || SH[l.si].id === F.shelf) && (!F.pick || l.picks.includes(F.pick)) && w.every(x => hay(l).includes(x))); };
+        const sift = () => { const w = fold(F.q).split(' ').filter(Boolean); return ALL.filter(l => (!F.who || F.who === (arab(l) ? 'ar' : 'all')) && (!F.pur || l.pur.includes(F.pur)) && (!F.na || l.na === F.na) && (!F.lang || l.lang.includes(F.lang)) && (!F.era || eraOf(l) === F.era) && (!F.g || l.g === F.g) && (!F.shelf || SH[l.si].id === F.shelf) && (!F.pick || l.picks.includes(F.pick)) && w.every(x => hay(l).includes(x))); };
         const tally = (f) => { const n = {}; ALL.forEach(l => [].concat(f(l)).forEach(k => { n[k] = (n[k] || 0) + 1; })); return n; };
         const choice = (key, label, items, n) => `<select class="in${F[key] ? ' on' : ''}" data-f="${key}" aria-label="${label}"><option value="">${label}</option>${items.filter(([k]) => n[k]).map(([k, name]) => `<option value="${k}"${F[key] === k ? ' selected' : ''}>${name} (${n[k]})</option>`).join('')}</select>`;
         const today = () => { const pool = ALL.filter(l => l.g !== 'fake'), d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Riyadh' })), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); let step = 61; while (pool.length % step === 0) step += 2; return pool[(n * step) % pool.length]; };
@@ -245,7 +248,8 @@
         };
         const lettersView = () => {
             head('letters'); const d = today(), byName = (o, i = 0) => Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v[i] : v]).sort((a, b) => a[1].localeCompare(b[1], 'ar'));
-            view.innerHTML = `${d ? `<div class="today"><div><small>رسالة اليوم</small><h2>${esc(d.ar)}</h2><p>${esc(d.why)}</p></div><div class="row"><a class="btn main" href="#${d.id}">اقرأها</a><button class="btn" data-do="any"><i class="fa-solid fa-envelope-open" aria-hidden="true"></i>افتح رسالة</button></div></div>` : ''}
+            view.innerHTML = `<div class="who" role="group" aria-label="العربية أو من كل الأمم">${[['', 'الكل', ALL.length], ['ar', 'العربية', ARABS], ['all', 'من كل الأمم', ALL.length - ARABS]].map(([k, n, c]) => `<button data-who="${k}" aria-pressed="${F.who === k}">${n} <small>${c}</small></button>`).join('')}</div>
+                ${d ? `<div class="today"><div><small>رسالة اليوم</small><h2>${esc(d.ar)}</h2><p>${esc(d.why)}</p></div><div class="row"><a class="btn main" href="#${d.id}">اقرأها</a><button class="btn" data-do="any"><i class="fa-solid fa-envelope-open" aria-hidden="true"></i>افتح رسالة</button></div></div>` : ''}
                 <div class="scroll" role="group" aria-label="مختارات">${Object.entries(T.PICKS).filter(([k]) => ALL.some(l => l.picks.includes(k))).map(([k, p]) => `<button class="btn" data-pick="${k}" aria-pressed="${F.pick === k}" title="${esc(p[2])}"><i class="fa-solid ${p[1]}" aria-hidden="true"></i>${p[0]}</button>`).join('')}</div>
                 <div class="tools"><input class="in" id="q" type="search" value="${esc(F.q)}" placeholder="ابحث عن اسم أو أمة أو سنة" aria-label="بحث في الرسائل" autocomplete="off" enterkeyhint="search">
                     <div class="f">${choice('pur', 'الغرض', Object.entries(T.PURPOSES), tally(l => l.pur))}${choice('na', 'الأمة', byName(T.NATIONS), tally(l => l.na))}${choice('lang', 'اللغة', byName(T.LANGS), tally(l => l.lang))}${choice('era', 'العصر', T.ERAS, tally(eraOf))}${choice('g', 'الثبوت', byName(T.GRADES), tally(l => l.g))}</div>
@@ -273,6 +277,7 @@
                     <div class="${replies.length ? 'talk' : ''}">${paper(l, replies.length ? `${esc(l.from.n)} إلى ${esc(l.to.n)}` : '')}${replies.map(r => paper(r, `${esc(r.from)} إلى ${esc(r.to)}${r.date ? ` · ${esc(r.date)}` : ''}`, 'reply')).join('')}</div>${orig(l.orig)}${replies.map(r => orig(r.orig)).join('')}
                     <div class="row acts" style="margin-top:14px"><button class="btn" data-do="copy"><i class="fa-solid fa-copy" aria-hidden="true"></i>نسخ النص</button>${l.orig ? '<button class="btn" data-do="save"><i class="fa-solid fa-bookmark" aria-hidden="true"></i>احفظ في قطوف</button>' : ''}<button class="btn" data-do="read" aria-pressed="${done}"><i class="fa-solid fa-check" aria-hidden="true"></i>${done ? 'قرأتها' : 'علّمها مقروءة'}</button><button class="btn" data-do="any"><i class="fa-solid fa-envelope-open" aria-hidden="true"></i>افتح رسالة</button></div></section>
                 ${l.gloss && l.gloss.length ? sec('fa-spell-check', 'شرح الغريب', `<div class="gloss">${l.gloss.map(g => `<div><b>${esc(g[0])}</b>: ${rich(g[1])}</div>`).join('')}</div>`) : ''}
+                ${l.bal ? sec('fa-feather', 'موضع الجمال', [].concat(l.bal).map(para).join('')) : ''}${l.qt && l.qt.length ? sec('fa-quote-right', 'ما اقتبسته', `<ul>${l.qt.map(q => `<li><b>${rich(q[0])}</b>: ${rich(q[1])}</li>`).join('')}</ul>`) : ''}
                 ${sec('fa-forward', 'ماذا حدث بعدها؟', l.after.map(para).join(''))}${sec('fa-star', 'لماذا بقيت؟', l.last.map(para).join(''))}
                 ${sec('fa-scale-balanced', 'هل هي ثابتة؟', `<p><span class="grade" style="--c:${G[1]}">${G[0]}</span> ${rich(l.gw)}</p>`)}
                 ${sec('fa-box-archive', 'أين الأصل اليوم؟', `<p>${rich(l.where)}</p>`)}
@@ -375,6 +380,7 @@
             const g = e.target.closest('[data-goto]'); if (g) { F = { ...blank, pur: g.dataset.goto }; keep(); return; }
             const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
             if (d.pick) { F.pick = F.pick === d.pick ? '' : d.pick; F.n = 30; view.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', x.dataset.pick === F.pick)); paintList(); }
+            else if ('who' in d) { F.who = d.who; F.n = 30; view.querySelectorAll('[data-who]').forEach(x => x.setAttribute('aria-pressed', x.dataset.who === F.who)); paintList(); }
             else if (d.shelf) { F.shelf = F.shelf === d.shelf ? '' : d.shelf; F.n = 30; view.querySelectorAll('[data-shelf]').forEach(x => x.setAttribute('aria-pressed', x.dataset.shelf === F.shelf)); paintList(); }
             else if ('gr' in d) { W.gr = d.gr; view.querySelectorAll('[data-gr]').forEach(x => x.setAttribute('aria-pressed', x.dataset.gr === W.gr)); paintTw(); }
             else if ('era' in d) { M.era = d.era; view.querySelectorAll('[data-era]').forEach(x => x.setAttribute('aria-pressed', x.dataset.era === M.era)); drawMap(); drawLine(); }
