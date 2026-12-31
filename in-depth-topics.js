@@ -316,7 +316,8 @@
         { no: 33, id: "miserliness", file: "in-depth-miserliness.js", cat: "culture", ar: "البخل", en: "Miserliness", icon: "fa-lock", min: 47, hook: "درجات البخل وأسبابه وأثره، والفرق بينه وبين الاقتصاد، وما قيل فيه" },
         { no: 34, id: "gems", file: "in-depth-gems.js", cat: "culture", ar: "الأحجار الكريمة", en: "Gemstones", icon: "fa-gem", min: 44, hook: "قصتها وصفاتها ومواطنها، وكيف أميّز الأصلي، وما قيل فيها" },
         { no: 35, id: "animals", file: "in-depth-animals.js", cat: "culture", ar: "رموز الحيوانات", en: "Animal Symbols", icon: "fa-paw", min: 36, hook: "لماذا اختارت الأمم هذه الحيوانات رموزًا، من المعابد إلى الأعلام والشعارات" },
-        { no: 36, id: "names", file: "in-depth-names.js", cat: "culture", ar: "أسماء المواليد", en: "Baby Names", icon: "fa-baby", min: 28, hook: "معجم الأسماء الشائعة والغريبة: أصلها ومعناها، وكيف أختار الاسم" }
+        { no: 36, id: "names", file: "in-depth-names.js", cat: "culture", ar: "أسماء المواليد", en: "Baby Names", icon: "fa-baby", min: 28, hook: "معجم الأسماء الشائعة والغريبة: أصلها ومعناها، وكيف أختار الاسم" },
+        { no: 37, id: "clothing", file: "in-depth-clothing.js", cat: "culture", ar: "اللباس والعري", en: "Dress and Nudity", icon: "fa-vest", min: 44, hook: "كيف تغيّر حد الستر عند الأمم، ومن غيّره، والفرق بين الحشمة والتعري" }
     ];
 
     // أسماء السور بترتيب المصحف، لمواضع الكلمات في القرآن. ويقرؤها البحث الشامل أيضًا
