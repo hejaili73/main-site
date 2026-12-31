@@ -377,6 +377,13 @@
                 ...[['compare', 'مقارنة ناديين'], ['map', 'خارطة ملاعب كرة القدم'], ['oldest', 'أقدم أندية كرة القدم'], ['stadiums', 'أكبر ملاعب كرة القدم'], ['records', 'أكثر الأندية تتويجًا']].map(([id, ar]) => ({ id, ar, kind: 'أداة' }))
             ]; } },
 
+        // الأفلام والمسلسلات والوثائقيات: في الفهرس العنوان والسطر والمخرج. وبطاقة العمل تُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في screen-data.js بلا تعديل هنا
+        { key: 'screen', ar: 'الأفلام والمسلسلات والوثائقيات', en: 'Movies & Series', group: 'other', page: 'screen.html', kind: 'فيلم', late: true, files: ['screen-data.js'],
+            units: (w) => { const S = w.SCREEN; return [
+                ...S.SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.SCREEN_FILES[f].map(x => ({ id: x.id, ref: 'film:' + x.id, ar: x.ar, en: x.orig && /[a-z]/i.test(x.orig[1]) ? x.orig[1] : '', kind: S.KINDS[x.k][0], sum: `${x.dir}، ${x.y}م. ${x.line}`, refs: (x.see || []).map(l => l[0]).filter(k => /^(btl|emp|city|ppl|civ|trv|rev|exp):/.test(k)), years: [[x.y, `عرض ${S.KINDS[x.k][0]} «${x.ar}»`]], body: { dir: x.dir, cast: x.cast, when: x.when, line: x.line, story: x.story, end: x.end, tw: x.tw, ok: x.ok, ch: x.ch, hi: x.hi, ev: x.ev, at: x.at.map(p => [p[0], p[3]]), made: x.made, voice: x.voice, took: x.took, found: x.found, acc: x.acc, shot: x.shot, money: x.money, fun: x.fun, aw: x.aw, said: x.said, crit: x.crit, img: x.img, wn: x.wn, fiq: x.fiq } })) }))),
+                { files: [], cards: () => [{ id: 'truth', ar: 'الحقيقة والخيال في الأفلام', en: 'True or Not?', kind: 'أداة', sum: 'حدث أم لم يحدث؟ ودرجات الصدق، وأخطاء تتكرر على الشاشة', body: S.MYTHS.map(m => m.join(' ')) }, { id: 'timeline', ar: 'تاريخ العالم في أفلام', kind: 'أداة', sum: 'الأعمال مرتبة بزمن قصتها على خط وخارطة' }] }
+            ]; } },
+
         { key: 'travel', ar: 'السفر', en: 'Travel', group: 'other', page: 'travel-open.html', kind: 'دولة', files: ['colonization-data.js'], html: 'travel.html', only: 'index',
             // المدن من القائمة الثابتة في الصفحة، وأسماؤها العربية من safar.html. وما أضافه صاحب الموقع يُقرأ من جهازه
             extra: 'safar.html',

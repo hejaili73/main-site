@@ -56,6 +56,7 @@ const word = (w, first) => {
 
 // كل أوجه الشطر سلاسلَ من 1 و0. وopen: آخره يُشبع
 const scan = (text, limit = 512) => {
+    text = text.replace(/عَمْرُو(?=[ ]|$)/g, 'عَمْرُ');   // واو عمرو لا تُنطق
     const ws = text.replace(/[^\u0621-\u0652\u0670\u0671 ]+/g, ' ').replace(/ٱ/g, 'ا').trim().split(/\s+/).filter(Boolean);
     let all = [''];
     ws.forEach((w, i) => { const v = word(w, i === 0), next = []; for (const a of all) for (const [, s] of v) next.push(a + s); all = [...new Set(next)].slice(0, limit); });

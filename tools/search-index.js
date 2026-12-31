@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    أمر واحد يحدّث فهارس الموقع كلها، ويُشغّل قبل كل رفع:
 
-       node tools/search-index.js            يحدّث in-depth-index.js وtaj-index.js وbooks-index.js وpoems-index.js وproverbs-index.js ثم فهرس البحث الشامل
+       node tools/search-index.js            يحدّث in-depth-index.js وtaj-index.js وbooks-index.js وpoems-index.js وproverbs-index.js وsongs-index.js وscreen-index.js ثم فهرس البحث الشامل
        node tools/search-index.js --check    يتحقق وحده، ولا يكتب
 
    لإضافة قسم جديد إلى البحث، خطوتان:
@@ -39,7 +39,9 @@ const SKIP = {
     'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'islamic.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',
     'crusades-map.js': 'رسم الخارطة، ونصوصها في crusades-data.js', 'lineages-map.js': 'رسم الخارطة، ونصوصها في lineages-ancient.js', 'lineages-map-wide.js': 'رسم الخارطة الواسعة، ونصوصها في lineages-migrations.js',
-    'literature.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'entertainment.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'taj-map.js': 'رسم الخارطة، ومواضعها في ملفات الرسائل', 'taj-index.js': 'فهرس تولده tools/taj-index.js، ورسائله في البحث من ملفاتها', 'books-index.js': 'فهرس تولده tools/books-index.js، وكتبه في البحث من ملفاتها', 'poems-index.js': 'فهرس تولده tools/poems-index.js، وقصائده في البحث من ملفاتها', 'songs-index.js': 'فهرس تولده tools/songs-index.js، وأغانيه في البحث من ملفاتها', 'proverbs-index.js': 'فهرس تولده tools/proverbs-index.js، وأمثاله في البحث من ملفاتها',
+    'literature.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'entertainment.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'taj-map.js': 'رسم الخارطة، ومواضعها في ملفات الرسائل', 'taj-index.js': 'فهرس تولده tools/taj-index.js، ورسائله في البحث من ملفاتها', 'books-index.js': 'فهرس تولده tools/books-index.js، وكتبه في البحث من ملفاتها', 'poems-index.js': 'فهرس تولده tools/poems-index.js، وقصائده في البحث من ملفاتها', 'proverbs-index.js': 'فهرس تولده tools/proverbs-index.js، وأمثاله في البحث من ملفاتها',
+    'screen-index.js': 'فهرس تولده tools/screen-index.js، وأعماله في البحث من ملفاتها',
+    'songs-index.js': 'فهرس تولده tools/songs-index.js، وأغانيه في البحث من ملفاتها',
     'login.html': 'صفحة الدخول', 'search.html': 'صفحة البحث نفسها',
     'auth-guard.js': 'برنامج لا بيانات', 'site-sync.js': 'برنامج لا بيانات', 'notebook-clip.js': 'برنامج لا بيانات', 'to-top.js': 'برنامج لا بيانات',
     'search-sources.js': 'برنامج لا بيانات', 'search-button.js': 'برنامج لا بيانات', 'search-jump.js': 'برنامج لا بيانات',
@@ -76,6 +78,11 @@ if (prv.status) process.exit(prv.status);
 const sng = spawnSync(process.execPath, [path.join(__dirname, 'songs-index.js'), ...(CHECK ? ['--check'] : [])], { encoding: 'utf8' });
 process.stdout.write(sng.stdout); process.stderr.write(sng.stderr);
 if (sng.status) process.exit(sng.status);
+
+// ثم فهرس «الأفلام والمسلسلات والوثائقيات»، بالطريقة نفسها
+const scr = spawnSync(process.execPath, [path.join(__dirname, 'screen-index.js'), ...(CHECK ? ['--check'] : [])], { encoding: 'utf8' });
+process.stdout.write(scr.stdout); process.stderr.write(scr.stderr);
+if (scr.status) process.exit(scr.status);
 
 /* ---------- 2. قراءة الأقسام ---------- */
 require(path.join(ROOT, 'search-sources.js'));
