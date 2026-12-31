@@ -72,7 +72,7 @@
     };
 
     // علامات النص في الملفات: **إبراز** و[[نوع:معرّف|نص]] و{{كلمة}}
-    const plain = (s) => String(s ?? '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1').replace(/\*\*|\{\{|\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const plain = (s) => String(s ?? '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1').replace(/\{\{age:-?\d+\}\}/g, '…').replace(/\*\*|\{\{|\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     const LINK = /\[\[([a-z]+):([^\]|]+)/g;
 
     // نصوص البطاقة قطعة قطعة، من أي بنية. وما ليس كلامًا (رموز وألوان ورسوم وروابط) يُترك
@@ -427,7 +427,7 @@
         const says = {}; ((d.says || {}).items || []).forEach(x => { says[x.id] = { who: x.by, more: x.who, q: x.q, src: x.src, on: x.on, all: x.all, ctx: x.ctx, later: x.later, mean: x.mean, use: x.use }; });
         const real = (b) => typeof b === 'string' ? b : b.says ? b.says.map(id => says[id]).filter(Boolean) : b.map ? { ar: (b.map.marks || []).map(m => [m.ar, m.when || '', m.text || '']), areas: [...(b.map.areas || []), ...(b.map.routes || [])].map(a => [a.ar, a.text || '']), note: b.map.note }
             : b.table || b.compare ? (b.table || b.compare).rows : b.fig ? [b.fig.title, b.fig.note, (b.fig.parts || []).map(p => p.slice(1)), (b.fig.frames || []).map(f => [f.ar, f.text])] : b.pocket ? b.pocket.rules : b.verses ? [{ v: b.verses.lines.map(l => l.join('  ')).join('  '), by: b.verses.by, on: b.verses.on }]
-                : b.quote ? [b.quote] : b.quiz ? b.quiz.items.map(x => [x.q, x.of[x.ok], x.why].join(' · ')) : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.ayat || b.tally || b.calendar || b.wheel || b.reckon || b.scales || b.gauge || b.stride || b.board ? null : b;
+                : b.quote ? [b.quote] : b.quiz ? b.quiz.items.map(x => [x.q, x.of[x.ok], x.why].join(' · ')) : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.ayat || b.tally || b.calendar || b.wheel || b.reckon || b.scales || b.gauge || b.stride || b.board || b.roll ? null : b.lives ? [b.lives.title] : b;
         if (d.sum) part('sum', 'الخلاصة', d.sum); if (d.know) part('know', 'ما تعرفه، وما لا تعرفه', d.know.map(k => [k[0], k[1]].map(x => x.replace(/[.؟!]$/, '')).concat('')));
         d.sections.forEach(s => {
             const years = [], names = [];
@@ -446,6 +446,8 @@
         if (d.cal) d.cal.items.forEach(x => item(where('calendar'), x.id, x.ar, t.id === 'festivals' ? 'عيد' : 'موعد', { en: x.en, sum: plain([x.who, x.when, x.from].filter(Boolean).join('. ')), body: { ...x, on: 0, kind: 0, area: 0, move: 0 } }));
         if (d.wheel) d.wheel.items.forEach(x => item(where('wheel'), x.id, 'برج ' + x.ar, 'برج', { en: x.en, aka: [x.ar], sum: plain([x.when, x.from].filter(Boolean).join('. ')), body: { ...x, look: 0, tint: 0 } }));
         d.sections.forEach(s => s.body.forEach(b => { if (b.board) b.board.rows.forEach(x => item(s.id, x.id, x.ar, b.board.kind, { en: x.en, body: [plain(x.ar), ...x.cells], ...(b.board.quiet ? { quiet: 1 } : {}) })); }));
+        // السجلات: أعمارها تُحسب في الصفحة، فلا تُكتب في الفهرس حتى لا يقدم
+        d.sections.forEach(s => s.body.forEach(b => { if (b.roll) { const R = d.rolls[b.roll]; R.items.forEach(x => item(s.id, x.id, x.ar, R.kind, { en: x.en, sum: plain(`${x.sub}. ${x.tale || x.rows[0][1]}`), body: [plain(x.ar), x.sub, x.tale, x.link, ...x.rows.filter(r => r[1] !== '@hijri')] })); } }));
         ['scales', 'gauge'].forEach(k => { if (d[k]) d[k].items.forEach(x => item(where(k), x.id, x.ar, k === 'scales' ? 'محطة' : 'جرم', { sum: plain(x.say || x.size), body: x })); });
         return out;
     };
