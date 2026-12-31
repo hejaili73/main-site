@@ -68,7 +68,8 @@ window.TAJ = {
         grc: ['اليونانية', 'ltr', 'GFS Didot'], la: ['اللاتينية', 'ltr', 'EB Garamond'], it: ['الإيطالية', 'ltr', 'EB Garamond'], es: ['الإسبانية', 'ltr', 'EB Garamond'], pt: ['البرتغالية', 'ltr', 'EB Garamond'],
         fr: ['الفرنسية', 'ltr', 'EB Garamond'], fro: ['الفرنسية القديمة', 'ltr', 'EB Garamond'], en: ['الإنجليزية', 'ltr', 'EB Garamond'], de: ['الألمانية', 'ltr', 'EB Garamond'], nl: ['الهولندية', 'ltr', 'EB Garamond'], cs: ['التشيكية', 'ltr', 'EB Garamond'],
         ru: ['الروسية', 'ltr', 'EB Garamond'], orv: ['السلافية الشرقية القديمة', 'ltr', 'EB Garamond'], nah: ['الناواتل', 'ltr', 'EB Garamond'], am: ['الأمهرية', 'ltr', 'Noto Serif Ethiopic'],
-        zh: ['الصينية', 'ltr', 'Noto Serif TC'], ja: ['اليابانية', 'ltr', 'Noto Serif JP'], ko: ['الكورية', 'ltr', 'Noto Serif KR'], th: ['التايلندية', 'ltr', 'Noto Serif Thai'], bn: ['البنغالية', 'ltr', 'Noto Serif Bengali']
+        zh: ['الصينية', 'ltr', 'Noto Serif TC'], ja: ['اليابانية', 'ltr', 'Noto Serif JP'], ko: ['الكورية', 'ltr', 'Noto Serif KR'], th: ['التايلندية', 'ltr', 'Noto Serif Thai'], bn: ['البنغالية', 'ltr', 'Noto Serif Bengali'],
+        tr: ['التركية', 'ltr', 'EB Garamond'], chg: ['التركية الجغتائية', 'rtl', 'Amiri'], ps: ['البشتوية', 'rtl', 'Amiri'], af: ['الهولندية الأفريقية', 'ltr', 'EB Garamond']
     },
     // [الاسم, 1 إن كانت من العرب, القارة]
     NATIONS: {
