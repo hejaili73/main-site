@@ -499,7 +499,7 @@ taha-gondola	nahda	علي محمود طه	أين من عيني هاتيك الم
 bahlani	nahda	أبو مسلم البهلاني	معاهد تذكاري سقتك الغمائم		hanin	يُبحث عن نصه في ديوان مطبوع	2	مرشحة
 ibn-uthaymin	nahda	ابن عثيمين	العز والمجد في الهندية القضب / لا في الرسائل والتنميق للخطب	49	madih	ديوان ابن مشرف، ص 344 · 1285IbnMushrifShacir.Diwan.JK007633-ara1	2	مرشحة
 nabati-khalawi	nabati	راشد الخلاوي	الروضة		hikma	يحتاج مصدرًا مدونًا	1	مرشحة
-nabati-suda-zanati	nabati	شاعر هلالي مجهول	تقول فتاة الحي سعدى وهاضها		ritha	مقدمة ابن خلدون	1	مرشحة
+nabati-suda-zanati	nabati	شاعر هلالي مجهول	تقول فتاة الحي سعدى وهاضها		ritha	مقدمة ابن خلدون	1	مكتوبة
 nabati-sharif-hashim	nabati	الشريف بن هاشم	قال الشريف بن هاشم علي		hanin	مقدمة ابن خلدون	1	مرشحة
 nabati-humaydan	nabati	حميدان الشويعر	حكم حميدان الشويعر		hikma	يحتاج مصدرًا مدونًا	1	مرشحة
 nabati-ibn-labun	nabati	محمد بن لعبون	سقى صوب الحيا مزن تهامى		hanin	يحتاج مصدرًا مدونًا	1	مرشحة
@@ -544,9 +544,9 @@ nizami-layli	persian	نظامي الكنجوي	يا إلهي بعظمة العش
 rabia-balkhi	persian	رابعة القزدارية	عشقه أوقعني في القيد ثانية		ghazal	عشق او باز اندر آوردم	2	مرشحة
 jami	persian	جامي	من سلامان وأبسال		hikma	جامی	2	مرشحة
 yunus-askin	turkindia	يونس أمره	عشقك أخذني مني		zuhd	Aşkın aldı benden beni	1	مرشحة
-yunus-ilim	turkindia	يونس أمره	العلم أن تعرف العلم		hikma	İlim ilim bilmektir	1	مرشحة
+yunus-ilim	turkindia	يونس أمره	العلم أن تعرف العلم		hikma	İlim ilim bilmektir	1	مكتوبة
 fuzuli-su	turkindia	فضولي	قصيدة الماء		madih	Saçma ey göz eşkden	1	مرشحة
-muhibbi-sihhat	turkindia	سليمان القانوني	لا شيء عند الناس أعز من الدولة		hikma	Halk içinde muteber	1	مرشحة
+muhibbi-sihhat	turkindia	سليمان القانوني	لا شيء عند الناس أعز من الدولة		hikma	Halk içinde muteber	1	مكتوبة
 baki-mersiye	turkindia	باقي	رثاء سليمان القانوني		ritha	Ey pây-bend	1	مرشحة
 alp-er-tunga	turkindia	محمود كاشغري	مات ألب أر تونجا		ritha	Alp Er Tunga öldi mü	1	مرشحة
 akif-istiklal	turkindia	محمد عاكف	نشيد الاستقلال		hamasa	Korkma sönmez	1	مرشحة
@@ -554,9 +554,9 @@ akif-canakkale	turkindia	محمد عاكف	إلى شهداء جناق قلعة		
 ghalib-hazaron	turkindia	غالب	آلاف الرغبات كل منها تقطع النفس		ghazal	ہزاروں خواہشیں ایسی	1	مرشحة
 ghalib-dil-hi	turkindia	غالب	قلب هو لا حجر ولا آجر		ritha	دل ہی تو ہے	1	مرشحة
 mir-ulti	turkindia	مير تقي مير	انقلبت التدابير كلها		ghazal	الٹی ہو گئیں	1	مرشحة
-zafar-lagta	turkindia	بهادر شاه ظفر	لا يأنس قلبي في هذه الديار		hanin	لگتا نہیں ہے جی مرا	1	مرشحة
+zafar-lagta	turkindia	بهادر شاه ظفر	لا يأنس قلبي في هذه الديار		hanin	لگتا نہیں ہے جی مرا	1	مكتوبة
 iqbal-shikwa	turkindia	محمد إقبال	شكوى		hamasa	کیوں زیاں کار بنوں	1	مرشحة
-iqbal-dua	turkindia	محمد إقبال	دعاء الطفل		zuhd	لب پہ آتی ہے دعا	1	مرشحة
+iqbal-dua	turkindia	محمد إقبال	دعاء الطفل		zuhd	لب پہ آتی ہے دعا	1	مكتوبة
 iqbal-qurtuba	turkindia	محمد إقبال	مسجد قرطبة		hikma	سلسلۂ روز و شب	1	مرشحة
 tagore-mind	turkindia	طاغور	حيث العقل بلا خوف		hikma	Where the mind is without fear	1	مرشحة
 tagore-death	turkindia	طاغور	الهدية الأخيرة: يوم يطرق الموت بابك		zuhd	On the day when death will knock	1	مرشحة
@@ -614,15 +614,15 @@ sinuhe	ancient	مجهول، مصر	عودة سنوحي إلى مصر		hanin	Berl
 himyar-shams	ancient	مجهول، اليمن	نشيد الشمس الحميري		zuhd	Qāniya	2	مرشحة
 homer-menin	greekroman	هوميروس	غضب أخيل		hamasa	μῆνιν ἄειδε θεὰ	1	مرشحة
 homer-hektor	greekroman	هوميروس	هكتور يودع أندروماك		ritha	Il. 6	1	مرشحة
-homer-leaves	greekroman	هوميروس	كأجيال الورق أجيال الناس		hikma	οἵη περ φύλλων γενεή	1	مرشحة
+homer-leaves	greekroman	هوميروس	كأجيال الورق أجيال الناس		hikma	οἵη περ φύλλων γενεή	1	مكتوبة
 sappho-31	greekroman	سافو	يبدو لي كأنه		ghazal	φαίνεταί μοι	1	مرشحة
-simonides-thermopylae	greekroman	سيمونيدس	أيها الغريب أخبر الإسبرطيين		ritha	ὦ ξεῖν᾽	1	مرشحة
+simonides-thermopylae	greekroman	سيمونيدس	أيها الغريب أخبر الإسبرطيين		ritha	ὦ ξεῖν᾽	1	مكتوبة
 callimachus-heraclitus	greekroman	كاليماخوس	قال لي أحدهم يا هيراقليطس		ritha	εἶπέ τις Ἡράκλειτε	1	مرشحة
 sophocles-anthropos	greekroman	سوفوكليس	عجائب كثيرة ولا أعجب من الإنسان		hikma	πολλὰ τὰ δεινὰ	1	مرشحة
 virgil-troy	greekroman	فرجيل	سقوط طروادة		ritha	infandum regina iubes	1	مرشحة
 horace-carpe	greekroman	هوراس	اقطف يومك		zuhd	Tu ne quaesieris	1	مرشحة
 horace-monumentum	greekroman	هوراس	أقمت أثرًا أبقى من النحاس		fakhr	Exegi monumentum	1	مرشحة
-catullus-101	greekroman	كاتولوس	عبرت أممًا وبحارًا إلى قبر أخي		ritha	Multas per gentes	1	مرشحة
+catullus-101	greekroman	كاتولوس	عبرت أممًا وبحارًا إلى قبر أخي		ritha	Multas per gentes	1	مكتوبة
 catullus-85	greekroman	كاتولوس	أكره وأحب		ghazal	Odi et amo	1	مرشحة
 ovid-tristia	greekroman	أوفيد	آخر ليلة في روما		hanin	Cum subit illius	1	مرشحة
 hadrian-animula	greekroman	هادريان	يا نفسي الصغيرة الهائمة		zuhd	Animula vagula blandula	1	مرشحة
@@ -636,18 +636,18 @@ camoes-amor	europe	كامويس	الحب نار تشتعل ولا تُرى		ghaz
 villon-dames	europe	فيون	أين ثلوج العام الماضي؟		ritha	Mais où sont les neiges	1	مرشحة
 lafontaine-cigale	europe	لافونتين	النملة والزيز		taraif	La Cigale ayant chanté	1	مرشحة
 lamartine-lac	europe	لامارتين	البحيرة		hanin	Ainsi toujours poussés	1	مرشحة
-hugo-demain	europe	فيكتور هوغو	غدًا عند الفجر		ritha	Demain dès l'aube	1	مرشحة
+hugo-demain	europe	فيكتور هوغو	غدًا عند الفجر		ritha	Demain dès l'aube	1	مكتوبة
 verlaine-ciel	europe	فرلين	السماء فوق السقف		hanin	Le ciel est par-dessus le toit	1	مرشحة
 baudelaire-albatros	europe	بودلير	القطرس		wasf	Souvent pour s'amuser	1	مرشحة
 rimbaud-dormeur	europe	رامبو	النائم في الوادي		ritha	C'est un trou de verdure	1	مرشحة
-shakespeare-18	europe	شكسبير	هل أشبهك بيوم من أيام الصيف؟		ghazal	Shall I compare thee	1	مرشحة
+shakespeare-18	europe	شكسبير	هل أشبهك بيوم من أيام الصيف؟		ghazal	Shall I compare thee	1	مكتوبة
 shakespeare-116	europe	شكسبير	لا أعترف بعائق في زواج القلوب		ghazal	Let me not to the marriage	1	مرشحة
-donne-death	europe	جون دن	أيها الموت لا تتكبر		zuhd	Death be not proud	1	مرشحة
-jonson-son	europe	بن جونسون	على ابني الأول		ritha	Farewell thou child	1	مرشحة
+donne-death	europe	جون دن	أيها الموت لا تتكبر		zuhd	Death be not proud	1	مكتوبة
+jonson-son	europe	بن جونسون	على ابني الأول		ritha	Farewell thou child	1	مكتوبة
 milton-blindness	europe	ملتون	في عماه		zuhd	When I consider how my light	1	مرشحة
 blake-tyger	europe	بليك	النمر		wasf	Tyger Tyger	1	مرشحة
 wordsworth-daffodils	europe	وردزورث	النرجس		wasf	I wandered lonely	1	مرشحة
-shelley-ozymandias	europe	شيلي	أوزيماندياس		hikma	I met a traveller	1	مرشحة
+shelley-ozymandias	europe	شيلي	أوزيماندياس		hikma	I met a traveller	1	مكتوبة
 keats-nightingale	europe	كيتس	إلى بلبل		wasf	My heart aches	1	مرشحة
 byron-beauty	europe	بايرون	تمشي في الحسن		ghazal	She walks in beauty	1	مرشحة
 tennyson-bar	europe	تنيسون	عبور الحاجز		zuhd	Sunset and evening star	1	مرشحة
@@ -655,16 +655,16 @@ kipling-if	europe	كبلنغ	إذا		hikma	If you can keep your head	1	مرشح�
 yeats-old	europe	ييتس	حين تشيخين		ghazal	When you are old	1	مرشحة
 owen-dulce	europe	ولفرد أوين	حلو وجميل		ritha	Bent double	1	مرشحة
 burns-mouse	europe	روبرت برنز	إلى فأرة		hikma	Wee sleekit	1	مرشحة
-goethe-erlkonig	europe	غوته	ملك الجن		wasf	Wer reitet so spät	1	مرشحة
-goethe-wandrers	europe	غوته	أنشودة المسافر الليلية		zuhd	Über allen Gipfeln	1	مرشحة
+goethe-erlkonig	europe	غوته	ملك الجن		wasf	Wer reitet so spät	1	مكتوبة
+goethe-wandrers	europe	غوته	أنشودة المسافر الليلية		zuhd	Über allen Gipfeln	1	مكتوبة
 goethe-hegire	europe	غوته	من الديوان الغربي الشرقي: هجرة		hikma	Nord und West und Süd	1	مرشحة
 schiller-burgschaft	europe	شيلر	الكفالة		ikhwan	Zu Dionys dem Tyrannen	1	مرشحة
-heine-lorelei	europe	هاينه	لا أدري ما يعني حزني (لوريلاي)		wasf	Ich weiß nicht was soll es	1	مرشحة
+heine-lorelei	europe	هاينه	لا أدري ما يعني حزني (لوريلاي)		wasf	Ich weiß nicht was soll es	1	مكتوبة
 heine-fichtenbaum	europe	هاينه	العذراء والأسرى: صنوبرة وحيدة		hanin	Ein Fichtenbaum	1	مرشحة
 holderlin-halfte	europe	هولدرلين	منتصف العمر		hanin	Mit gelben Birnen	1	مرشحة
-rilke-panther	europe	ريلكه	الفهد		wasf	Sein Blick ist vom	1	مرشحة
-rilke-herbsttag	europe	ريلكه	يوم خريفي		zuhd	Herr es ist Zeit	1	مرشحة
-pushkin-lyubil	europe	بوشكين	أحببتك		ghazal	Я вас любил	1	مرشحة
+rilke-panther	europe	ريلكه	الفهد		wasf	Sein Blick ist vom	1	مكتوبة
+rilke-herbsttag	europe	ريلكه	يوم خريفي		zuhd	Herr es ist Zeit	1	مكتوبة
+pushkin-lyubil	europe	بوشكين	أحببتك		ghazal	Я вас любил	1	مكتوبة
 pushkin-pamyatnik	europe	بوشكين	أقمت لنفسي تمثالًا		fakhr	Я памятник себе воздвиг	1	مرشحة
 pushkin-koran	europe	بوشكين	محاكاة القرآن		zuhd	Клянусь четой и нечетой	1	مرشحة
 lermontov-parus	europe	ليرمنتوف	الشراع		wasf	Белеет парус одинокой	1	مرشحة
@@ -676,16 +676,16 @@ petrarch-134	europe	بترارك	لا أجد سلامًا ولا سلاح لي		
 ronsard-vieille	europe	رونسار	حين تصيرين عجوزًا		ghazal	Quand vous serez bien vieille	2	مرشحة
 petofi-nemzeti	europe	بيتوفي	النشيد الوطني		hamasa	Talpra magyar	2	مرشحة
 seafarer	europe	مجهول، إنجلترا القديمة	البحار		hanin	Mæg ic be me sylfum	2	مرشحة
-whitman-captain	afroamerica	والت ويتمان	يا قبطان يا قبطاني		ritha	O Captain my Captain	1	مرشحة
+whitman-captain	afroamerica	والت ويتمان	يا قبطان يا قبطاني		ritha	O Captain my Captain	1	مكتوبة
 dickinson-death	afroamerica	إيميلي ديكنسون	لأني لم أستطع التوقف للموت		zuhd	Because I could not stop	1	مرشحة
-dickinson-hope	afroamerica	إيميلي ديكنسون	الأمل ذو الريش		hikma	Hope is the thing	1	مرشحة
+dickinson-hope	afroamerica	إيميلي ديكنسون	الأمل ذو الريش		hikma	Hope is the thing	1	مكتوبة
 poe-annabel	afroamerica	إدغار ألان بو	أنابل لي		ritha	It was many and many a year ago	1	مرشحة
 frost-road	afroamerica	روبرت فروست	طريق لم يُسلك		hikma	Two roads diverged	1	مرشحة
 frost-woods	afroamerica	روبرت فروست	وقفة عند الغابة في مساء ثلجي		wasf	Whose woods these are	1	مرشحة
-dunbar-sympathy	afroamerica	بول لورنس دنبار	تعاطف: أعرف لماذا يغني الطائر الحبيس		hanin	I know what the caged bird	1	مرشحة
+dunbar-sympathy	afroamerica	بول لورنس دنبار	تعاطف: أعرف لماذا يغني الطائر الحبيس		hanin	I know what the caged bird	1	مكتوبة
 mckay-die	afroamerica	كلود ماكاي	إن كان لا بد أن نموت		hamasa	If we must die	1	مرشحة
 lazarus-colossus	afroamerica	إيما لازاروس	التمثال الجديد		hikma	Not like the brazen giant	1	مرشحة
-marti-rosa	afroamerica	خوسيه مارتي	أزرع وردة بيضاء		ikhwan	Cultivo una rosa blanca	1	مرشحة
+marti-rosa	afroamerica	خوسيه مارتي	أزرع وردة بيضاء		ikhwan	Cultivo una rosa blanca	1	مكتوبة
 sorjuana-hombres	afroamerica	سور خوانا	أيها الرجال الحمقى		hija	Hombres necios que acusáis	1	مرشحة
 dias-exilio	afroamerica	غونسالفيس دياس	أغنية المنفى		hanin	Minha terra tem palmeiras	1	مرشحة
 nezahualcoyotl	afroamerica	نيزاهوالكويوتل	لا نبقى على الأرض إلا قليلًا		zuhd	Cuix oc nelli nemohua	1	مرشحة
