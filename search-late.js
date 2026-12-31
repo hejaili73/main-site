@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين الأقسام الكبيرة، وتُحمّل بعد أول نتيجة. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).late = "cf27d41afb15";
+(window.SEARCH_V = window.SEARCH_V || {}).late = "eaadc9968105";
 window.SEARCH_LATE = {
 "in-depth":[
 ["words/lexicon=algebra","algebra","","الجبر|ألجبرا","كلمة في الكلمات المهاجرة"],
@@ -6547,6 +6547,18 @@ window.SEARCH_LATE = {
 ["tawadu","التواضع والكبر","Humility","التواضع|الكبر|Arrogance"],
 ["karam","الكرم والبخل","Generosity","الكرم|البخل|Miserliness"],
 ["shajaah","الشجاعة والجبن","Courage","الشجاعة|الجبن|Cowardice"],
+["haya","الحياء والوقاحة","Modesty","الحياء|الوقاحة|الاستحياء|قلة الحياء|Shamelessness"],
+["iffah","العفة والفجور","Chastity","العفة|الفجور|العفاف|غض البصر|Debauchery"],
+["afw","العفو والانتقام","Forgiveness","العفو|الانتقام|الصفح|التسامح|Revenge"],
+["rahmah","الرحمة والقسوة","Mercy","الرحمة|القسوة|الرأفة|الشفقة|Cruelty"],
+["rifq","الرفق والعنف","Gentleness","الرفق|العنف|اللين|الشدة|Harshness"],
+["qanaah","القناعة والطمع","Contentment","القناعة|الطمع|الرضا|الجشع|الحرص|Greed"],
+["ithar","الإيثار والأثرة","Selflessness","الإيثار|الأثرة|الأنانية|حب الذات|Selfishness"],
+["ikhlas","الإخلاص والرياء","Sincerity","الإخلاص|الرياء|السمعة|النفاق|المراءاة|Showing Off"],
+["husn-zann","حسن الظن وسوء الظن","Good Assumption","حسن الظن|سوء الظن|الشك|Suspicion"],
+["salamah","سلامة الصدر والحسد","A Clear Heart","سلامة الصدر|الحسد|الحقد|الغل|الغبطة|Envy"],
+["kitman-sirr","كتمان السر وإفشاؤه","Keeping Secrets","كتمان السر|إفشاؤه|إفشاء السر|السر|Betraying Secrets"],
+["hifz-lisan","حفظ اللسان والغيبة والنميمة","Guarding the Tongue","حفظ اللسان|الغيبة والنميمة|الغيبة|النميمة|الصمت|البهتان|Backbiting"],
 ["intro/ma-alkhuluq","ما الخلق؟","What Is Character","","مقدمة في الأخلاق","",1],
 ["intro/taghyir","هل يتغير الطبع أم يُكتسب؟","Nature or Practice","","مقدمة في الأخلاق","",1],
 ["intro/manzila","منزلة حسن الخلق في الإسلام","Its Rank in Islam","","مقدمة في الأخلاق","",1],
