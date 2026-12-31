@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين الأقسام الكبيرة، وتُحمّل بعد أول نتيجة. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).late = "a99c0ff67ee1";
+(window.SEARCH_V = window.SEARCH_V || {}).late = "2c9bad3a1f0e";
 window.SEARCH_LATE = {
 "in-depth":[
 ["words/lexicon=algebra","algebra","","الجبر|ألجبرا","كلمة في الكلمات المهاجرة"],
@@ -6754,6 +6754,16 @@ window.SEARCH_LATE = {
 ["salamah","سلامة الصدر والحسد","A Clear Heart","سلامة الصدر|الحسد|الحقد|الغل|الغبطة|Envy"],
 ["kitman-sirr","كتمان السر وإفشاؤه","Keeping Secrets","كتمان السر|إفشاؤه|إفشاء السر|السر|Betraying Secrets"],
 ["hifz-lisan","حفظ اللسان والغيبة والنميمة","Guarding the Tongue","حفظ اللسان|الغيبة والنميمة|الغيبة|النميمة|الصمت|البهتان|Backbiting"],
+["sitr","الستر والتجسس","Covering Faults","الستر|التجسس|تتبع العورات|الفضيحة|التشهير|Spying"],
+["tathabbut","التثبت والعجلة","Verification","التثبت|العجلة|الأناة|التؤدة|التأني|التبين|Haste"],
+["bashashah","البشاشة والعبوس","Cheerfulness","البشاشة|العبوس|طلاقة الوجه|البشر|التبسم|المزاح|Sullenness"],
+["muruah","المروءة والدناءة","Nobility of Conduct","المروءة|الدناءة|الشهامة|النبل|الفتوة|معالي الأخلاق|Baseness"],
+["ghayrah","الغيرة والدياثة","Protective Honour","الغيرة|الدياثة|الغيرة المذمومة|الشك|حفظ العرض|Indifference to Honour"],
+["himmah","علو الهمة والكسل","High Aspiration","علو الهمة|الكسل|الجد|العجز|التسويف|التواني|Laziness"],
+["birr","البر والعقوق","Honouring Parents","البر|العقوق|بر الوالدين|حق الوالدين|حق الأم|Undutifulness"],
+["silah","الصلة والقطيعة","Kinship Ties","الصلة|القطيعة|صلة الرحم|الأقارب|الهجر|Severing Ties"],
+["taawun","التعاون والأنانية","Cooperation","التعاون|الأنانية|قضاء الحوائج|نفع الناس|العمل الجماعي|Selfishness"],
+["tawassut","التوسط والإسراف","Moderation","التوسط|الإسراف|الاعتدال|القصد|الاقتصاد|الغلو|التبذير|Excess"],
 ["intro/ma-alkhuluq","ما الخلق؟","What Is Character","","مقدمة في الأخلاق","",1],
 ["intro/taghyir","هل يتغير الطبع أم يُكتسب؟","Nature or Practice","","مقدمة في الأخلاق","",1],
 ["intro/manzila","منزلة حسن الخلق في الإسلام","Its Rank in Islam","","مقدمة في الأخلاق","",1],
