@@ -43,7 +43,7 @@
 (() => {
     'use strict';
     window.AKHLAQ = {
-        files: ['akhlaq-1.js', 'akhlaq-2.js', 'akhlaq-3.js', 'akhlaq-4.js'],
+        files: ['akhlaq-1.js', 'akhlaq-2.js', 'akhlaq-3.js', 'akhlaq-4.js', 'akhlaq-5.js'],
 
         /* مجموعات اللوحة: المعرّف، والاسم، واللون */
         groups: [
