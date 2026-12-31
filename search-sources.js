@@ -417,6 +417,17 @@
                     ...R.weak.map(x => ({ id: 'la-yasih/' + x.id, ar: x.ar, kind: 'لا يصح', sum: x.v, body: said(x.x) }))];
             } },
 
+        { key: 'akhlaq', ar: 'محاسن الأخلاق وأضدادها', en: 'Character', group: 'islamic', page: 'akhlaq.html', kind: 'خلق', late: true, files: ['akhlaq-data.js', /*<AKHLAQ>*/'akhlaq-1.js', 'akhlaq-2.js'/*</AKHLAQ>*/],
+            cards: (w) => {
+                const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾').replace(/<\/?b>/g, '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).map(said) : v;   // الآيات يجدها قسم القرآن
+                const K = w.AKHLAQ;
+                return [{ u: 'akhlaq.html', id: 'akhlaq-page', ar: 'محاسن الأخلاق وأضدادها', en: 'Character', kind: 'مرجع', sum: 'كل خلق مع ضده، بنصوصه وقصصه وكيف يُكتسب' },
+                    ...K.pairs.map(p => ({ id: p.id, ar: `${p.ar} و${p.op}`, en: p.en, aka: [p.ar, p.op, ...(p.aka || []), ...(p.opEn ? [p.opEn] : [])], sum: p.one, body: said([p.two, p.diff, p.d, p.st, p.say, p.deg, p.over, p.signs, p.how, p.opp, p.exc, p.tales, p.poem, p.wis, p.prov, p.now, p.weak]) })),
+                    ...K.sections.map(s => ({ id: 'intro/' + s.id, ar: s.ar, en: s.en, kind: 'مقدمة في الأخلاق', body: s.b.map(x => said([x.x, x.h, x.src, x.gr, x.who, x.ref])) })),
+                    ...K.similar.map(c => ({ id: 'compare/' + c.id, ar: `الفرق بين ${c.a} و${c.b}`, kind: 'خلقان متشابهان', body: said(c.rows) })),
+                    ...K.weak.map(x => ({ id: 'weak/' + x.id, ar: x.ar, kind: 'لا يصح', sum: x.v, body: said(x.x) }))];
+            } },
+
         { key: 'saah', ar: 'ساعة مع الرحمن', en: 'Saah', group: 'islamic', page: 'saah.html', kind: 'محطة', html: 'saah.html',
             read: (html) => ({ dhikr: literal(html, 'const DHIKR = ', '\n};'), stations: literal(html, 'const STATIONS = ', '\n];') }),
             cards: (w) => w.stations.map(s => ({ id: 'station-' + s.id, ar: s.name, ...(w.dhikr[s.id] ? { sum: `${w.dhikr[s.id].length} من الأذكار والأدعية` } : {}), items: (w.dhikr[s.id] || []).map((x, i) => ({ id: `station-${s.id}-${i + 1}`, text: [x.t, x.s].filter(Boolean).join(JOIN) })) })) },
