@@ -56,7 +56,8 @@
             {"id":"ancient","en":"Ancient Tribes","ar":"القبائل القديمة","icon":"fa-people-roof","files":["lineages-map.js","lineages-ancient.js","lineages-tribes-mudar.js","lineages-tribes-rabia.js","lineages-tribes-qahtan.js","lineages-tribes-qudaa.js","lineages-companions.js"]},
             {"id":"companions","en":"Companions","ar":"الصحابة من القبائل","icon":"fa-user-group","files":["lineages-companions.js"],"all":1},
             {"id":"harb","en":"Harb","ar":"حرب","icon":"fa-mountain-sun","files":["lineages-map.js","lineages-harb.js","lineages-harb-branches.js","lineages-harb-history.js","lineages-harb-life.js"]},
-            {"id":"juhaynah-tab","en":"Juhaynah","ar":"جهينة","icon":"fa-anchor","files":["lineages-map.js","lineages-juhaynah.js","lineages-juhaynah-branches.js","lineages-juhaynah-history.js","lineages-juhaynah-men.js","lineages-juhaynah-africa.js","lineages-juhaynah-life.js"]}
+            {"id":"juhaynah-tab","en":"Juhaynah","ar":"جهينة","icon":"fa-anchor","files":["lineages-map.js","lineages-juhaynah.js","lineages-juhaynah-branches.js","lineages-juhaynah-history.js","lineages-juhaynah-men.js","lineages-juhaynah-africa.js","lineages-juhaynah-life.js"]},
+            {"id":"today","en":"Tribes Today","ar":"القبائل اليوم","icon":"fa-people-group","files":["lineages-map.js","lineages-today.js","lineages-today-tree.js","lineages-today-north.js"]}
         ],
         GRADES: { 1: ['متفق عليه', 'لم يُعرف فيه خلاف بين النسابين المعتمدين'], 2: ['قول الأكثر', 'قال به أكثرهم، وخالف بعضهم'], 3: ['مختلف فيه', 'فيه قولان فأكثر، ولكل قول من قال به ودليله'], 4: ['ضعيف', 'قول انفرد به من لا يُعتمد، أو خالف ما هو أثبت منه'] },
         ROOTS: { adnan: { ar: 'عدنان', c: 'var(--adnan)' }, qahtan: { ar: 'قحطان', c: 'var(--qahtan)' }, qudaa: { ar: 'قضاعة', c: 'var(--qudaa)' }, baida: { ar: 'البائدة', c: 'var(--baida)' } },

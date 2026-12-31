@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "69d989fc4b50";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "a098964e16a2";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -866,6 +866,15 @@ window.SEARCH_INDEX = {
 ["juh-rifaa-old","رفاعة بن نصر","Rifaa b. Nasr","بنو رفاعة|أهل ذي المروة"],
 ["juh-huraqa","الحرقة","al-Huraqa","الحرقات|بنو حميس|الحرقي|حميس"],
 ["juh-arak","عرك","Arak","العركيون|عركي|بنو عرك|الأحدب"],
+["atiyya","بنو عطية","Bani Atiyah","عطوي|العطوي|المعازة|معازي|العطاونة"],
+["rashid","بنو رشيد","Bani Rashid","الرشايدة|رشيدي|الرشيدي"],
+["sirhan","السرحان","Al-Sirhan","سرحاني"],
+["shararat","الشرارات","Al-Shararat","شراري|الشراري"],
+["shammar","شمر","Shammar","شمري|الشمري|شمر الجبل|شمر الجربا"],
+["anazah-today","عنزة","Anazah","عنزي|العنزي|عنيزة"],
+["dhafir","الظفير","Al-Dhafir","الضفير|ظفيري|الظفيري"],
+["bali-today","بلي","Bali","بلوي|البلوي"],
+["huwaytat","الحويطات","Al-Huwaytat","حويطي|الحويطي"],
 ["about/ayah","الآية ومعناها (الأنساب)","The Verse","","باب"],
 ["about/quran","النسب في القرآن","In the Quran","","باب"],
 ["about/sunnah","النسب في السنة","In the Sunnah","","باب"],
@@ -939,6 +948,7 @@ window.SEARCH_INDEX = {
 ["juhaynah-tab/praise","المفاخر والمثالب (جهينة)","Praise & Blame","","باب"],
 ["juhaynah-tab/today","جهينة اليوم","Today","","باب"],
 ["juhaynah-tab/faq","أسئلة عن جهينة","Q & A","","باب"],
+["today/tree","الشجرة الجامعة (القبائل اليوم)","Tree","","باب"],
 ["ancient/ayyam/basus","حرب البسوس","","","يوم من أيام العرب"],
 ["ancient/ayyam/dahis","داحس والغبراء","","","يوم من أيام العرب"],
 ["ancient/ayyam/buath","يوم بعاث وحروب الأوس والخزرج","","","يوم من أيام العرب"],
