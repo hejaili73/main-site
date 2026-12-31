@@ -1,5 +1,5 @@
 /* فهرس البحث: أيام السنة، والأعلام داخل البطاقات، والروابط بين الأقسام. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).more = "ce9c173d6541";
+(window.SEARCH_V = window.SEARCH_V || {}).more = "73bdc24592f0";
 window.SEARCH_MORE = {
 "names":[
 [0,"النبي محمد ﷺ","وُلد فيها وبُعث، وعاش فيها 53 سنة."],
