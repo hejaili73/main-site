@@ -40,6 +40,7 @@ const SKIP = {
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',
     'crusades-map.js': 'رسم الخارطة، ونصوصها في crusades-data.js', 'lineages-map.js': 'رسم الخارطة، ونصوصها في lineages-ancient.js', 'lineages-map-wide.js': 'رسم الخارطة الواسعة، ونصوصها في lineages-migrations.js',
     'literature.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'entertainment.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'taj-map.js': 'رسم الخارطة، ومواضعها في ملفات الرسائل', 'taj-index.js': 'فهرس تولده tools/taj-index.js، ورسائله في البحث من ملفاتها', 'books-index.js': 'فهرس تولده tools/books-index.js، وكتبه في البحث من ملفاتها', 'poems-index.js': 'فهرس تولده tools/poems-index.js، وقصائده في البحث من ملفاتها', 'proverbs-index.js': 'فهرس تولده tools/proverbs-index.js، وأمثاله في البحث من ملفاتها',
+    'screen-index.js': 'فهرس تولده tools/screen-index.js، وأعماله في البحث من ملفاتها',
     'login.html': 'صفحة الدخول', 'search.html': 'صفحة البحث نفسها',
     'auth-guard.js': 'برنامج لا بيانات', 'site-sync.js': 'برنامج لا بيانات', 'notebook-clip.js': 'برنامج لا بيانات', 'to-top.js': 'برنامج لا بيانات',
     'search-sources.js': 'برنامج لا بيانات', 'search-button.js': 'برنامج لا بيانات', 'search-jump.js': 'برنامج لا بيانات',
@@ -71,6 +72,11 @@ if (pms.status) process.exit(pms.status);
 const prv = spawnSync(process.execPath, [path.join(__dirname, 'proverbs-index.js'), ...(CHECK ? ['--check'] : [])], { encoding: 'utf8' });
 process.stdout.write(prv.stdout); process.stderr.write(prv.stderr);
 if (prv.status) process.exit(prv.status);
+
+// ثم فهرس «الأفلام والمسلسلات والوثائقيات»، بالطريقة نفسها
+const scr = spawnSync(process.execPath, [path.join(__dirname, 'screen-index.js'), ...(CHECK ? ['--check'] : [])], { encoding: 'utf8' });
+process.stdout.write(scr.stdout); process.stderr.write(scr.stderr);
+if (scr.status) process.exit(scr.status);
 
 /* ---------- 2. قراءة الأقسام ---------- */
 require(path.join(ROOT, 'search-sources.js'));
