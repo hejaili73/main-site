@@ -66,7 +66,8 @@
         // يظهر التبويب بمجرد إضافة سطره هنا
         TABS: [
             { id: 'fruits', en: 'Fruits', ar: 'الفواكه', one: 'فاكهة', icon: 'fa-apple-whole', files: ['health-fruits.js'] },
-            { id: 'vegetables', en: 'Vegetables', ar: 'الخضروات', one: 'خضار', icon: 'fa-carrot', files: ['health-vegetables.js'], noSeason: 'لا موسم محلي مدوّن' }
+            { id: 'vegetables', en: 'Vegetables', ar: 'الخضروات', one: 'خضار', icon: 'fa-carrot', files: ['health-vegetables.js'], noSeason: 'لا موسم محلي مدوّن' },
+            { id: 'grains', en: 'Grains, Legumes & Nuts', ar: 'الحبوب والبقوليات والمكسرات', one: 'صنف', icon: 'fa-wheat-awn', files: ['health-grains.js'], noSeason: 'يُخزن طول السنة' }
         ],
         // درجات الدليل: الاسم، والرمز (ترسمه الصفحة: دائرة ممتلئة، ونصفها، وفارغة)، ومعناها
         GRADES: {
