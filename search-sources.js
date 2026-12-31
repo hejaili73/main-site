@@ -276,6 +276,16 @@
                 { files: ['poems-craft.js'], cards: (w) => w.POEMS_CRAFT.map(c => ({ id: 'craft/' + c.id, ar: c.ar, kind: 'باب', sum: c.d, body: c.body.map(b => typeof b === 'string' ? b.replace(/^[#-] /, '') : b.bahr ? `${b.bahr}: ${b.t.join(' … ')} (${b.by}) ${b.d || ''}` : b.table ? b.table.map(r => r.join(': ')) : '') })) }
             ]; } },
 
+        // الحكم والأمثال: المثل بنصه ومعناه، وقصته تُحمّل ملف رفها وحده. والرف الجديد يدخل من proverbs-shelves.js بلا تعديل هنا
+        { key: 'proverbs', ar: 'الحكم والأمثال', en: 'Proverbs', group: 'literature', page: 'proverbs.html', kind: 'مثل', late: true, files: ['proverbs-data.js', 'proverbs-shelves.js'],
+            units: (w) => { const bare = (t) => t.replace(/[\u064b-\u0652\u0670]/g, ''), cut = (t, n) => t.length > n ? t.slice(0, n - 2).replace(/\s\S*$/, '') + '…' : t; return [
+                ...w.PROVERBS_SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.PROVERBS_FILES[f].map(p => ({ id: p.id, ref: 'pr:' + p.id, ar: cut(bare(p.ar), 70), en: p.o && /^[a-z]/i.test(p.o) ? cut(p.o, 60) : '', ...(p.by ? { kind: 'حكمة' } : {}), sum: `${p.by || w.PROVERBS.NATIONS[p.na || s.na][0]}. ${p.m}`, body: { ar: bare(p.ar), o: p.o, tr: p.tr, m: p.m, when: p.when, story: p.story, gw: p.gw, ex: p.ex, wd: (p.wd || []).map(x => `${x[0]}: ${x[1]}`), im: p.im, note: p.note, var: p.var, old: p.old } })) }))),
+                { files: ['proverbs-same.js'], cards: (w) => w.PROVERBS_SAME.map(x => ({ id: 'same/' + x.id, ar: x.ar, kind: 'معنى واحد', sum: x.d, body: x.d })) },
+                { files: ['proverbs-opposites.js'], cards: (w) => w.PROVERBS_OPP.map(x => ({ id: 'opposites/' + x.id, ar: x.t, kind: 'مثلان متناقضان', sum: x.wa, body: [x.wa, x.wb] })) },
+                { files: ['proverbs-said.js'], cards: (w) => w.PROVERBS_SAID.map(x => ({ id: 'said/' + x.id, ar: cut(x.q, 70), en: x.o ? cut(x.o, 60) : '', kind: 'من قالها؟', sum: `نُسب إلى: ${x.as}`, body: [x.q, x.as, x.o, ...x.t] })) },
+                { files: ['proverbs-situations.js'], cards: (w) => w.PROVERBS_SIT.map(x => ({ id: 'situations/' + x.id, ar: `ماذا أقول حين ${x.q || x.ar}؟`, kind: 'موقف', sum: x.d, body: [x.d, ...x.of.map(y => y[1])] })) }
+            ]; } },
+
         { key: 'geography', ar: 'الجغرافيا', en: 'Geography', group: 'other', page: 'geography.html', kind: 'معلم', files: ['geography-map.js', 'geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'], deep: ['geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'],
             // ملف الخارطة كبير وليس فيه نص، فلا يُحمّل للبحث داخل النصوص، وتؤخذ أسماء الدول من الفهرس
             before: (w) => {
