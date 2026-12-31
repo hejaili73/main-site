@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>الأغاني | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== الأغاني ===== */
+        :root { --sg-bg: #F6E6D8; --sg-bd: #E5C8AC; --sg-tx: #8A4A1C; }
+        html { color-scheme: light; scroll-padding-top: 70px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select, textarea { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--sg-tx); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main { flex: 1 0 auto; padding-top: 22px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; }
+        .hero { text-align: center; padding-top: 24px; margin-bottom: 18px; } .hero h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.25; } .hero p { color: var(--ink-soft); font-size: 18px; margin-top: 6px; line-height: 1.7; }
+        .count { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 12px; font-weight: 700; font-size: 15px; color: var(--ink-soft); } .count b { color: var(--sg-tx); font-size: 19px; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 14px; scrollbar-width: none; } .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 13px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:first-child { margin-left: auto; } .tabs a:last-child { margin-right: auto; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--sg-bg); border-color: var(--sg-bd); color: var(--sg-tx); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); } .btn:hover { border-color: var(--sg-tx); background: var(--surface-alt); } .btn[aria-pressed="true"] { background: var(--sg-bg); border-color: var(--sg-tx); color: var(--sg-tx); }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--sg-tx); outline-offset: 2px; }
+        .lnk { color: var(--sg-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--sg-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .in { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; } select.in.on { border-color: var(--sg-tx); background: var(--sg-bg); color: var(--sg-tx); } textarea.in { padding: 11px 13px; line-height: 1.8; min-height: 96px; resize: vertical; font-weight: 500; }
+        .tools { display: grid; gap: 9px; margin: 6px 0 10px; } .tools .f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } @media (min-width: 760px) { .tools .f { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+        .none { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; } .more { display: flex; justify-content: center; margin-top: 18px; } .said { color: var(--ink-soft); font-size: 15.5px; font-weight: 600; margin: 2px 2px 10px; line-height: 1.8; }
+        .law { font-size: 15.5px; line-height: 1.8; color: var(--ink-soft); border-right: 4px solid var(--sg-bd); padding: 2px 12px; margin: 4px 0 14px; }
+
+        /* البطاقات */
+        .grid { display: grid; gap: 12px; } @media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1040px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .shelf { margin-top: 26px; } .shelf > header { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin-bottom: 10px; } .shelf h2 { font-size: 21px; } .shelf h2 i { color: var(--sg-tx); font-size: 16px; margin-left: 8px; } .shelf h2 a:hover { color: var(--sg-tx); } .shelf header span { font-size: 15px; color: var(--ink-soft); } .shelf header .all { margin-right: auto; font-weight: 700; font-size: 15px; color: var(--sg-tx); padding: 8px 0; }
+        .tile { display: block; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 3px var(--shadow); } a.tile:hover { border-color: var(--sg-bd); box-shadow: 0 12px 24px -10px var(--shadow); } .tile h3 { font-size: 18.5px; line-height: 1.45; overflow-wrap: anywhere; } .tile .who { font-size: 14.5px; font-weight: 700; color: var(--sg-tx); line-height: 1.7; } .tile p { font-size: 15.5px; line-height: 1.75; margin-top: 3px; } .tile .meta { font-size: 14px; color: var(--ink-soft); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+        .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 4px 14px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface-alt); font-weight: 700; font-size: 15px; } .pill:hover { border-color: var(--sg-tx); } .pill i { color: var(--sg-tx); font-size: 13px; }
+
+        /* الصفحة الواحدة */
+        .one { max-width: 860px; margin: 0 auto; } .one > h1 { font-size: clamp(28px, 5.4vw, 40px); line-height: 1.35; } .one .en { font-size: 18px; color: var(--ink-soft); direction: ltr; text-align: right; } .one .line { font-size: 19px; line-height: 1.85; font-weight: 500; color: var(--ink-strong); margin: 6px 0 14px; }
+        .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } @media (min-width: 720px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .facts > div { box-shadow: 0 0 0 .5px var(--border-strong); padding: 10px 15px; } .facts > div.w { grid-column: 1 / -1; } .facts dt { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); } .facts dd { font-size: 16.5px; line-height: 1.7; font-weight: 600; overflow-wrap: anywhere; } .facts small { display: block; font-size: 14.5px; font-weight: 500; color: var(--ink-soft); line-height: 1.7; }
+        .sec { margin-top: 28px; scroll-margin-top: 70px; } .sec > h2 { font-size: 21px; margin-bottom: 8px; display: flex; gap: 10px; align-items: center; } .sec > h2 i { color: var(--sg-tx); font-size: 16px; width: 20px; text-align: center; } .txt p, .txt li { font-size: 17.5px; line-height: 2; overflow-wrap: anywhere; } .txt p + p, .txt ul + p, .txt p + ul { margin-top: 10px; } .txt ul { padding: 0; list-style: none; } .txt ul li { position: relative; padding-right: 18px; margin-top: 6px; } .txt ul li::before { content: ""; position: absolute; right: 0; top: .9em; width: 7px; height: 7px; border-radius: 50%; background: var(--sg-tx); }
+        .deg { display: inline-block; font-size: 13.5px; font-weight: 800; padding: 1px 10px; border-radius: 9px; margin-left: 8px; line-height: 1.8; vertical-align: 2px; } .deg.d1 { background: #dcefe0; color: #1f6b42; } .deg.d2 { background: #f9eccf; color: #85480d; } .deg.d3 { background: #fbe1e1; color: #9f1239; }
+        .verse { background: #fbf3e0; border: 1px solid #e2d1ab; border-radius: 16px; padding: 18px 20px; } .verse .b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 26px; font-family: 'Amiri', serif; font-size: 23px; line-height: 2; color: #33281a; } .verse .b span + span { text-align: left; } @media (max-width: 640px) { .verse .b { grid-template-columns: 1fr; margin-bottom: 8px; font-size: 22px; } .verse .b span + span { padding-right: 34px; text-align: right; } } .verse .s { font-family: 'Amiri', serif; font-size: 22px; line-height: 1.95; color: #33281a; } .verse.ltr .s { direction: ltr; text-align: left; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.75; } .verse .gap { height: 14px; } .verse .n { font-size: 15px; line-height: 1.8; color: #6d5836; margin-top: 12px; }
+        .gl { display: grid; gap: 4px 18px; margin-top: 12px; } @media (min-width: 680px) { .gl { grid-template-columns: repeat(2, minmax(0, 1fr)); } } .gl div { font-size: 16.5px; line-height: 1.8; border-bottom: 1px dashed var(--border); padding: 3px 0; } .gl b { color: var(--sg-tx); }
+        .warn { border: 1px solid #ecd0c0; background: #fbf0e9; border-radius: 16px; padding: 13px 18px; } .lock { display: inline-flex; gap: 8px; align-items: center; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+        .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 34px; } .steps a { max-width: 48%; min-width: 0; padding: 8px 14px; line-height: 1.5; }
+
+        /* ركن بليغ حمدي */
+        .star { background: linear-gradient(180deg, #fbf1e6, #f5e3d1); border: 1px solid var(--sg-bd); border-radius: 20px; padding: 20px; margin-bottom: 16px; } .star h1 { font-size: clamp(30px, 6vw, 42px); } .star p { font-size: 18.5px; line-height: 1.8; color: var(--ink-strong); }
+        .tl { list-style: none; padding: 0; } .tl li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; padding: 7px 0; font-size: 17px; line-height: 1.7; border-bottom: 1px dashed var(--border); } .tl b { color: var(--sg-tx); font-size: 17px; }
+        .log { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; table-layout: fixed; } .log th, .log td { padding: 9px 12px; text-align: right; vertical-align: top; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; } .log thead th { border-top: 0; background: var(--sg-bg); padding: 0; } .log th button { width: 100%; min-height: 44px; text-align: right; border: 0; background: none; font-weight: 800; font-size: 14.5px; color: var(--sg-tx); cursor: pointer; padding: 0 12px; } .log th span { padding: 0 12px; font-size: 14.5px; color: var(--sg-tx); line-height: 44px; } .log td small { display: block; font-size: 14px; color: var(--ink-soft); line-height: 1.6; } .log .y { width: 82px; } .log .one1 { opacity: .75; } @media (max-width: 719px) { .log .x { display: none; } .log td, .log th button, .log th span { padding-right: 9px; padding-left: 5px; } .log .y { width: 66px; } .log td { font-size: 15.5px; } } @media (min-width: 720px) { .log td small.m { display: none; } }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .steps, .tools { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <header id="hero" class="hero ar" lang="ar"></header>
+        <div id="tabs" class="tabs" role="navigation" aria-label="Songs"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Entertainment · Songs</footer>
+
+    <!-- الصفحة تفتح بالإعدادات والأعلام والفهرس. ونص البطاقة يُحمّل ملف رفها عند فتحها -->
+    <script src="songs-data.js"></script>
+    <script src="songs-people.js"></script>
+    <script src="songs-index.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const S = window.SONGS, P = window.SONGS_PEOPLE, SH = S.SHELVES, $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+        const few = (n, one, two, some, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`;
+        const songs = (n) => n ? few(n, 'أغنية واحدة', 'أغنيتان', 'أغان', 'أغنية') : 'لا أغان';
+        const noun = (n, some, many) => n % 100 >= 3 && n % 100 <= 10 ? some : many;
+
+        /* ------------------------------ الفهرس ------------------------------ */
+
+        const ALL = window.SONGS_INDEX.map((r, i) => ({ i, id: r[0], ar: r[1], y: r[2], ca: r[3], c: r[4], l: r[5], m: r[6], s: r[7], mq: r[8], si: r[9], fi: r[10], line: r[11], date: r[12] || '', en: r[13] || '' }));
+        const BY = new Map(ALL.map(x => [x.id, x])), WHO = new Map(P.map(p => [p.id, p]));
+        const nm = (x) => WHO.has(x) ? WHO.get(x).ar : x, names = (a) => a.map(nm).join(' و');
+        const hay = (x) => x.h || (x.h = ' ' + fold([x.ar, x.en, names(x.l), names(x.m), names(x.s), x.line, S.COUNTRIES[x.c], x.y || ''].join(' ')));
+        const decade = (x) => !x.y ? 'none' : x.y < 1900 ? 'old' : String(Math.floor(x.y / 10) * 10), decName = (k) => k === 'old' ? 'قبل 1900م' : k === 'none' ? 'سنتها غير محددة' : `من ${k} إلى ${+k + 9}م`;
+        const year = (x) => x.date || (x.y ? `${x.ca ? 'نحو ' : ''}${x.y}م` : '');
+
+        /* ------------------------------ النص ------------------------------ */
+
+        const loaded = {};
+        const script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        const PATH = { song: '#', who: '#who/', folk: '#folk/', story: '#story/', poem: 'poems.html#', in: 'in-depth.html#', city: 'cities.html#', btl: 'battles.html#', page: '' };
+        const ICON = { song: 'fa-music', who: 'fa-user', folk: 'fa-drum', story: 'fa-book-open', poem: 'fa-feather', in: 'fa-layer-group', city: 'fa-city', btl: 'fa-shield-halved', page: 'fa-link' };
+        const to = (k, id) => k === 'page' && id.startsWith('songs.html#') ? id.slice(10) : PATH[k] + id;
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k in PATH ? `<a class="lnk" href="${to(k, id)}">${s}</a>` : s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        const paras = (a) => { let out = '', ul = false; [].concat(a || []).forEach(p => { const li = p.startsWith('- '); if (li !== ul) { out += li ? '<ul>' : '</ul>'; ul = li; } out += li ? `<li>${rich(p.slice(2))}</li>` : `<p>${rich(p)}</p>`; }); return out + (ul ? '</ul>' : ''); };
+        const sec = (id, icon, title, body, cls = 'txt') => body ? `<section class="sec" id="s-${id}"><h2><i class="fa-solid ${icon}" aria-hidden="true"></i>${title}</h2><div class="${cls}">${body}</div></section>` : '';
+        const deg = (g) => `<span class="deg d${g}" title="${S.GRADES[g][1]}">${S.GRADES[g][0]}</span>`;
+        const people = (a) => a.map(x => WHO.has(x) ? `<a class="lnk" href="#who/${x}">${esc(nm(x))}</a>` : esc(x)).join(' و');
+        const see = (a) => a && a.length ? sec('see', 'fa-link', 'اقرأ أيضًا', `<div class="row">${a.map(([k, t]) => { const i = k.indexOf(':'), a = k.slice(0, i); return `<a class="pill" href="${to(a, k.slice(i + 1))}"><i class="fa-solid ${ICON[a]}" aria-hidden="true"></i>${esc(t)}</a>`; }).join('')}</div>`, '') : '';
+        const fail = '<p class="none">تعذر التحميل. تحقق من الاتصال ثم أعد المحاولة.</p><div class="more"><button class="btn" data-do="again">إعادة المحاولة</button></div>';
+        const notes = () => store.get('songs_notes', {});
+        const card = (x) => `<a class="tile" href="#${x.id}"><h3>${esc(x.ar)}</h3><div class="who">${[x.l.length && `كلمات ${esc(names(x.l))}`, x.m.length && `لحن ${esc(names(x.m))}`].filter(Boolean).join('<br>')}</div><p>${esc(x.line)}</p><div class="meta"><span>${esc(names(x.s))}</span>${year(x) ? `<span>${esc(year(x))}</span>` : ''}${x.mq ? `<span>مقام ${S.MAQAMS[x.mq][0]}</span>` : ''}${notes()[x.id] ? '<span><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> عندك ملاحظة</span>' : ''}</div></a>`;
+
+        /* ------------------------------ الرأس ------------------------------ */
+
+        const head = (tab, crumb, big = !crumb) => {
+            const sep = '<i class="fa-solid fa-chevron-right sep" aria-hidden="true"></i>';
+            $('breadcrumb').innerHTML = `<a href="index.html" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house"></i> Home</a>${sep}<a href="entertainment.html">Entertainment</a>${sep}${crumb ? `<a href="#songs">Songs</a>${sep}<span dir="rtl">${esc(crumb)}</span>` : '<span>Songs</span>'}`;
+            $('tabs').innerHTML = S.TABS.map(([id, name, icon]) => `<a href="#${id}"${id === tab ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i>${name}</a>`).join('');
+            const on = $('tabs').querySelector('[aria-current]'); if (on) $('tabs').scrollLeft = on.offsetLeft - $('tabs').clientWidth / 2 + on.offsetWidth / 2;
+            $('hero').hidden = !big;
+            if (big) { const r = (k) => P.filter(p => p.r.includes(k)).length; $('hero').innerHTML = `<h1>الأغاني</h1><p>من كتبها ومن لحّنها، قبل من غنّاها</p><div class="count">${[[ALL.length, noun(ALL.length, 'أغان', 'أغنية')], [r('c'), noun(r('c'), 'ملحنين', 'ملحنًا')], [r('l'), noun(r('l'), 'شعراء', 'شاعرًا')]].map(x => `<span><b>${x[0]}</b> ${x[1]}</span>`).join('')}</div>`; }
+            document.title = `${crumb ? crumb + ' · ' : ''}الأغاني | hejaili.com`;
+        };
+
+        /* ------------------------------ الأغاني ------------------------------ */
+
+        const blank = { q: '', m: '', l: '', s: '', mq: '', dec: '', c: '', shelf: '', n: 30 };
+        let F = { ...blank }; try { F = { ...blank, ...JSON.parse(sessionStorage.getItem('songs_f') || '{}') }; } catch (e) { }
+        const keep = () => { try { sessionStorage.setItem('songs_f', JSON.stringify(F)); } catch (e) { } };
+        const active = () => Object.keys(blank).some(k => k !== 'n' && F[k]);
+        const sift = () => { const w = fold(F.q).split(' ').filter(Boolean); return ALL.filter(x => ['m', 'l', 's'].every(k => !F[k] || x[k].includes(F[k])) && (!F.mq || x.mq === F.mq) && (!F.dec || decade(x) === F.dec) && (!F.c || x.c === F.c) && (!F.shelf || SH[x.si].id === F.shelf) && w.every(q => hay(x).includes(q))); };
+        const tally = (f) => { const n = {}; ALL.forEach(x => [].concat(f(x)).forEach(k => { if (k) n[k] = (n[k] || 0) + 1; })); return n; };
+        const choice = (key, label, n, name, sort) => { const e = Object.keys(n); e.sort(sort || ((a, b) => n[b] - n[a] || name(a).localeCompare(name(b), 'ar'))); return `<select class="in${F[key] ? ' on' : ''}" data-f="${key}" aria-label="${label}"><option value="">${label}</option>${e.map(k => `<option value="${esc(k)}"${F[key] === k ? ' selected' : ''}>${esc(name(k))} (${n[k]})</option>`).join('')}</select>`; };
+        const paintList = () => {
+            const on = active(); $('clear').hidden = !on; keep();
+            if (!on) {
+                $('said').textContent = ''; $('list').className = '';
+                $('list').innerHTML = SH.map((s, i) => { const a = ALL.filter(x => x.si === i); return a.length ? `<section class="shelf"><header><h2><i class="fa-solid ${s.icon}" aria-hidden="true"></i><a href="#shelf-${s.id}">${s.ar}</a></h2><span>${s.d}</span><a class="all" href="#shelf-${s.id}">كلها: ${songs(a.length)}</a></header><div class="grid g3">${a.slice(0, 6).map(card).join('')}</div></section>` : ''; }).join('');
+                $('more').innerHTML = ''; return;
+            }
+            const rows = sift(); $('said').textContent = songs(rows.length); $('list').className = 'grid g3';
+            $('list').innerHTML = rows.slice(0, F.n).map(card).join('') || '<p class="none" style="grid-column:1/-1">لا أغنية بهذه الشروط. خفّف التصفية.</p>';
+            $('more').innerHTML = rows.length > F.n ? `<button class="btn" data-do="more">المزيد (${rows.length - F.n})</button>` : '';
+        };
+        const songsView = () => {
+            const s = F.shelf && SH.find(x => x.id === F.shelf); head('songs', s ? s.ar : '', !s);
+            const order = (k) => k === 'old' ? 0 : k === 'none' ? 9999 : +k;
+            view.innerHTML = `${s ? `<h1 style="font-size:30px">${s.ar}</h1><p class="said">${s.d}</p>` : `<p class="law">${rich(S.LAW)}</p>`}
+                <div class="tools"><input class="in" id="q" type="search" value="${esc(F.q)}" placeholder="ابحث عن أغنية أو ملحن أو شاعر" aria-label="بحث في الأغاني" autocomplete="off" enterkeyhint="search">
+                    <div class="f">${choice('m', 'الملحن', tally(x => x.m), nm)}${choice('l', 'الشاعر', tally(x => x.l), nm)}${choice('s', 'المغني', tally(x => x.s), nm)}${choice('mq', 'المقام', tally(x => x.mq), k => S.MAQAMS[k][0])}${choice('dec', 'العقد', tally(decade), decName, (a, b) => order(a) - order(b))}${choice('c', 'البلد', tally(x => x.c), k => S.COUNTRIES[k])}</div></div>
+                <div class="row" style="justify-content:space-between"><p class="said" id="said" role="status"></p><button class="btn" id="clear" data-do="clear" hidden>${s ? 'كل الرفوف' : 'إلغاء التصفية'}</button></div>
+                <div id="list"></div><div class="more" id="more"></div>`;
+            paintList();
+        };
+
+        const verses = (t, c) => { const ltr = !/[\u0600-\u06ff]/.test([].concat(t.v[0]).join('')); return `<div class="verse${ltr ? ' ltr' : ''}">${t.v.map(v => Array.isArray(v) ? `<div class="b"><span>${esc(v[0])}</span><span>${esc(v[1])}</span></div>` : v ? `<div class="s"${ltr ? ' lang="en"' : ''}>${esc(v)}</div>` : '<div class="gap"></div>').join('')}<p class="n">المصدر: ${rich(t.src)}${t.note ? `<br>${rich(t.note)}` : ''}</p></div>${t.tr ? `<h3 style="font-size:18px;margin-top:16px">المعنى</h3>${paras(t.tr)}` : ''}${t.gl ? `<div class="gl">${t.gl.map(g => `<div><b>${esc(g[0])}:</b> ${rich(g[1])}</div>`).join('')}</div>` : ''}`; };
+        const songView = async (m) => {
+            head('songs', m.ar); view.innerHTML = '<p class="none">تُفتح البطاقة…</p>';
+            const f = SH[m.si].files[m.fi]; try { await script(f); } catch (e) { view.innerHTML = fail; return; }
+            if (decodeURIComponent(location.hash.slice(1)) !== m.id) return;
+            const x = window.SONGS_FILES[f].find(k => k.id === m.id), mates = ALL.filter(k => k.si === m.si), at = mates.indexOf(m), prev = mates[at - 1], next = mates[at + 1], q = S.MAQAMS[x.mq];
+            const fact = (t, d, w) => d ? `<div${w ? ' class="w"' : ''}><dt>${t}</dt><dd>${d}</dd></div>` : '';
+            const mine = ALL.filter(k => k !== m && k.m.some(c => WHO.has(c) && x.m.includes(c))).slice(0, 6);
+            view.innerHTML = `<article class="one"><h1>${esc(x.ar)}</h1>${x.en ? `<p class="en" lang="en">${esc(x.en)}</p>` : ''}<p class="line">${rich(x.line)}</p>
+                <dl class="facts">${fact('الكلمات', x.l.length ? people(x.l) : 'لم يُتحقق منه')}${fact('اللحن', people(x.m))}${fact('الغناء', people(x.s))}${fact('السنة', esc(year(m)) || 'لم تُحدد')}${fact('المقام', q && `${q[0]}<small>${q[1]}</small>`)}${fact('القالب', x.form && esc(x.form))}${fact('الإيقاع', x.rh && esc(x.rh))}${fact('المدة', x.len && esc(x.len))}${fact('البلد', S.COUNTRIES[x.c])}${fact('المناسبة', x.on && esc(x.on), 1)}</dl>
+                ${x.txt ? sec('txt', 'fa-align-right', 'الكلمات', verses(x.txt)) : ''}
+                ${x.mean ? sec('mean', 'fa-align-right', 'عمّ تتكلم؟', `${x.cp ? '<p class="lock"><i class="fa-solid fa-lock" aria-hidden="true"></i>كلماتها محفوظة الحقوق، فهذا معناها بعبارتنا</p>' : ''}${paras(x.mean)}${x.words ? paras(x.words) : ''}${x.poem ? `<div class="row" style="margin-top:10px"><a class="pill" href="poems.html#${x.poem}"><i class="fa-solid fa-feather" aria-hidden="true"></i>القصيدة كاملة في القصائد</a></div>` : ''}`) : ''}
+                ${sec('story', 'fa-book-open', 'قصتها', x.story.map(([g, t]) => `<p>${deg(g)}${rich(t)}</p>`).join(''))}
+                ${sec('tune', 'fa-music', 'ماذا تسمع فيها؟', paras(x.tune))}
+                ${sec('fx', 'fa-bolt', 'أثرها', paras(x.fx))}
+                ${x.dis ? sec('dis', 'fa-code-branch', 'ما اختلفت فيه المصادر', `<div class="warn">${paras(x.dis)}</div>`) : ''}
+                ${x.hear ? sec('hear', 'fa-headphones', 'أين تُسمع؟', `<div class="row"><a class="pill" href="${S.CHANNELS[x.hear][1]}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>${S.CHANNELS[x.hear][0]}</a></div>`, '') : ''}
+                ${sec('note', 'fa-note-sticky', 'ملاحظتي', `<textarea class="in" id="note" data-id="${x.id}" aria-label="ملاحظتي على الأغنية" placeholder="اكتب ما يذكّرك بها">${esc(notes()[x.id] || '')}</textarea><p class="said" id="noted" role="status" style="margin-top:6px">تُحفظ في هذا الجهاز وحده.</p>`, '')}
+                ${see(x.see)}
+                ${mine.length ? sec('mine', 'fa-pen-nib', 'للملحن نفسه', `<div class="row">${mine.map(k => `<a class="pill" href="#${k.id}">${esc(k.ar)}</a>`).join('')}</div>`, '') : ''}
+                <div class="steps">${prev ? `<a class="btn" href="#${prev.id}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>${esc(prev.ar)}</a>` : '<span></span>'}${next ? `<a class="btn" href="#${next.id}">${esc(next.ar)}<i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ الأعلام ------------------------------ */
+
+        const ROLE = { c: ['composers', 'الملحنون', 'm'], l: ['lyricists', 'شعراء الأغنية', 'l'], s: ['singers', 'المطربون', 's'] };
+        const works = (id, k) => ALL.filter(x => x[k].includes(id));
+        const peopleView = (r) => {
+            const [tab, title, k] = ROLE[r]; head(tab);
+            view.innerHTML = `<h2 style="font-size:24px;margin-bottom:10px">${title}</h2><div class="grid g3">${P.filter(p => p.r.includes(r)).map(p => { const n = works(p.id, k).length; return `<a class="tile" href="#who/${p.id}"><h3>${esc(p.ar)}</h3><div class="who">${esc(p.life)}</div><p>${esc(p.line)}</p><div class="meta"><span>${S.COUNTRIES[p.c]}</span>${n ? `<span>${songs(n)} هنا</span>` : ''}</div></a>`; }).join('')}</div>`;
+        };
+        const whoView = (p) => {
+            const main = p.r[0], what = { c: 'ملحن', l: 'شاعر', s: 'مطرب' }; head(ROLE[main][0], p.ar);
+            view.innerHTML = `<article class="one"><h1>${esc(p.ar)}</h1><p class="line">${rich(p.line)}</p><dl class="facts"><div><dt>عمله</dt><dd>${[...p.r].map(k => what[k]).join(' و')}</dd></div><div><dt>بلده</dt><dd>${S.COUNTRIES[p.c]}</dd></div>${p.life ? `<div><dt>زمنه</dt><dd>${esc(p.life)}</dd></div>` : ''}</dl>
+                ${sec('bio', 'fa-user', 'سيرته باختصار', paras(p.bio))}${p.ear ? sec('ear', 'fa-ear-listen', main === 'l' ? 'كيف تعرف كلامه؟' : 'كيف تعرف لحنه؟', paras(p.ear)) : ''}
+                ${[...p.r].map(k => { const a = works(p.id, ROLE[k][2]); return a.length ? `<section class="sec"><h2><i class="fa-solid fa-music" aria-hidden="true"></i>${{ c: 'لحّن', l: 'كتب', s: 'غنّى' }[k]}: ${songs(a.length)} هنا</h2><div class="grid">${a.map(card).join('')}</div></section>` : ''; }).join('')}
+                ${see(p.see)}</article>`;
+        };
+
+        /* ------------------------------ ركن بليغ حمدي ------------------------------ */
+
+        let L = { by: 0, up: 1, q: '', s: '' };
+        const paintLog = () => {
+            const B = window.SONGS_BALIGH, w = fold(L.q).split(' ').filter(Boolean), mq = (r) => { const x = BY.get(r[6]); return x && x.mq ? S.MAQAMS[x.mq][0] : ''; };
+            const rows = B.LOG.map((r, i) => ({ r, i })).filter(({ r }) => (!L.s || r[1] === L.s) && w.every(q => fold([r[0], nm(r[1]), nm(r[3]), r[4], r[2]].join(' ')).includes(q)));
+            const val = [null, (r) => r[0], (r) => nm(r[1]), (r) => r[2] || 9999, (r) => nm(r[3]) || 'يييي', (r) => mq(r) || 'يييي'][L.by];
+            if (val) rows.sort((a, b) => { const x = val(a.r), y = val(b.r), last = (v) => v === 9999 || v === 'يييي'; if (last(x) !== last(y)) return last(x) ? 1 : -1; return (typeof x === 'number' ? x - y : x.localeCompare(y, 'ar')) * L.up || a.i - b.i; });
+            const th = (n, t, c = '') => `<th scope="col" class="${c}" aria-sort="${L.by === n ? L.up > 0 ? 'ascending' : 'descending' : 'none'}"><button data-sort="${n}">${t}${L.by === n ? ` <i class="fa-solid fa-arrow-${L.up > 0 ? 'down' : 'up'}" aria-hidden="true"></i>` : ''}</button></th>`;
+            $('log').innerHTML = `<table class="log"><thead><tr>${th(1, 'الأغنية')}${th(2, 'المغني')}${th(3, 'السنة', 'y')}${th(4, 'الشاعر')}${th(5, 'المقام', 'x')}<th scope="col" class="x"><span>المناسبة</span></th></tr></thead><tbody>${rows.map(({ r }) => `<tr><td>${BY.has(r[6]) ? `<a class="lnk" href="#${r[6]}">${esc(r[0])}</a>` : esc(r[0])}${r[5] < 2 ? '<small>من مصدر واحد</small>' : ''}${r[4] ? `<small class="m">${esc(r[4])}</small>` : ''}</td><td>${esc(nm(r[1]))}</td><td>${r[2] ? `${r[7] ? 'نحو ' : ''}${r[2]}` : '—'}</td><td>${esc(nm(r[3])) || '—'}</td><td class="x">${mq(r) || '—'}</td><td class="x">${esc(r[4]) || '—'}</td></tr>`).join('')}</tbody></table>`;
+            $('logn').textContent = `${few(rows.length, 'لحن واحد', 'لحنان', 'ألحان', 'لحنًا')}، منها ${rows.filter(x => x.r[5] > 1).length} من مصدرين فأكثر`;
+        };
+        const balighView = async (part) => {
+            head('baligh', '', false); view.innerHTML = '<p class="none">يُفتح الركن…</p>'; try { await script('songs-baligh.js'); } catch (e) { view.innerHTML = fail; return; }
+            const B = window.SONGS_BALIGH, n = {}; B.LOG.forEach(r => { n[r[1]] = (n[r[1]] || 0) + 1; });
+            const block = (a) => a.map(x => `<section class="sec" id="b-${x.id}"><h2>${x.ar}</h2><div class="txt">${paras(x.body)}</div></section>`).join('');
+            view.innerHTML = `<article class="one"><div class="star"><h1>بليغ حمدي</h1><p>${rich(B.line)}</p></div>
+                <div class="scroll" role="navigation" aria-label="أقسام الركن">${[['life', 'سيرته'], ['style', 'أسلوبه'], ['log', 'سجل ألحانه'], ['poets', 'شعراؤه'], ['screen', 'الأفلام والمسلسلات'], ['cards', 'بطاقات أغانيه']].map(p => `<a class="pill" href="#baligh/${p[0]}">${p[1]}</a>`).join('')}</div>
+                <dl class="facts" style="margin-top:12px">${B.facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+                <h2 id="b-life" style="font-size:26px;margin-top:30px">سيرته</h2>${block(B.life)}
+                <section class="sec"><h2>حياته في سطور</h2><ol class="tl">${B.timeline.map(t => `<li><b>${t[0]}</b><span>${rich(t[1])}</span></li>`).join('')}</ol></section>
+                <h2 id="b-style" style="font-size:26px;margin-top:34px">أسلوبه</h2>${block(B.style)}</article>
+                <section class="sec" id="b-log" style="margin-top:36px"><h2 style="font-size:26px">سجل ألحانه</h2><p class="said">كل ما وُجد اسمه في مصدر. اضغط عنوان العمود لترتيبه. والأغنية التي تحتها خط لها بطاقة.</p>
+                    <div class="tools" style="grid-template-columns:repeat(2,minmax(0,1fr))"><input class="in" id="lq" type="search" value="${esc(L.q)}" placeholder="ابحث في السجل" aria-label="بحث في سجل الألحان" autocomplete="off"><select class="in" id="ls" aria-label="المغني"><option value="">كل المغنين</option>${Object.keys(n).sort((a, b) => n[b] - n[a]).map(k => `<option value="${esc(k)}"${L.s === k ? ' selected' : ''}>${esc(nm(k))} (${n[k]})</option>`).join('')}</select></div>
+                    <p class="said" id="logn" role="status"></p><div id="log"></div></section>
+                <article class="one"><section class="sec" id="b-poets" style="margin-top:36px"><h2 style="font-size:26px">من كتب له</h2><div class="grid">${B.poets.map(p => `<a class="tile" href="#who/${p[0]}"><h3>${esc(nm(p[0]))}</h3><p>${rich(p[1])}</p></a>`).join('')}</div></section>
+                <section class="sec" id="b-screen"><h2 style="font-size:26px">الأفلام والمسرح والمسلسلات</h2><div class="txt">${B.screen.map(s => `<p><strong>${s[0]}:</strong> ${rich(s[1])}.</p>`).join('')}</div></section></article>
+                <section class="sec" id="b-cards"><h2 style="font-size:26px">بطاقات أغانيه</h2><div class="grid g3">${works('baligh', 'm').map(card).join('')}</div></section>`;
+            paintLog(); if (part) { const e = $('b-' + part); if (e) { e.scrollIntoView(); return true; } }
+        };
+
+        /* ------------------------------ التراث والقصص ------------------------------ */
+
+        const folkView = async (id) => {
+            head('folk', '', !id); view.innerHTML = '<p class="none">تُفتح…</p>'; try { await script('songs-folk.js'); } catch (e) { view.innerHTML = fail; return; }
+            const K = window.SONGS_FOLK, x = K.list.find(k => k.id === id);
+            if (!x) { view.innerHTML = `<h2 style="font-size:24px">فنون التراث</h2>${K.GROUPS.map(([g, t]) => `<section class="shelf"><header><h2>${t}</h2></header><div class="grid g3">${K.list.filter(k => k.g === g).map(k => `<a class="tile" href="#folk/${k.id}"><h3>${k.ar}</h3><div class="who">${esc(k.where)}</div><p>${esc(k.line)}</p></a>`).join('')}</div></section>`).join('')}`; return; }
+            head('folk', x.ar);
+            view.innerHTML = `<article class="one"><h1>${x.ar}</h1><p class="line">${rich(x.line)}</p><dl class="facts"><div class="w"><dt>موطنه</dt><dd>${esc(x.where)}</dd></div><div class="w"><dt>آلاته</dt><dd>${esc(x.tools)}</dd></div>${x.unesco ? `<div class="w"><dt>اليونسكو</dt><dd>${esc(x.unesco)}</dd></div>` : ''}</dl>
+                ${sec('how', 'fa-people-group', 'كيف يُؤدى؟', paras(x.how))}${sec('words', 'fa-feather', 'كلماته', paras(x.words))}${sec('hist', 'fa-clock-rotate-left', 'تاريخه', paras(x.hist))}${x.names ? sec('names', 'fa-user', 'من اشتهر به', paras(x.names)) : ''}${x.dis ? sec('dis', 'fa-code-branch', 'ما اختلفت فيه المصادر', `<div class="warn">${paras(x.dis)}</div>`) : ''}${see(x.see)}</article>`;
+        };
+        const storyView = async (id) => {
+            head('stories', '', !id); view.innerHTML = '<p class="none">تُفتح…</p>'; try { await script('songs-stories.js'); } catch (e) { view.innerHTML = fail; return; }
+            const K = window.SONGS_STORIES, x = K.list.find(k => k.id === id);
+            if (!x) { view.innerHTML = `<h2 style="font-size:24px;margin-bottom:6px">قصص الأغاني وخلافاتها</h2><p class="said">لكل قصة درجة. ${Object.keys(S.GRADES).map(g => `${deg(g)}${S.GRADES[g][1]}`).join(' ')}</p><div class="grid g3">${K.list.map(k => `<a class="tile" href="#story/${k.id}"><div class="who">${K.TYPES[k.t]}</div><h3>${esc(k.ar)}</h3><p>${esc(k.line)}</p><div class="meta">${deg(k.g)}</div></a>`).join('')}</div>`; return; }
+            head('stories', x.ar);
+            view.innerHTML = `<article class="one"><h1>${esc(x.ar)}</h1><p class="line">${rich(x.line)}</p><p>${deg(x.g)}<span style="font-size:15px;color:var(--ink-soft)">${S.GRADES[x.g][1]}</span></p><div class="txt" style="margin-top:14px">${paras(x.body)}</div>${sec('so', 'fa-scale-balanced', 'الخلاصة', `<div class="warn">${paras(x.so)}</div>`)}${see(x.see)}</article>`;
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const spots = {}; let now = null;
+        try { history.scrollRestoration = 'manual'; } catch (e) { }
+        const route = async (back) => {
+            const h = decodeURIComponent(location.hash.slice(1)), [a, b] = h.split('/'); if (now !== null) spots[now] = spots.last ?? 0; now = h; let stay = false;
+            if (BY.has(h)) await songView(BY.get(h)); else if (a === 'who' && WHO.has(b)) whoView(WHO.get(b)); else if (a === 'baligh') stay = await balighView(b); else if (a === 'folk') await folkView(b); else if (a === 'stories') await storyView(); else if (a === 'story') await storyView(b);
+            else { const r = Object.keys(ROLE).find(k => ROLE[k][0] === a); if (r) peopleView(r); else { if (a.startsWith('shelf-') && SH.some(s => s.id === a.slice(6))) { if (F.shelf !== a.slice(6)) F = { ...blank, shelf: a.slice(6) }; } else F.shelf = ''; songsView(); } }
+            if (!stay || back && h in spots) scrollTo({ top: back && spots[h] || 0, behavior: 'instant' });
+        };
+        addEventListener('scroll', () => { spots.last = scrollY; }, { passive: true });
+        let pressed = 0; addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) pressed = Date.now(); }, true);
+        addEventListener('hashchange', () => { const back = Date.now() - pressed > 800; pressed = 0; route(back); });
+        view.addEventListener('click', (e) => {
+            const p = e.target.closest('a[href^="#baligh/"]'); if (p && p.hash === location.hash) { e.preventDefault(); const s = $('b-' + p.hash.split('/')[1]); if (s) s.scrollIntoView(); return; }
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.sort) { const n = +d.sort; if (L.by === n) L.up = -L.up; else L = { ...L, by: n, up: 1 }; paintLog(); view.querySelector(`[data-sort="${n}"]`).focus(); }
+            else if (d.do === 'more') { F.n += 30; paintList(); } else if (d.do === 'clear') { const s = F.shelf; F = { ...blank }; keep(); if (s) { pressed = Date.now(); location.hash = 'songs'; } else songsView(); } else if (d.do === 'again') route();
+        });
+        view.addEventListener('input', (e) => {
+            const t = e.target; if (t.id === 'q') { F.q = t.value; F.n = 30; clearTimeout(paintList.t); paintList.t = setTimeout(paintList, 90); } else if (t.id === 'lq') { L.q = t.value; clearTimeout(paintLog.t); paintLog.t = setTimeout(paintLog, 90); }
+            else if (t.id === 'note') { const n = notes(), v = t.value.trim(); if (v) n[t.dataset.id] = t.value; else delete n[t.dataset.id]; $('noted').textContent = store.set('songs_notes', n) ? 'حُفظت في هذا الجهاز وحده.' : 'لم تُحفظ: التخزين مغلق في هذا المتصفح.'; }
+        });
+        view.addEventListener('change', (e) => { const k = e.target.dataset.f; if (k) { F[k] = e.target.value; F.n = 30; e.target.classList.toggle('on', !!F[k]); paintList(); } else if (e.target.id === 'ls') { L.s = e.target.value; paintLog(); } });
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

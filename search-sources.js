@@ -356,6 +356,16 @@
                 { id: 'seasons', ar: 'تقويم مواسم الفواكه والخضروات في المملكة', kind: 'أداة', sum: 'ما الذي في موسمه اليوم؟' }, { id: 'compare', ar: 'مقارنة الأطعمة', kind: 'أداة', sum: 'مقارنة القيمة الغذائية بين صنفين أو ثلاثة من الفواكه والخضروات والحبوب والمكسرات.' }
             ]; } },
 
+        // الأغاني: في الفهرس العنوان والشاعر والملحن وسطر، ونص البطاقة يُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في songs-data.js بلا تعديل هنا
+        { key: 'songs', ar: 'الأغاني', en: 'Songs', group: 'other', page: 'songs.html', kind: 'أغنية', late: true, files: ['songs-data.js', 'songs-people.js'],
+            units: (w) => { const who = Object.fromEntries(w.SONGS_PEOPLE.map(p => [p.id, p.ar])), nm = (a) => a.map(x => who[x] || x).join(' و'), own = (x) => (x.see || []).map(l => l[0]).filter(k => /^(btl|city):/.test(k)); return [
+                ...w.SONGS.SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.SONGS_FILES[f].map(x => ({ id: x.id, ref: 'song:' + x.id, ar: x.ar, en: x.en, sum: [x.l.length && 'كلمات ' + nm(x.l), x.m.length && 'لحن ' + nm(x.m), nm(x.s)].filter(Boolean).join('، ') + '. ' + x.line, refs: own(x), body: { line: x.line, mean: x.mean, words: x.words, txt: x.txt && [x.txt.v.map(v => [].concat(v).join(' … ')), x.txt.tr, x.txt.note, (x.txt.gl || []).map(g => g.join(': '))], story: x.story.map(a => a[1]), tune: x.tune, fx: x.fx, dis: x.dis, on: x.on } })) }))),
+                { files: [], cards: (w) => w.SONGS_PEOPLE.map(p => ({ id: 'who/' + p.id, ref: 'who:' + p.id, ar: p.ar, kind: { c: 'ملحن', l: 'شاعر أغنية', s: 'مطرب' }[p.r[0]], sum: p.line, body: [p.bio, p.ear, p.life] })) },
+                { files: ['songs-baligh.js'], cards: (w) => { const B = w.SONGS_BALIGH; return [{ id: 'baligh', ar: 'ركن بليغ حمدي', kind: 'باب', sum: 'سيرته وأسلوبه وسجل ألحانه ومن كتب له', years: B.timeline.map(t => [t[0], 'بليغ حمدي: ' + t[1]]), body: [B.life, B.style, B.poets.map(p => p[1]), B.screen, B.LOG.map(r => `${r[0]}: ${nm([r[1]])}، ${nm([r[3]])} ${r[4]}`)] }]; } },
+                { files: ['songs-folk.js'], cards: (w) => w.SONGS_FOLK.list.map(k => ({ id: 'folk/' + k.id, ref: 'folk:' + k.id, ar: k.ar, kind: 'فن تراثي', sum: k.line, refs: own(k), body: { ...k, id: 0, g: 0, see: 0 } })) },
+                { files: ['songs-stories.js'], cards: (w) => w.SONGS_STORIES.list.map(k => ({ id: 'story/' + k.id, ar: k.ar, kind: 'قصة أغنية', sum: k.line, body: [k.body, k.so] })) }
+            ]; } },
+
         // كرة القدم: ملفات القصص تُحمّل للبحث داخل النصوص. وcheck يقف عند معرّف بلا اسم أو رقم في غير موضعه
         { key: 'football', ar: 'كرة القدم', en: 'Football', group: 'other', page: 'football.html', kind: 'نادٍ', late: true, files: ['football-numbers.js', 'football-data.js', 'football-clubs-sa.js', 'football-clubs-es.js', 'football-clubs-en.js', 'football-clubs-itdefr.js', 'football-clubs-europe.js', 'football-clubs-arab.js', 'football-clubs-america.js', 'football-comps.js', 'football-teams.js', 'football-saudi.js', 'football-stories.js'],
             cards: (w) => { const F = w.FB, S = w.FB_STORIES; F.check(); const own = (x) => (x.see || []).map(l => l[0]).filter(k => /^(btl|emp|city):/.test(k)), cell = (b) => b.map(p => p.table ? p.table.rows.map(r => r.join(': ')) : p.replace(/^# /, '')); return [
