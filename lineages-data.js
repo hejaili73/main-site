@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    تقرأ هذه الملفات: lineages.html، والبحث الشامل (search-sources.js).
 
-   لإضافة تبويب جديد (Harb, Juhaynah, Tribes Today, Migrations, Arab World, World, Families):
+   لإضافة تبويب جديد (Juhaynah, Tribes Today, Migrations, Arab World, World, Families):
      1. أنشئ ملف بياناته، مثل lineages-harb.js ، وأوله:   LINEAGES.add({ tab: 'harb', pages: [...], tribes: [...] });
      2. أضف سطره في TABS أدناه: { id: 'harb', en: 'Harb', ar: 'حرب', icon: 'fa-...', files: ['lineages-harb.js'] }
         ومنه يُحمّل الملف ويظهر التبويب. فلا يُضاف قبل أن تُكتب مادته. ولا يُعدّل lineages.html.
@@ -13,6 +13,7 @@
    الملفات:   lineages-data.js  هذا     lineages-map.js  رسم الخارطة     lineages-ancient.js  الشجرة والخارطة والأيام والألقاب
               lineages-tribes-*.js  بطاقات القبائل القديمة: mudar مضر، rabia ربيعة وإياد وعك، qahtan قحطان، qudaa قضاعة والبائدة
               lineages-companions.js  الصحابة من القبائل
+              lineages-harb.js و lineages-harb-branches.js و lineages-harb-history.js و lineages-harb-life.js  تبويب حرب
 
    الروابط:   lineages.html#about            تبويب
               lineages.html#about/dna        صفحة فيه
@@ -28,6 +29,7 @@
                               وخصائص العقدة اختيارية: s سطر عنها · t معرّف بطاقتها · k وصف قصير بجانب الاسم · g درجة الخلاف 3 أو 4 وwhy سببه · c لون الفرع كله · src مصادر · more كتل · aka أسماء للبحث
                               وللصفحة: open [المفتوح أول مرة] · hint · legend · top كتل فوقها · src مصدر عام
               type 'map'      tribes [[معرّف القبيلة, طول, عرض, رتبة 1 للأهم, سطر]] و places [[معرّف, الاسم القديم, طول, عرض, اليوم, سطر, مصادر]]
+                              ولها اختيارًا: center [طول, عرض] و zoom موضع الفتح · routes الدروب [{ ar, at: [[طول, عرض]], dash }] · kin مفتاح الألوان
               type 'tribes' قائمة البطاقات · 'fate' جدول من القديم إلى اليوم · 'days' الأيام (days) · 'compare' المقارنة · 'men' الصحابة
      tribes   بطاقات القبائل: { id, ar, short اسم الخارطة, en, aka, gr مجموعتها في GROUPS, root أصلها في ROOTS, node عقدتها إن خالفت id, sum, facts [[عنوان, نص]],
               line [سلسلة النسب من القبيلة إلى أعلى], lineG درجتها, lineS مصدرها ، ثم حقول البطاقة وكل واحد كتل:
@@ -51,7 +53,8 @@
         TABS: [
             {"id":"about","en":"About","ar":"عن الأنساب","icon":"fa-circle-info","files":["lineages-data.js"]},
             {"id":"ancient","en":"Ancient Tribes","ar":"القبائل القديمة","icon":"fa-people-roof","files":["lineages-map.js","lineages-ancient.js","lineages-tribes-mudar.js","lineages-tribes-rabia.js","lineages-tribes-qahtan.js","lineages-tribes-qudaa.js","lineages-companions.js"]},
-            {"id":"companions","en":"Companions","ar":"الصحابة من القبائل","icon":"fa-user-group","files":["lineages-companions.js"],"all":1}
+            {"id":"companions","en":"Companions","ar":"الصحابة من القبائل","icon":"fa-user-group","files":["lineages-companions.js"],"all":1},
+            {"id":"harb","en":"Harb","ar":"حرب","icon":"fa-mountain-sun","files":["lineages-map.js","lineages-harb.js","lineages-harb-branches.js","lineages-harb-history.js","lineages-harb-life.js"]}
         ],
         GRADES: { 1: ['متفق عليه', 'لم يُعرف فيه خلاف بين النسابين المعتمدين'], 2: ['قول الأكثر', 'قال به أكثرهم، وخالف بعضهم'], 3: ['مختلف فيه', 'فيه قولان فأكثر، ولكل قول من قال به ودليله'], 4: ['ضعيف', 'قول انفرد به من لا يُعتمد، أو خالف ما هو أثبت منه'] },
         ROOTS: { adnan: { ar: 'عدنان', c: 'var(--adnan)' }, qahtan: { ar: 'قحطان', c: 'var(--qahtan)' }, qudaa: { ar: 'قضاعة', c: 'var(--qudaa)' }, baida: { ar: 'البائدة', c: 'var(--baida)' } },
