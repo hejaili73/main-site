@@ -50,7 +50,7 @@
         // يظهر التبويب بمجرد إضافة سطره هنا
         TABS: [
             {"id":"about","en":"About","ar":"عن الأنساب","icon":"fa-circle-info","files":["lineages-data.js"]},
-            {"id":"ancient","en":"Ancient Tribes","ar":"القبائل القديمة","icon":"fa-people-roof","files":["lineages-map.js","lineages-ancient.js","lineages-tribes-mudar.js","lineages-tribes-rabia.js","lineages-tribes-qahtan.js"]}
+            {"id":"ancient","en":"Ancient Tribes","ar":"القبائل القديمة","icon":"fa-people-roof","files":["lineages-map.js","lineages-ancient.js","lineages-tribes-mudar.js","lineages-tribes-rabia.js","lineages-tribes-qahtan.js","lineages-tribes-qudaa.js"]}
         ],
         GRADES: { 1: ['متفق عليه', 'لم يُعرف فيه خلاف بين النسابين المعتمدين'], 2: ['قول الأكثر', 'قال به أكثرهم، وخالف بعضهم'], 3: ['مختلف فيه', 'فيه قولان فأكثر، ولكل قول من قال به ودليله'], 4: ['ضعيف', 'قول انفرد به من لا يُعتمد، أو خالف ما هو أثبت منه'] },
         ROOTS: { adnan: { ar: 'عدنان', c: 'var(--adnan)' }, qahtan: { ar: 'قحطان', c: 'var(--qahtan)' }, qudaa: { ar: 'قضاعة', c: 'var(--qudaa)' }, baida: { ar: 'البائدة', c: 'var(--baida)' } },

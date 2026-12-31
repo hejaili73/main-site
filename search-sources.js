@@ -203,7 +203,7 @@
                 ...list.filter(a => !a.hide && P.peoples.some(p => JSON.stringify(p).includes(`"a":"${a.key}"`))).map(a => ({ u: 'peoples.html?author=' + a.key, ref: 'aut:' + a.key, ar: a.ar, kind: 'قائل', sum: [a.who, a.date].filter(Boolean).join('، ') }))
             ]; } },
 
-        { key: 'lineages', ar: 'الأنساب', en: 'Lineages', group: 'history', page: 'lineages.html', kind: 'قبيلة', files: ['lineages-data.js', 'lineages-ancient.js', 'lineages-tribes-mudar.js', 'lineages-tribes-rabia.js', 'lineages-tribes-qahtan.js'],
+        { key: 'lineages', ar: 'الأنساب', en: 'Lineages', group: 'history', page: 'lineages.html', kind: 'قبيلة', files: ['lineages-data.js', 'lineages-ancient.js', 'lineages-tribes-mudar.js', 'lineages-tribes-rabia.js', 'lineages-tribes-qahtan.js', 'lineages-tribes-qudaa.js'],
             cards: (w) => { const L = w.LINEAGES, cut = ({ line, lineS, node, gr, root, tab, links, ...r }) => r; return [
                 ...L.tribes.map(t => ({ id: t.id, ar: t.ar, en: t.en, aka: t.aka || [], sum: plain(t.sum), names: (t.names || []).map(n => [n[0], `${n[1]}، ${t.ar}`]), body: { ...cut(t), men: (L.men.by[t.id] || {}).top, rest: ((L.men.by[t.id] || {}).rest || []).join('، ') } })),
                 ...L.pages.map(p => ({ id: `${p.tab}/${p.id}`, ar: /الأنساب|النسب|القبائل|العرب|النساب/.test(p.ar) ? p.ar : `${p.ar} (الأنساب)`, en: p.en, kind: 'باب', sum: plain(p.sum || ''),
