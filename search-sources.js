@@ -417,7 +417,7 @@
                     ...R.weak.map(x => ({ id: 'la-yasih/' + x.id, ar: x.ar, kind: 'لا يصح', sum: x.v, body: said(x.x) }))];
             } },
 
-        { key: 'akhlaq', ar: 'محاسن الأخلاق وأضدادها', en: 'Character', group: 'islamic', page: 'akhlaq.html', kind: 'خلق', late: true, files: ['akhlaq-data.js', /*<AKHLAQ>*/'akhlaq-1.js', 'akhlaq-2.js'/*</AKHLAQ>*/],
+        { key: 'akhlaq', ar: 'محاسن الأخلاق وأضدادها', en: 'Character', group: 'islamic', page: 'akhlaq.html', kind: 'خلق', late: true, files: ['akhlaq-data.js', /*<AKHLAQ>*/'akhlaq-1.js', 'akhlaq-2.js', 'akhlaq-3.js', 'akhlaq-4.js'/*</AKHLAQ>*/],
             cards: (w) => {
                 const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾').replace(/<\/?b>/g, '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).map(said) : v;   // الآيات يجدها قسم القرآن
                 const K = w.AKHLAQ;
