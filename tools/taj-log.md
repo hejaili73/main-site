@@ -8,7 +8,7 @@
 
 ## الإضافة العربية الكبرى: المجموعات
 خذ أول مجموعة غير محجوزة، واكتب عندها «قيد العمل»، وارفع السجل فورًا. فإذا أتممتها فاكتب «تمت» وخذ التي بعدها.
-- **المجموعة (أ):** صدر الإسلام والأمويون، والعباسيون — **قيد العمل** (31 ديسمبر 2026)
+- **المجموعة (أ):** صدر الإسلام والأمويون، والعباسيون — **تمت** (1 يناير 2027)
 - **المجموعة (ب):** الأندلس والمغرب، والأيوبيون والمماليك، والعرب في العصر الحديث والمهجر — غير محجوزة
 - **المجموعة (ج):** رفوف جديدة: الجاهلية وملوك العرب، والفاطميون وملوك الطوائف في المشرق (بنو بويه والحمدانيون)، ونساء العرب، والعلماء والزهاد — غير محجوزة
 
@@ -42,17 +42,18 @@
 - **واعدة لم تُكتب:** كاترين السيينية إلى غريغوريوس الحادي عشر (نصها في غوتنبرغ 7403)، وبترارك إلى شيشرون، ولوبوس الفريري في طلب الكتب، وأونفيم الطفل من نوفغورود، وستيفن بلوا إلى أديل من أنطاكية
 
 ## صدر الإسلام والأمويون (early-islam)
-- **الحال:** 12 رسالة
-- **المكتوب:** prophet-heraclius، musaylima، khalid-persia، umar-abu-musa، umar-amr-famine، umar-nile، muawiya-rum، abdulmalik-hajjaj، hasan-dunya، umar2-adi، nasr-marwan، abdulhamid-family
-- **ما بُحث:** الطبري، وفتوح مصر، والعقد الفريد، والجهشياري، والصحيحان
-- **واعدة لم تُكتب:** علي إلى معاوية وجوابه، وكتاب النبي ﷺ إلى كسرى والنجاشي، والوليد وقتيبة، وزياد ومعاوية، وبرديات قرة بن شريك، وكتاب الحسن إلى معاوية
-- **رُفضت:** رسائل بين عمر وهرقل من الكتب المتأخرة: لا سند لها
+- **الحال:** 63 رسالة
+- **المكتوب:** prophet-heraclius، musaylima، khalid-persia، umar-abu-musa، umar-amr-famine، umar-nile، muawiya-rum، abdulmalik-hajjaj، hasan-dunya، umar2-adi، nasr-marwan، abdulhamid-family، kaab-ghassan، uqaysh-adim، prophet-negus، prophet-khosrow، abubakr-khalid، abubakr-ahd، khalid-iyad، umar-taun، umar-utba، muadh-umar، umar-amr-wealth، umar-sharib، umar-abu-jandal، abu-mukhtar، salman-abu-darda، aisha-muawiya، ali-ibn-abbas، ali-hasan-wasiyya، ali-ibn-hunayf، najda-ibn-abbas، ibn-umar-bay-a، hanafiyya-husayn، kufa-husayn، hajjaj-qatari، muhallab-hajjaj، muhallab-fath، hajjaj-walid-sira، abdulaziz-abdulmalik، sulayman-walid، qutayba-three، yazid-hisham، fartuna، umar2-captives، umar2-candles، umar2-jabi، hasan-umar2-short، hasan-umar2-just، shurayh-taun، ghaylan-ibn، ibn-muawiya-itab، ibn-muawiya-habs، abu-muslim-saif، umar2-shat، walid-rum، shurayh-muallim، abu-aswad-juraz، najda-nafi، bakr-dua، umar-ibnuhu، ali-husayn-zawaj، hind-umar2
+- **ما بُحث:** الصحيحان والسنن، والطبري، وابن سعد، والبلاذري، وفتوح مصر، والعقد الفريد، وعيون الأخبار، والبيان والتبيين، والكامل للمبرد والتعازي له، وحلية الأولياء، ونهج البلاغة بمقابلة ما قبله، والأموال لأبي عبيد، والتذكرة الحمدونية، ونثر الدر
+- **واعدة لم تُكتب:** برديات قرة بن شريك (نصها يحتاج إلى نشرة موثوقة)، وعثمان إلى الأمصار في جمع المصاحف (الخبر في البخاري بلا نص الكتاب)، والحجاج إلى الوليد في جواب التعزية (المدائني 50)، وملك الروم إلى عبد الملك في لحم الجمل (العقد 2: 72)، وقيصر وألغازه لمعاوية (العقد 2: 71)، وعبد الملك وأخوه محمد في فتح مصر
+- **رُفضت:** مراسلات علي ومعاوية المطولة في صفين: أكثرها من طريق أبي مخنف ونصر بن مزاحم، وهما متروكان، وفيها ما لا يثبت عن الصحابة. ورسائل بين عمر وهرقل من الكتب المتأخرة: لا سند لها. وكتاب المقوقس: نسخه المتداولة متأخرة
 
 ## العباسيون (abbasid)
-- **الحال:** 7 رسالة
-- **المكتوب:** mansur-nafs-zakiyya، aslami-mahdi، dead-to-dead، rashid-nikephoros، tahir-victory، zubayda-mamun، tahir-son
-- **ما بُحث:** الطبري في خلافة المنصور والمهدي والرشيد والأمين والمأمون
-- **واعدة لم تُكتب:** ابن المقفع في الصحابة، والجاحظ إلى ابن الزيات، وبديع الزمان والخوارزمي، والصابي، وأبو العيناء، والمعتصم وتوفيل، وأبو حيان إلى أبي الوفاء
+- **الحال:** 62 رسالة
+- **المكتوب:** mansur-nafs-zakiyya، aslami-mahdi، dead-to-dead، rashid-nikephoros، tahir-victory، zubayda-mamun، tahir-son، abu-muslim-mansur، mansur-salm، awzai-lubnan، ibn-mubarak-fudayl، ibn-mubarak-ulayya، khalil-sulayman، musa-rashid، yahya-rashid، abdulmalik-fakiha، kisai-raqashi، khatam-fadl، ibrahim-mamun، amr-jund، amr-shafaa، attabi-ana، ahmad-yusuf-gift، suli-zayyat، suli-anat، hasan-matar، rawda-jawab، ayyam-hajr، said-nawruz، jahiz-zaman، abu-ayna-donkey، abu-ayna-zar، ibn-muqaffa-bint، atahiya-habs، ibn-muqla-habs، jahiz-zayyat، sahl-bukhl، abu-yusuf-rashid، umm-tazawwajat، dabba-taziya، sufyan-rashid-fake، sufyan-abbad، tulun-abbas، ikhshid-romanos، mamun-theophilos، fadl-said، tuffaha، ibn-sammak-rashid، ibn-mutazz-muaddib، ibn-mukram-tanassul، majnun-majnun، hait-waqa، marid-ab، yahya-shair-marid، mutasim-tahir، ishaq-mawsili، hakim-hajr، kullaka، maazul، ibn-azhar-aqlam، hasan-sahl-marid، imraa-abiha
+- **ما بُحث:** الطبري، والعقد الفريد (فصول المودة والعتاب والتنصل والشكر والزيارة، ج4)، وعيون الأخبار، وزهر الآداب، وصبح الأعشى ج7، والبصائر، ونثر الدر، والتذكرة الحمدونية، والموشى، ورسائل الجاحظ والبخلاء، ورسائل البلغاء لكرد علي، والفرج بعد الشدة، ومعجم الأدباء، وحلية الأولياء، وكتاب الخراج
+- **واعدة لم تُكتب:** رسالة ابن المقفع في الصحابة (سياسية طويلة)، وتهاني الولاية والحج والفطام (عيون الأخبار 3: 80–83)، وابن المدبر في جواب العتاب (العقد 4: 313)، وابن المقفع في تعزية بنت (رسائل البلغاء)، ورسائل برثا ملكة الإفرنج إلى المكتفي (لم نجد نصها في الكتب التي عندنا)، ورسالة الشافعي وابن مهدي (لم نجد نص كتاب بينهما)، والمعتصم وتوفيل
+- **رُفضت:** رسالة سفيان إلى الرشيد: مصنوعة، وكُتبت مع بيان ذلك.
 
 ## الأندلس والمغرب (andalus)
 - **الحال:** 7 رسالة
