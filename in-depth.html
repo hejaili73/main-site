@@ -581,6 +581,22 @@
         .reck-out h4 { font: 700 15px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
         .reck-out strong { display: block; font: 800 22px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
 
+        /* قائمة تُعلَّم بالضغط */
+        .ticks h4 { font: 800 19px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
+        .ticks-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .ticks-n { font-weight: 700; color: var(--ink-soft); }
+        .ticks-top .opt:disabled { opacity: .45; cursor: default; }
+        .ticks-bar { height: 8px; margin: 10px 0 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
+        .ticks-bar i { display: block; width: 0; height: 100%; border-radius: 4px; background: var(--dep-tx); transition: width .25s; }
+        .ticks fieldset { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; }
+        .ticks legend { padding: 0; font: 700 15.5px/1.7 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .ticks label { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; margin-top: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); font-size: 17px; line-height: 1.7; cursor: pointer; }
+        .ticks label:hover { border-color: var(--dep-bd); }
+        .ticks input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--dep-tx); cursor: pointer; }
+        .ticks label:has(:checked) { border-color: var(--dep-bd); background: var(--dep-bg); }
+        .ticks label:has(:checked) span { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+        @media (prefers-reduced-motion: reduce) { .ticks-bar i { transition: none; } }
+
         /* رحلة المقاييس: شريط يُسحب من الأصغر إلى الأكبر، فتبتعد الصورة وتتبدل البطاقة */
         .scales-view { position: relative; height: 340px; border-radius: 16px; background: #141a38; overflow: hidden; direction: ltr; touch-action: pan-y; }
         .scales-view .lay { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform, opacity; }
@@ -600,6 +616,11 @@
         .gauge-kg input { width: 130px; min-height: 48px; padding: 2px 14px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); color: var(--ink); font: 700 18px 'Inter', 'Tajawal', sans-serif; }
         .stride .gauge-kg, .stride .sift-row { margin-top: 14px; }
         .stride .opt.is-sign { min-height: 48px; }
+        .lots .lot-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; line-height: 1.6; }
+        .lots .lot-row b { color: var(--ink-strong); white-space: nowrap; }
+        .lots small { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+        .lots article > i { display: block; height: 10px; border-radius: 5px; }
+        .lots .lot-note { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
         .colds-bar { position: relative; display: flex; gap: 2px; height: 34px; margin: 26px 0 14px; }
         .colds-bar > i { display: block; border-radius: 6px; opacity: .55; }
         .colds-bar > i.is-on { opacity: 1; }
@@ -1572,6 +1593,36 @@
             chillOut();
         };
 
+        /* لو وُلدت في…: بلدان يُختاران فتظهر أرقامهما، من lots في ملف الموضوع. والاقتراع بعدد السكان. والمختار يبقى في الذاكرة وحدها */
+        BLOCKS.lots = () => `<div class="reck gauge stride lots" ${UNIT} data-lots></div>`;
+        const lotNum = (n, I) => n.toLocaleString('en', { maximumFractionDigits: I.dec || 0, minimumFractionDigits: I.dec || 0 });
+        const lotsHtml = (L, w) => {
+            const two = ['a', 'b'].map(k => L.rows.find(r => r.id === w[k]));
+            if (two[0] === two[1]) return '<p class="bad">اختر بلدين مختلفين.</p>';
+            const line = (I, i, r, c) => {
+                const v = r.v[i], old = v && v[1] !== I.year;
+                return `<div class="lot-row"><span>${esc(r.ar)}${old ? ` <small>(${v[1]}م)</small>` : ''}</span><b>${v ? lotNum(v[0], I) : 'لا رقم حديث'}</b></div>${v ? `<i style="width:${Math.max(1.5, v[0] / I.top * 100).toFixed(1)}%;background:${c}"></i>` : ''}`;
+            };
+            const life = two.map(r => r.v[0][0]), gap = Math.abs(life[0] - life[1]), [more, less] = life[0] >= life[1] ? two : [two[1], two[0]];
+            return `<p>${gap < .5 ? 'العمر المتوقع في البلدين متقارب.' : `العمر المتوقع عند الولادة في <b>${esc(more.ar)}</b> أطول منه في <b>${esc(less.ar)}</b> بنحو <b>${gap.toFixed(1)}</b> سنة.`}</p>
+                <div>${L.inds.map((I, i) => `<article><h4>${esc(I.ar)} <small>${I.year}م</small></h4>${line(I, i, two[0], '#3f51c4')}${line(I, i, two[1], '#d0562f')}<p class="lot-note">${esc(I.unit)}. العالم: ${lotNum(I.world, I)}</p></article>`).join('')}</div>`;
+        };
+        const paintLots = (only) => {
+            const box = contentEl.querySelector('[data-lots]'); if (!box) return;
+            const L = now.lots, w = now.lot, pick = (k, t) => `<label><span>${t}</span><select data-lot="${k}" autocomplete="off">${L.rows.map(r => `<option value="${r.id}" ${r.id === w[k] ? 'selected' : ''}>${esc(r.ar)}</option>`).join('')}</select></label>`;
+            if (only) { now.moved = true; ['a', 'b'].forEach(k => { box.querySelector(`[data-lot="${k}"]`).value = w[k]; }); box.querySelector('.lots-out').innerHTML = lotsHtml(L, w); return; }
+            box.innerHTML = `<h4 class="lead">لو وُلدت في…</h4>
+                <div class="lex-menus">${pick('a', 'الأول')}${pick('b', 'الثاني')}</div>
+                <div class="sift-row" style="margin-top:12px"><button type="button" class="opt" data-lot-draw>اقترع لي بلدين</button></div>
+                <div class="reck-out lots-out" aria-live="polite">${lotsHtml(L, w)}</div>
+                <p style="margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)">${esc(L.note)}</p>`;
+        };
+        const drawLots = () => {
+            const L = now.lots, all = L.rows.reduce((n, r) => n + r.pop, 0), one = () => { let x = Math.random() * all; return (L.rows.find(r => (x -= r.pop) < 0) || L.rows[0]).id; };
+            const a = one(); let b = one(); while (b === a) b = one();
+            Object.assign(now.lot, { a, b }); paintLots(true);
+        };
+
         /* مواسم البرد: مواعيدها في colds من ملف الموضوع، واليوم من ساعة الجهاز. والأيام تُعد من أول المواسم، فلا يقطعها رأس السنة */
         BLOCKS.colds = () => `<div class="reck gauge stride" ${UNIT} data-colds></div>`;
         const paintColds = (pick) => {
@@ -1587,6 +1638,23 @@
                 <div class="sift-row" role="group" aria-label="المواسم">${S.map(x => `<button type="button" class="opt" data-colds-pick="${x.id}" aria-pressed="${x === show}"><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${x.c}" aria-hidden="true"></i> ${esc(x.ar)}</button>`).join('')}</div>
                 <div class="reck-out colds-out" aria-live="polite"><h4 class="lead">${esc(show.ar)}: ${day(show.a)} – ${day(show.b - 1)}</h4><p>${show.b - show.a} يومًا. ${rich(show.text)}</p>
                 <ul>${T.filter(x => x.a >= show.a && x.a < show.b).map(x => `<li class="${inIt(x) ? 'is-now' : ''}"><b>${esc(x.ar)}</b>، من ${day(x.a)} إلى ${day(x.b - 1)}: «${esc(x.saj)}». ${esc(x.mean)}</li>`).join('')}</ul></div>`;
+        };
+
+        /* قائمة تُعلَّم بالضغط: { ticks: { id, title, groups } }. العلامات في الجهاز وحده، لكل موضوع وقائمة: { "strong-start/start": ["niyya", ...] } */
+        const ticksAll = () => { try { return JSON.parse(localStorage.getItem('in-depth-ticks') || '{}') || {}; } catch (e) { return {}; } };
+        BLOCKS.ticks = (c) => `<div class="reck ticks" ${UNIT} data-ticks="${esc(c.id)}">
+            <h4>${esc(c.title)}</h4><div class="ticks-top"><p class="ticks-n" role="status"></p><button type="button" class="opt" data-ticks-clear>امسح العلامات</button></div><div class="ticks-bar" aria-hidden="true"><i></i></div>
+            ${c.groups.map(([t, items]) => `<fieldset><legend>${esc(t)}</legend>${items.map(([k, x]) => `<label><input type="checkbox" data-tick="${esc(k)}"><span>${rich(x)}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
+        const ticksCount = (box) => {
+            const all = [...box.querySelectorAll('[data-tick]')], n = all.filter(x => x.checked).length;
+            box.querySelector('.ticks-n').textContent = n === all.length ? 'اكتملت القائمة. توكل على الله وابدأ' : `${n} من ${all.length}`;
+            box.querySelector('.ticks-bar i').style.width = n / all.length * 100 + '%'; box.querySelector('[data-ticks-clear]').disabled = !n;
+        };
+        const paintTicks = (box) => { const on = ticksAll()[now.t.id + '/' + box.dataset.ticks] || []; box.querySelectorAll('[data-tick]').forEach(x => { x.checked = on.includes(x.dataset.tick); }); ticksCount(box); };
+        const ticksSave = (box) => {
+            const a = ticksAll(), k = now.t.id + '/' + box.dataset.ticks, on = [...box.querySelectorAll('[data-tick]')].filter(x => x.checked).map(x => x.dataset.tick);
+            if (on.length) a[k] = on; else delete a[k];
+            try { localStorage.setItem('in-depth-ticks', JSON.stringify(a)); } catch (e) { } ticksCount(box);
         };
 
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
@@ -1906,7 +1974,7 @@
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), s = store.get(t.id);
             if (!home.seen) home.page = pageOf(t);     // فُتح من رابط مباشر: العودة إلى صفحته
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, chill: d.chill, cold: d.chill && { t: String(Math.abs(d.chill.ready[0][1])), v: String(d.chill.ready[0][2]), below: d.chill.ready[0][1] < 0 }, colds: d.colds, rolls: d.rolls, rs: Object.fromEntries(Object.entries(d.rolls || {}).map(([k, R]) => [k, rollStart(Object.assign(R, { id: k }))])), boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, chill: d.chill, cold: d.chill && { t: String(Math.abs(d.chill.ready[0][1])), v: String(d.chill.ready[0][2]), below: d.chill.ready[0][1] < 0 }, colds: d.colds, rolls: d.rolls, rs: Object.fromEntries(Object.entries(d.rolls || {}).map(([k, R]) => [k, rollStart(Object.assign(R, { id: k }))])), boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), lots: d.lots, lot: d.lots && { a: d.lots.start[0], b: d.lots.start[1] }, walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -1943,7 +2011,7 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-chill],[data-colds],[data-board],[data-quiz],[data-roll],[data-lives]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-chill],[data-colds],[data-lots],[data-board],[data-quiz],[data-roll],[data-lives]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
@@ -1957,6 +2025,8 @@
             paintStride();
             paintChill();
             paintColds();
+            paintLots();
+            contentEl.querySelectorAll('[data-ticks]').forEach(paintTicks);
             contentEl.querySelectorAll('[data-board]').forEach(paintBoard);
             contentEl.querySelectorAll('[data-roll]').forEach(b => paintRoll(b));
             contentEl.querySelectorAll('[data-lives]').forEach(b => paintLives(b, +b.querySelector('input').value));
@@ -2173,10 +2243,12 @@
             if (d.take) { takeBody(d.take); return; }
             if (d.coldSign || d.coldReady) { chillAct(d); return; }
             if (d.coldsPick) { now.moved = true; paintColds(d.coldsPick); contentEl.querySelector(`[data-colds-pick="${d.coldsPick}"]`).focus({ preventScroll: true }); return; }
+            if (d.lotDraw != null) { drawLots(); return; }
             if (d.pace) { now.walk.pace = d.pace; strideOut(); return; }
             if (d.steps) { now.walk.steps = d.steps; contentEl.querySelector('[data-walk="steps"]').value = d.steps; strideOut(); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
             if (d.calBy) { calAct(d.calBy); return; }
+            if ('ticksClear' in d) { const box = b.closest('[data-ticks]'); box.querySelectorAll('[data-tick]').forEach(x => { x.checked = false; }); ticksSave(box); box.querySelector('[data-tick]').focus({ preventScroll: true }); return; }
             if (d.quizPick) { quizPick(b); return; }
             if ('quizAgain' in d) { quizAgain(b.closest('[data-quiz]')); return; }
             if (b.closest('[data-board]')) { boardAct(b); return; }
@@ -2219,6 +2291,8 @@
             if (ev.target.matches('select')) { lexAct(`${ev.target.dataset.lexMenu}:${ev.target.value}`); return; }
             now.moved = true; now.look.q = ev.target.value; now.look.n = LEX_PAGE(); clearTimeout(typing); typing = setTimeout(() => { if (now) paintLex(); }, 90);
         });
+        document.addEventListener('change', (ev) => { if (now && ev.target.matches('[data-lot]')) { now.lot[ev.target.dataset.lot] = ev.target.value; paintLots(true); } });
+        document.addEventListener('change', (ev) => { if (now && ev.target.matches('[data-tick]')) ticksSave(ev.target.closest('[data-ticks]')); });
         document.addEventListener('change', (ev) => { if (now && ev.target.matches('.scales-range')) scalesTo(Math.round(+ev.target.value), true); });
         // ما يُحفظ من بطاقة في «قُطوف» يحمل رابط كلمتها، فيعود إليها وإن لم تكن من أول ما يُعرض
         contentEl.addEventListener('pointerdown', (ev) => {
@@ -2304,7 +2378,7 @@
         /* ------------------------------ الخارطة: ترسم أشكال geography-map.js ------------------------------ */
 
         const MAP_HINT = 'اضغط علامة على الخارطة أو اسمًا من القائمة لتقرأ عنه.';
-        const hintOf = (m) => m.routes ? 'اختر من القائمة لترى الطريق وحده وتقرأ عنه.' : MAP_HINT;
+        const hintOf = (m) => m.routes ? 'اختر من القائمة لترى الطريق وحده وتقرأ عنه.' : m.lands && !m.marks && !m.areas ? 'كبّر الخارطة لترى أسماء البلدان.' : MAP_HINT;
         const shape = (kind, x, y, r) => kind === 'star' ? Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .48 : r * 1.15; return [x + Math.cos(a) * q, y + Math.sin(a) * q]; })
             : kind === 'diamond' ? [[x, y - r], [x + r, y], [x, y + r], [x - r, y]]
             : Array.from({ length: 20 }, (_, i) => [x + Math.cos(i * Math.PI / 10) * r * .85, y + Math.sin(i * Math.PI / 10) * r * .85]);

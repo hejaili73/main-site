@@ -18,7 +18,7 @@
 
    ما تكتبه، بترتيب تحميله في search.html:
      search-index.js   العناوين: الرابط والأسماء والنوع والرقم. وبه تظهر أول نتيجة
-     search-late.js    عناوين الأقسام الكبيرة التي عليها late: true، وتُحمّل بعد أول نتيجة
+     search-late.js    عناوين الأقسام الكبيرة، وتُحمّل بعد أول نتيجة. تختارها الأداة بنفسها، انظر GOAL أدناه
      search-sums.js    أوصاف البطاقات
      search-more.js    أيام السنة، والأعلام داخل البطاقات، والروابط بين الأقسام
      search-years.js   السنوات. يُحمّل عند البحث بسنة
@@ -32,6 +32,9 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = req
 const ROOT = path.join(__dirname, '..'), CHECK = process.argv.includes('--check');
 // أقصى الحجم مضغوطًا: ما يُحمّل قبل ظهور أول نتيجة، ثم كل ملف يُحمّل بعده. ومن تجاوزه يُقسَّم، ولا يُرفع الحد
 const LIMIT = { first: 250 * 1024, later: 400 * 1024 };
+// الهدف لما يُحمّل قبل أول نتيجة. إذا تجاوزه نقلت الأداة أكبر الأقسام إلى search-late.js، واحدًا بعد آخر، حتى يعود تحته.
+// فلا يُحسب حجم عند إضافة بطاقات. وlate: true في search-sources.js يبقى لمن أراد نقل قسم بعينه. ومواضيع In Depth وعناوين أقسامها تظهر مع أول نتيجة دائمًا، من ملفيها
+const GOAL = 170 * 1024;
 const SKIP = {
     'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'islamic.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',
@@ -96,14 +99,23 @@ if (wrong.length) { console.error('لم يُكتب فهرس البحث:\n  ' + [
 
 /* ---------- 4. العناوين والأسماء والأوصاف ---------- */
 const cut = (s, n) => { s = plain(s); if (s.length <= n) return s; const t = s.slice(0, n); return t.slice(0, Math.max(t.lastIndexOf(' '), n - 20)).replace(/[،.؛:\s]+$/, '') + '…'; };
-// أقسام late آخرها، لأن بقية الملفات تشير إلى البطاقة برقمها
-const live = cards.filter(c => !c.quiet && !c.own && !c.src.days), shown = [...live.filter(c => !c.src.late), ...live.filter(c => c.src.late)], at = new Map(shown.map((c, i) => [c, i]));
+const live = cards.filter(c => !c.quiet && !c.own && !c.src.days);
 const trim = (r) => { while (r.length && (r[r.length - 1] === '' || r[r.length - 1] === undefined)) r.pop(); return r; };
-const index = {}, lateIndex = {}, sums = shown.map(c => cut(c.sum || '', 150));   // الوصف في موضع بطاقته
-shown.forEach((c, i) => {
+const js = (r) => JSON.stringify(r), rows = (o) => '{\n' + Object.entries(o).map(([k, l]) => `${js(k)}:[\n${l.map(js).join(',\n')}\n]`).join(',\n') + '\n}';
+const gz = (s) => zlib.gzipSync(s, { level: 6 }).length, kb = (n) => Math.round(n / 1024) + ' كيلوبايت';
+const titles = {};   // صفوف كل قسم
+live.forEach(c => {
     const aka = [...new Set([].concat(c.aka || []).map(plain).filter(a => a && a !== c.ar && a !== c.en))].join('|');
-    const to = c.src.late ? lateIndex : index; (to[c.src.key] = to[c.src.key] || []).push(trim([c.u || c.id, plain(c.ar), plain(c.en || ''), aka, c.kind && c.kind !== c.src.kind ? c.kind : '', c.no || '', sums[i] ? '' : 1]));   // آخرها: 1 لما لا وصف له
+    (titles[c.src.key] = titles[c.src.key] || []).push(trim([c.u || c.id, plain(c.ar), plain(c.en || ''), aka, c.kind && c.kind !== c.src.kind ? c.kind : '', c.no || '', cut(c.sum || '', 150) ? '' : 1]));   // آخرها: 1 لما لا وصف له
 });
+// ما يُؤجل إلى search-late.js: ما عليه late، ثم الأكبر فالأكبر حتى يبلغ الملف الأول هدفه
+const late = new Set(S.SOURCES.filter(s => s.late).map(s => s.key)), moved = [], pick = (on) => Object.fromEntries(Object.entries(titles).filter(([k]) => late.has(k) === on));
+const base = ['search-sources.js', 'in-depth-topics.js', 'in-depth-index.js'].reduce((n, f) => n + gz(read(f)), 0);
+const bySize = Object.keys(titles).filter(k => !late.has(k)).map(k => [k, gz(rows({ [k]: titles[k] }))]).sort((a, b) => b[1] - a[1]);
+while (base + gz(rows(pick(false))) > GOAL - 512 && bySize.length > 1) { const [k] = bySize.shift(); late.add(k); moved.push(k); }
+const index = pick(false), lateIndex = pick(true);
+// أقسام late آخرها، لأن بقية الملفات تشير إلى البطاقة برقمها
+const shown = [...live.filter(c => !late.has(c.src.key)), ...live.filter(c => late.has(c.src.key))], at = new Map(shown.map((c, i) => [c, i])), sums = shown.map(c => cut(c.sum || '', 150));   // الوصف في موضع بطاقته
 
 /* ---------- 5. الأعلام داخل البطاقات ---------- */
 const names = [], once = new Set();
@@ -167,18 +179,16 @@ const inline = {};
 S.SOURCES.filter(s => s.inline).forEach(s => { inline[s.key] = shown.filter(c => c.src === s).map(c => [at.get(c), texts(c.body)]); });
 
 /* ---------- الكتابة ---------- */
-const js = (r) => JSON.stringify(r), rows = (o) => '{\n' + Object.entries(o).map(([k, l]) => `${js(k)}:[\n${l.map(js).join(',\n')}\n]`).join(',\n') + '\n}';
 const packs = [
     ['search-index.js', 'index', 'عناوين البطاقات وأسماؤها', `window.SEARCH_INDEX = ${rows(index)};\n`],
-    ['search-late.js', 'late', 'عناوين الأقسام التي عليها late في search-sources.js، وتُحمّل بعد أول نتيجة', `window.SEARCH_LATE = ${rows(lateIndex)};\n`],
+    ['search-late.js', 'late', 'عناوين الأقسام الكبيرة، وتُحمّل بعد أول نتيجة', `window.SEARCH_LATE = ${rows(lateIndex)};\n`],
     ['search-sums.js', 'sums', 'أوصاف البطاقات، بترتيبها في search-index.js', `window.SEARCH_SUMS = [\n${sums.map(js).join(',\n')}\n];\n`],
     ['search-more.js', 'more', 'أيام السنة، والأعلام داخل البطاقات، والروابط بين الأقسام', `window.SEARCH_MORE = {\n"names":[\n${names.map(js).join(',\n')}\n],\n"dep":${js(depAt)},\n"refs":${js(refs)},\n"of":${js(of)},\n"to":${js(to)},\n"said":${js(said)},\n"days":{\n${Object.entries(days).map(([k, d]) => `${js(k)}:${js(d)}`).join(',\n')}\n},\n"hijri":${js(hijri)},\n"inline":${js(inline)}\n};\n`],
     ['search-years.js', 'years', 'السنوات', `window.SEARCH_YEARS = [\n${years.map(js).join(',\n')}\n];\n`]
 ];
 const version = crypto.createHash('sha256').update(packs.map(p => p[3]).join('')).digest('hex').slice(0, 12);
 const files = Object.fromEntries(packs.map(([f, key, what, text]) => [f, `/* فهرس البحث: ${what}. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */\n(window.SEARCH_V = window.SEARCH_V || {}).${key} = "${version}";\n${text}`]));
-const gz = (s) => zlib.gzipSync(s, { level: 6 }).length, kb = (n) => Math.round(n / 1024) + ' كيلوبايت';
-const first = ['search-sources.js', 'in-depth-topics.js', 'in-depth-index.js'].reduce((n, f) => n + gz(read(f)), 0) + gz(files['search-index.js']);
+const first = base + gz(files['search-index.js']);
 const later = packs.slice(1).map(([f]) => [f, gz(files[f])]);
 const old = Object.keys(files).filter(f => !has(f) || read(f) !== files[f]);
 
@@ -186,7 +196,8 @@ if (CHECK && old.length) { console.log(`فهرس البحث قديم (${old.join
 if (!CHECK) old.forEach(f => fs.writeFileSync(path.join(ROOT, f), files[f]));
 console.log(`${old.length ? 'كُتب فهرس البحث' : 'فهرس البحث محدّث'}: ${shown.length} بطاقة، و${names.length} من الأعلام داخلها، و${years.length} سطرًا في السنوات، و${Object.values(days).reduce((n, d) => n + d[0].length, 0)} حدثًا في الأيام.`);
 console.log(`قبل أول نتيجة: ${kb(first)} مضغوطة، والحد ${kb(LIMIT.first)}. وبعدها: ${later.map(([f, n]) => `${f} ${kb(n)}`).join('، و')}، والحد لكل ملف ${kb(LIMIT.later)}.`);
-if (first > LIMIT.first) console.log(`تنبيه: تجاوز ما يُحمّل قبل أول نتيجة ${kb(LIMIT.first)}. أضف late: true إلى قسم كبير في search-sources.js، فتنتقل عناوينه إلى search-late.js.`);
+if (moved.length) console.log(`نُقلت عناوينها تلقائيًا إلى search-late.js، ليبقى الأول تحت ${kb(GOAL)}: ${moved.join('، ')}.`);
+if (first > LIMIT.first) console.log(`تنبيه: تجاوز ما يُحمّل قبل أول نتيجة ${kb(LIMIT.first)}، ولم يبق قسم يُنقل. الكبير الآن search-sources.js أو ملفا In Depth، فيُقسَّم أكبرها.`);
 later.filter(([, n]) => n > LIMIT.later).forEach(([f]) => console.log(`تنبيه: تجاوز ${f} ${kb(LIMIT.later)}. انقل أكبر أقسامه إلى ملف مستقل يُحمّل بعده.`));
 if (broken.size) console.log(`روابط داخل الأقسام إلى بطاقات غير موجودة، ولا تؤثر في البحث (${broken.size}): ${[...broken].slice(0, 6).join('، ')}`);
 if (missing.length) console.log('بطاقات بلا صفحة في المستودع، فلم تُدرج: ' + [...new Set(missing)].join('، '));
