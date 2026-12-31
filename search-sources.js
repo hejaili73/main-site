@@ -72,7 +72,7 @@
     };
 
     // علامات النص في الملفات: **إبراز** و[[نوع:معرّف|نص]] و{{كلمة}}
-    const plain = (s) => String(s ?? '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1').replace(/\*\*|\{\{|\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const plain = (s) => String(s ?? '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1').replace(/\{\{age:-?\d+\}\}/g, '…').replace(/\*\*|\{\{|\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     const LINK = /\[\[([a-z]+):([^\]|]+)/g;
 
     // نصوص البطاقة قطعة قطعة، من أي بنية. وما ليس كلامًا (رموز وألوان ورسوم وروابط) يُترك
@@ -324,6 +324,14 @@
                 ...sections('africa', { ...M.africa, ar: 'أفريقيا: كيف تغيّر دينها؟' })
             ]; } },
 
+        { key: 'health', ar: 'الصحة', en: 'Health', group: 'other', page: 'health.html', kind: 'فاكهة', files: ['health-data.js', 'health-fruits.js'],
+            cards: (w) => { const H = w.HEALTH, cut = ({ n, alt, c, tab, gr, db, ...r }) => ({ ...r, alt: (alt || []).map(a => a.ar) }), one = Object.fromEntries(H.TABS.map(t => [t.id, t])); return [
+                ...H.items.map(x => ({ id: x.id, ar: x.ar, en: x.en, aka: [...(x.aka || []), ...(x.alt || []).map(a => a.ar)], kind: one[x.tab].one, sum: plain(x.sum), refs: as('city', (x.links || []).filter(l => l.startsWith('city:')).map(l => l.slice(5))), body: cut(x) })),
+                ...H.ASK.map(k => ({ id: 'find/' + k, ar: H.NUT[k].ar, aka: [H.NUT[k].aka.split(' ').slice(0, 2).join(' ')], kind: 'عنصر غذائي', sum: `أين أجده؟ أغنى الثمار به: ${H.rank(k).filter(r => !r.x.alt || !r.x.alt.some(a => a.ar === r.ar)).slice(0, 5).map(r => r.ar).join('، ')}`, body: H.NUT[k].why })),
+                ...Object.entries(H.intro).flatMap(([t, I]) => I.parts.map(p => ({ id: `${t}/before/${p.id}`, ar: p.ar, kind: I.ar, sum: '', body: p.body }))),
+                { id: 'seasons', ar: 'تقويم مواسم الفواكه في المملكة', kind: 'أداة', sum: 'ما الذي في موسمه اليوم؟' }, { id: 'compare', ar: 'مقارنة الفواكه', kind: 'أداة', sum: 'مقارنة القيمة الغذائية بين ثمرتين أو ثلاث.' }
+            ]; } },
+
         { key: 'travel', ar: 'السفر', en: 'Travel', group: 'other', page: 'travel-open.html', kind: 'دولة', files: ['colonization-data.js'], html: 'travel.html', only: 'index',
             // المدن من القائمة الثابتة في الصفحة، وأسماؤها العربية من safar.html. وما أضافه صاحب الموقع يُقرأ من جهازه
             extra: 'safar.html',
@@ -384,6 +392,17 @@
                         ...b.items.map(i => ({ id: `${p.id}/${b.id}/${i.id}`, ar: i.ar, kind: b.ar, sum: said(i.r), body: said([i.ol, i.tb && i.tb.r, i.say, i.v, (i.d || []).map(d => d.q || [d.p, d.h, d.src]), i.x, i.k, i.ok, i.s.map(s => s[0] + ': ' + s[1])]) }))])]);
             } },
 
+        { key: 'rizq', ar: 'أبواب الرزق', en: 'Rizq', group: 'islamic', page: 'rizq.html', kind: 'باب رزق', files: ['rizq-data.js'],
+            cards: (w) => {
+                const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾').replace(/<\/?b>/g, '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).map(said) : v;   // الآيات يجدها قسم القرآن
+                const R = w.RIZQ, door = (d) => ({ id: d.id, ar: d.ar, en: d.en, ...(d.g ? { kind: 'باب مغلق' } : {}), sum: said(d.one), body: said([d.hk, d.d, d.m, d.st, d.how, d.now, d.key, d.w]) });
+                return [{ u: 'rizq.html', id: 'rizq-page', ar: 'أبواب الرزق', en: 'Doors of Rizq', kind: 'مرجع', sum: 'ما يفتح الرزق وما يغلقه، كل باب بدليله' },
+                    ...R.open.map(door), ...R.closed.map(door),
+                    ...R.sections.map(s => ({ id: s.id, ar: s.ar, en: s.en, kind: 'عن الرزق', body: s.b.map(x => said([x.x, x.k, x.h, x.src, x.gr, x.who, x.ref, x.t === 'v' ? x.v : ''])) })),
+                    ...R.disputed.map(x => ({ id: 'fihi-kalam/' + x.id, ar: x.ar, kind: 'نص فيه كلام', sum: x.v, body: said(x.x) })),
+                    ...R.weak.map(x => ({ id: 'la-yasih/' + x.id, ar: x.ar, kind: 'لا يصح', sum: x.v, body: said(x.x) }))];
+            } },
+
         { key: 'saah', ar: 'ساعة مع الرحمن', en: 'Saah', group: 'islamic', page: 'saah.html', kind: 'محطة', html: 'saah.html',
             read: (html) => ({ dhikr: literal(html, 'const DHIKR = ', '\n};'), stations: literal(html, 'const STATIONS = ', '\n];') }),
             cards: (w) => w.stations.map(s => ({ id: 'station-' + s.id, ar: s.name, ...(w.dhikr[s.id] ? { sum: `${w.dhikr[s.id].length} من الأذكار والأدعية` } : {}), items: (w.dhikr[s.id] || []).map((x, i) => ({ id: `station-${s.id}-${i + 1}`, text: [x.t, x.s].filter(Boolean).join(JOIN) })) })) },
@@ -416,7 +435,7 @@
         const says = {}; ((d.says || {}).items || []).forEach(x => { says[x.id] = { who: x.by, more: x.who, q: x.q, src: x.src, on: x.on, all: x.all, ctx: x.ctx, later: x.later, mean: x.mean, use: x.use }; });
         const real = (b) => typeof b === 'string' ? b : b.says ? b.says.map(id => says[id]).filter(Boolean) : b.map ? { ar: (b.map.marks || []).map(m => [m.ar, m.when || '', m.text || '']), areas: [...(b.map.areas || []), ...(b.map.routes || [])].map(a => [a.ar, a.text || '']), note: b.map.note }
             : b.table || b.compare ? (b.table || b.compare).rows : b.fig ? [b.fig.title, b.fig.note, (b.fig.parts || []).map(p => p.slice(1)), (b.fig.frames || []).map(f => [f.ar, f.text])] : b.pocket ? b.pocket.rules : b.verses ? [{ v: b.verses.lines.map(l => l.join('  ')).join('  '), by: b.verses.by, on: b.verses.on }]
-                : b.quote ? [b.quote] : b.quiz ? b.quiz.items.map(x => [x.q, x.of[x.ok], x.why].join(' · ')) : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.ayat || b.tally || b.calendar || b.wheel || b.reckon || b.scales || b.gauge || b.stride || b.board ? null : b;
+                : b.quote ? [b.quote] : b.quiz ? b.quiz.items.map(x => [x.q, x.of[x.ok], x.why].join(' · ')) : b.bars || b.pairs || b.line ? [(b.bars || b.pairs || b.line).title, (b.bars || b.pairs || b.line).note] : b.sift || b.spread || b.lexicon || b.ayat || b.tally || b.calendar || b.wheel || b.reckon || b.scales || b.gauge || b.stride || b.board || b.roll ? null : b.lives ? [b.lives.title] : b;
         if (d.sum) part('sum', 'الخلاصة', d.sum); if (d.know) part('know', 'ما تعرفه، وما لا تعرفه', d.know.map(k => [k[0], k[1]].map(x => x.replace(/[.؟!]$/, '')).concat('')));
         d.sections.forEach(s => {
             const years = [], names = [];
@@ -435,6 +454,8 @@
         if (d.cal) d.cal.items.forEach(x => item(where('calendar'), x.id, x.ar, t.id === 'festivals' ? 'عيد' : 'موعد', { en: x.en, sum: plain([x.who, x.when, x.from].filter(Boolean).join('. ')), body: { ...x, on: 0, kind: 0, area: 0, move: 0 } }));
         if (d.wheel) d.wheel.items.forEach(x => item(where('wheel'), x.id, 'برج ' + x.ar, 'برج', { en: x.en, aka: [x.ar], sum: plain([x.when, x.from].filter(Boolean).join('. ')), body: { ...x, look: 0, tint: 0 } }));
         d.sections.forEach(s => s.body.forEach(b => { if (b.board) b.board.rows.forEach(x => item(s.id, x.id, x.ar, b.board.kind, { en: x.en, body: [plain(x.ar), ...x.cells], ...(b.board.quiet ? { quiet: 1 } : {}) })); }));
+        // السجلات: أعمارها تُحسب في الصفحة، فلا تُكتب في الفهرس حتى لا يقدم
+        d.sections.forEach(s => s.body.forEach(b => { if (b.roll) { const R = d.rolls[b.roll]; R.items.forEach(x => item(s.id, x.id, x.ar, R.kind, { en: x.en, sum: plain(`${x.sub}. ${x.tale || x.rows[0][1]}`), body: [plain(x.ar), x.sub, x.tale, x.link, ...x.rows.filter(r => r[1] !== '@hijri')] })); } }));
         ['scales', 'gauge'].forEach(k => { if (d[k]) d[k].items.forEach(x => item(where(k), x.id, x.ar, k === 'scales' ? 'محطة' : 'جرم', { sum: plain(x.say || x.size), body: x })); });
         return out;
     };

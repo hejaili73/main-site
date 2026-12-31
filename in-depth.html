@@ -420,12 +420,12 @@
         .sift-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
         .sift-row + .sift-row { margin-top: 12px; }
         .sift-row > span { flex: 0 0 62px; font: 700 15.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
-        :is(.sift, .lex, .reck, .board) button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
-        :is(.sift, .lex, .reck, .board) button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
-        :is(.sift, .lex, .reck, .board) button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
-        :is(.sift, .lex, .reck, .board) button.opt[aria-pressed="true"], :is(.sift, .lex, .reck, .board) button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
-        :is(.sift, .lex, .reck, .board) button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
-        :is(.sift, .lex, .reck, .board) button.opt:disabled { opacity: .45; cursor: default; }
+        :is(.sift, .lex, .reck, .board, .era) button.opt { min-height: 42px; padding: 2px 14px; border-radius: 21px; border: 1px solid var(--border); background: var(--surface-alt); font: 700 15px 'Tajawal', 'Inter', sans-serif; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+        :is(.sift, .lex, .reck, .board, .era) button.opt:hover:not(:disabled) { border-color: var(--border-strong); }
+        :is(.sift, .lex, .reck, .board, .era) button.opt small { font: 600 13px 'Inter', sans-serif; color: var(--ink-soft); }
+        :is(.sift, .lex, .reck, .board, .era) button.opt[aria-pressed="true"], :is(.sift, .lex, .reck, .board, .era) button.opt[aria-pressed="true"] small { color: var(--dep-tx); }
+        :is(.sift, .lex, .reck, .board, .era) button.opt[aria-pressed="true"] { background: var(--dep-bg); border-color: var(--dep-tx); }
+        :is(.sift, .lex, .reck, .board, .era) button.opt:disabled { opacity: .45; cursor: default; }
         .sift-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); font: 800 18.5px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); }
         .sift .hit { line-height: 1.85; }
         .sift .hit .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
@@ -599,10 +599,60 @@
         .gauge-kg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 4px; }
         .gauge-kg input { width: 130px; min-height: 48px; padding: 2px 14px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); color: var(--ink); font: 700 18px 'Inter', 'Tajawal', sans-serif; }
         .stride .gauge-kg, .stride .sift-row { margin-top: 14px; }
+        .stride .opt.is-sign { min-height: 48px; }
+        .colds-bar { position: relative; display: flex; gap: 2px; height: 34px; margin: 26px 0 14px; }
+        .colds-bar > i { display: block; border-radius: 6px; opacity: .55; }
+        .colds-bar > i.is-on { opacity: 1; }
+        .colds-bar > b { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-inline-start: -2px; border-radius: 2px; background: var(--ink-strong); box-shadow: 0 0 0 2px var(--surface); }
+        .colds-bar > b::before { content: 'اليوم'; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font: 700 13px/1.5 'Tajawal', sans-serif; color: var(--ink-strong); }
+        .colds-out ul { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+        .colds-out li { padding: 8px 14px; border-inline-start: 4px solid var(--dep-bd); font-size: 16px; line-height: 1.85; }
+        .colds-out li.is-now { border-color: var(--dep-tx); background: var(--dep-bg); border-radius: 0 12px 12px 0; }
+        [dir="rtl"] .colds-out li.is-now { border-radius: 12px 0 0 12px; }
         .gauge hr { border: 0; border-top: 1px solid var(--dep-bd); margin: 22px 0 18px; }
         .reck-out .gauge-worlds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
         .gauge-worlds article { padding: 10px 14px; line-height: 1.6; font-size: 15px; }
         @media (max-width: 639px) { .scales-view { height: 290px; } .reck-out .gauge-worlds { grid-template-columns: 1fr 1fr; } }
+
+        /* السجل: صفوف مختصرة تُفتح، وأعمار تُحسب من سنة العرض */
+        .roll-bins { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .roll .lex-menus { gap: 8px 12px; }
+        @media (min-width: 640px) { .roll .lex-menus label { flex-basis: 170px; } }
+        .roll .lex-menus label > span { flex: 0 0 auto; min-width: 44px; }
+        .roll-dot { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(58, 47, 40, .55); }
+        .roll-dot.is-dead { border-radius: 2px; transform: rotate(45deg) scale(.85); }
+        .roll-list { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface-alt); margin-top: 10px; }
+        .roll-row + .roll-row { border-top: 1px solid var(--border); }
+        .roll-row > button { width: 100%; min-height: 56px; padding: 8px 16px; display: grid; grid-template-columns: 13px minmax(0, 1fr) auto 14px; align-items: center; gap: 12px; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); }
+        .roll-row > button:hover { background: var(--surface); }
+        .roll-row .nm b { display: block; font-size: 17.5px; font-weight: 800; line-height: 1.5; color: var(--ink-strong); }
+        .roll-row .nm small { display: block; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+        .roll-row .ag { text-align: left; line-height: 1.35; white-space: nowrap; }
+        .roll-row .ag b { font: 800 18px/1.3 'Inter', 'Tajawal', sans-serif; color: var(--ink-strong); }
+        .roll-row .ag small { display: block; font-size: 13px; color: var(--ink-soft); }
+        .roll-row > button > i.fa-solid { font-size: 11px; color: var(--ink-soft); transition: transform .2s; }
+        .roll-row.is-open > button > i.fa-solid { transform: rotate(180deg); }
+        .roll-body { padding: 2px 18px 16px; font-size: 16.5px; line-height: 1.85; background: var(--surface); }
+        .roll-body dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 16px; }
+        .roll-body dt { font-weight: 700; color: var(--ink-soft); }
+        .roll-body .tale { margin: 8px 0; color: var(--ink-strong); }
+        @media (max-width: 639px) { .roll-body dl { grid-template-columns: 1fr; gap: 0; } .roll-body dd { margin-bottom: 6px; } .roll-row > button { padding: 8px 12px; gap: 10px; } }
+
+        /* خارطة الأعمار: شريط السنين فوقها */
+        .era { margin-bottom: 10px; }
+        .era .sift-row { margin-bottom: 4px; }
+        .era-bar { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 12px; }
+        .era-bar button { width: 48px; height: 48px; border-radius: 50%; background: var(--dep-bg); border: 1px solid var(--dep-bd); color: var(--dep-tx); font-size: 15px; }
+        .era-bar input { width: 100%; height: 44px; accent-color: var(--dep-tx); cursor: pointer; touch-action: pan-y; }
+        .era-read { font: 700 16.5px/1.7 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); min-height: 58px; }
+        .era-read small { display: block; font-size: 15px; font-weight: 500; color: var(--ink-soft); }
+
+        /* رسم الأعمار: عمود لكل دولة */
+        .lives-box { overflow-x: auto; direction: ltr; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-alt); }
+        .lives-box svg { display: block; width: 100%; min-width: 940px; height: 300px; }
+        .lives-box text { font: 500 12.5px 'Inter', 'Tajawal', sans-serif; fill: var(--ink-soft); }
+        .lives-box rect.hit { fill: transparent; cursor: pointer; }
+        .lives input { direction: ltr; display: block; width: 100%; height: 44px; accent-color: var(--dep-tx); }
 
         /* الخارطة */
         .map-box { position: relative; height: 500px; border: 1px solid var(--border); border-radius: 18px; background: #dde9ee; overflow: hidden; }
@@ -793,6 +843,25 @@
             day: (id) => 'on-this-day.html#' + id, dua: (id) => 'dua.html#' + id,
             page: (name) => slug(name) + '.html'
         };
+        /* الأعمار: تُحسب من سنة العرض فلا يقدم النص. و{{age:762}} في النص تصير عمر ما بدأ سنة 762م، والسالب قبل الميلاد.
+           ولا سنة صفر: فبين سنة 1 ق.م وسنة 1م سنة واحدة. والهجري بالتقويم الحسابي، وقد يختلف يومًا عن الرؤية */
+        const AGE = /\{\{age:(-?\d+)\}\}/g;
+        const spanOf = (from, to) => to - from - (from < 0 && to > 0 ? 1 : 0);
+        const ageOf = (y, md) => {      // md: "9-23" شهر ويوم، فلا تُحسب السنة قبل تمامها
+            const d = new Date(), n = spanOf(y, d.getFullYear()); if (!md) return n;
+            const [m, day] = md.split('-').map(Number); return d.getMonth() + 1 < m || (d.getMonth() + 1 === m && d.getDate() < day) ? n - 1 : n;
+        };
+        const toLunar = (n) => Math.round(n * 365.2425 / 354.36707);
+        const julian = (y, m, d) => { const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3, n = d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4); return y > 1582 || (y === 1582 && m > 10) ? n - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045 : n - 32083; };
+        const ahOf = (y, m, d) => Math.floor((30 * (julian(y, m, d) - 1948439.5) + 10646) / 10631);
+        const hijriText = (y, md) => {
+            if (y < 622) return `قبل الهجرة بنحو ${toLunar(spanOf(y, 622)).toLocaleString('en-US')} سنة`;
+            if (y === 622) return '1هـ';
+            if (md) { const [m, d] = md.split('-').map(Number); return `${ahOf(y, m, d)}هـ`; }
+            const a = ahOf(y, 1, 1), b = ahOf(y, 12, 31); return a === b ? `${a}هـ` : `${a} – ${b}هـ`;
+        };
+        const years = (n) => { const t = n.toLocaleString('en-US'); return n === 1 ? 'سنة واحدة' : n === 2 ? 'سنتين' : n % 100 > 2 && n % 100 < 11 ? `${t} سنوات` : `${t} سنة`; };
+        const yearName = (y) => y < 0 ? `${-y} ق.م` : `${y}م`;
         // {{algebra}}: كلمة أجنبية تُعزل عن السطر العربي، فلا ينقلب ما حولها من أقواس وعلامات
         const foreign = (w) => `<bdi class="fw" dir="auto">${w}</bdi>`;
         const LINKED = /\[\[(\w+):([^|\]]+)\|([^\]]+)\]\]/g;
@@ -800,11 +869,12 @@
         const MUSHAF = /﴿([^﴾]*[\u0671\u06E1\u08F0-\u08F3][^﴾]*)﴾/g;
         const rich = (s) => esc(s)
             .replace(LINKED, (_, kind, id, text) => HREF[kind] ? `<a href="${HREF[kind](id)}" class="dep-link">${text}</a>` : text)
+            .replace(AGE, (_, y) => years(ageOf(+y)))
             .replace(/\{\{(.+?)\}\}/g, (_, w) => foreign(w))
             .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
             .replace(MUSHAF, '<span class="aya">﴿$1﴾</span>')
             .replace(/\n/g, '<br>');
-        const plain = (s) => String(s ?? '').replace(LINKED, '$3').replace(/\*\*|\{\{|\}\}/g, '').replace(/\n/g, ' ');
+        const plain = (s) => String(s ?? '').replace(LINKED, '$3').replace(AGE, (_, y) => years(ageOf(+y))).replace(/\*\*|\{\{|\}\}/g, '').replace(/\n/g, ' ');
 
         /* ------------------------------ القطع: أنواعها مشروحة في in-depth-topics.js ------------------------------ */
 
@@ -859,13 +929,23 @@
                 <h4 style="padding-left:34px">${rich(t)}</h4><p class="say-q">${rich(x)}</p>${more ? `<p style="font-size:17px;line-height:1.8;color:var(--ink-soft)">${rich(more)}</p>` : ''}</article>`).join('')}</div>`,
             proverbs: (a) => `<ul class="know" ${UNIT}>${a.map(([p, x]) => `<li><b>«${rich(p)}»</b><p>${rich(x)}</p></li>`).join('')}</ul>`,
             map: (m) => `<div ${UNIT} data-map>
-                <div class="legend">${mapLegend(m)}</div>
+                ${m.ages ? eraHtml(m) : `<div class="legend">${mapLegend(m)}</div>`}
                 <div class="map-box"><canvas tabindex="0" role="application" aria-label="خارطة: كبّر بالأزرار أو بإصبعين، ثم اسحب للتحريك"></canvas><p class="map-wait">تُحمّل الخارطة…</p>
                     <div class="map-tools"><button type="button" data-zoom="1.6" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button><button type="button" data-zoom="0.625" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button><button type="button" data-zoom="0" aria-label="الخارطة كلها"><i class="fa-solid fa-expand"></i></button></div></div>
                 <div class="map-info" aria-live="polite">${esc(hintOf(m))}</div>
-                <div class="marks">${(m.routes || []).map((p, i) => `<button type="button" data-route="${i}" aria-pressed="false">${routeIcon(p.c)}${esc(p.ar)}</button>`).join('')}${(m.marks || []).map((p, i) => `<button type="button" data-mark="${i}" aria-pressed="false">${markIcon(m.kinds[p.k])}${esc(p.ar)}</button>`).join('')}</div>
+                <div class="marks" ${m.ages ? 'hidden' : ''}>${m.ages ? '' : (m.routes || []).map((p, i) => `<button type="button" data-route="${i}" aria-pressed="false">${routeIcon(p.c)}${esc(p.ar)}</button>`).join('')}${m.ages ? '' : (m.marks || []).map((p, i) => `<button type="button" data-mark="${i}" aria-pressed="false">${markIcon(m.kinds[p.k])}${esc(p.ar)}</button>`).join('')}</div>
                 ${m.note ? `<p class="note" style="margin-top:14px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${rich(m.note)}</p>` : ''}</div>`
         };
+
+        /* خارطة الأعمار: ages في قطعة map اسم سجل، وعلاماتها صفوفه. لونها من عمرها، وشكلها من حالها، ولا تظهر قبل سنة ميلادها.
+           الشريط ليس بمسافات متساوية: القرون المتأخرة أوسع، لأن أكثر المدن وُلدت فيها */
+        const ERA = [[0, -10000], [14, -5000], [30, -2000], [44, 0], [62, 1000], [80, 1500], [100, 2000]];
+        const eraYear = (p, end) => { if (p >= 1000) return end; const q = p / 10; for (let i = 1; i < ERA.length; i++) if (q <= ERA[i][0]) { const [a, x] = ERA[i - 1], [b, y] = ERA[i]; const n = x + (q - a) / (b - a) * ((i === ERA.length - 1 ? end : y) - x), step = n < -2000 ? 100 : n < 0 ? 50 : n < 1500 ? 10 : 1, r = Math.round(n / step) * step; return r || 1; } return end; };
+        const eraHtml = (m) => { const R = rolled[m.ages]; return `<div class="era">
+                <div class="legend">${R.bins.map(([, t, c]) => `<span><i class="roll-dot" style="background:${c}"></i>${esc(t)}</span>`).join('')}${m.shapes.map(([t, dead]) => `<span><i class="roll-dot ${dead ? 'is-dead' : ''}" style="background:#b9b0a2"></i>${esc(t)}</span>`).join('')}</div>
+                <div class="sift-row" role="group" aria-label="العمر">${R.modes.map(([k, t], i) => `<button type="button" class="opt" data-era-mode="${k}" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>
+                <div class="era-bar"><button type="button" data-era-play aria-label="شغّل الزمن"><i class="fa-solid fa-play" aria-hidden="true"></i></button><input type="range" min="0" max="1000" value="1000" step="1" data-era aria-label="السنة. اسحب لترى ما وُلد قبلها"></div>
+                <p class="era-read" aria-live="off"></p></div>`; };
 
         /* الرسوم التوضيحية: رسم واحد، أو لوحات متتابعة. وما له parts تُضغط قطعه فيظهر اسمها وشرحها */
         const FIG_HINT = 'اضغط قطعة في الرسم، أو اسمًا من القائمة تحته.';
@@ -999,6 +1079,84 @@
                 <p class="lex-now">${L.of ? `<b>${esc(L.lead ? (L.lead.of[x[L.lead.by]] || '') + ' ' : '')}${sayTags(x, L.of).map(v => esc(L.by[L.of].of[v][0])).join('، ')}:</b> ` : ''}${rich(x.now)}</p>
                 <dl>${row('الأصل', x.from && word(x.from) + (x.fsay ? ` (${rich(x.fsay)})` : ''))}${row('معناه الأصلي', x.mean && rich(x.mean))}${row('الطريق', x.way && x.way.map(esc).join(' ← '))}${row('ملاحظة', x.note && rich(x.note))}</dl>
                 <div class="say-tags">${tonesOf(L, x)}${x.tag ? `<span>${esc(x.tag)}</span>` : ''}</div></article>`;
+        };
+        /* السجل (roll): قائمة طويلة لها أعمار، كالمدن والدول. ومثاله in-depth-ages.js، وشرحه في أول in-depth-topics.js.
+           الصف مختصر، ويُفتح فيظهر باقيه. والعمر يُحسب هنا من سنة العرض، ولا يُكتب في البيانات */
+        let rolled = null;      // سجلات الموضوع الذي تُبنى أقسامه الآن
+        const ROLL_PAGE = () => innerWidth < 640 ? 10 : 20;
+        BLOCKS.roll = (id) => `<div class="lex roll" ${UNIT} data-roll="${esc(id)}"></div>`;
+        const rollYear = (x, mode) => mode === 'old' && x.old ? x.old : x.born;
+        // عمر الصف: الدولة التي سقطت عمرها ما عاشته، وغيرها إلى اليوم
+        const rollAge = (x, mode) => x.to !== undefined ? spanOf(x.born, x.to) : ageOf(rollYear(x, mode), mode === 'old' ? '' : x.md);
+        const rollBin = (R, n) => R.bins.findIndex(b => n >= b[0]);
+        const rollStart = (R) => ({ q: '', by: {}, bin: -1, mode: R.modes ? R.modes[0][0] : '', sort: R.sorts[0][0], n: ROLL_PAGE(), pick: '', open: new Set() });
+        const rollKeys = (R) => R.keys || (R.keys = R.items.map(x => [lexKey(`${x.ar} ${x.en || ''}`), lexKey(`${x.sub} ${x.tale || ''} ${x.rows.map(r => r[1]).join(' ')} ${Object.entries(R.by).flatMap(([k, d]) => sayTags(x, k).map(v => d.of[v][0])).join(' ')}`)]));
+        const rollFind = (R, q) => {
+            const words = lexKey(q).split(' ').filter(Boolean); if (!words.length) return null;
+            const score = new Map(), bare = (w) => w.replace(/^ال(?=..)/, '');
+            rollKeys(R).forEach(([a, b], i) => { let sum = 0; for (const w of words.map(bare)) { const hit = a.split(' ').some(t => bare(t) === w) ? 9 : a.split(' ').some(t => bare(t).startsWith(w)) ? 6 : a.includes(w) ? 3 : b.includes(w) ? 1 : 0; if (!hit) return; sum += hit; } score.set(R.items[i], sum); });
+            return score;
+        };
+        const rollBody = (R, x) => {
+            const st = now.rs[R.id], row = (t, h) => h ? `<dt>${esc(t)}</dt><dd>${h}</dd>` : '', near = x.about ? 'نحو ' : '';
+            const both = (n) => `${near}${years(n)}${n > 32 ? `، وبالهجري نحو ${toLunar(n).toLocaleString('en-US')}` : ''}`;
+            const ages = x.to !== undefined ? row('عاشت', `<b>${x.lunar ? `${near}${years(rollAge(x))} ميلادية، و${years(x.lunar)} هجرية` : both(rollAge(x))}</b>`)
+                : row(R.ageAr || 'عمرها اليوم', `<b>${both(rollAge(x, 'born'))}</b>`) + (x.old && x.old < x.born ? row(R.oldAr, `${R.oldAr2 || ''}نحو ${years(ageOf(x.old))}`) : '');
+            return `<div class="roll-body">${tonesOf(R, x) || Object.keys(R.by).length ? `<div class="say-tags">${tonesOf(R, x)}<span>${Object.entries(R.by).flatMap(([k, d]) => d.quiet ? [] : sayTags(x, k).filter(v => !d.of[v][1]).map(v => esc(d.of[v][0]))).join(' · ')}</span></div>` : ''}
+                ${x.tale ? `<p class="tale">${rich(x.tale)}</p>` : ''}<dl>${ages}${x.rows.map(([t, v]) => row(t, v === '@hijri' ? hijriText(x.born, x.md) : rich(v))).join('')}</dl>${x.link ? `<p style="margin-top:8px">${rich(x.link)}</p>` : ''}</div>`;
+        };
+        const paintRoll = (box, keep) => {
+            const R = now.rolls[box.dataset.roll], st = now.rs[R.id], score = rollFind(R, st.q);
+            const fits = (x, by, bin) => (!st.pick || x.id === st.pick) && (!score || score.has(x)) && (bin < 0 || rollBin(R, rollAge(x, st.mode)) === bin) && Object.entries(by).every(([k, v]) => sayTags(x, k).includes(v));
+            const count = (by, bin) => R.items.filter(x => fits(x, by, bin)).length, less = (k) => { const { [k]: _, ...rest } = st.by; return rest; };
+            const age = (x) => rollAge(x, st.mode), list = R.items.filter(x => fits(x, st.by, st.bin));
+            const order = { long: (a, b) => age(b) - age(a), short: (a, b) => age(a) - age(b), first: (a, b) => a.born - b.born, abc: (a, b) => paintRoll.abc.compare(paintRoll.key(a), paintRoll.key(b)) }[st.sort];
+            list.sort((a, b) => (score ? score.get(b) - score.get(a) : 0) || order(a, b) || a.born - b.born);
+            if (!box.firstChild) box.innerHTML = `
+                <div class="lex-find"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" data-roll-q autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ابحث في السجل" placeholder="${esc(R.hint)}"></div>
+                <div class="lex-menus"></div><div class="roll-bins" role="group" aria-label="العمر"></div><p class="sift-head"></p><div class="roll-list"></div><p class="lex-more" style="text-align:center;margin-top:14px"></p>`;
+            const part = (c) => box.querySelector(c), input = part('input'); if (input.value !== st.q) input.value = st.q;
+            const menu = (t, key, on, options) => `<label><span>${esc(t)}</span><select data-roll-menu="${key}" class="${on ? 'is-on' : ''}">${options}</select></label>`;
+            if (!keep) part('.lex-menus').innerHTML = menu('الترتيب', 'sort', false, R.sorts.map(([k, t]) => `<option value="${k}" ${k === st.sort ? 'selected' : ''}>${esc(t)}</option>`).join(''))
+                + (R.modes ? menu('العمر', 'mode', false, R.modes.map(([k, t]) => `<option value="${k}" ${k === st.mode ? 'selected' : ''}>${esc(t)}</option>`).join('')) : '')
+                + Object.entries(R.by).map(([k, d]) => menu(d.ar, k, st.by[k], `<option value="">الكل</option>${Object.entries(d.of).map(([v, o]) => [v, o, count({ ...less(k), [k]: v }, st.bin)]).filter(([v, , n]) => n || st.by[k] === v).map(([v, o, n]) => `<option value="${v}" ${st.by[k] === v ? 'selected' : ''}>${esc(o[0])} (${n})</option>`).join('')}`)).join('');
+            part('.roll-bins').innerHTML = R.bins.map(([, t, c], i) => { const n = count(st.by, i), on = st.bin === i; return `<button type="button" class="opt" data-roll-act="bin:${i}" aria-pressed="${on}" ${n || on ? '' : 'disabled'}><i class="roll-dot" style="background:${c}" aria-hidden="true"></i>${esc(t)}<small>${n}</small></button>`; }).join('');
+            part('.sift-head').innerHTML = `<span role="status">${list.length ? lexCount(R, list.length) : 'لا شيء يطابق. جرّب جزءًا من الاسم، أو ألغِ التصفية.'}</span>${st.q || st.pick || st.bin >= 0 || Object.keys(st.by).length ? '<button type="button" class="dep-btn" data-roll-act="clear" style="min-height:40px">ابدأ من جديد</button>' : ''}`;
+            part('.roll-list').style.display = list.length ? '' : 'none';
+            part('.roll-list').innerHTML = list.slice(0, st.n).map(x => { const n = age(x), open = st.open.has(x.id); return `<article class="roll-row ${open ? 'is-open' : ''}" data-roll-id="${esc(x.id)}"><button type="button" data-roll-act="open:${esc(x.id)}" aria-expanded="${open}"><i class="roll-dot ${x.dead ? 'is-dead' : ''}" style="background:${x.c || R.bins[rollBin(R, n)][2]}" aria-hidden="true"></i><span class="nm"><b>${esc(x.ar)}</b><small>${esc(x.sub)}</small></span><span class="ag"><b>${n.toLocaleString('en-US')}</b><small>${x.about || (st.mode === 'old' && x.old) ? 'سنة تقريبًا' : 'سنة'}</small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>${open ? rollBody(R, x) : ''}</article>`; }).join('');
+            part('.lex-more').innerHTML = list.length > st.n ? `<button type="button" class="dep-btn" data-roll-act="more">أظهر المزيد (بقي ${list.length - st.n})</button>` : '';
+        };
+        paintRoll.abc = new Intl.Collator('ar'); paintRoll.key = (x) => fold(x.ar.replace(/^(الدولة|دولة|مملكة|سلطنة|إمبراطورية|الإمبراطورية|خانية|إمارة|جمهورية|أسرة) /, '').replace(/^ال(?=\p{L}{2})/u, '')).text.trim();
+        const rollAct = (box, key) => {
+            const R = now.rolls[box.dataset.roll], st = now.rs[R.id], cut = key.indexOf(':'), k = cut < 0 ? key : key.slice(0, cut), v = cut < 0 ? '' : key.slice(cut + 1); now.moved = true;
+            if (k === 'open') { st.open.has(v) ? st.open.delete(v) : st.open.add(v); const el = box.querySelector(`[data-roll-id="${v}"]`), on = st.open.has(v); el.classList.toggle('is-open', on); el.firstElementChild.setAttribute('aria-expanded', on); const old = el.querySelector('.roll-body'); if (old) old.remove(); if (on) el.insertAdjacentHTML('beforeend', rollBody(R, R.items.find(x => x.id === v))); return; }
+            if (k === 'more') { const from = st.n; st.n += ROLL_PAGE() * 2; paintRoll(box, true); const next = box.querySelectorAll('.roll-row > button')[from]; if (next) next.focus({ preventScroll: true }); return; }
+            st.n = ROLL_PAGE(); st.pick = '';
+            if (k === 'clear') now.rs[R.id] = { ...rollStart(R), mode: st.mode, sort: st.sort };
+            else if (k === 'bin') st.bin = st.bin === +v ? -1 : +v;
+            else if (k === 'sort') st.sort = v; else if (k === 'mode') { st.mode = v; st.bin = -1; }
+            else if (v) st.by[k] = v; else delete st.by[k];
+            paintRoll(box);
+            const same = [...box.querySelectorAll('[data-roll-act],[data-roll-menu]')].find(b => b.dataset.rollAct === key || b.dataset.rollMenu === k); if (same) same.focus({ preventScroll: true });
+        };
+        // رسم أعمار سجل ما سقط: عمود لكل دولة من الأقصر إلى الأطول. والمقياس جذري، فلا تختفي القصيرة بجانب الطويلة
+        BLOCKS.lives = (o) => {
+            const R = rolled[o.roll], list = R.items.filter(x => !o.skip || !x[o.skip]).sort((a, b) => rollAge(a) - rollAge(b)), W = Math.max(940, list.length * 7), H = 300, L = 46, T = 14, B = 10, top = rollAge(list[list.length - 1]);
+            const Y = (n) => H - B - Math.sqrt(n / top) * (H - T - B), w = (W - L - 8) / list.length;
+            return `<div class="lives" ${UNIT} data-lives="${esc(o.roll)}" data-ids="${list.map(x => x.id).join(' ')}"><p class="cap">${rich(o.title)}</p>
+                <div class="legend">${o.colors.map(([t, c]) => `<span><i class="roll-dot" style="background:${c};border-radius:3px"></i>${esc(t)}</span>`).join('')}<span><svg width="22" height="8" aria-hidden="true"><path d="M1 4h20" stroke="#8f3a20" stroke-width="2" stroke-dasharray="5 3"/></svg>${esc(o.markAr)}</span></div>
+                <div class="lives-box"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(plain(o.title))}">${o.grid.map(n => `<path d="M${L} ${Y(n).toFixed(1)}H${W - 4}" stroke="#e7e0d3"/><text x="${L - 6}" y="${(Y(n) + 4).toFixed(1)}" text-anchor="end">${n.toLocaleString('en-US')}</text>`).join('')}
+                ${list.map((x, i) => `<rect data-life="${i}" x="${(L + i * w + 1).toFixed(1)}" y="${Y(rollAge(x)).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${(H - B - Y(rollAge(x))).toFixed(1)}" rx="1.5" fill="${x.c}"/><rect class="hit" data-life="${i}" x="${(L + i * w).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H}"/>`).join('')}
+                <path d="M${L} ${Y(o.mark).toFixed(1)}H${W - 4}" stroke="#8f3a20" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"/></svg></div>
+                <input type="range" min="0" max="${list.length - 1}" value="${Math.floor(list.length / 2)}" step="1" data-lives-at aria-label="الدولة، من الأقصر عمرًا إلى الأطول"><div class="map-info" style="min-height:64px" aria-live="polite"></div></div>`;
+        };
+        const paintLives = (box, i, move) => {
+            const R = now.rolls[box.dataset.lives], ids = box.dataset.ids.split(' '), x = R.items.find(y => y.id === ids[i]); if (!x) return;
+            box.querySelectorAll('rect[data-life]:not(.hit)').forEach(r => { r.style.opacity = +r.dataset.life === i ? 1 : .42; });
+            const range = box.querySelector('input'); if (+range.value !== i) range.value = i;
+            range.setAttribute('aria-valuetext', `${x.ar}، ${years(rollAge(x))}`);
+            box.querySelector('.map-info').innerHTML = `<b>${esc(x.ar)}</b>: ${years(rollAge(x))} <span style="color:var(--ink-soft);font-size:15.5px">(${esc(x.sub)})</span><br><a class="dep-link" href="${DATA.link(now.t.id, `${R.at}=${x.id}`)}">افتح بطاقتها</a>`;
+            if (move) { const pane = box.querySelector('.lives-box'), r = box.querySelector(`rect[data-life="${i}"]`).getBoundingClientRect(), p = pane.getBoundingClientRect(); if (r.left < p.left + 30 || r.right > p.right - 30) pane.scrollLeft += r.left - p.left - p.width / 2; }
         };
         /* الجدول بتصفية (board): لجدول طويل يختار منه القارئ صفًا أو صنفًا. ويجوز أكثر من واحد في الموضوع.
            الصفوف كلها في الصفحة، فيُحفظ منها في «قُطوف» ويُبحث فيها. والمخفي منها يظهر بالتصفية أو بزر «أظهر المزيد» */
@@ -1379,6 +1537,58 @@
                 <p style="margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)">تقدير: الخطوة نحو 41% من الطول، وتطول مع السرعة. ${S.paces.map(p => `والسرعة ال${p[1]}ة: ${p[4]}`).join('. ')}. لا يُحفظ ما تكتبه ولا يُرسل.</p>`;
         };
 
+        /* برودة الريح: الحدود وأوصافها في chill من ملف الموضوع، والمعادلة هنا. وهي المعتمدة في كندا وأمريكا منذ 2001م، بالمئوية والكيلومتر في الساعة */
+        BLOCKS.chill = () => `<div class="reck gauge stride" ${UNIT} data-chill></div>`;
+        const chillOf = (t, v) => v < 5 ? t : 13.12 + .6215 * t - 11.37 * v ** .16 + .3965 * t * v ** .16;
+        const degree = (n) => { const r = Math.round(n) || 0; return `<bdi dir="ltr">${r < 0 ? '−' : ''}${Math.abs(r)}°</bdi>`; };
+        const chillHtml = (C, w) => {
+            const some = (x) => /[\d٠-٩]/.test(x), t = (w.below ? -1 : 1) * numOf(w.t), v = numOf(w.v);
+            if (!some(w.t) || !some(w.v)) return '<p class="bad">اكتب الحرارة وسرعة الريح.</p>';
+            if (!(t >= -70 && t <= 50)) return '<p class="bad">اكتب حرارة بين 70 تحت الصفر و50 فوقه.</p>';
+            if (!(v <= 150)) return '<p class="bad">اكتب سرعة ريح بين 0 و150 كيلومترًا في الساعة.</p>';
+            if (t > 10) return `<p>${esc(C.warm)}</p>`;
+            const feels = Math.round(Math.min(t, chillOf(t, v))) || 0, [, name, time, tip] = t > 0 ? C.mild : C.risk.find(r => feels >= r[0]);
+            return `<div class="gauge-worlds"><article><h4>الإحساس</h4><strong>${degree(feels)}</strong>${v < 5 ? 'الريح ضعيفة، فلا تزيد البرد' : `الهواء ${degree(t)}، والريح أنقصته ${Math.round(t) - feels}`}</article><article><h4>خطر قضمة الصقيع</h4><strong>${esc(name)}</strong>${esc(time)}</article></div><p style="margin-top:12px">${esc(tip)}${t <= 0 && v > 50 ? ' ' + esc(C.gale) : ''}</p>`;
+        };
+        const chillOut = () => {
+            const box = contentEl.querySelector('[data-chill]'), w = now.cold; now.moved = true;
+            box.querySelectorAll('[data-cold-sign]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.coldSign === '1') === w.below));
+            box.querySelector('.chill-out').innerHTML = chillHtml(now.chill, w);
+        };
+        const paintChill = () => {
+            const box = contentEl.querySelector('[data-chill]'); if (!box) return;
+            const C = now.chill, w = now.cold, field = (k, label, more = '') => `<div class="gauge-kg"><label for="cold-${k}" style="font-weight:700">${label}</label><input id="cold-${k}" data-cold="${k}" type="text" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(w[k])}">${more}</div>`;
+            box.innerHTML = `<h4 class="lead">كم تشعر؟ وهل يتجمد الجلد؟</h4>
+                ${field('t', 'حرارة الهواء', `<span class="sift-row" role="group" aria-label="فوق الصفر أو تحته" style="margin:0"><button type="button" class="opt is-sign" data-cold-sign="1" aria-pressed="${w.below}">تحت الصفر</button><button type="button" class="opt is-sign" data-cold-sign="0" aria-pressed="${!w.below}">فوق الصفر</button></span>`)}
+                ${field('v', 'سرعة الريح، كم في الساعة')}
+                <div class="sift-row" role="group" aria-label="أمثلة جاهزة"><span>أمثلة</span>${C.ready.map(([ar], i) => `<button type="button" class="opt" data-cold-ready="${i}">${esc(ar)}</button>`).join('')}</div>
+                <div class="reck-out chill-out" aria-live="polite">${chillHtml(C, w)}</div>
+                <p style="margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)">${esc(C.note)}</p>`;
+        };
+        const chillAct = (d) => {
+            const w = now.cold, fill = () => ['t', 'v'].forEach(k => { contentEl.querySelector(`[data-cold="${k}"]`).value = w[k]; });
+            if (d.coldSign) w.below = d.coldSign === '1';
+            else { const [, t, v] = now.chill.ready[+d.coldReady]; Object.assign(w, { t: String(Math.abs(t)), v: String(v), below: t < 0 }); fill(); }
+            chillOut();
+        };
+
+        /* مواسم البرد: مواعيدها في colds من ملف الموضوع، واليوم من ساعة الجهاز. والأيام تُعد من أول المواسم، فلا يقطعها رأس السنة */
+        BLOCKS.colds = () => `<div class="reck gauge stride" ${UNIT} data-colds></div>`;
+        const paintColds = (pick) => {
+            const box = contentEl.querySelector('[data-colds]'); if (!box) return;
+            const D = now.colds, first = D.seasons[0].from, d0 = new Date(), here = Date.UTC(d0.getFullYear(), d0.getMonth(), d0.getDate()), base = [d0.getFullYear(), d0.getFullYear() - 1].map(y => Date.UTC(y, first[0] - 1, first[1])).find(x => x <= here), y0 = new Date(base).getUTCFullYear();
+            const at = ([m, d]) => Math.round((Date.UTC(m * 100 + d >= first[0] * 100 + first[1] ? y0 : y0 + 1, m - 1, d) - base) / 864e5), days = (n) => n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n + (n % 100 > 2 && n % 100 < 11 ? ' أيام' : n % 100 < 3 ? ' يوم' : ' يومًا');
+            const today = Math.round((here - base) / 864e5), end = at(D.end), next = Math.round((Date.UTC(y0 + 1, first[0] - 1, first[1]) - here) / 864e5), S = D.seasons.map((x, i) => ({ ...x, a: at(x.from), b: i + 1 < D.seasons.length ? at(D.seasons[i + 1].from) : end })), T = D.stars.map(([on, ar, saj, mean], i) => ({ ar, saj, mean, a: at(on), b: i + 1 < D.stars.length ? at(D.stars[i + 1][0]) : end }));
+            const inIt = (x) => today >= x.a && today < x.b, cur = S.find(inIt), show = S.find(x => x.id === pick) || cur || S[0], day = (n) => { const x = new Date(base + n * 864e5); return `${x.getUTCDate()} ${MONTHS[x.getUTCMonth()]}`; };
+            const left = cur && cur.b - today, star = T.find(inIt);
+            box.innerHTML = `<h4 class="lead">أين نحن اليوم من مواسم البرد؟</h4>
+                <p class="colds-now">${cur ? `اليوم ${day(today)}، في <b>${esc(cur.ar)}</b>، منزلة ${esc(star.ar)}. وهو اليوم ${today - cur.a + 1} من ${cur.b - cur.a}. ${left === 1 ? 'وهو آخر أيامها.' : `ويدخل ما بعدها بعد ${days(left)}.`}` : `اليوم ${d0.getDate()} ${MONTHS[d0.getMonth()]}، خارج مواسم البرد. وأولها ${esc(S[0].ar)} بعد ${days(next)}.`}</p>
+                <div class="colds-bar" aria-hidden="true">${S.map(x => `<i style="flex:${x.b - x.a};background:${x.c}" class="${x === show ? 'is-on' : ''}"></i>`).join('')}${cur ? `<b style="inset-inline-start:${((today + .5) / end * 100).toFixed(2)}%"></b>` : ''}</div>
+                <div class="sift-row" role="group" aria-label="المواسم">${S.map(x => `<button type="button" class="opt" data-colds-pick="${x.id}" aria-pressed="${x === show}"><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${x.c}" aria-hidden="true"></i> ${esc(x.ar)}</button>`).join('')}</div>
+                <div class="reck-out colds-out" aria-live="polite"><h4 class="lead">${esc(show.ar)}: ${day(show.a)} – ${day(show.b - 1)}</h4><p>${show.b - show.a} يومًا. ${rich(show.text)}</p>
+                <ul>${T.filter(x => x.a >= show.a && x.a < show.b).map(x => `<li class="${inIt(x) ? 'is-now' : ''}"><b>${esc(x.ar)}</b>، من ${day(x.a)} إلى ${day(x.b - 1)}: «${esc(x.saj)}». ${esc(x.mean)}</li>`).join('')}</ul></div>`;
+        };
+
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -1387,7 +1597,7 @@
         };
 
         // أقسام الموضوع كما تُعرض: الخلاصة، ثم ما تعرفه، ثم أقسامه، ثم باختصار. وما غاب منها لا يظهر
-        const partsOf = (d) => (said = d.says || null, lexed = d.lex || placesLex(d.places) || null, [
+        const partsOf = (d) => (said = d.says || null, lexed = d.lex || placesLex(d.places) || null, rolled = d.rolls || null, [
             d.sum && d.sum.length && { id: 'sum', ar: 'الخلاصة', icon: 'fa-align-right', top: true, html: BLOCKS.list(d.sum) },
             d.know && d.know.length && { id: 'know', ar: 'ما تعرفه، وما لا تعرفه', icon: 'fa-lightbulb', html: `<ul class="know">${d.know.map(([a, b]) => `<li ${UNIT}><p class="said"><i class="fa-solid fa-xmark" style="color:#b02e3c" aria-hidden="true"></i><b style="color:inherit">الشائع:</b> ${rich(a)}</p><p><i class="fa-solid fa-check" style="color:#1f6b42" aria-hidden="true"></i><b>الصحيح:</b> ${rich(b)}</p></li>`).join('')}</ul>` },
             ...(d.sections || []).map(s => ({ id: s.id, ar: s.ar, icon: s.icon || 'fa-bookmark', html: s.body.map(block).join(''), data: s })),
@@ -1523,17 +1733,21 @@
             const text = plain([x.ar, ...x.cells].join(' · ')), f = fold(text);
             return { t, p, text, fold: f.text, title: '', q: x.id };
         })) : [];
+        const rollRows = (t, d, p) => p.data ? p.data.body.filter(b => b.roll).flatMap(b => d.rolls[b.roll].items.map(x => {
+            const text = plain([x.ar, x.en, x.sub, x.tale, ...x.rows.filter(r => r[1] !== '@hijri').map(r => r.join(': '))].filter(Boolean).join(' · ')), f = fold(text);
+            return { t, p, text, fold: f.text, title: '', q: x.id };
+        })) : [];
         const indexOf = (t, d) => index[t.id] || (index[t.id] = partsOf(d).flatMap(p => {
             const box = document.createElement('template');
             box.innerHTML = p.html;
-            box.content.querySelectorAll('.fig svg, .pocket svg, .fig .map-info, .fig .marks, .board > *').forEach(e => e.remove());
+            box.content.querySelectorAll('.fig svg, .pocket svg, .fig .map-info, .fig .marks, .board > *, .era, .lives > *:not(.cap)').forEach(e => e.remove());
             // المسافات بين العناصر تمنع التصاق الكلمات
             box.content.querySelectorAll('br, p, li, td, th, dt, dd, h4, span, strong, button, .fig b, summary').forEach(e => e.after(' '));
             return [...box.content.querySelectorAll(`[${UNIT}]`)].map((e, i) => {
                 const text = e.textContent.replace(/\s+/g, ' ').trim();
                 const f = fold(text);
                 return { t, p, i, text, fold: f.text, title: fold(p.ar).text };
-            }).concat(lexRows(t, d, p), placeRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p), toolRows(t, d, p), boardRows(t, d, p)).map(r => Object.assign(r, { p: { id: p.id, ar: p.ar } }));
+            }).concat(lexRows(t, d, p), placeRows(t, d, p), calRows(t, d, p), wheelRows(t, d, p), toolRows(t, d, p), boardRows(t, d, p), rollRows(t, d, p)).map(r => Object.assign(r, { p: { id: p.id, ar: p.ar } }));
         }));
 
         const snippet = (row, words) => {
@@ -1692,7 +1906,7 @@
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), s = store.get(t.id);
             if (!home.seen) home.page = pageOf(t);     // فُتح من رابط مباشر: العودة إلى صفحته
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, chill: d.chill, cold: d.chill && { t: String(Math.abs(d.chill.ready[0][1])), v: String(d.chill.ready[0][2]), below: d.chill.ready[0][1] < 0 }, colds: d.colds, rolls: d.rolls, rs: Object.fromEntries(Object.entries(d.rolls || {}).map(([k, R]) => [k, rollStart(Object.assign(R, { id: k }))])), boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -1729,7 +1943,7 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-board],[data-quiz]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-chill],[data-colds],[data-board],[data-quiz],[data-roll],[data-lives]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
@@ -1741,7 +1955,11 @@
             paintScales();
             paintGauge();
             paintStride();
+            paintChill();
+            paintColds();
             contentEl.querySelectorAll('[data-board]').forEach(paintBoard);
+            contentEl.querySelectorAll('[data-roll]').forEach(b => paintRoll(b));
+            contentEl.querySelectorAll('[data-lives]').forEach(b => paintLives(b, +b.querySelector('input').value));
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
                 const sec = d.sections.find(x => x.id === el.closest('[data-s]').dataset.s);
@@ -1896,6 +2114,8 @@
             const step = q && sec.querySelector('[data-scales]') ? now.scales.items.findIndex(x => x.id === q) : -1, body = q && sec.querySelector('[data-gauge]') && now.gauge.items.find(x => x.id === q);
             const row = q && [...sec.querySelectorAll('[data-row]')].find(x => x.dataset.row === q);
             if (row) { const box = row.closest('[data-board]'); now.boards[box.dataset.board].st = { by: {}, pick: q, only: 0, n: BOARD_PAGE() }; paintBoard(box); settle(() => jump(topOf(box) - TOP - 24)); now.moved = true; row.tabIndex = -1; row.focus({ preventScroll: true }); return; }
+            const roll = q && [...sec.querySelectorAll('[data-roll]')].find(b => now.rolls[b.dataset.roll].items.some(x => x.id === q));
+            if (roll) { const R = now.rolls[roll.dataset.roll]; now.rs[R.id] = { ...rollStart(R), pick: q, open: new Set([q]) }; paintRoll(roll); settle(() => jump(topOf(roll.querySelector('.sift-head')) - TOP - 12)); now.moved = true; roll.querySelector('.roll-row > button').focus({ preventScroll: true }); return; }
             if (lex) { now.look = { q, by: {}, n: LEX_PAGE() }; paintLex(); settle(() => jump(topOf(lex) - TOP - 24)); }
             else if (sign) { now.sign = sign.id; paintWheel(); const card = sec.querySelector('.zod-card'); settle(() => jump(topOf(card) - TOP - 24)); now.moved = true; card.querySelector('h4').focus({ preventScroll: true }); return; }
             else if (step >= 0 || body) {
@@ -1938,6 +2158,7 @@
             if (hit && !ev.ctrlKey && !ev.metaKey) { now.sift.at = `.hit[href="${hit.getAttribute('href')}"]`; history.replaceState(null, '', DATA.link(now.t.id, hit.closest('[data-s]').dataset.s)); return; }
             const month = ev.target.closest('[data-cal-m]'); if (month) { calAct('month', month.dataset.calM); return; }
             const seg = ev.target.closest('[data-zod]'); if (seg) { pickSign(seg.dataset.zod); return; }
+            const life = ev.target.closest('[data-life]'); if (life) { paintLives(life.closest('[data-lives]'), +life.dataset.life); return; }
             const link = !now && ev.target.closest('a'), here = link && !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey);
             if (here && link.closest('.pager')) { home.turned = true; if (link.hash === location.hash) { ev.preventDefault(); route(); } return; }
             if (here && 'goOn' in link.dataset) { returning = true; return; }       // يُفتح موضع التوقف نفسه
@@ -1950,6 +2171,8 @@
             if (d.phraseCopy) { copyText(d.phraseCopy).then(() => toast('نُسخت الصيغة'), () => toast('تعذر النسخ. ظلّل النص وانسخه')); return; }
             if (d.stop) { scalesTo(+d.stop, true); return; }
             if (d.take) { takeBody(d.take); return; }
+            if (d.coldSign || d.coldReady) { chillAct(d); return; }
+            if (d.coldsPick) { now.moved = true; paintColds(d.coldsPick); contentEl.querySelector(`[data-colds-pick="${d.coldsPick}"]`).focus({ preventScroll: true }); return; }
             if (d.pace) { now.walk.pace = d.pace; strideOut(); return; }
             if (d.steps) { now.walk.steps = d.steps; contentEl.querySelector('[data-walk="steps"]').value = d.steps; strideOut(); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
@@ -1957,6 +2180,7 @@
             if (d.quizPick) { quizPick(b); return; }
             if ('quizAgain' in d) { quizAgain(b.closest('[data-quiz]')); return; }
             if (b.closest('[data-board]')) { boardAct(b); return; }
+            if (d.rollAct) { rollAct(b.closest('[data-roll]'), d.rollAct); return; }
             if (d.by) { sift(d.by, !b.closest('.sift')); return; }
             if (d.lexBy) { lexAct(d.lexBy); return; }
             if (b.id === 'toc-open') $('toc-dialog').showModal();
@@ -1984,9 +2208,13 @@
             if (now && ev.target.matches('[data-reckon] [data-f]')) { now.reck[ev.target.dataset.f] = ev.target.dataset.f === 'y' ? digits(ev.target.value) : ev.target.value; return; }
             if (now && ev.target.matches('.scales-range')) { scalesTo(+ev.target.value); return; }
             if (now && ev.target.matches('#gauge-kg')) { now.moved = true; now.take.kg = ev.target.value; contentEl.querySelector('.worlds-out').innerHTML = worldsHtml(now.gauge); return; }
+            if (now && ev.target.matches('[data-cold]')) { const w = now.cold, k = ev.target.dataset.cold; w[k] = ev.target.value; if (k === 't' && /[-−–]/.test(w.t)) w.below = true; chillOut(); return; }
             if (now && ev.target.matches('[data-walk]')) { now.walk[ev.target.dataset.walk] = ev.target.value; strideOut(); return; }
             if (now && ev.target.matches('[data-cal-menu]')) { calAct(`${ev.target.dataset.calMenu}:${ev.target.value}`); return; }
             if (now && ev.target.matches('[data-board-pick]')) { boardAct(ev.target); return; }
+            if (now && ev.target.matches('[data-roll-menu]')) { rollAct(ev.target.closest('[data-roll]'), `${ev.target.dataset.rollMenu}:${ev.target.value}`); return; }
+            if (now && ev.target.matches('[data-lives-at]')) { now.moved = true; paintLives(ev.target.closest('[data-lives]'), +ev.target.value, true); return; }
+            if (now && ev.target.matches('[data-roll-q]')) { const box = ev.target.closest('[data-roll]'), st = now.rs[box.dataset.roll]; now.moved = true; st.q = ev.target.value; st.pick = ''; st.n = ROLL_PAGE(); clearTimeout(typing); typing = setTimeout(() => { if (now) paintRoll(box, true); }, 90); return; }
             if (!now || !ev.target.closest('[data-lex]')) return;
             if (ev.target.matches('select')) { lexAct(`${ev.target.dataset.lexMenu}:${ev.target.value}`); return; }
             now.moved = true; now.look.q = ev.target.value; now.look.n = LEX_PAGE(); clearTimeout(typing); typing = setTimeout(() => { if (now) paintLex(); }, 90);
@@ -1997,6 +2225,7 @@
             const z = ev.target.closest('.zod-card'); if (z) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, z.closest('[data-s]').dataset.s)}=${z.dataset.zodId}`); return; }
             const w = ev.target.closest('.scales-card, .gauge-out > div'); if (w) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, w.closest('[data-s]').dataset.s)}=${w.dataset.at}`); return; }
             const o = ev.target.closest('[data-row]'); if (o) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, o.closest('[data-s]').dataset.s)}=${o.dataset.row}`); return; }
+            const l = ev.target.closest('.roll-body'); if (l) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, l.closest('[data-s]').dataset.s)}=${l.parentElement.dataset.rollId}`); return; }
             const e = ev.target.closest('.cal-card'); if (e) { if (!ev.target.closest('a, button')) history.replaceState(null, '', `${DATA.link(now.t.id, e.closest('[data-s]').dataset.s)}=${e.dataset.calId}`); return; }
             const c = ev.target.closest('.lex-card'); if (c && !ev.target.closest('a')) history.replaceState(null, '', `${DATA.link(now.t.id, c.closest('[data-s]').dataset.s)}=${encodeURIComponent(c.dataset.w)}`);
         });
@@ -2159,7 +2388,7 @@
                 q.moveTo(...mid(0)); for (let i = 1; i <= p.length; i++) q.quadraticCurveTo(...p[i % p.length], ...mid(i)); q.closePath();
                 return { ...a, path: q };
             });
-            const marks = (m.marks || []).map((p, i) => ({ ...p, i, xy: W.project(p.at), kind: m.kinds[p.k] }));
+            const marks = m.ages ? now.rolls[m.ages].items.map((x, i) => ({ ar: x.ar, at: x.at, x, i, xy: W.project(x.at), kind: ['', '#999', x.dead ? 'diamond' : 'dot'] })) : (m.marks || []).map((p, i) => ({ ...p, i, xy: W.project(p.at), kind: m.kinds[p.k] }));
 
             // الطريق منحنى خفيف بين كل محطتين، فلا تتطابق طرق تمر بالمدن نفسها
             const routes = (m.routes || []).map((p, i) => ({ ...p, xy: p.by.map(W.project), bend: .1 + (i % 3) * .05 }));
@@ -2223,15 +2452,16 @@
                     }
                     return false;
                 };
-                const seen = marks.map(p => ({ p, at: to(p.xy) })).filter(({ at: [x, y] }) => x > -10 && y > -10 && x < v.w + 10 && y < v.h + 10).sort((a, b) => (b.p.i === on) - (a.p.i === on));
+                const seen = marks.filter(p => !p.off).map(p => ({ p, at: to(p.xy) })).filter(({ at: [x, y] }) => x > -10 && y > -10 && x < v.w + 10 && y < v.h + 10).sort((a, b) => (b.p.i === on) - (a.p.i === on));
                 [...seen].reverse().forEach(({ p, at: [x, y] }) => {
-                    const r = p.i === on ? 10 : small ? 6 : 7;
+                    const r = p.i === on ? 10 : m.ages ? (small ? 4 : 5) + Math.min(2.5, z * .4) + (p.fresh ? 2.5 : 0) : small ? 6 : 7;
                     ctx.beginPath(); shape(p.kind[2], x, y, r).forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.closePath();
                     ctx.strokeStyle = '#fdfbf6'; ctx.lineWidth = p.i === on ? 4 : 2.6; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fillStyle = p.kind[1]; ctx.fill();
+                    if (m.ages) { ctx.strokeStyle = p.fresh ? '#2c2823' : 'rgba(58,47,40,.7)'; ctx.lineWidth = p.fresh ? 2 : 1; ctx.stroke(); }
                     taken.push([x - r, y - r, x + r, y + r]);
                 });
                 const size = small ? 13 : 15;
-                [...seen].sort((a, b) => (b.p.i === on) - (a.p.i === on) || (b.p.kind[2] === 'star') - (a.p.kind[2] === 'star')).forEach(({ p, at: [x, y] }) =>
+                [...seen].sort((a, b) => (b.p.i === on) - (a.p.i === on) || (m.ages ? !!b.p.fresh - !!a.p.fresh : 0) || (b.p.kind[2] === 'star') - (a.p.kind[2] === 'star')).forEach(({ p, at: [x, y] }) =>
                     label(p.ar, x, y, p.i === on ? size + 1 : size, 700, '#2c2823', 'rgba(253,251,246,.95)', p.i === on ? [[0, 23], [0, -23], [-1.1, 0], [1.1, 0]] : [[0, 17], [-1, 0], [1, 0], [0, -17], [-1, 11], [1, 11], [-1, -11], [1, -11]]));
                 lands.forEach(l => { if (!l.ar || !l.l) return; const big = Math.max(...l.parts.map(p => p.box[2] - p.box[0])) * k; if (big < (small ? 70 : 90)) return; const [x, y] = to(l.l); label(l.ar, x, y, 12.5, 500, '#6b6151', 'rgba(245,238,221,.7)', [[0, 0], [0, 18], [0, -18]]); });
                 W.seas.forEach(s => { if (s.lv > (z > 2.5 ? 3 : 1)) return; const [x, y] = to(s.at); label(s.t, x, y, 12.5, 500, '#4b7a92', 'rgba(221,233,238,.9)'); });
@@ -2246,7 +2476,8 @@
             const select = (i, move) => {
                 on = i === on && !move ? -1 : i; const p = marks[on];
                 root.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.mark === on));
-                info.innerHTML = p ? `<b>${p.link ? `<a class="dep-link" href="${linkOf(p.link)}">${esc(p.ar)}</a>` : esc(p.ar)}</b> <span style="color:var(--ink-soft);font-size:15.5px">${esc(p.kind[0])}${p.when ? ' · ' + esc(p.when) : ''}</span><br>${rich(p.text)}` : esc(hintOf(m));
+                if (m.ages && p) { const x = p.x, R = now.rolls[m.ages]; info.innerHTML = `<b>${esc(x.ar)}</b> <span style="color:var(--ink-soft);font-size:15.5px">${esc(x.sub)}</span><br>عمرها ${x.about ? 'نحو ' : ''}${years(rollAge(x, 'born'))}${x.old && x.old < x.born ? `، وأقدم أثر لسكنها منذ نحو ${years(ageOf(x.old))}` : ''}. <a class="dep-link" href="${DATA.link(now.t.id, `${R.at}=${x.id}`)}">افتح بطاقتها</a>`; }
+                else info.innerHTML = p ? `<b>${p.link ? `<a class="dep-link" href="${linkOf(p.link)}">${esc(p.ar)}</a>` : esc(p.ar)}</b> <span style="color:var(--ink-soft);font-size:15.5px">${esc(p.kind[0])}${p.when ? ' · ' + esc(p.when) : ''}</span><br>${rich(p.text)}` : esc(hintOf(m));
                 if (p && move) { const [x, y] = to(p.xy); if (x < 24 || y < 24 || x > v.w - 24 || y > v.h - 24) { v.x += v.w / 2 - x; v.y += v.h / 2 - y; clamp(); } }
                 draw();
             };
@@ -2260,7 +2491,7 @@
             canvas.addEventListener('pointerdown', (ev) => { fingers.set(ev.pointerId, spot(ev)); if (fingers.size === 1) drag = 0; gap = 0; try { canvas.setPointerCapture(ev.pointerId); } catch (e) { } });
             canvas.addEventListener('pointermove', (ev) => {
                 const p = spot(ev), old = fingers.get(ev.pointerId);
-                if (!old) { canvas.style.cursor = marks.some(q => Math.hypot(to(q.xy)[0] - p[0], to(q.xy)[1] - p[1]) < 14) ? 'pointer' : v.k > base() * 1.02 ? 'grab' : 'default'; return; }
+                if (!old) { canvas.style.cursor = marks.some(q => !q.off && Math.hypot(to(q.xy)[0] - p[0], to(q.xy)[1] - p[1]) < 14) ? 'pointer' : v.k > base() * 1.02 ? 'grab' : 'default'; return; }
                 fingers.set(ev.pointerId, p); drag += Math.abs(p[0] - old[0]) + Math.abs(p[1] - old[1]);
                 if (fingers.size === 2) { const [a, b] = [...fingers.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(g / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = g; drag = 99; return; }
                 v.x += p[0] - old[0]; v.y += p[1] - old[1]; clamp(); draw();
@@ -2268,7 +2499,7 @@
             const up = (ev) => {
                 const p = fingers.get(ev.pointerId); fingers.delete(ev.pointerId); gap = 0;
                 if (ev.type !== 'pointerup' || !p || drag > 8) return;
-                const best = marks.map(q => [Math.hypot(to(q.xy)[0] - p[0], to(q.xy)[1] - p[1]), q.i]).sort((a, b) => a[0] - b[0])[0];
+                const best = marks.filter(q => !q.off).map(q => [Math.hypot(to(q.xy)[0] - p[0], to(q.xy)[1] - p[1]), q.i]).sort((a, b) => a[0] - b[0])[0];
                 if (best && best[0] < (ev.pointerType === 'mouse' ? 16 : 26)) select(best[1]);
             };
             canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
@@ -2292,8 +2523,32 @@
             const watch = new ResizeObserver(size); watch.observe(canvas);
             W.relief.addEventListener('load', draw, { once: true });
             if (document.fonts) document.fonts.load('700 15px Tajawal', 'تبريز').then(draw).catch(() => { });
-            wait.remove(); size();
-            if (now) now.maps = [...(now.maps || []), { root, stop: () => watch.disconnect(), select, choose, to: (i) => to(marks[i].xy) }];
+            wait.remove();
+            let rest = () => { };
+            if (m.ages) {
+                const R = now.rolls[m.ages], range = root.querySelector('[data-era]'), read = root.querySelector('.era-read'), play = root.querySelector('[data-era-play]'), end = new Date().getFullYear(); let mode = R.modes[0][0], timer = 0;
+                const when = () => {
+                    const y = eraYear(+range.value, end), back = y < -2000 ? 400 : y < 0 ? 150 : y < 1500 ? 40 : 15, all = +range.value >= 1000; let n = 0; const born = [];
+                    marks.forEach(p => { const b = rollYear(p.x, mode); p.off = b > y; p.fresh = !all && !p.off && b > y - back; if (p.off) return; n++; if (p.fresh) born.push(p); p.kind[1] = R.bins[rollBin(R, all ? rollAge(p.x, mode) : Math.max(0, spanOf(b, y)))][2]; });
+                    if (on >= 0 && marks[on].off) select(on);
+                    born.sort((a, b) => rollYear(b.x, mode) - rollYear(a.x, mode));
+                    read.innerHTML = all ? `اليوم: ${lexCount(R, n)}<small>اسحب الشريط إلى الماضي، أو شغّل الزمن.</small>` : `سنة ${yearName(y)}: ${n ? lexCount(R, n) : 'لا مدينة بعد'}<small>${born.length ? `وُلدت قريبًا: ${born.slice(0, 5).map(p => esc(p.x.ar.replace(/ \(.*/, ''))).join('، ')}${born.length > 5 ? ` و${born.length - 5} غيرها` : ''}` : 'والألوان بأعمارها في تلك السنة.'}</small>`;
+                    range.setAttribute('aria-valuetext', yearName(y)); draw();
+                };
+                const halt = () => { clearInterval(timer); timer = 0; play.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>'; play.setAttribute('aria-label', 'شغّل الزمن'); };
+                rest = halt;
+                range.addEventListener('input', () => { halt(); now.moved = true; when(); });
+                play.addEventListener('click', () => {
+                    now.moved = true; if (timer) { halt(); return; }
+                    if (+range.value >= 1000) range.value = 0;
+                    play.innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i>'; play.setAttribute('aria-label', 'أوقف الزمن'); when();
+                    timer = setInterval(() => { range.value = Math.min(1000, +range.value + 4); when(); if (+range.value >= 1000) halt(); }, 90);
+                });
+                root.querySelectorAll('[data-era-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.eraMode; root.querySelectorAll('[data-era-mode]').forEach(x => x.setAttribute('aria-pressed', x === b)); when(); }));
+                when();
+            }
+            size();
+            if (now) now.maps = [...(now.maps || []), { root, stop: () => { watch.disconnect(); rest(); }, select, choose, to: (i) => to(marks[i].xy) }];
         };
 
         route();
