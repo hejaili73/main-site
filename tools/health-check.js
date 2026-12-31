@@ -4,12 +4,12 @@
        node tools/health-check.js     تقرأ كل ملفات التبويبات، وتتوقف إن وجدت:
      بطاقة بلا نبذة، أو بلا قيمة غذائية ولا سبب، أو بلا تحذير · فائدة بلا درجة · رقمًا خارج المعقول
      في الصيدلية المنزلية: بطاقة بلا اسم علمي، أو تنقصها خانة الأدوية أو الحمل أو الأطفال، أو فائدة بلا استعمال شعبي مقابل، أو بلا تحضير أو صور أو حفظ أو كلام للأطباء القدامى ولا سبب لغيابه
-     معرّفًا مكررًا · رابطًا إلى بطاقة أو موضوع لا وجود له · آية تخالف نص المصحف في saah.html · حديثًا بلا من أخرجه
+     معرّف مجموعة مستعملًا في تبويب آخر · معرّفًا مكررًا · رابطًا إلى بطاقة أو موضوع لا وجود له · آية تخالف نص المصحف في saah.html · حديثًا بلا من أخرجه
    ===================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..'), read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const box = vm.createContext({}); box.window = box; const run = (f) => vm.runInContext(read(f), box, { filename: f });
-run('health-data.js'); const H = box.HEALTH; [...new Set(H.TABS.flatMap(t => t.files))].forEach(run); run('in-depth-topics.js'); run('cities-data.js'); run('empires-data.js'); run('travelers-data.js'); run('exploration-data.js');
+run('health-data.js'); const H = box.HEALTH, twice = [], add = H.add; H.add = (o) => { Object.keys(o.groups || {}).forEach(k => { if (H.groups[k]) twice.push(`${o.tab}: مجموعة بمعرّف مستعمل في تبويب آخر: ${k}`); }); add(o); }; [...new Set(H.TABS.flatMap(t => t.files))].forEach(run); run('in-depth-topics.js'); run('cities-data.js'); run('empires-data.js'); run('travelers-data.js'); run('exploration-data.js');
 const ids = (o, s = new Set()) => { if (Array.isArray(o)) o.forEach(i => ids(i, s)); else if (o && typeof o === 'object') { if (typeof o.id === 'string') s.add(o.id); Object.values(o).forEach(i => ids(i, s)); } return s; };
 const deep = new Set(box.IN_DEPTH.topics.map(t => t.id)), city = new Set((box.CITIES.cities || box.CITIES.list).map(c => c.id)), dua = new Set([...read('dua-data.js').matchAll(/"id":"([^"]+)","b":"([^"]+)"/g)].map(m => m[2] + '/' + m[1])), geo = new Set([...read('geography-land.js').matchAll(/\{ id: "([^"]+)"/g)].map(m => m[1])), peo = new Set([...read('peoples-data.js').matchAll(/id: ?['"]([a-z-]+)['"]/g)].map(m => m[1])), emp = ids(box.EMPIRES), trav = ids(box.TRAVELERS), exp = ids(box.EXPLORATION), wrong = [], seen = new Set(), say = (x, t) => wrong.push(`${x.id}: ${t}`);
 const Q = JSON.parse(read('saah.html').match(/<script type="application\/json" id="quran-data">([\s\S]*?)<\/script>/)[1]).map(s => s.join(' ').replace(/[ۖۗۘۚۛۜ۞۩]/g, '').replace(/ +/g, ' '));
@@ -31,5 +31,6 @@ for (const x of H.items) {
     if (x.tab === 'pharmacy') { const w = new Set(x.warn.map(i => i[0])); ['drug', 'preg', 'child'].forEach(k => w.has(k) || say(x, 'بلا خانة ' + H.WARN[k][0])); x.good.forEach(g => g[2] || say(x, 'فائدة بلا استعمال شعبي: ' + g[1].slice(0, 40))); ['sci', 'prep', 'forms', 'use', 'season', 'story'].forEach(k => (x[k] || []).length || say(x, 'ينقصه ' + k)); if (!(x.old || []).length && !(x.name || []).length) say(x, 'بلا كلام القدامى ولا الاسم'); }
 }
 Object.entries(H.intro).forEach(([t, I]) => text({ id: t + '/before' }, I));
+wrong.push(...twice);
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
 const by = {}; H.items.forEach(x => by[x.tab] = (by[x.tab] || 0) + 1); console.log('سليم: ' + Object.entries(by).map(([t, n]) => `${t} ${n}`).join('، ') + ` · فوائد ${H.items.reduce((n, x) => n + x.good.length, 0)} · تحذيرات ${H.items.reduce((n, x) => n + x.warn.length, 0)}`);
