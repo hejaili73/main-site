@@ -187,7 +187,8 @@
         .item h3 { font-weight: 800; font-size: 20px; color: var(--ink-strong); }
         .item .when { color: var(--ink-soft); font-size: 16px; line-height: 1.75; margin-top: 2px; }
         .txt { font-family: 'Noto Naskh Arabic', 'Amiri', serif; font-weight: 500; font-size: 25px; line-height: 2; color: var(--ink-strong); margin-top: 12px; text-wrap: pretty; }
-        .txt .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; line-height: 2.15; color: #14523b; }
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; color: #14523b; font-size: 1.1em; line-height: 2; }
+        .txt .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1em; line-height: 2.15; color: #14523b; }
         .info { margin-top: 12px; display: grid; gap: 6px; font-size: 16px; line-height: 1.85; color: var(--ink); }
         .info b { font-weight: 700; color: var(--ink-strong); }
         .info .aya { font-family: 'Amiri Quran', 'Amiri', serif; line-height: 2; color: #14523b; font-size: 1.1em; }
@@ -254,6 +255,7 @@
     <script src="pillars-shahada.js"></script>
     <script src="pillars-salah.js"></script>
     <script src="pillars-zakat.js"></script>
+    <script src="pillars-siyam.js"></script>
     <script>
         'use strict';
         {
@@ -307,7 +309,7 @@
                 const key = `${p.id}/${b.id}/${i.id}`, inner = `<h3>${o.n ? `<span class="num">${o.n}</span>` : ''}${esc(i.ar)}</h3><p class="rule">${b.weak ? '<b>حاله:</b> ' : ''}${html(i.r)}</p>
                     ${i.ok ? `<p class="rule"><b>ما يغني عنه:</b> ${html(i.ok)}</p>` : ''}
                     ${i.ol ? `<ol class="more">${i.ol.map(x => `<li>${html(x)}</li>`).join('')}</ol>` : ''}
-                    ${i.say ? `<div class="say"><b class="block text-[15px] font-extrabold" style="color:#1F5B45">يقول</b><p class="txt">${esc(i.say[0])}</p>${i.say[1] ? `<p class="source">${esc(i.say[1])}</p>` : ''}${i.du ? `<p class="mt-1"><a class="underline underline-offset-4 text-[15px]" href="dua.html#salah/${i.du}">بقية ما يقال في هذا الموضع</a></p>` : ''}</div>` : ''}`;
+                    ${i.say ? `<div class="say"><b class="block text-[15px] font-extrabold" style="color:#1F5B45">يقول</b><p class="txt">${esc(i.say[0])}</p>${i.say[1] ? `<p class="source">${esc(i.say[1])}</p>` : ''}${i.du ? `<p class="mt-1"><a class="underline underline-offset-4 text-[15px]" href="dua.html#${i.dub || 'salah'}/${i.du}">بقية ما يقال في هذا الموضع</a></p>` : ''}</div>` : ''}`;
                 return `<article class="item d-card" id="i-${i.id}" data-key="${key}">
                     ${o.path ? `<p class="text-sm font-bold" style="color:#1F5B45"><a href="#${p.id}/${b.id}">${esc(p.ar)} · ${esc(b.ar)}</a></p>` : ''}
                     ${i.fig ? `<div class="step"><div>${inner}</div><svg viewBox="0 0 200 200" role="img" aria-label="${esc(FIG_AR[i.fig])}">${FIG[i.fig]()}</svg></div>` : inner}
@@ -344,11 +346,14 @@
             };
             const LINKS = [['dua.html#salah', 'أذكار الصلاة والوضوء والأذان', 'fa-hands-praying'], ['thawab.html#bab=أبواب الصلاة', 'ثواب الصلاة', 'fa-scale-balanced'], ['thawab.html#bab=أبواب الصدقات', 'ثواب الصدقات', 'fa-scale-balanced'], ['quran.html', 'القرآن', 'fa-book-quran']];
             const linksHtml = `<div dir="rtl" lang="ar"><h2 class="text-base font-bold text-slate-500 mb-3">له صلة</h2><div class="flex flex-wrap gap-2">${LINKS.map(l => `<a class="chip" href="${l[0]}"><i class="fa-solid ${l[2]}" aria-hidden="true"></i>${l[1]}</a>`).join('')}</div></div>`;
+            // side:1 في ملف البيانات: ما يتصل بالأركان وليس منها (العيدان والأضحية)
+            const main = P.filter(p => !p.side), side = P.filter(p => p.side);
+            const hero = (p) => `<a class="d-hero" href="#${p.id}"><i class="lead fa-solid ${p.icon}" aria-hidden="true"></i><span class="flex-1 min-w-0"><b class="block text-2xl font-extrabold">${esc(p.ar)} <span class="en" dir="ltr">${esc(p.en)}</span></b><span class="block text-base mt-1">${esc(p.sum)}</span><span class="block text-sm mt-1" style="color:#F2D999">${nB(p.babs.length)} · ${nM(p.babs.reduce((n, b) => n + b.items.length, 0))}</span></span><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>`;
             const home = () => {
                 crumb(); document.title = 'أركان الإسلام · Pillars of Islam | hejaili.com';
                 app.innerHTML = `<div class="text-center mb-8 fade-in" dir="rtl" lang="ar"><h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-2">أركان الإسلام</h1><p class="text-slate-500 text-lg">الحكم ودليله ومصدره</p></div>
-                    <div class="max-w-5xl mx-auto grid gap-5">${finder('ابحث: سجود السهو، القصر، النصاب…')}
-                    <div id="list" class="grid gap-4" dir="rtl" lang="ar">${P.map(p => `<a class="d-hero" href="#${p.id}"><i class="lead fa-solid ${p.icon}" aria-hidden="true"></i><span class="flex-1 min-w-0"><b class="block text-2xl font-extrabold">${esc(p.ar)} <span class="en" dir="ltr">${esc(p.en)}</span></b><span class="block text-base mt-1">${esc(p.sum)}</span><span class="block text-sm mt-1" style="color:#F2D999">${nB(p.babs.length)} · ${nM(p.babs.reduce((n, b) => n + b.items.length, 0))}</span></span><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>`).join('')}
+                    <div class="max-w-5xl mx-auto grid gap-5">${finder('ابحث: سجود السهو، النصاب، البخاخ…')}
+                    <div id="list" class="grid gap-4" dir="rtl" lang="ar">${main.map(hero).join('')}${side.length ? `<h2 class="text-xl font-extrabold text-slate-700 mt-3">ما يتصل بالأركان</h2>${side.map(hero).join('')}` : ''}
                     <div class="grid sm:grid-cols-2 gap-4">${P.map(calcCard).join('')}${at['salah/sahw/halat'] ? card('#salah/sahw/halat', 'fa-table-list', 'جدول سجود السهو', 'Sahw', 'قبل السلام أم بعده') : ''}</div></div>${linksHtml}</div>`;
                 search();
             };

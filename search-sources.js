@@ -347,10 +347,10 @@
                 ];
             } },
 
-        { key: 'pillars', ar: 'أركان الإسلام', en: 'Pillars', group: 'islamic', page: 'pillars.html', kind: 'حكم', files: ['pillars-shahada.js', 'pillars-salah.js', 'pillars-zakat.js'],
+        { key: 'pillars', ar: 'أركان الإسلام', en: 'Pillars', group: 'islamic', page: 'pillars.html', kind: 'حكم', files: ['pillars-shahada.js', 'pillars-salah.js', 'pillars-zakat.js', 'pillars-siyam.js'],
             cards: (w) => {
                 const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, said(x)])) : v;   // الآيات يجدها قسم القرآن
-                return w.PILLARS.flatMap(p => [{ id: p.id, ar: p.ar, en: p.en, kind: 'ركن', sum: p.sum },
+                return w.PILLARS.flatMap(p => [{ id: p.id, ar: p.ar, en: p.en, kind: p.side ? 'ما يتصل بالأركان' : 'ركن', sum: p.sum },
                     ...(p.calc ? [{ id: p.id + '/hasiba', ar: 'حاسبة الزكاة', en: 'Zakat Calculator', kind: 'حاسبة', sum: 'النقود والذهب والفضة والأسهم وعروض التجارة والديون' }] : []),
                     ...p.babs.flatMap(b => [{ id: `${p.id}/${b.id}`, ar: b.ar, en: b.en, kind: 'باب في ' + p.ar, sum: b.items.map(i => i.ar).join('، ') },
                         ...b.items.map(i => ({ id: `${p.id}/${b.id}/${i.id}`, ar: i.ar, kind: b.ar, sum: said(i.r), body: said([i.ol, i.tb && i.tb.r, i.say, i.v, (i.d || []).map(d => d.q || [d.p, d.h, d.src]), i.x, i.k, i.ok, i.s.map(s => s[0] + ': ' + s[1])]) }))])]);
