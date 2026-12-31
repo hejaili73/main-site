@@ -11,7 +11,9 @@
 - **المجموعة (أ):** صدر الإسلام والأمويون، والعباسيون — **تمت** (1 يناير 2027)
 - **ما بعدها من القائمة:** المجموعتان (ب) و(ج) حلّت محلهما القائمة `tools/taj-candidates.tsv`: فيها كل رسالة مرشحة وحالها، وما اكتمل جرده من المصادر. فاكتب منها، ولا تُعد البحث.
 - **محجوز الآن (1 يناير 2027):** الرفوف الجديدة buyid وwomen وulama، ومعها ما بقي في القائمة من andalus وmamluk وabbasid وearly-islam.
-- **محجوز لمحادثة ثانية (1 يناير 2027):** رف modern-arab كله، وملف `taj-buyid-2.js`، وما **ليس في القائمة** من andalus وmamluk: ريحانة الكتاب، والتعريف بابن خلدون، والقلائد، والحلة السيراء، وإعتاب الكتاب، والسلوك، ومفرج الكروب، واتعاظ الحنفا، ونهاية الأرب.
+- **تمت لمحادثة ثانية (1 يناير 2027):** رف modern-arab كله، وملف `taj-buyid-2.js`، وما **ليس في القائمة** من andalus وmamluk: ريحانة الكتاب، والتعريف بابن خلدون، والقلائد، والحلة السيراء، وإعتاب الكتاب، والسلوك، ومفرج الكروب، واتعاظ الحنفا، ونهاية الأرب.
+- **رف جديد:** jahiliyya (الجاهلية وملوك العرب) — **تمت** الدفعة الأولى.
+- **البرديات العربية:** لم تُكتب. نصوصها في أطروحة خالد يونس (ليدن 2013م، 43 رسالة) وفي مقالات سيبستاين، ولم تُفتح ملفاتها. فإن أرفق صاحب الموقع الملف كُتبت منه.
 - **تنبيه للمحادثة الثانية:** الرف buyid اسمه في طلب صاحب الموقع «الفاطميون وبنو بويه والحمدانيون»، وقد رُفع. فضع رسائل الفاطميين والحمدانيين فيه، في ملف جديد `taj-buyid-2.js`، ولا تفتح لهم رفًا آخر.
 
 ## مصادر كاملة النص تُفتح من GitHub دون إذن
@@ -44,36 +46,36 @@
 - **واعدة لم تُكتب:** كاترين السيينية إلى غريغوريوس الحادي عشر (نصها في غوتنبرغ 7403)، وبترارك إلى شيشرون، ولوبوس الفريري في طلب الكتب، وأونفيم الطفل من نوفغورود، وستيفن بلوا إلى أديل من أنطاكية
 
 ## صدر الإسلام والأمويون (early-islam)
-- **الحال:** 63 رسالة
-- **المكتوب:** prophet-heraclius، musaylima، khalid-persia، umar-abu-musa، umar-amr-famine، umar-nile، muawiya-rum، abdulmalik-hajjaj، hasan-dunya، umar2-adi، nasr-marwan، abdulhamid-family، kaab-ghassan، uqaysh-adim، prophet-negus، prophet-khosrow، abubakr-khalid، abubakr-ahd، khalid-iyad، umar-taun، umar-utba، muadh-umar، umar-amr-wealth، umar-sharib، umar-abu-jandal، abu-mukhtar، salman-abu-darda، aisha-muawiya، ali-ibn-abbas، ali-hasan-wasiyya، ali-ibn-hunayf، najda-ibn-abbas، ibn-umar-bay-a، hanafiyya-husayn، kufa-husayn، hajjaj-qatari، muhallab-hajjaj، muhallab-fath، hajjaj-walid-sira، abdulaziz-abdulmalik، sulayman-walid، qutayba-three، yazid-hisham، fartuna، umar2-captives، umar2-candles، umar2-jabi، hasan-umar2-short، hasan-umar2-just، shurayh-taun، ghaylan-ibn، ibn-muawiya-itab، ibn-muawiya-habs، abu-muslim-saif، umar2-shat، walid-rum، shurayh-muallim، abu-aswad-juraz، najda-nafi، bakr-dua، umar-ibnuhu، ali-husayn-zawaj، hind-umar2
+- **الحال:** 66 رسالة
+- **المكتوب:** prophet-heraclius، musaylima، khalid-persia، umar-abu-musa، umar-amr-famine، umar-nile، muawiya-rum، abdulmalik-hajjaj، hasan-dunya، umar2-adi، nasr-marwan، abdulhamid-family، kaab-ghassan، uqaysh-adim، prophet-negus، prophet-khosrow، abubakr-khalid، abubakr-ahd، khalid-iyad، umar-taun، umar-utba، muadh-umar، umar-amr-wealth، umar-sharib، umar-abu-jandal، abu-mukhtar، salman-abu-darda، aisha-muawiya، ali-ibn-abbas، ali-hasan-wasiyya، ali-ibn-hunayf، najda-ibn-abbas، ibn-umar-bay-a، hanafiyya-husayn، kufa-husayn، hajjaj-qatari، muhallab-hajjaj، muhallab-fath، hajjaj-walid-sira، abdulaziz-abdulmalik، sulayman-walid، qutayba-three، yazid-hisham، fartuna، umar2-captives، umar2-candles، umar2-jabi، hasan-umar2-short، hasan-umar2-just، shurayh-taun، ghaylan-ibn، ibn-muawiya-itab، ibn-muawiya-habs، abu-muslim-saif، umar2-shat، walid-rum، shurayh-muallim، abu-aswad-juraz، najda-nafi، bakr-dua، umar-ibnuhu، ali-husayn-zawaj، hind-umar2، umar-hisham، abutalib-negus، kaab-bujayr
 - **ما بُحث:** الصحيحان والسنن، والطبري، وابن سعد، والبلاذري، وفتوح مصر، والعقد الفريد، وعيون الأخبار، والبيان والتبيين، والكامل للمبرد والتعازي له، وحلية الأولياء، ونهج البلاغة بمقابلة ما قبله، والأموال لأبي عبيد، والتذكرة الحمدونية، ونثر الدر
 - **واعدة لم تُكتب:** برديات قرة بن شريك (نصها يحتاج إلى نشرة موثوقة)، وعثمان إلى الأمصار في جمع المصاحف (الخبر في البخاري بلا نص الكتاب)، والحجاج إلى الوليد في جواب التعزية (المدائني 50)، وملك الروم إلى عبد الملك في لحم الجمل (العقد 2: 72)، وقيصر وألغازه لمعاوية (العقد 2: 71)، وعبد الملك وأخوه محمد في فتح مصر
 - **رُفضت:** مراسلات علي ومعاوية المطولة في صفين: أكثرها من طريق أبي مخنف ونصر بن مزاحم، وهما متروكان، وفيها ما لا يثبت عن الصحابة. ورسائل بين عمر وهرقل من الكتب المتأخرة: لا سند لها. وكتاب المقوقس: نسخه المتداولة متأخرة
 
 ## العباسيون (abbasid)
-- **الحال:** 62 رسالة
-- **المكتوب:** mansur-nafs-zakiyya، aslami-mahdi، dead-to-dead، rashid-nikephoros، tahir-victory، zubayda-mamun، tahir-son، abu-muslim-mansur، mansur-salm، awzai-lubnan، ibn-mubarak-fudayl، ibn-mubarak-ulayya، khalil-sulayman، musa-rashid، yahya-rashid، abdulmalik-fakiha، kisai-raqashi، khatam-fadl، ibrahim-mamun، amr-jund، amr-shafaa، attabi-ana، ahmad-yusuf-gift، suli-zayyat، suli-anat، hasan-matar، rawda-jawab، ayyam-hajr، said-nawruz، jahiz-zaman، abu-ayna-donkey، abu-ayna-zar، ibn-muqaffa-bint، atahiya-habs، ibn-muqla-habs، jahiz-zayyat، sahl-bukhl، abu-yusuf-rashid، umm-tazawwajat، dabba-taziya، sufyan-rashid-fake، sufyan-abbad، tulun-abbas، ikhshid-romanos، mamun-theophilos، fadl-said، tuffaha، ibn-sammak-rashid، ibn-mutazz-muaddib، ibn-mukram-tanassul، majnun-majnun، hait-waqa، marid-ab، yahya-shair-marid، mutasim-tahir، ishaq-mawsili، hakim-hajr، kullaka، maazul، ibn-azhar-aqlam، hasan-sahl-marid، imraa-abiha
+- **الحال:** 63 رسالة
+- **المكتوب:** mansur-nafs-zakiyya، aslami-mahdi، dead-to-dead، rashid-nikephoros، tahir-victory، zubayda-mamun، tahir-son، abu-muslim-mansur، mansur-salm، awzai-lubnan، ibn-mubarak-fudayl، ibn-mubarak-ulayya، khalil-sulayman، musa-rashid، yahya-rashid، abdulmalik-fakiha، kisai-raqashi، khatam-fadl، ibrahim-mamun، amr-jund، amr-shafaa، attabi-ana، ahmad-yusuf-gift، suli-zayyat، suli-anat، hasan-matar، rawda-jawab، ayyam-hajr، said-nawruz، jahiz-zaman، abu-ayna-donkey، abu-ayna-zar، ibn-muqaffa-bint، atahiya-habs، ibn-muqla-habs، jahiz-zayyat، sahl-bukhl، abu-yusuf-rashid، umm-tazawwajat، dabba-taziya، sufyan-rashid-fake، sufyan-abbad، tulun-abbas، ikhshid-romanos، mamun-theophilos، fadl-said، tuffaha، ibn-sammak-rashid، ibn-mutazz-muaddib، ibn-mukram-tanassul، majnun-majnun، hait-waqa، marid-ab، yahya-shair-marid، mutasim-tahir، ishaq-mawsili، hakim-hajr، kullaka، maazul، ibn-azhar-aqlam، hasan-sahl-marid، imraa-abiha، baqqal-shafii
 - **ما بُحث:** الطبري، والعقد الفريد (فصول المودة والعتاب والتنصل والشكر والزيارة، ج4)، وعيون الأخبار، وزهر الآداب، وصبح الأعشى ج7، والبصائر، ونثر الدر، والتذكرة الحمدونية، والموشى، ورسائل الجاحظ والبخلاء، ورسائل البلغاء لكرد علي، والفرج بعد الشدة، ومعجم الأدباء، وحلية الأولياء، وكتاب الخراج
 - **واعدة لم تُكتب:** رسالة ابن المقفع في الصحابة (سياسية طويلة)، وتهاني الولاية والحج والفطام (عيون الأخبار 3: 80–83)، وابن المدبر في جواب العتاب (العقد 4: 313)، وابن المقفع في تعزية بنت (رسائل البلغاء)، ورسائل برثا ملكة الإفرنج إلى المكتفي (لم نجد نصها في الكتب التي عندنا)، ورسالة الشافعي وابن مهدي (لم نجد نص كتاب بينهما)، والمعتصم وتوفيل
 - **رُفضت:** رسالة سفيان إلى الرشيد: مصنوعة، وكُتبت مع بيان ذلك.
 
 ## الفاطميون وبنو بويه والحمدانيون (buyid)
-- **الحال:** 24 رسالة
-- **المكتوب:** sabi-thawr، ibn-nasr-anz، sabi-zawaj-umm، sabi-tifl، sabi-kabsh، badi-mikali-bahr، badi-shamata، badi-mikali-dayf، badi-ghadab-ashiq، badi-taziya-ab، ibn-amid-ramadan، ibn-amid-dahr، ibn-amid-arwah، abu-nafis-abbadani، maarri-ahl-maarra، maarri-khaluh-umm، kushajim-tabbakh، firas-umm، firas-sayf، sayf-nasir، tamthil-aziz، adid-nuraddin، badawiyya-mayyah، ghufran
+- **الحال:** 25 رسالة
+- **المكتوب:** sabi-thawr، ibn-nasr-anz، sabi-zawaj-umm، sabi-tifl، sabi-kabsh، badi-mikali-bahr، badi-shamata، badi-mikali-dayf، badi-ghadab-ashiq، badi-taziya-ab، ibn-amid-ramadan، ibn-amid-dahr، ibn-amid-arwah، abu-nafis-abbadani، maarri-ahl-maarra، maarri-khaluh-umm، kushajim-tabbakh، firas-umm، firas-sayf، sayf-nasir، tamthil-aziz، adid-nuraddin، badawiyya-mayyah، ghufran، hakim-qadi
 - **ما بُحث:** يتيمة الدهر، وزهر الآداب، والتذكرة الحمدونية، ومعجم الأدباء، ووفيات الأعيان، ونثر الدر، والصداقة والصديق، وديوان أبي فراس، والكامل، واتعاظ الحنفا، والمقفى، ونفح الطيب، ورسالة الغفران
-- **واعدة لم تُكتب:** رسائل المعري المطبوعة، ورسائل الصاحب، وسجلات المستنصر إلى اليمن، والسيدة أروى، والحاكم بخطه إلى القاضي الحسين بن النعمان (اتعاظ الحنفا 2: 40)، والظاهر بخطه إلى بدر (اتعاظ 2: 130)، وطلائع بن رزيك وأسامة بن منقذ (الروضتين 1: 363 و389)، وأبو فراس إلى غلاميه (اليتيمة 1: 90)
+- **واعدة لم تُكتب:** رسائل المعري المطبوعة، ورسائل الصاحب، وسجلات المستنصر إلى اليمن، والسيدة أروى، والظاهر بخطه إلى بدر (اتعاظ 2: 130)، وطلائع بن رزيك وأسامة بن منقذ (الروضتين 1: 363 و389)، وأبو فراس إلى غلاميه (اليتيمة 1: 90)
 - **رُفضت:** بديع الزمان في وال معزول: فحش. وقصيدة نقفور إلى المطيع وجوابها: طويلة، وأكثرها سباب ديني
 
 ## الأندلس والمغرب (andalus)
-- **الحال:** 22 رسالة
-- **المكتوب:** wallada-ibn-zaydun، ibn-zaydun-prison، alfonso-fan، yusuf-alfonso، almohad-alfonso، boabdil-fez، moriscos-bayezid، musa-hashr، hassana-hakam، mushafi-mansur، shuhayd-hazm، hazliyya، ammar-mutamid، mutawakkil-kurunb، qabturnuh-baz، buthayna-mutamid، mutamid-labbana، shilbiyya-mansur، hafsa-khatt، ibn-said-wasiyya، abbar-siniyya، khatib-khaldun
+- **الحال:** 30 رسالة
+- **المكتوب:** wallada-ibn-zaydun، ibn-zaydun-prison، alfonso-fan، yusuf-alfonso، almohad-alfonso، boabdil-fez، moriscos-bayezid، musa-hashr، hassana-hakam، mushafi-mansur، shuhayd-hazm، hazliyya، ammar-mutamid، mutawakkil-kurunb، qabturnuh-baz، buthayna-mutamid، mutamid-labbana، shilbiyya-mansur، hafsa-khatt، ibn-said-wasiyya، abbar-siniyya، khatib-khaldun، mutamid-rashid-zallaqa، hakam-abu-ibrahim، fath-ibn-tashfin، ibn-rabib-iara، ibn-malik-fath، marwani-aziz، khadduj-akh، tarif-taziya
 - **ما بُحث:** نفح الطيب، والذخيرة، والحلة السيراء، والقلائد، والإحاطة، وريحانة الكتاب، والتعريف بابن خلدون، وأزهار الرياض، وفتوح مصر
 - **واعدة لم تُكتب:** أبو الحسن المريني إلى الملك الصالح في المصحف (نفح 4: 386، طويلة)، وابن القبطورنة يطلب كحلًا (الذخيرة ق2 ص772)، وابن الخطيب إلى السلطان عند فراره، ورسالة ابن تومرت إلى المرابطين، وما بقي في القائمة
 - **رُفضت:** نزهون والكتندي: فيها فحش. وحفصة إلى أبي جعفر «أزورك أم تزور»: غزل مكشوف
 
 ## الأيوبيون والمماليك (mamluk)
-- **الحال:** 16 رسالة
-- **المكتوب:** richard-saladin، fadil-condolence، hulagu-qutuz، baybars-bohemond، ibn-taymiyya-mother، salih-turanshah، louis-salih، turanshah-ghifara، mustasim-rajul، acre-last، matruh-mashaqqa، ansari-bab، habasha-baybars، ghazan-nasir، barquq-timur، fadil-nil
+- **الحال:** 23 رسالة
+- **المكتوب:** richard-saladin، fadil-condolence، hulagu-qutuz، baybars-bohemond، ibn-taymiyya-mother، salih-turanshah، louis-salih، turanshah-ghifara، mustasim-rajul، acre-last، matruh-mashaqqa، ansari-bab، habasha-baybars، ghazan-nasir، barquq-timur، fadil-nil، fadil-hajj، fadil-hattin، fadil-hashishi، fadil-khatib-aydhab، fadil-ayyub-taziya، fadil-mashtub، imad-mishmish
 - **ما بُحث:** السلوك، ونهاية الأرب، والنوادر السلطانية، ومفرج الكروب، وصبح الأعشى ج7 و8، وثمرات الأوراق
 - **واعدة لم تُكتب:** قلاوون إلى أحمد تكودار (صبح 7: 257)، وابن حجة في وفاء النيل (ثمرات 1: 278)، وفردريك والكامل: وصلت أخبارها ومسائلها ولم نجد نص رسالة، وما بقي في القائمة
 - **رُفضت:** 
@@ -170,10 +172,10 @@
 - **واعدة لم تُكتب:** كورتيس، وسور خوانا إلى فيلوثيا، ومانويلا ساينز، وبوليفار إلى سانتاندير
 
 ## العرب في العصر الحديث والمهجر (modern-arab)
-- **الحال:** 11 رسالة
-- **المكتوب:** abduh-tolstoy، gibran-may، yafa-1799، barudi-arslan، abduh-rafii، may-bahitha، hafiz-babli، hafiz-walima، shawqi-hafiz، rafii-itr، amin-walad
+- **الحال:** 12 رسالة
+- **المكتوب:** abduh-tolstoy، gibran-may، yafa-1799، barudi-arslan، abduh-rafii، may-bahitha، hafiz-babli، hafiz-walima، shawqi-hafiz، rafii-itr، amin-walad، menou-diwan
 - **ما بُحث:** شوقي أو صداقة أربعين سنة، وديوان حافظ، ووحي القلم، وأوراق الورد، وباحثة البادية، وإلى ولدي، وعجائب الآثار للجبرتي، وتراجم مشاهير الشرق، والنظرات
-- **واعدة لم تُكتب:** رسائل الرافعي إلى أبي رية (ليست في المصادر المفتوحة)، ورسائل الأمير عبد القادر إلى أسقف الجزائر وإلى الإمام شامل (لم نجد نصها العربي الأصلي، والمتداول ترجمة عن الفرنسية)، ورسائل الأفغاني إلى الشيرازي، ومراسلة مينو والديوان (الجبرتي 2: 431)
+- **واعدة لم تُكتب:** رسائل الرافعي إلى أبي رية (ليست في المصادر المفتوحة)، ورسائل الأمير عبد القادر إلى أسقف الجزائر وإلى الإمام شامل (لم نجد نصها العربي الأصلي، والمتداول ترجمة عن الفرنسية)، ورسائل الأفغاني إلى الشيرازي
 - **رُفضت:** رسالة عمر المختار إلى غراتسياني المتداولة: مقال أدبي كتبه غيره على لسانه، ولم نجد وثيقة. ورسالة الشهداء الثلاثة سنة 1930: لم نجد لها أصلًا موثقًا
 
 ## الجزيرة العربية (arabia)
