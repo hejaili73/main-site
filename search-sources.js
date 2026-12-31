@@ -296,7 +296,7 @@
             cards: (w) => w.names.map(n => ({ id: '/name/' + n.name, ar: n.name, sum: (n.meaning[0] || {}).text, no: n.n, body: ['meaning', 'linguistic', 'evidence', 'explanation', 'benefits', 'dua', 'stories'].map(k => n[k]) })) },
 
         // طبقة الأطلس الجديدة: يضاف ملفها هنا، وتُقرأ بطاقاتها وخصالها وأقوامها وأسئلتها كطبقة الأنبياء
-        { key: 'atlas', ar: 'الأطلس الإسلامي', en: 'Islamic Atlas', group: 'islamic', page: 'atlas.html', kind: 'نبي', files: ['atlas-prophets.js', 'atlas-companions.js'],
+        { key: 'atlas', ar: 'الأطلس الإسلامي', en: 'Islamic Atlas', group: 'islamic', page: 'atlas.html', kind: 'نبي', files: ['atlas-prophets.js', 'atlas-companions.js', 'atlas-conquests.js'],
             cards: (w) => w.ATLAS.list.flatMap(l => {
                 // الآيات يجدها قسم القرآن، فيبقى هنا ما كُتب حولها
                 const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, said(x)])) : v;
