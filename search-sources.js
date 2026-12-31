@@ -16,7 +16,7 @@
    حقول القسم:
      key          معرّف القسم، ولا يتكرر
      ar, en       اسمه كما يظهر في النتائج
-     group        موضعه: history أو religions أو islamic أو other. للترتيب وحده
+     group        موضعه: history أو literature أو religions أو islamic أو other. للترتيب وحده
      page         صفحته. ورابط البطاقة page#id
      kind         نوع البطاقة: «معركة»، «مدينة»
      files        ملفات بياناته
@@ -253,6 +253,14 @@
                 { id: t.id, ar: t.ar, en: t.en, sum: t.hook, no: t.no, refs: as('emp', t.emp) },
                 ...((w.IN_DEPTH_INDEX[t.id] || {}).heads || []).map(([id, ar]) => ({ id: `${t.id}/${id}`, ar, kind: 'قسم في ' + t.ar }))
             ]) },
+
+        // تاج الرسائل: كل ملف رف وحدة تُحمّل وحدها عند البحث داخل النصوص. والرف الجديد يدخل من taj-shelves.js بلا تعديل هنا
+        { key: 'taj', ar: 'تاج الرسائل', en: 'Letters', group: 'literature', page: 'taj.html', kind: 'رسالة', files: ['taj-data.js', 'taj-shelves.js'],
+            units: (w) => [
+                ...w.TAJ_SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.TAJ_FILES[f].map(l => ({ id: l.id, ar: l.ar, sum: l.why, names: [[l.from.n, l.ar], [l.to.n, l.ar]], years: [[l.y, l.ar]], refs: (l.see || []).filter(x => /^(btl|emp|city|ppl|civ|trv|rev|rel|exp):/.test(x)), body: { ...l, y: 0, lang: 0, pur: 0, na: 0, g: 0, see: 0, picks: 0, x: 0, at: l.at && l.at[0], to_at: 0 } })) }))),
+                { files: ['taj-tawqiat.js'], cards: (w) => w.TAJ.TAWQIAT.map(t => ({ id: 'tawqi/' + t.id, ar: `توقيع ${t.w}: ${t.t.length > 48 ? t.t.slice(0, 46).replace(/\s\S*$/, '') + '…' : t.t}`, kind: 'توقيع', sum: t.q, body: t })) },
+                { files: ['taj-art.js'], cards: (w) => w.TAJ.ART.map(a => ({ id: 'art/' + a.id, ar: a.ar, kind: 'باب', sum: a.sum, body: a.body })) }
+            ] },
 
         { key: 'geography', ar: 'الجغرافيا', en: 'Geography', group: 'other', page: 'geography.html', kind: 'معلم', files: ['geography-map.js', 'geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'], deep: ['geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'],
             // ملف الخارطة كبير وليس فيه نص، فلا يُحمّل للبحث داخل النصوص، وتؤخذ أسماء الدول من الفهرس

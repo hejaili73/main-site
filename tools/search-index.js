@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    أمر واحد يحدّث فهارس الموقع كلها، ويُشغّل قبل كل رفع:
 
-       node tools/search-index.js            يحدّث in-depth-index.js ثم فهرس البحث الشامل
+       node tools/search-index.js            يحدّث in-depth-index.js وtaj-index.js ثم فهرس البحث الشامل
        node tools/search-index.js --check    يتحقق وحده، ولا يكتب
 
    لإضافة قسم جديد إلى البحث، خطوتان:
@@ -35,6 +35,7 @@ const SKIP = {
     'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'islamic.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',
     'crusades-map.js': 'رسم الخارطة، ونصوصها في crusades-data.js', 'lineages-map.js': 'رسم الخارطة، ونصوصها في lineages-ancient.js',
+    'literature.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'taj-map.js': 'رسم الخارطة، ومواضعها في ملفات الرسائل', 'taj-index.js': 'فهرس تولده tools/taj-index.js، ورسائله في البحث من ملفاتها',
     'login.html': 'صفحة الدخول', 'search.html': 'صفحة البحث نفسها',
     'auth-guard.js': 'برنامج لا بيانات', 'site-sync.js': 'برنامج لا بيانات', 'notebook-clip.js': 'برنامج لا بيانات', 'to-top.js': 'برنامج لا بيانات',
     'search-sources.js': 'برنامج لا بيانات', 'search-button.js': 'برنامج لا بيانات', 'search-jump.js': 'برنامج لا بيانات',
@@ -47,6 +48,10 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), has = (f) => fs
 const dep = spawnSync(process.execPath, [path.join(__dirname, 'in-depth-index.js'), ...(CHECK ? ['--check'] : [])], { encoding: 'utf8' });
 process.stdout.write(dep.stdout); process.stderr.write(dep.stderr);
 if (dep.status) process.exit(dep.status);
+// ثم فهرس «تاج الرسائل»، وهو أداة مستقلة تفحص الرسائل قبل كتابته
+const taj = spawnSync(process.execPath, [path.join(__dirname, 'taj-index.js'), ...(CHECK ? ['--check'] : [])], { encoding: 'utf8' });
+process.stdout.write(taj.stdout); process.stderr.write(taj.stderr);
+if (taj.status) process.exit(taj.status);
 
 /* ---------- 2. قراءة الأقسام ---------- */
 require(path.join(ROOT, 'search-sources.js'));
@@ -83,7 +88,7 @@ const used = new Set(S.SOURCES.flatMap(s => [...(s.files || []), ...(s.deep || [
 S.SOURCES.filter(s => s.units).forEach(s => { const box = vm.createContext({}); box.window = box; load(box, s.files); s.units(box).forEach(u => u.files.forEach(f => used.add(f))); });
 fs.readdirSync(ROOT).filter(f => /\.js$/.test(f) && !/-sw\.js$/.test(f) && !used.has(f) && !SKIP[f]).forEach(f => wrong.push(`${f} ليس في البحث. أضفه إلى قسمه في search-sources.js، أو اكتبه في SKIP مع السبب إن كان برنامجًا لا بيانات`));
 const missing = [];
-for (const from of ['index.html', 'history.html', 'religions.html', 'islamic.html']) for (const [, f] of read(from).matchAll(/<a href="([\w-]+\.html)"[^>]*class="[^"]*card/g)) {
+for (const from of ['index.html', 'history.html', 'literature.html', 'religions.html', 'islamic.html']) for (const [, f] of read(from).matchAll(/<a href="([\w-]+\.html)"[^>]*class="[^"]*card/g)) {
     if (!has(f)) missing.push(f); else if (!used.has(f) && !SKIP[f]) wrong.push(`${f} لها بطاقة في ${from} وليست في البحث. أضف قسمها في search-sources.js، أو اكتبها في SKIP مع السبب`);
 }
 if (wrong.length) { console.error('لم يُكتب فهرس البحث:\n  ' + [...new Set(wrong)].join('\n  ')); process.exit(1); }
