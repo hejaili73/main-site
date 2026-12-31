@@ -179,7 +179,8 @@
         .d-hero i.lead { font-size: 34px; width: 48px; text-align: center; color: #F2D999; }
         .bab { display: flex; align-items: center; gap: 14px; padding: 16px 18px; min-height: 84px; }
         .bab .ic { flex: none; width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 21px; background: #E3EFE9; border: 1px solid #C6DDD2; color: #1F5B45; }
-        .chip { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 15px; border-radius: 21px; background: var(--surface); border: 1px solid var(--border-strong); font-weight: 700; font-size: 15px; color: var(--ink); white-space: nowrap; }
+        .chip { display: inline-flex; max-width: 100%; align-items: center; gap: 7px; min-height: 42px; padding: 6px 15px; line-height: 1.6; border-radius: 21px; background: var(--surface); border: 1px solid var(--border-strong); font-weight: 700; font-size: 15px; color: var(--ink); white-space: normal; }
+        .seg .chip { white-space: nowrap; }
         .chip:hover { border-color: #1F5B45; }
         .chip[aria-pressed=true], .chip[aria-current=true] { background: #1F5B45; border-color: #1F5B45; color: #fff; }
         .item { padding: 22px 22px 16px; scroll-margin-top: 84px; }
@@ -258,6 +259,7 @@
     <script src="pillars-zakat.js"></script>
     <script src="pillars-siyam.js"></script>
     <script src="pillars-hajj.js"></script>
+    <script src="pillars-eid.js"></script>
     <script>
         'use strict';
         {

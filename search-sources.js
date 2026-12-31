@@ -359,7 +359,7 @@
                 ];
             } },
 
-        { key: 'pillars', ar: 'أركان الإسلام', en: 'Pillars', group: 'islamic', page: 'pillars.html', kind: 'حكم', files: ['pillars-shahada.js', 'pillars-salah.js', 'pillars-zakat.js', 'pillars-siyam.js', 'pillars-hajj.js'],
+        { key: 'pillars', ar: 'أركان الإسلام', en: 'Pillars', group: 'islamic', page: 'pillars.html', kind: 'حكم', files: ['pillars-shahada.js', 'pillars-salah.js', 'pillars-zakat.js', 'pillars-siyam.js', 'pillars-hajj.js', 'pillars-eid.js'],
             cards: (w) => {
                 const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, said(x)])) : v;   // الآيات يجدها قسم القرآن
                 return w.PILLARS.flatMap(p => [{ id: p.id, ar: p.ar, en: p.en, kind: p.side ? 'ما يتصل بالأركان' : 'ركن', sum: p.sum },
