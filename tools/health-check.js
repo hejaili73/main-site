@@ -7,7 +7,7 @@
      في الفيتامينات والمكملات: بطاقة تنقصها خانة الأدوية أو الحمل أو الأطفال، أو الحد الأعلى أو سبب غيابه، أو الزيادة والأشكال والوقت، أو فائدة بلا قول شائع مقابل، أو جدول احتياج مختل
      في العادات: بطاقة تنقصها ماذا تفعل في الجسم، أو كم يكفي، أو خطة الأسبوع، أو الأخطاء، أو الجهد والنفع ودرجة الدليل، أو فائدة بلا قول شائع مقابل
      في القرآن والسنة: بطاقة بلا نص، أو بلا غريب أو شرح أو دراسة أو قول شائع مقابل، أو حديث خارج الصحيحين بلا حكم، أو آية بلا رقم سورتها، أو بطاقة أصلية لا وجود لها
-     معرّف مجموعة مستعملًا في تبويب آخر · معرّفًا مكررًا · رابطًا إلى بطاقة أو موضوع لا وجود له · آية تخالف نص المصحف في saah.html · حديثًا بلا من أخرجه
+     تعارض دواء بنوع دليل غير معروف (وتطبع عدد ما لم يُصنّف، وبإضافة --drugs تسرده) · معرّف مجموعة مستعملًا في تبويب آخر · معرّفًا مكررًا · رابطًا إلى بطاقة أو موضوع لا وجود له · آية تخالف نص المصحف في saah.html · حديثًا بلا من أخرجه
    ===================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.join(__dirname, '..'), read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -30,7 +30,7 @@ for (const x of H.items) {
     if (seen.has(x.id) || TOOLS.has(x.id)) say(x, 'معرّف مكرر'); seen.add(x.id);
     ['ar', 'en', 'sum', 'c', 'gr'].forEach(k => x[k] || say(x, 'ينقصه ' + k)); if (!H.groups[x.gr]) say(x, 'مجموعة غير معرّفة'); if (!(x.about || []).length) say(x, 'بلا نبذة');
     if (!x.n && !x.near) say(x, 'بلا قيمة غذائية ولا سبب'); if (x.n) nums(x, x.n, x.ar); if (x.nearOf && !(H.byId[x.nearOf] || {}).n) say(x, 'nearOf بلا أرقام'); if (x.n && !x.serv) say(x, 'بلا حصة'); (x.alt || []).forEach(a => nums(x, a.n, a.ar));
-    if (!(x.good || []).length) say(x, 'بلا فوائد'); (x.good || []).forEach(g => { if (!H.GRADES[g[0]] || !g[1]) say(x, 'فائدة بلا درجة: ' + g); }); if (!(x.warn || []).length) say(x, 'بلا تحذير'); (x.warn || []).forEach(w => { if (!H.WARN[w[0]] || w[0] !== 'none' && !w[1]) say(x, 'تحذير بلا نوع: ' + w); });
+    if (!(x.good || []).length) say(x, 'بلا فوائد'); (x.good || []).forEach(g => { if (!H.GRADES[g[0]] || !g[1]) say(x, 'فائدة بلا درجة: ' + g); }); if (!(x.warn || []).length) say(x, 'بلا تحذير'); (x.warn || []).forEach(w => { if (!H.WARN[w[0]] || w[0] !== 'none' && !w[1]) say(x, 'تحذير بلا نوع: ' + w); if (w[2] != null && (w[0] !== 'drug' || !H.EV[w[2]])) say(x, 'نوع دليل التعارض خطأ: ' + w); });
     (x.months || []).forEach(m => m >= 1 && m <= 12 || say(x, 'شهر خطأ')); (x.links || []).forEach(l => link(x, l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1))); text(x, x);
     if (x.tab === 'vitamins') { const w = new Set(x.warn.map(i => i[0])); ['drug', 'preg', 'child'].forEach(k => w.has(k) || say(x, 'بلا خانة ' + H.WARN[k][0])); x.good.forEach(g => g[2] || say(x, 'فائدة بلا قول شائع: ' + g[1].slice(0, 40))); ['body', 'food', 'ul', 'much', 'kinds', 'pill', 'when', 'story', 'myths'].forEach(k => x[k] && (Array.isArray(x[k]) ? x[k].length : 1) || say(x, 'ينقصه ' + k)); if (x.dri && !H.DRI[x.dri]) say(x, 'جدول احتياج لا وجود له: ' + x.dri); if (x.dri && !(x.lack || []).length) say(x, 'بلا علامات نقص');
         if (x.food && x.food.key && !H.NUT[x.food.key]) say(x, 'مفتاح طعام لا وجود له'); ((x.food || {}).plant || []).forEach(p => H.byId[p[0]] && p[1] > 0 || say(x, 'صنف طعام خطأ: ' + p)); ((x.food || {}).meat || []).forEach(m => m[0] && m[1] > 0 && m[2] >= 0 && m[3] || say(x, 'سطر لحم ناقص: ' + m)); }
@@ -44,3 +44,5 @@ Object.entries(H.intro).forEach(([t, I]) => text({ id: t + '/before' }, I));
 wrong.push(...twice);
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
 const by = {}; H.items.forEach(x => by[x.tab] = (by[x.tab] || 0) + 1); console.log('سليم: ' + Object.entries(by).map(([t, n]) => `${t} ${n}`).join('، ') + ` · فوائد ${H.items.reduce((n, x) => n + x.good.length, 0)} · تحذيرات ${H.items.reduce((n, x) => n + x.warn.length, 0)}`);
+const drugs = H.items.flatMap(x => x.warn.filter(w => w[0] === 'drug')); console.log(`تعارضات الأدوية ${drugs.length}: ` + Object.entries(H.EV).map(([k, v]) => `${v[0]} ${drugs.filter(w => w[2] == k).length}`).join('، ') + ` · بلا تصنيف بعد ${drugs.filter(w => !w[2]).length}`);
+if (process.argv.includes('--drugs')) H.items.forEach(x => x.warn.forEach(w => w[0] === 'drug' && !w[2] && console.log(`${x.id}\t${x.ar}\t${w[1]}`)));
