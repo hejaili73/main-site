@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين الأقسام الكبيرة، وتُحمّل بعد أول نتيجة. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).late = "846e8a2e7f62";
+(window.SEARCH_V = window.SEARCH_V || {}).late = "a1cbb34bf704";
 window.SEARCH_LATE = {
 "in-depth":[
 ["words/lexicon=algebra","algebra","","الجبر|ألجبرا","كلمة في الكلمات المهاجرة"],
