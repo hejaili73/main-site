@@ -333,6 +333,15 @@
                 ];
             } },
 
+        { key: 'pillars', ar: 'أركان الإسلام', en: 'Pillars', group: 'islamic', page: 'pillars.html', kind: 'حكم', files: ['pillars-shahada.js', 'pillars-salah.js', 'pillars-zakat.js'],
+            cards: (w) => {
+                const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, said(x)])) : v;   // الآيات يجدها قسم القرآن
+                return w.PILLARS.flatMap(p => [{ id: p.id, ar: p.ar, en: p.en, kind: 'ركن', sum: p.sum },
+                    ...(p.calc ? [{ id: p.id + '/hasiba', ar: 'حاسبة الزكاة', en: 'Zakat Calculator', kind: 'حاسبة', sum: 'النقود والذهب والفضة والأسهم وعروض التجارة والديون' }] : []),
+                    ...p.babs.flatMap(b => [{ id: `${p.id}/${b.id}`, ar: b.ar, en: b.en, kind: 'باب في ' + p.ar, sum: b.items.map(i => i.ar).join('، ') },
+                        ...b.items.map(i => ({ id: `${p.id}/${b.id}/${i.id}`, ar: i.ar, kind: b.ar, sum: said(i.r), body: said([i.ol, i.tb && i.tb.r, i.say, i.v, (i.d || []).map(d => d.q || [d.p, d.h, d.src]), i.x, i.k, i.ok, i.s.map(s => s[0] + ': ' + s[1])]) }))])]);
+            } },
+
         { key: 'saah', ar: 'ساعة مع الرحمن', en: 'Saah', group: 'islamic', page: 'saah.html', kind: 'محطة', html: 'saah.html',
             read: (html) => ({ dhikr: literal(html, 'const DHIKR = ', '\n};'), stations: literal(html, 'const STATIONS = ', '\n];') }),
             cards: (w) => w.stations.map(s => ({ id: 'station-' + s.id, ar: s.name, ...(w.dhikr[s.id] ? { sum: `${w.dhikr[s.id].length} من الأذكار والأدعية` } : {}), items: (w.dhikr[s.id] || []).map((x, i) => ({ id: `station-${s.id}-${i + 1}`, text: [x.t, x.s].filter(Boolean).join(JOIN) })) })) },

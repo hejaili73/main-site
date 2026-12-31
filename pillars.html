@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Pillars of Islam | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+        .ar, main { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .en { font-family: 'Inter', 'Tajawal', sans-serif; }
+        [hidden] { display: none !important; }
+        .d-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
+        .d-hero { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 22px; background: #1F5B45; color: #fff; }
+        .d-hero:hover { background: #18493a; }
+        .d-hero i.lead { font-size: 34px; width: 48px; text-align: center; color: #F2D999; }
+        .bab { display: flex; align-items: center; gap: 14px; padding: 16px 18px; min-height: 84px; }
+        .bab .ic { flex: none; width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 21px; background: #E3EFE9; border: 1px solid #C6DDD2; color: #1F5B45; }
+        .chip { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 15px; border-radius: 21px; background: var(--surface); border: 1px solid var(--border-strong); font-weight: 700; font-size: 15px; color: var(--ink); white-space: nowrap; }
+        .chip:hover { border-color: #1F5B45; }
+        .chip[aria-pressed=true], .chip[aria-current=true] { background: #1F5B45; border-color: #1F5B45; color: #fff; }
+        .item { padding: 22px 22px 16px; scroll-margin-top: 84px; }
+        .item.is-at { border-color: #1F5B45; box-shadow: 0 0 0 2px #1F5B4533; }
+        .item h3 { font-weight: 800; font-size: 20px; color: var(--ink-strong); }
+        .item .when { color: var(--ink-soft); font-size: 16px; line-height: 1.75; margin-top: 2px; }
+        .txt { font-family: 'Noto Naskh Arabic', 'Amiri', serif; font-weight: 500; font-size: 25px; line-height: 2; color: var(--ink-strong); margin-top: 12px; text-wrap: pretty; }
+        .txt .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; line-height: 2.15; color: #14523b; }
+        .info { margin-top: 12px; display: grid; gap: 6px; font-size: 16px; line-height: 1.85; color: var(--ink); }
+        .info b { font-weight: 700; color: var(--ink-strong); }
+        .info .aya { font-family: 'Amiri Quran', 'Amiri', serif; line-height: 2; color: #14523b; font-size: 1.1em; }
+        .source { color: var(--ink-soft); font-size: 15px; }
+        .warnbox { background: #FBF1DC; border: 1px solid #EBD6A6; border-radius: 14px; padding: 8px 14px; }
+        .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+        .acts button, .acts a { min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 700; font-size: 15px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 7px; }
+        .acts button:hover, .acts a:hover { background: var(--surface-alt); color: #1F5B45; }
+        .acts button[aria-pressed=true] { color: #1F5B45; }
+        .sec-h { font-weight: 800; font-size: 22px; color: var(--ink-strong); padding-right: 14px; border-right: 5px solid #1F5B45; scroll-margin-top: 84px; }
+        .find { width: 100%; min-height: 54px; border-radius: 18px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 52px 0 18px; font-weight: 500; font-size: 17px; }
+        .prose-ar p, .prose-ar li { font-size: 17px; line-height: 1.95; } .prose-ar .txt { font-size: 22px; }
+        .d-hero { background: #1F5B45; } .d-hero .en { opacity: .85; font-weight: 600; font-size: 15px; }
+        .rule { font-size: 19px; line-height: 1.9; font-weight: 500; color: var(--ink-strong); margin-top: 8px; text-wrap: pretty; }
+        .lbl { display: block; font-weight: 800; font-size: 15px; color: #1F5B45; margin-top: 18px; }
+        .ev { margin-top: 6px; padding-inline-start: 14px; border-inline-start: 3px solid #C6DDD2; }
+        .ev + .ev { margin-top: 12px; }
+        .ev .who { font-size: 16px; color: var(--ink-soft); }
+        .ev .txt { font-size: 22px; line-height: 1.95; margin-top: 0; }
+        .say { margin-top: 14px; background: #EDF5F0; border: 1px solid #C6DDD2; border-radius: 16px; padding: 12px 16px; } .say .txt { margin-top: 0; }
+        .more { margin-top: 6px; display: grid; gap: 6px; font-size: 17px; line-height: 1.85; padding-inline-start: 22px; list-style: disc; } .more li::marker { color: #1F5B45; }
+        ol.more { list-style: decimal; font-weight: 500; } ol.more li::marker { font-weight: 800; }
+        .views { margin-top: 6px; display: grid; gap: 8px; } .views > div { background: #FBF1DC; border: 1px solid #EBD6A6; border-radius: 14px; padding: 9px 14px; font-size: 17px; line-height: 1.85; } .views b { display: block; color: #7a5410; }
+        .srcs { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.8; color: var(--ink-soft); } .srcs b { color: var(--ink); } .srcs a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border-strong); } .srcs a:hover { color: #1F5B45; }
+        .srcs ul { display: grid; gap: 3px; }
+        .tbl { margin-top: 14px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .tbl table { width: 100%; border-collapse: collapse; }
+        .tbl th { text-align: right; font-weight: 800; font-size: 16px; padding: 10px 14px; background: #E3EFE9; color: #174634; }
+        .tbl td { padding: 10px 14px; border-top: 1px solid var(--border); vertical-align: top; line-height: 1.75; font-size: 16.5px; } .tbl tr > td:first-child { font-weight: 700; color: var(--ink-strong); }
+        @media (max-width: 720px) { .tbl.wide thead { display: none; } .tbl.wide tr { display: block; padding: 8px 0; border-top: 1px solid var(--border); } .tbl.wide tbody tr:first-child { border-top: 0; } .tbl.wide td { display: block; border: 0; padding: 3px 14px; } .tbl.wide td::before { content: attr(data-h) ": "; font-weight: 800; color: #1F5B45; } .tbl.wide td:first-child { font-size: 17.5px; } .tbl.wide td:first-child::before, .tbl.wide td[data-h=""]::before { content: ""; } .tbl.wide td:empty { display: none; } }
+        .step { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 20px; align-items: start; } .step svg { width: 100%; height: auto; background: #F3F0E4; border-radius: 18px; }
+        .num { display: inline-grid; place-items: center; min-width: 34px; height: 34px; border-radius: 12px; background: #1F5B45; color: #fff; font-size: 17px; margin-inline-end: 10px; }
+        @media (max-width: 560px) { .step { grid-template-columns: 1fr; } .step svg { width: 190px; margin: 0 auto; } }
+        .fld { display: grid; gap: 6px; } .fld label, .fld .cap { font-weight: 700; font-size: 16.5px; } .fld small { color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
+        .fld input, .fld select { width: 100%; min-height: 52px; border-radius: 14px; border: 1px solid var(--border-strong); background: #fff; padding: 0 14px; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; } .fld input.bad { border-color: #b3261e; background: #FDF1F0; }
+        .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+        .res { background: #1F5B45; color: #fff; border-radius: 22px; padding: 22px; } .res .big { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.3; } .res.no { background: #efe9db; color: var(--ink-strong); } .res.wait { background: var(--surface); color: var(--ink); border: 1px dashed var(--border-strong); }
+        #toast { position: fixed; inset-inline: 0; bottom: 28px; display: flex; justify-content: center; pointer-events: none; z-index: 60; }
+        #toast p { background: var(--ink-strong); color: #fff; padding: 11px 20px; border-radius: 16px; font-weight: 700; font-size: 16px; }
+        :focus-visible { outline: 3px solid #1F5B45; outline-offset: 2px; }
+        @media (max-width: 480px) { .item { padding: 18px 16px 12px; } .txt { font-size: 24px; } .ev .txt { font-size: 21px; } .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; } .acts button { flex-direction: column; justify-content: center; gap: 3px; padding: 6px 0; font-size: 14px; min-height: 54px; } .acts i { font-size: 18px; } }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover { animation: none; transition: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" id="app-content"></main>
+    <div id="toast" role="status" dir="rtl"></div>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | Pillars of Islam</p>
+        </div>
+    </footer>
+
+    <!-- كل ركن في ملف مستقل، وطريقة الإضافة مشروحة في أول pillars-shahada.js. ولا يُضاف ملف ركن قبل أن يكتمل -->
+    <script src="pillars-shahada.js"></script>
+    <script src="pillars-salah.js"></script>
+    <script src="pillars-zakat.js"></script>
+    <script>
+        'use strict';
+        {
+            const P = window.PILLARS.slice().sort((a, b) => a.o - b.o), $ = (s) => document.querySelector(s), app = $('#app-content');
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            /* ---------- الآيات ---------- */
+            const SURAHS = "الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس".split('،');
+            const TOKEN = /\{\{(\d+):(\d+)(?:-(\d+))?\|([^}]*)\}\}/g, name = (s, a, b) => `${SURAHS[s - 1].length < 2 ? 'سورة ' : ''}${SURAHS[s - 1]}: ${a}${b ? '–' + b : ''}`;
+            const html = (t) => esc(t).replace(TOKEN, (m, s, a, b, v) => `<span class="aya">﴿${v.replace(/^۞ ?/, '')}﴾</span> <a class="source underline underline-offset-4 whitespace-nowrap" href="saah.html#surah-${s}-${a}">${name(s, a, b)}</a>`);
+            const plain = (t) => String(t ?? '').replace(TOKEN, (m, s, a, b, v) => `﴿${v.replace(/^۞ ?/, '')}﴾ (${name(s, a, b)})`);
+
+            const fold = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08f0-\u08f3\u0640\u200a-\u200f\u2060]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/[ىیئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').replace(/ء/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim();
+            const nM = (n) => n === 1 ? 'مسألة واحدة' : n === 2 ? 'مسألتان' : n % 100 >= 3 && n % 100 <= 10 ? `${n} مسائل` : `${n} مسألة`, nB = (n) => n === 2 ? 'بابان' : n <= 10 ? `${n} أبواب` : `${n} بابًا`;
+            let tt = 0; const toast = (m) => { $('#toast').innerHTML = `<p>${esc(m)}</p>`; clearTimeout(tt); tt = setTimeout(() => { $('#toast').innerHTML = ''; }, 2300); };
+
+            /* ---------- رسوم الهيئات: مبسطة، بلا ملامح وجه ---------- */
+            const FIG = (() => {
+                const S = '#DDB892', H = '#C99F76', R = '#2F7A5E', D = '#1F5B45', W = '#F8F5EA';
+                const limb = (p, w, c) => `<polyline points="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+                const mat = '<path d="M22 190h156" stroke="#B98B45" stroke-width="6" stroke-linecap="round"/>', arrow = (d) => `<path d="${d}" fill="none" stroke="#B98B45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+                // من الأمام
+                const robe = `<path d="M82 66Q100 57 118 66L130 184H70Z" fill="${R}"/>`, head = `${dot(100, 40, 17, S)}<path d="M83 38a17 17 0 0 1 34 0q-17-7-34 0Z" fill="${W}" stroke="#D9D0B8" stroke-width="1.5"/>`;
+                const front = (arms, hands, extra = '') => mat + robe + head + arms.map(a => limb(a, 13, D)).join('') + hands.map(h => dot(h[0], h[1], 7, H)).join('') + extra;
+                // من الجانب، والقبلة عن يمين الناظر، فتظهر يد المصلي اليمنى
+                const cap = (x, y, r = 0) => `<g transform="rotate(${r} ${x} ${y})">${dot(x, y, 16, S)}<path d="M${x - 16} ${y - 2}a16 16 0 0 1 32 0q-16-7-32 0Z" fill="${W}" stroke="#D9D0B8" stroke-width="1.5"/></g>`;
+                const qibla = `${arrow('M150 22h28m-9-8 9 8-9 8')}<text x="118" y="27" font-size="14" font-weight="700" fill="#8A6414" text-anchor="middle" font-family="Tajawal,sans-serif">القبلة</text>`;
+                const sit = (hand, extra) => mat + limb('54,182 60,166', 9, H) + limb('62,164 116,176 66,180', 21, R) + limb('64,160 70,98', 30, R) + cap(72, 68) + limb('72,100 88,130 110,152', 12, D) + hand + (extra || '') + qibla;
+                return {
+                    stand: () => front(['84,74 74,104 72,130', '116,74 126,104 128,130'], [[72, 136], [128, 136]]),
+                    takbir: () => front(['84,74 62,92 66,62', '116,74 138,92 134,62'], [[67, 54], [133, 54]]),
+                    rafa: () => front(['84,74 62,92 66,62', '116,74 138,92 134,62'], [[67, 54], [133, 54]], arrow('M40 118V88m-8 9 8-9 8 9') + arrow('M160 118V88m-8 9 8-9 8 9')),
+                    qiyam: () => front(['116,74 128,100 96,104', '84,74 72,98 108,97'], [[112, 97]]),
+                    ruku: () => mat + limb('66,176 66,112', 23, R) + limb('66,106 128,106', 27, R) + limb('66,184 78,184', 9, H) + cap(152, 104, 80) + limb('122,110 98,128 74,144', 12, D) + dot(72, 146, 7, H) + qibla,
+                    sujud: () => mat + limb('34,184 38,166', 9, H) + limb('40,166 82,178', 19, R) + limb('82,176 62,122', 24, R) + limb('62,120 122,142', 27, R) + cap(144, 168, 125) + limb('120,144 106,162 126,180', 12, D) + limb('126,183 140,184', 8, H) + qibla,
+                    jalsa: () => sit(dot(112, 155, 7, H)),
+                    tashahhud: () => sit(dot(112, 155, 7, H) + limb('114,152 126,147', 5, H)),
+                    tawarruk: () => mat + limb('50,184 56,166', 9, H) + limb('62,174 116,178 70,182', 20, R) + limb('62,168 68,104', 30, R) + limb('88,186 104,186', 8, H) + cap(70, 74) + limb('70,106 88,136 110,156', 12, D) + dot(112, 159, 7, H) + limb('114,156 126,151', 5, H) + qibla,
+                    salam: () => mat + `<path d="M80 92Q100 82 120 92L134 150Q160 184 150 186H50Q40 184 66 150Z" fill="${R}"/>` + `<g transform="translate(0 26)">${head}</g>` + limb('82,100 72,130 80,156', 13, D) + limb('118,100 128,130 120,156', 13, D) + dot(81, 160, 7, H) + dot(119, 160, 7, H) + arrow('M128 48q14 4 20 16m1-12-1 12-11-3') + arrow('M72 48q-14 4-20 16m-1-12 1 12 11-3')
+                };
+            })();
+            const FIG_AR = { stand: 'قائم مستقبل القبلة', takbir: 'قائم رافع يديه حذو أذنيه', rafa: 'معتدل بعد الركوع رافع يديه', qiyam: 'قائم واضع يمناه على يسراه فوق صدره', ruku: 'راكع ورأسه بمستوى ظهره ويداه على ركبتيه', sujud: 'ساجد على أعضائه السبعة رافع ذراعيه عن الأرض', jalsa: 'جالس على رجله اليسرى ناصب اليمنى', tashahhud: 'جالس مفترش يشير بسبابته', tawarruk: 'متورك قاعد على الأرض وقدمه اليسرى خارجة من تحت ساقه اليمنى', salam: 'جالس يلتفت عن يمينه ثم عن يساره' };
+
+            /* ---------- المسألة ---------- */
+            const at = {}; P.forEach(p => p.babs.forEach(b => b.items.forEach(i => { at[`${p.id}/${b.id}/${i.id}`] = { p, b, i }; })));
+            const ext = (u) => /^https?:/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : '';
+            const table = (t) => `<div class="tbl${t.h.length > 2 ? ' wide' : ''}"><table><thead><tr>${t.h.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r => `<tr>${r.map((c, k) => `<td data-h="${esc(t.h[k])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+            const proof = (d) => d.q ? `<div class="ev"><p class="txt">${html(d.q)}</p></div>` : `<div class="ev"><p class="who">${esc(d.n || '')}${d.n && d.p ? '. ' : ''}${d.p ? esc(d.p) + ':' : d.n ? ':' : ''}</p><p class="txt">«${esc(d.h)}»</p><p class="source">${esc(d.src)}${d.gr ? `. <b>${esc(d.gr)}</b>` : ''}</p></div>`;
+            const itemHtml = ({ p, b, i }, o = {}) => {
+                const key = `${p.id}/${b.id}/${i.id}`, inner = `<h3>${o.n ? `<span class="num">${o.n}</span>` : ''}${esc(i.ar)}</h3><p class="rule">${b.weak ? '<b>حاله:</b> ' : ''}${html(i.r)}</p>
+                    ${i.ok ? `<p class="rule"><b>ما يغني عنه:</b> ${html(i.ok)}</p>` : ''}
+                    ${i.ol ? `<ol class="more">${i.ol.map(x => `<li>${html(x)}</li>`).join('')}</ol>` : ''}
+                    ${i.say ? `<div class="say"><b class="block text-[15px] font-extrabold" style="color:#1F5B45">يقول</b><p class="txt">${esc(i.say[0])}</p>${i.say[1] ? `<p class="source">${esc(i.say[1])}</p>` : ''}${i.du ? `<p class="mt-1"><a class="underline underline-offset-4 text-[15px]" href="dua.html#salah/${i.du}">بقية ما يقال في هذا الموضع</a></p>` : ''}</div>` : ''}`;
+                return `<article class="item d-card" id="i-${i.id}" data-key="${key}">
+                    ${o.path ? `<p class="text-sm font-bold" style="color:#1F5B45"><a href="#${p.id}/${b.id}">${esc(p.ar)} · ${esc(b.ar)}</a></p>` : ''}
+                    ${i.fig ? `<div class="step"><div>${inner}</div><svg viewBox="0 0 200 200" role="img" aria-label="${esc(FIG_AR[i.fig])}">${FIG[i.fig]()}</svg></div>` : inner}
+                    ${i.tb ? table(i.tb) : ''}
+                    ${i.v ? `<b class="lbl">اختلاف الجهات</b><div class="views">${i.v.map(v => `<div><b>${esc(v[0])}</b>${html(v[1])}</div>`).join('')}</div>` : ''}
+                    ${i.d ? `<b class="lbl">الدليل</b>${i.d.map(proof).join('')}` : ''}
+                    ${i.x ? `<b class="lbl">التفصيل</b>${i.x.length > 1 ? `<ul class="more">${i.x.map(x => `<li>${html(x)}</li>`).join('')}</ul>` : `<p class="mt-1 text-[17px] leading-loose">${html(i.x[0])}</p>`}` : ''}
+                    ${i.k ? `<b class="lbl">المذاهب</b><p class="mt-1 text-[17px] leading-loose">${html(i.k)}</p>` : ''}
+                    ${i.l ? `<p class="mt-4 flex flex-wrap gap-2">${i.l.map(l => `<a class="chip" href="${esc(l[0])}">${esc(l[1])}<i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></a>`).join('')}</p>` : ''}
+                    <div class="srcs"><b>المصدر</b><ul>${i.s.map(s => `<li><a href="${esc(s[2])}"${ext(s[2])}>${esc(s[0])}: ${esc(s[1])}</a></li>`).join('')}</ul></div>
+                    <div class="acts" data-notebook-skip><button data-copy="${key}"><i class="fa-regular fa-copy"></i>نسخ</button><button data-share="${key}"><i class="fa-solid fa-share-nodes"></i>مشاركة</button><button data-link="${key}"><i class="fa-solid fa-link"></i>الرابط</button><button data-clip="${key}"><i class="fa-regular fa-bookmark"></i>قُطوف</button></div></article>`;
+            };
+            const textOf = ({ i }) => [plain(i.r), ...(i.ol || []).map((x, n) => `${n + 1}. ${plain(x)}`), ...(i.tb ? i.tb.r.map(r => i.tb.h.length > 2 ? r.map((c, n) => !c ? '' : n && i.tb.h[n] ? `${i.tb.h[n]}: ${c}` : c).filter(Boolean).join(' · ') : r.join(': ')) : []), i.say ? `يقول: ${i.say[0]}` : '', ...(i.v || []).map(v => `${v[0]}: ${plain(v[1])}`), ...(i.d || []).map(d => d.q ? plain(d.q) : `«${d.h}» ${d.src}${d.gr ? '. ' + d.gr : ''}`), ...(i.x || []).map(plain), plain(i.k), i.ok ? `ما يغني عنه: ${plain(i.ok)}` : ''].filter(Boolean).join('\n');
+            const srcOf = ({ i }) => i.s.map(s => `${s[0]}: ${s[1]}`).join('؛ ');
+
+            /* ---------- الصفحات ---------- */
+            const crumb = (...path) => {
+                const sep = '<i class="fa-solid fa-chevron-right text-[10px] mx-2 text-slate-300"></i>', el = $('#breadcrumb'), all = [['Pillars', 'pillars.html'], ...path];
+                el.innerHTML = `<a href="index.html" class="hover:text-emerald-600 transition font-bold" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house mr-1"></i> Home</a>${sep}<a href="islamic.html" class="hover:text-slate-900 transition font-medium">Islamic</a>` + all.map(([t, u], n) => sep + (n < all.length - 1 ? `<a href="${u}" class="hover:text-slate-900 transition font-medium">${esc(t)}</a>` : `<span class="font-medium" aria-current="page">${esc(t)}</span>`)).join('');
+                el.scrollLeft = el.scrollWidth;
+            };
+            const card = (href, icon, ar, en, sub) => `<a class="bab d-card card-hover" href="${href}"><span class="ic" aria-hidden="true"><i class="fa-solid ${icon}"></i></span><span class="flex-1 min-w-0"><b class="block text-lg font-extrabold leading-snug">${esc(ar)}</b><span class="block text-sm text-slate-500"><span class="en" dir="ltr">${esc(en)}</span> · ${esc(sub)}</span></span></a>`;
+            const calcCard = (p) => p.calc ? card(`#${p.id}/hasiba`, 'fa-calculator', 'حاسبة الزكاة', 'Calculator', 'أرقامك لا تُحفظ ولا تُرسل') : '';
+            const finder = (label) => `<div class="relative" dir="rtl"><i class="fa-solid fa-magnifying-glass absolute right-5 top-[19px] text-slate-400" aria-hidden="true"></i><input id="find" class="find" type="search" autocomplete="off" placeholder="${label}" aria-label="ابحث في المسائل"></div><div id="hits" dir="rtl" lang="ar" class="grid gap-4" aria-live="polite"></div>`;
+            let index = null;
+            const search = (only) => {
+                index = index || Object.values(at).map(x => ({ x, t: fold(`${x.i.ar} ${x.b.ar} ${x.p.ar}`), a: fold(`${x.i.ar} ${x.b.ar} ${x.p.ar} ${x.b.en} ${textOf(x)}`) }));
+                const box = $('#find'), run = () => {
+                    const w = fold(box.value).split(' ').filter(Boolean); $('#list').hidden = !!w.length; if (!w.length) { $('#hits').innerHTML = ''; return; }
+                    const score = (e) => w.filter(k => fold(e.x.i.ar).includes(k)).length * 2 + w.filter(k => e.t.includes(k)).length - (e.x.b.weak ? 1.5 : 0), hit = index.filter(e => (!only || e.x.p === only) && w.every(k => e.a.includes(k))).sort((a, b) => score(b) - score(a));
+                    $('#hits').innerHTML = hit.length ? `<p class="text-slate-500 font-bold">${nM(hit.length)}</p>${hit.slice(0, 25).map(e => itemHtml(e.x, { path: 1 })).join('')}${hit.length > 25 ? '<p class="text-slate-500">أضف كلمة أخرى لتضييق النتائج.</p>' : ''}` : '<p class="text-slate-500 text-center py-6">لا نتائج. جرّب كلمة أخرى، أو ابحث في الموقع كله.</p>';
+                };
+                box.oninput = run;
+            };
+            const LINKS = [['dua.html#salah', 'أذكار الصلاة والوضوء والأذان', 'fa-hands-praying'], ['thawab.html#bab=أبواب الصلاة', 'ثواب الصلاة', 'fa-scale-balanced'], ['thawab.html#bab=أبواب الصدقات', 'ثواب الصدقات', 'fa-scale-balanced'], ['quran.html', 'القرآن', 'fa-book-quran']];
+            const linksHtml = `<div dir="rtl" lang="ar"><h2 class="text-base font-bold text-slate-500 mb-3">له صلة</h2><div class="flex flex-wrap gap-2">${LINKS.map(l => `<a class="chip" href="${l[0]}"><i class="fa-solid ${l[2]}" aria-hidden="true"></i>${l[1]}</a>`).join('')}</div></div>`;
+            const home = () => {
+                crumb(); document.title = 'أركان الإسلام · Pillars of Islam | hejaili.com';
+                app.innerHTML = `<div class="text-center mb-8 fade-in" dir="rtl" lang="ar"><h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-2">أركان الإسلام</h1><p class="text-slate-500 text-lg">الحكم ودليله ومصدره</p></div>
+                    <div class="max-w-5xl mx-auto grid gap-5">${finder('ابحث: سجود السهو، القصر، النصاب…')}
+                    <div id="list" class="grid gap-4" dir="rtl" lang="ar">${P.map(p => `<a class="d-hero" href="#${p.id}"><i class="lead fa-solid ${p.icon}" aria-hidden="true"></i><span class="flex-1 min-w-0"><b class="block text-2xl font-extrabold">${esc(p.ar)} <span class="en" dir="ltr">${esc(p.en)}</span></b><span class="block text-base mt-1">${esc(p.sum)}</span><span class="block text-sm mt-1" style="color:#F2D999">${nB(p.babs.length)} · ${nM(p.babs.reduce((n, b) => n + b.items.length, 0))}</span></span><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>`).join('')}
+                    <div class="grid sm:grid-cols-2 gap-4">${P.map(calcCard).join('')}${at['salah/sahw/halat'] ? card('#salah/sahw/halat', 'fa-table-list', 'جدول سجود السهو', 'Sahw', 'قبل السلام أم بعده') : ''}</div></div>${linksHtml}</div>`;
+                search();
+            };
+            const pillarPage = (p) => {
+                crumb([p.en]); document.title = `${p.ar} · Pillars | hejaili.com`;
+                app.innerHTML = `<div class="max-w-5xl mx-auto grid gap-5 fade-in" dir="rtl" lang="ar"><div><h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${esc(p.ar)}</h1><p class="text-slate-500 mt-1">${nB(p.babs.length)} · ${nM(p.babs.reduce((n, b) => n + b.items.length, 0))}</p></div>${finder(`ابحث في ${esc(p.ar)}…`)}
+                    <div id="list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${calcCard(p)}${p.babs.map(b => card(`#${p.id}/${b.id}`, b.icon, b.ar, b.en, nM(b.items.length))).join('')}</div>${linksHtml}
+                    <nav class="flex flex-wrap justify-between gap-3 mt-6" aria-label="الأركان">${P.map(x => x === p ? '' : `<a class="chip" href="#${x.id}"><i class="fa-solid ${x.icon}" aria-hidden="true"></i>${esc(x.ar)}</a>`).join('')}</nav></div>`;
+                search(p);
+            };
+            const pager = (p, k) => { const prev = p.babs[k - 1], next = p.babs[k + 1]; return `<nav class="flex flex-wrap justify-between gap-3 mt-10" aria-label="الأبواب">${prev ? `<a class="chip" href="#${p.id}/${prev.id}"><i class="fa-solid fa-chevron-right text-xs"></i>${esc(prev.ar)}</a>` : `<a class="chip" href="#${p.id}"><i class="fa-solid fa-chevron-right text-xs"></i>كل الأبواب</a>`}${next ? `<a class="chip" href="#${p.id}/${next.id}">${esc(next.ar)}<i class="fa-solid fa-chevron-left text-xs"></i></a>` : `<a class="chip" href="#${p.id}">كل الأبواب<i class="fa-solid fa-chevron-left text-xs"></i></a>`}</nav>`; };
+            const babPage = (p, b, id) => {
+                const hit = b.items.find(i => i.id === id); crumb([p.en, '#' + p.id], [b.en]); document.title = `${hit ? hit.ar : b.ar} · ${p.ar} | hejaili.com`;
+                app.innerHTML = `<div class="max-w-3xl mx-auto fade-in" dir="rtl" lang="ar"><h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${esc(b.ar)}</h1><p class="text-slate-500 mt-1 mb-5"><a class="underline underline-offset-4" href="#${p.id}">${esc(p.ar)}</a> · ${b.steps ? `${b.items.filter(i => i.fig).length} خطوة` : nM(b.items.length)}</p>
+                    ${b.intro ? `<p class="mb-5 text-[17px] leading-loose">${esc(b.intro)}</p>` : ''}
+                    ${b.items.length > 2 ? `<nav class="flex flex-wrap gap-2 mb-7" aria-label="مسائل الباب">${b.items.map(i => `<a class="chip" href="#${p.id}/${b.id}/${i.id}">${esc(i.ar)}</a>`).join('')}</nav>` : ''}
+                    <div class="grid gap-4">${b.items.map((i, n) => itemHtml({ p, b, i }, { n: b.steps && i.fig ? n + 1 : 0 })).join('')}</div>${pager(p, p.babs.indexOf(b))}</div>`;
+                const el = hit && document.getElementById('i-' + id); if (el) { el.classList.add('is-at'); land(el); }
+            };
+            // الخط قد يصل بعد العرض فيزيح النص: يُعاد الموضع ما لم يتحرك القارئ
+            const land = (el) => { let still = true; const off = () => { still = false; }, go = () => { if (still && el.isConnected) el.scrollIntoView({ block: 'start' }); }; ['wheel', 'touchmove', 'keydown'].forEach(n => addEventListener(n, off, { once: true, passive: true })); go(); document.fonts?.ready.then(go); setTimeout(go, 350); setTimeout(() => { go(); off(); }, 1000); };
+
+            /* ---------- حاسبة الزكاة ----------
+               الأرقام في خانات الصفحة وحدها: لا تُحفظ في الجهاز، ولا تُرسل، ولا تدخل الرابط. وتُمحى بترك الصفحة أو الباب. */
+            const RATE = 0.025, NISAB = { a: { gold: 85, silver: 595, by: 'هيئة الزكاة وابن عثيمين' }, b: { gold: 92, silver: 644, by: 'ابن باز' } }, KARAT = [24, 22, 21, 18];
+            const num = (s) => { const t = String(s).trim().replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٬,،\s]/g, '').replace('٫', '.'); return t === '' ? 0 : /^\d*\.?\d+$|^\d+\.$/.test(t) ? +t : NaN; };
+            // القاعدة: مجموع الأموال كلها يُقابل بالنصاب، ثم ربع العشر من المجموع
+            const zakat = ({ cash = 0, stocks = 0, trade = 0, debts = 0, silver = 0, gold = [], goldPrice = 0, silverPrice = 0, basis = 'silver', scale = 'a' }) => {
+                const N = NISAB[scale], pure = gold.reduce((n, [g, k]) => n + g * k / 24, 0), parts = [['النقد والمدخرات', cash], ['الذهب', pure * goldPrice], ['الفضة', silver * silverPrice], ['الأسهم', stocks], ['عروض التجارة', trade], ['الديون المرجوة', debts]], total = parts.reduce((n, x) => n + x[1], 0);
+                const need = []; if ((pure || basis === 'gold') && !goldPrice) need.push('سعر جرام الذهب'); if ((silver || basis === 'silver') && !silverPrice) need.push('سعر جرام الفضة');
+                const nisab = N[basis] * (basis === 'gold' ? goldPrice : silverPrice); let base = total >= nisab ? total : 0, alone = '';
+                // قد يبلغ الذهب أو الفضة نصابه بوزنه ولو لم يبلغ المجموع النصاب المختار
+                if (!base && pure >= N.gold) { base += pure * goldPrice; alone = 'الذهب وحده بلغ نصابه بالوزن'; } if (!base && silver >= N.silver) { base += silver * silverPrice; alone = 'الفضة وحدها بلغت نصابها بالوزن'; }
+                return { need, pure, parts, total, nisab, grams: N[basis], base, alone, due: base * RATE };
+            };
+            const money = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+            let calc = null;
+            const wipe = () => { if (!calc) return; app.querySelectorAll('#calc input').forEach(e => { e.value = ''; }); calc = null; };
+            const goldRow = (k) => `<div class="grid grid-cols-[1fr_120px_auto] gap-2 items-center" data-gold><input inputmode="decimal" autocomplete="off" aria-label="وزن الذهب بالجرام، القطعة ${k}" placeholder="الوزن بالجرام"><select aria-label="العيار">${KARAT.map(c => `<option value="${c}"${c === 21 ? ' selected' : ''}>عيار ${c}</option>`).join('')}</select>${k > 1 ? '<button class="chip" data-less aria-label="احذف هذا السطر"><i class="fa-solid fa-xmark"></i></button>' : '<span></span>'}</div>`;
+            const field = (id, ar, hint) => `<div class="fld"><label for="c-${id}">${ar}</label><input id="c-${id}" data-in="${id}" inputmode="decimal" autocomplete="off" placeholder="0">${hint ? `<small>${hint}</small>` : ''}</div>`;
+            const calcPage = (p) => {
+                crumb([p.en, '#' + p.id], ['Calculator']); document.title = 'حاسبة الزكاة | hejaili.com'; calc = { basis: 'silver', scale: 'a' };
+                app.innerHTML = `<div class="max-w-3xl mx-auto fade-in" dir="rtl" lang="ar" id="calc" data-notebook-skip><h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">حاسبة الزكاة</h1><p class="text-slate-500 mt-1 mb-5">أرقامك تبقى في هذه الصفحة وحدها، وتُمحى حين تتركها.</p>
+                    <div class="grid gap-4">
+                    <section class="d-card p-5 grid sm:grid-cols-2 gap-5"><h2 class="sec-h sm:col-span-2">سعر الجرام اليوم</h2>${field('goldPrice', 'الذهب الخالص، عيار 24', 'اكتبه من السوق يوم تمام حولك')}${field('silverPrice', 'الفضة الخالصة', 'لازم لمعرفة نصاب النقود')}</section>
+                    <section class="d-card p-5 grid sm:grid-cols-2 gap-5"><h2 class="sec-h sm:col-span-2">أموالك التي حال عليها الحول</h2>${field('cash', 'النقد والمدخرات', 'في يدك وفي البنك')}${field('stocks', 'الأسهم والصناديق', '<a class="underline" href="#zakat/ashum">للمتاجرة: قيمتها السوقية. وللاستثمار تفصيل</a>')}${field('trade', 'عروض التجارة', 'بسعر البيع اليوم')}${field('debts', 'الديون المرجوة', 'ما لك على قادر غير مماطل')}
+                    <div class="fld sm:col-span-2"><span class="cap">الذهب</span><div id="golds" class="grid gap-2">${goldRow(1)}</div><button class="chip justify-self-start" data-more><i class="fa-solid fa-plus"></i>عيار آخر</button><small><a class="underline" href="#zakat/dhahab/huliyy">الحلي الملبوس فيه خلاف</a>: أدخله على قول ابن باز وابن عثيمين واللجنة، واتركه على دليل الهيئة.</small></div>
+                    ${field('silver', 'الفضة بالجرام', 'الخالصة')}</section>
+                    <section class="d-card p-5 grid sm:grid-cols-2 gap-5"><h2 class="sec-h sm:col-span-2">النصاب</h2><div class="fld"><span class="cap">يُحسب على</span><div class="seg"><button class="chip" data-basis="silver" aria-pressed="true">الفضة</button><button class="chip" data-basis="gold" aria-pressed="false">الذهب</button></div><small>الفضة هي المعتمدة في دليل الهيئة وعند ابن باز واللجنة، لأنها أدنى النصابين.</small></div>
+                    <div class="fld"><span class="cap">التقدير بالجرام</span><div class="seg"><button class="chip" data-scale="a" aria-pressed="true">85 ذهبًا و595 فضة</button><button class="chip" data-scale="b" aria-pressed="false">92 ذهبًا و644 فضة</button></div><small>الأول لهيئة الزكاة وابن عثيمين، والثاني لابن باز.</small></div></section>
+                    <div id="out" aria-live="polite"></div>
+                    <div class="d-card p-5 text-[17px] leading-loose"><p>الديون التي عليك لا تُخصم عند ابن باز وابن عثيمين واللجنة والهيئة. <a class="underline underline-offset-4" href="#zakat/duyun/alayka">تفصيلها</a></p><p>الحساب للسنة الهجرية. والزروع والأنعام لها <a class="underline underline-offset-4" href="#zakat/zuru">حساب آخر</a>.</p><button class="chip mt-3" data-wipe><i class="fa-solid fa-eraser"></i>امسح الأرقام</button></div></div>
+                    <p class="mt-8"><a class="chip" href="#zakat"><i class="fa-solid fa-chevron-right text-xs"></i>أبواب الزكاة</a></p></div>`;
+                compute();
+            };
+            const compute = () => {
+                if (!calc) return; const v = { ...calc }; let bad = false; const take = (e) => { const n = num(e.value), wrong = Number.isNaN(n); e.classList.toggle('bad', wrong); e.setAttribute('aria-invalid', String(wrong)); bad = bad || wrong; return n || 0; };
+                app.querySelectorAll('[data-in]').forEach(e => { v[e.dataset.in] = take(e); }); v.gold = [...app.querySelectorAll('[data-gold]')].map(r => [take(r.querySelector('input')), +r.querySelector('select').value]);
+                const r = zakat(v), out = $('#out'), any = r.pure || v.silver || v.cash || v.stocks || v.trade || v.debts, wait = (m) => { out.innerHTML = `<div class="res wait"><p class="font-bold text-lg">${m}</p></div>`; };
+                if (bad) return wait('في إحدى الخانات ما ليس رقمًا. صححه ليظهر الحساب.');
+                if (!any) return wait('اكتب أموالك وسعر الجرام، ويظهر الحساب هنا.');
+                if (r.need.length) return wait(`اكتب ${r.need.join(' و')} ليكتمل الحساب.`);
+                const rows = r.parts.filter(x => x[1] > 0), yes = r.base > 0;
+                out.innerHTML = `<div class="res${yes ? '' : ' no'}"><p class="font-bold text-lg">${yes ? 'بلغت أموالك النصاب. زكاتها:' : 'لم تبلغ أموالك النصاب، فلا زكاة فيها.'}</p>${yes ? `<p class="big" data-due>${money(r.due)}</p>` : ''}${r.alone ? `<p>${r.alone}، فالزكاة فيه وحده.</p>` : ''}</div>
+                    <div class="d-card p-5 mt-4"><h2 class="sec-h mb-3">كيف حُسبت</h2><div class="tbl" style="margin-top:0"><table><tbody>${rows.map(x => `<tr><td>${x[0]}${x[0] === 'الذهب' ? `<span class="block font-medium text-[15px]" style="color:var(--ink-soft)">${money(r.pure)} جرام خالص × ${money(v.goldPrice)}</span>` : x[0] === 'الفضة' ? `<span class="block font-medium text-[15px]" style="color:var(--ink-soft)">${money(v.silver)} جرام × ${money(v.silverPrice)}</span>` : ''}</td><td>${money(x[1])}</td></tr>`).join('')}<tr><td>المجموع</td><td><b>${money(r.total)}</b></td></tr><tr><td>النصاب<span class="block font-medium text-[15px]" style="color:var(--ink-soft)">${r.grams} جرام ${v.basis === 'gold' ? 'ذهب' : 'فضة'} × ${money(v.basis === 'gold' ? v.goldPrice : v.silverPrice)}</span></td><td>${money(r.nisab)}</td></tr>${yes ? `<tr><td>الزكاة<span class="block font-medium text-[15px]" style="color:var(--ink-soft)">${money(r.base)} × 2.5٪</span></td><td><b>${money(r.due)}</b></td></tr>` : ''}</tbody></table></div>${r.pure ? '<p class="source mt-3">الذهب الخالص = الوزن × العيار ÷ 24.</p>' : ''}</div>`;
+            };
+            app.addEventListener('input', (e) => { if (calc && e.target.closest('#calc')) compute(); });
+            addEventListener('pagehide', wipe); addEventListener('pageshow', (e) => { if (e.persisted) route(); });
+
+            let last = '';
+            const route = () => {
+                wipe(); let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { } const [a, b, c] = h.split('/'), p = P.find(x => x.id === a), bab = p && p.babs.find(x => x.id === b), key = `${a}/${b || ''}`;
+                if (key !== last || !c) window.scrollTo(0, 0); last = key;
+                bab ? babPage(p, bab, c) : p && p.calc && b === 'hasiba' ? calcPage(p) : p ? pillarPage(p) : home();
+            };
+
+            /* ---------- الأزرار ---------- */
+            const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } x.remove(); return ok; } };
+            document.addEventListener('click', async (e) => {
+                const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+                if (calc && b.closest('#calc')) {
+                    if (d.basis || d.scale) { const k = d.basis ? 'basis' : 'scale'; calc[k] = d[k]; app.querySelectorAll(`[data-${k}]`).forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+                    else if ('more' in d) { $('#golds').insertAdjacentHTML('beforeend', goldRow($('#golds').children.length + 1)); $('#golds').lastElementChild.querySelector('input').focus(); }
+                    else if ('less' in d) b.closest('[data-gold]').remove();
+                    else if ('wipe' in d) { route(); return toast('مُسحت الأرقام'); }
+                    return compute();
+                }
+                const x = at[d.copy || d.share || d.link || d.clip]; if (!x) return; const url = `pillars.html#${d.copy || d.share || d.link || d.clip}`, full = `${x.i.ar}\n${textOf(x)}\nالمصدر: ${srcOf(x)}`;
+                if (d.copy) toast(await copy(full) ? 'نُسخت المسألة' : 'تعذر النسخ');
+                else if (d.link) toast(await copy(new URL(url, location.href).href) ? 'نُسخ الرابط' : 'تعذر النسخ');
+                else if (d.share) { if (navigator.share) { try { await navigator.share({ text: full }); } catch (e) { } } else toast(await copy(full) ? 'نُسخت للمشاركة' : 'تعذرت المشاركة'); }
+                else { const t = textOf(x); try { const N = await import('./notebook-clip.js'); if (N.same(t)) return toast('محفوظ في قُطوف من قبل'); if (!N.add({ t, b: srcOf(x), s: 'Pillars', m: x.i.ar, k: x.b.ar, u: url })) return toast('تعذر الحفظ في هذا الجهاز'); N.connect?.(); b.querySelector('i').className = 'fa-solid fa-bookmark'; toast('حُفظ في قُطوف'); } catch (e) { toast('تعذر الحفظ. حاول بعد قليل'); } }
+            });
+            addEventListener('hashchange', route); route();
+        }
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
