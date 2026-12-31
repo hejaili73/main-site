@@ -64,6 +64,8 @@ const CACHE = {}, known = (k, id) => {
 };
 const links = (s) => [...s.matchAll(/\[\[([a-z]+):([^\]|]+)\|/g)].map(m => [m[1], m[2]]);
 all.forEach(({ l, f }) => [...links(JSON.stringify(l)), ...(l.see || []).map(x => { const i = x.indexOf(':'); return [x.slice(0, i), x.slice(i + 1)]; })].forEach(([k, id]) => { if (!known(k, id)) wrong.push(`${f} / ${l.id}: رابط لا يوجد ${k}:${id}`); }));
+// روابط «فن الرسالة» والتوقيعات
+if (fs.existsSync(path.join(ROOT, 'taj-art.js'))) { load('taj-art.js'); [...(T.ART || []), ...(T.TAWQIAT || [])].forEach(a => links(JSON.stringify(a)).forEach(([k, id]) => { if (!known(k, id)) wrong.push(`taj-art.js أو taj-tawqiat.js / ${a.id}: رابط لا يوجد ${k}:${id}`); })); }
 (T.SEE_USED = all.flatMap(({ l }) => l.see || [])).forEach(k => { if (!/^taj:/.test(k) && !(T.SEE || {})[k]) wrong.push(`الرابط ${k} بلا اسم في SEE داخل taj-data.js`); });
 
 const arab = all.filter(({ l }) => (T.NATIONS[l.na] || [])[1]).length;

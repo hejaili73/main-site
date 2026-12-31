@@ -151,7 +151,7 @@
         ],
         where: 'لم يبقَ أصلها.',
         src: ['السلوك لمعرفة دول الملوك للمقريزي، حوادث سنة 658هـ، ج1 ص514–515'],
-        see: ['btl:ain-jalut', 'btl:baghdad', 'emp:mamluk', 'emp:mongol']
+        see: ['btl:ain-jalut', 'btl:baghdad', 'emp:mamluk', 'emp:mongol', 'taj:guyuk-innocent']
     },
 
     {
@@ -244,6 +244,6 @@
         ],
         where: 'لم يبقَ أصلها بخطه.',
         src: ['مجموع الفتاوى، ج28 ص48–50', 'العقود الدرية لابن عبدالهادي (للمقارنة)'],
-        see: ['city:damascus', 'city:cairo', 'emp:mamluk', 'in:renewers']
+        see: ['city:damascus', 'city:cairo', 'emp:mamluk', 'in:renewers', 'taj:zeng-family']
     }
 ];

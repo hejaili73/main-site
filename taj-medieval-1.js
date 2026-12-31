@@ -61,7 +61,7 @@
         na: 'french',
         g: 'doubt',
         gw: 'شكك باحثون في القرن العشرين في أن يكون أبيلار أو كاتب متأخر صاغ الرسائل كلها، لأن أقدم مخطوطاتها بعد موتهما بأكثر من قرن. وأكثر المختصين اليوم على أنها أصيلة في جملتها وإن رُتبت وهُذبت.',
-        why: 'أشهر مراسلة حب في أوروبا، بدأت بعنوان لم تعرف فيه أي صفة تختار.',
+        why: 'من أشهر مراسلات الحب في أوروبا، بدأت بعنوان لم تعرف فيه أي صفة تختار.',
         picks: ['first', 'strong'],
         scene: [
             'كان أبيلار أستاذ باريس، وهيلويز تلميذته. فتحابا وتزوجا سرًا ورُزقا ابنًا. وظن عمها أنه يريد التخلص منها، فأرسل من اعتدى عليه ليلًا وشوّهه. فترهّب الاثنان في ديرين. ومضت نحو خمس عشرة سنة من الصمت.',
@@ -90,7 +90,7 @@
             'Briefwechsel zwischen Abaelard und Heloise، ترجمة P. Baumgärtner (لايبزيغ، مشروع غوتنبرغ 44051)',
             'Patrologia Latina 178، الرسالة الثانية'
         ],
-        see: ['taj:wallada-ibn-zaydun', 'city:paris']
+        see: ['taj:wallada-ibn-zaydun', 'taj:beethoven-immortal', 'city:paris']
     },
 
     {
@@ -129,7 +129,7 @@
         ],
         where: 'أكثر من مئة وستين مخطوطة لاتينية، منها في لندن وباريس وفيينا. ولا أصل بالطبع.',
         src: ['F. Zarncke, Der Priester Johannes (لايبزيغ 1879م)، النص اللاتيني'],
-        see: ['exp:covilha', 'emp:byzantine']
+        see: ['exp:covilha', 'emp:byzantine', 'taj:guyuk-innocent', 'taj:tewodros-rassam']
     },
 
     {
@@ -183,7 +183,7 @@
         ],
         where: 'مكتبة جامعة كامبريدج، مجموعة جنيزة القاهرة (T-S Or.1081 J1).',
         src: ['مشروع جنيزة برنستون، PGPID 9675 (قراءة إيلبوم)'],
-        see: ['city:cairo', 'trv:ibn-jubayr', 'emp:ayyubid', 'rel:judaism', 'taj:elephantine']
+        see: ['city:cairo', 'trv:ibn-jubayr', 'emp:ayyubid', 'rel:judaism', 'taj:sogdian-miwnay', 'taj:elephantine']
     },
 
     {
@@ -276,7 +276,7 @@
         ],
         where: 'المكتبة اللورنتية في فلورنسا، في دفتر بخط بوكاتشيو.',
         src: ['Dante, Epistola XII (النص اللاتيني في The Latin Library)'],
-        see: ['city:florence', 'taj:cicero-terentia']
+        see: ['city:florence', 'taj:machiavelli-vettori', 'taj:cicero-terentia']
     },
 
     {
@@ -325,7 +325,7 @@
         src: [
             'Procès de Jeanne d\'Arc، ونصها عند A. France, Vie de Jeanne d\'Arc، ج1 (مشروع غوتنبرغ 33692)'
         ],
-        see: ['emp:french', 'taj:art/changed']
+        see: ['emp:french', 'taj:junius-veronica', 'taj:art/changed']
     },
 
     {
@@ -374,6 +374,6 @@
         ],
         where: 'المكتبة البريطانية في لندن، ضمن رسائل باستون.',
         src: ['The Paston Letters، تحقيق James Gairdner (1904م)، ج5، رقم 897'],
-        see: ['taj:novgorod-752', 'in:festivals']
+        see: ['taj:novgorod-752', 'taj:keats-fanny', 'in:festivals']
     }
 ];
