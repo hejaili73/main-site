@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين الأقسام الكبيرة، وتُحمّل بعد أول نتيجة. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).late = "391fbbd2735e";
+(window.SEARCH_V = window.SEARCH_V || {}).late = "846e8a2e7f62";
 window.SEARCH_LATE = {
 "in-depth":[
 ["words/lexicon=algebra","algebra","","الجبر|ألجبرا","كلمة في الكلمات المهاجرة"],
@@ -4017,9 +4017,29 @@ window.SEARCH_LATE = {
 ["hayawan","الحيوان","","الجاحظ"],
 ["origin-species","أصل الأنواع","On the Origin of Species","تشارلز داروين"],
 ["silent-spring","الربيع الصامت","Silent Spring","راشيل كارسون"],
+["vitruvius","عشرة كتب في العمارة","De architectura libri decem","فيتروفيوس"],
+["future-shock","صدمة المستقبل","Future Shock","ألفين توفلر"],
+["superintelligence","الذكاء الفائق","Superintelligence: Paths, Dangers, Strategies","نيك بوستروم"],
 ["itibar","الاعتبار","","أسامة بن منقذ"],
+["munqidh","المنقذ من الضلال","","الغزالي"],
+["gandhi","قصة تجاربي مع الحقيقة","","المهاتما غاندي"],
 ["faraj","الفرج بعد الشدة","","التنوخي"],
-["grimm","حكايات الأخوين غريم","Kinder- und Hausmärchen","يعقوب وفيلهلم غريم"]
+["nawadir","النوادر السلطانية والمحاسن اليوسفية","","ابن شداد"],
+["consolation","عزاء الفلسفة","De consolatione philosophiae","بوئثيوس"],
+["anne-frank","يوميات آنا فرانك","Het Achterhuis","آنا فرانك"],
+["grimm","حكايات الأخوين غريم","Kinder- und Hausmärchen","يعقوب وفيلهلم غريم"],
+["alice","أليس في بلاد العجائب","Alice’s Adventures in Wonderland","لويس كارول"],
+["little-prince","الأمير الصغير","Le Petit Prince","أنطوان دو سانت إكزوبيري"],
+["ayn","كتاب العين","","الخليل بن أحمد"],
+["lisan","لسان العرب","","ابن منظور"],
+["fihrist","الفهرست","","ابن النديم"],
+["encyclopedie","الموسوعة الفرنسية","Encyclopédie","ديدرو ودالمبير"],
+["revolutions","في دورات الأجرام السماوية","De revolutionibus orbium coelestium","نيكولاس كوبرنيكوس"],
+["communist-manifesto","البيان الشيوعي","Manifest der Kommunistischen Partei","ماركس وإنجلز"],
+["uncle-tom","كوخ العم توم","Uncle Tom’s Cabin; or, Life Among the Lowly","هارييت بيتشر ستو"],
+["iklil","الإكليل","","الهمداني"],
+["babyloniaca","تاريخ بابل (البابليات)","","بيروسوس"],
+["yongle","موسوعة يونغله","","أكثر من ألفي عالم"]
 ],
 "geography":[
 ["nile","النيل","Nile","","نهر"],
