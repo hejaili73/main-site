@@ -116,6 +116,9 @@
         .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
         @media (min-width: 940px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+        /* البطاقة الأخيرة إن بقيت وحدها في صفها تأخذ عرضه كله */
+        @media (min-width: 600px) and (max-width: 939.98px) { .card:last-of-type:nth-child(2n+1) { grid-column: 1 / -1; } }
+        @media (min-width: 940px) { .card:last-of-type:nth-child(3n+1) { grid-column: 1 / -1; } }
 
         .card {
             display: flex; align-items: center; gap: 16px;
@@ -210,84 +213,39 @@
 
         <div class="grid" id="sectionsGrid">
 
-            <a href="saah.html" class="card" data-name="saah ساعة مع الرحمن ذكر أذكار dhikr hour">
-                <div class="ico" aria-hidden="true">🕰️</div>
-                <div><h3><bdi>ساعة مع الرحمن</bdi></h3><p>A daily hour of dhikr, dua and Quran</p></div>
-            </a>
-
-            <a href="quran.html" class="card" data-name="quran قرآن verses تلاوة" style="animation-delay:.04s">
-                <div class="ico" aria-hidden="true">📖</div>
-                <div><h3>Quran</h3><p>Verses, reflections, and studies</p></div>
-            </a>
-
-            <a href="names-of-god.html" class="card" data-name="names of god allah أسماء الله الحسنى" style="animation-delay:.08s">
-                <div class="ico" aria-hidden="true">✨</div>
-                <div><h3>Names of God</h3><p>Meanings and spiritual impact</p></div>
-            </a>
-
-            <a href="travel.html" class="card" data-name="travel سفر رحلات 150 countries trips" style="animation-delay:.12s">
-                <div class="ico" aria-hidden="true">✈️</div>
-                <div><h3>Travel</h3><p>150 countries journey records</p></div>
-            </a>
-
-            <a href="geography.html" class="card" data-name="geography جغرافيا خارطة أنهار جبال ولايات map" style="animation-delay:.14s">
-                <div class="ico" aria-hidden="true">🌍</div>
-                <div><h3>Geography</h3><p>Explore the world map</p></div>
-            </a>
-
-            <a href="english.html" class="card" data-name="english اللغة الإنجليزية language vocabulary مفردات" style="animation-delay:.16s">
-                <div class="ico" aria-hidden="true">🔠</div>
-                <div><h3>English</h3><p>Vocabulary and language notes</p></div>
-            </a>
-
-            <a href="dua.html" class="card" data-name="dua دعاء أدعية supplications prayer" style="animation-delay:.2s">
-                <div class="ico" aria-hidden="true">🤲</div>
-                <div><h3>Dua</h3><p>Comprehensive supplications archive</p></div>
-            </a>
-
-            <a href="calendar.html" class="card" data-name="calendar تقويم مواعيد events dates" style="animation-delay:.24s">
-                <div class="ico" aria-hidden="true">📅</div>
-                <div><h3>Calendar</h3><p>Important dates and schedules</p></div>
-            </a>
-
-            <a href="thawab.html" class="card" data-name="thawab ثواب أعمال صالحة deeds rewards" style="animation-delay:.28s">
-                <div class="ico" aria-hidden="true">⚖️</div>
-                <div><h3>Thawab</h3><p>Good deeds and their rewards</p></div>
-            </a>
-
-            <a href="history.html" class="card" data-name="history تاريخ past events" style="animation-delay:.32s">
-                <div class="ico" aria-hidden="true">🏛️</div>
-                <div><h3>History</h3><p>Historical timelines and facts</p></div>
-            </a>
-
-            <a href="in-depth.html" class="card" data-name="in depth ملفات معمقة مواضيع" style="animation-delay:.34s">
-                <div class="ico" aria-hidden="true">🔎</div>
-                <div><h3>In Depth</h3><p>One topic, fully explored</p></div>
-            </a>
-
-            <a href="notebook.html" class="card" data-name="notebook قطوف اقتباسات ملاحظات مفكرة حافظة" style="animation-delay:.35s">
-                <div class="ico" aria-hidden="true">🔖</div>
-                <div><h3>Notebook</h3><p>Quotes and notes I saved</p></div>
-            </a>
-
-            <a href="sociology.html" class="card" data-name="library مكتبة كتب books reading مراجع" style="animation-delay:.36s">
-                <div class="ico" aria-hidden="true">📚</div>
-                <div><h3>Library</h3><p>Books, references, and reading</p></div>
-            </a>
-
-            <a href="islamic.html" class="card" data-name="islamic إسلامي إسلاميات دراسات إسلامية فقه" style="animation-delay:.4s">
+            <a href="islamic.html" class="card" data-name="islamic إسلامي إسلاميات دراسات إسلامية فقه">
                 <div class="ico" aria-hidden="true">🕌</div>
                 <div><h3>Islamic</h3><p>Islamic studies and topics</p></div>
             </a>
 
-            <a href="religions.html" class="card" data-name="religions أديان مقارنة الأديان faiths beliefs" style="animation-delay:.44s">
+            <a href="in-depth.html" class="card" data-name="in depth ملفات معمقة مواضيع" style="animation-delay:.04s">
+                <div class="ico" aria-hidden="true">🔎</div>
+                <div><h3>In Depth</h3><p>One topic, fully explored</p></div>
+            </a>
+
+            <a href="history.html" class="card" data-name="history تاريخ past events" style="animation-delay:.08s">
+                <div class="ico" aria-hidden="true">🏛️</div>
+                <div><h3>History</h3><p>Historical timelines and facts</p></div>
+            </a>
+
+            <a href="geography.html" class="card" data-name="geography جغرافيا خارطة أنهار جبال ولايات map" style="animation-delay:.12s">
+                <div class="ico" aria-hidden="true">🌍</div>
+                <div><h3>Geography</h3><p>Explore the world map</p></div>
+            </a>
+
+            <a href="religions.html" class="card" data-name="religions أديان مقارنة الأديان faiths beliefs" style="animation-delay:.16s">
                 <div class="ico" aria-hidden="true">🛐</div>
                 <div><h3>Religions</h3><p>World faiths and comparative study</p></div>
             </a>
 
-            <a href="entertainment.html" class="card" data-name="entertainment ترفيه أفلام media leisure" style="animation-delay:.48s">
-                <div class="ico" aria-hidden="true">🎭</div>
-                <div><h3>Entertainment</h3><p>Media, leisure, and pastimes</p></div>
+            <a href="travel.html" class="card" data-name="travel سفر رحلات 150 countries trips" style="animation-delay:.20s">
+                <div class="ico" aria-hidden="true">✈️</div>
+                <div><h3>Travel</h3><p>150 countries journey records</p></div>
+            </a>
+
+            <a href="notebook.html" class="card" data-name="notebook قطوف اقتباسات ملاحظات مفكرة حافظة" style="animation-delay:.24s">
+                <div class="ico" aria-hidden="true">🔖</div>
+                <div><h3>Notebook</h3><p>Quotes and notes I saved</p></div>
             </a>
 
             <p class="no-results" id="noResults" dir="rtl" style="display:none"></p>

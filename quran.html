@@ -67,36 +67,40 @@
     <header class="sticky top-0 z-40 bg-[#fdfbf6]/90 backdrop-blur-md border-b border-divider shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 relative flex items-center justify-between w-full">
             
-            <!-- Right Side (Index Button) -->
-            <div class="flex items-center gap-3">
-                <button id="backButton" onclick="showMainView()" class="hidden group flex items-center gap-2 px-4 py-2 bg-white text-ink-strong border border-divider rounded-xl hover:bg-page transition-colors focus-ring shadow-sm" title="العودة للفهرس">
+            <!-- Right Side (Index Button)، وعرضه الأدنى موضع أيقونة البحث في الجوال -->
+            <div class="flex items-center gap-3 min-w-[3rem]">
+                <button id="backButton" onclick="showMainView()" class="hidden group flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2 bg-white text-ink-strong border border-divider rounded-xl hover:bg-page transition-colors focus-ring shadow-sm" title="العودة للفهرس">
                     <i class="fa-solid fa-arrow-right text-ink-soft group-hover:text-emerald-700 transition-colors"></i>
                     <span class="font-bold text-sm uppercase tracking-wider">Index</span>
                 </button>
             </div>
 
             <!-- Center Title -->
-            <div class="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-3 pointer-events-none">
+            <div class="sm:absolute sm:left-1/2 sm:transform sm:-translate-x-1/2 flex items-center gap-3 pointer-events-none">
                 <h1 class="font-naskh font-bold text-xl sm:text-2xl text-ink-strong tracking-wide">القرآن الكريم</h1>
             </div>
 
-            <!-- Left Side (Tools + Home Link) -->
-            <div class="flex items-center gap-2">
+            <!-- Left Side (Tools + Home > Islamic) -->
+            <div class="flex items-center gap-1 sm:gap-2">
                 <!-- Backup / Restore -->
-                <button onclick="exportData()" class="w-9 h-9 flex items-center justify-center text-ink-soft hover:text-emerald-700 hover:bg-page rounded-lg transition-colors focus-ring" title="نسخ احتياطي (تنزيل المحتوى)">
+                <button onclick="exportData()" class="w-8 sm:w-9 h-9 flex items-center justify-center text-ink-soft hover:text-emerald-700 hover:bg-page rounded-lg transition-colors focus-ring" title="نسخ احتياطي (تنزيل المحتوى)">
                     <i class="fa-solid fa-cloud-arrow-down text-base"></i>
                 </button>
-                <button onclick="document.getElementById('importFile').click()" class="w-9 h-9 flex items-center justify-center text-ink-soft hover:text-emerald-700 hover:bg-page rounded-lg transition-colors focus-ring" title="استعادة نسخة احتياطية (رفع ملف)">
+                <button onclick="document.getElementById('importFile').click()" class="w-8 sm:w-9 h-9 flex items-center justify-center text-ink-soft hover:text-emerald-700 hover:bg-page rounded-lg transition-colors focus-ring" title="استعادة نسخة احتياطية (رفع ملف)">
                     <i class="fa-solid fa-cloud-arrow-up text-base"></i>
                 </button>
                 <input type="file" id="importFile" accept="application/json,.json" class="hidden" onchange="importData(event)">
 
                 <span class="w-px h-6 bg-divider-strong mx-1 hidden sm:block"></span>
 
-                <a href="index.html" id="logoLink" class="font-bold text-ink-strong hover:text-emerald-700 transition-colors text-sm uppercase tracking-wider flex items-center gap-2" dir="ltr">
-                    <span>Home</span>
-                    <i class="fa-solid fa-house text-base"></i> 
-                </a>
+                <nav id="logoLink" aria-label="Breadcrumb" class="font-bold text-ink-strong text-xs sm:text-sm uppercase tracking-wide sm:tracking-wider flex items-center gap-1.5 sm:gap-2" dir="ltr">
+                    <a href="index.html" class="hover:text-emerald-700 transition-colors flex items-center gap-2 py-2 rounded-lg focus-ring" aria-label="Home">
+                        <i class="fa-solid fa-house text-base"></i>
+                        <span class="hidden min-[380px]:inline">Home</span>
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-ink-soft" aria-hidden="true"></i>
+                    <a href="islamic.html" class="hover:text-emerald-700 transition-colors flex items-center gap-2 py-2 rounded-lg focus-ring">Islamic</a>
+                </nav>
             </div>
         </div>
     </header>

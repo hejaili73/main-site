@@ -76,15 +76,22 @@
 
     <!-- ===== الشريط العلوي الموحّد ===== -->
     <header class="sticky top-0 z-50 bg-ink border-b-2 border-gold-500/70 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 relative flex items-center justify-center">
-            <button id="hdrHome" type="button" aria-label="Home"
-                class="absolute left-4 sm:left-6 lg:left-8 inline-flex items-center gap-2 rounded-xl bg-gold-500 hover:bg-gold-300 text-ink px-3 py-2 shadow-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-500/40">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 11.5 12 4l9 7.5M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>
-                <span class="text-sm font-bold">Home</span>
-            </button>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 relative flex flex-row-reverse sm:flex-row items-center justify-between sm:justify-center">
+            <!-- المسار: Home ثم Islamic -->
+            <nav aria-label="Breadcrumb" dir="ltr" class="relative sm:absolute sm:left-6 lg:left-8 flex items-center gap-1 sm:gap-1.5">
+                <a href="index.html" id="hdrHome" aria-label="Home"
+                    class="inline-flex items-center gap-2 rounded-xl bg-gold-500 hover:bg-gold-300 text-ink px-3 py-2 shadow-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-500/40">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 11.5 12 4l9 7.5M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>
+                    <span class="hidden min-[350px]:inline text-sm font-bold">Home</span>
+                </a>
+                <svg class="w-3.5 h-3.5 flex-none text-gold-500/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="m9 5 7 7-7 7"/></svg>
+                <a href="islamic.html" class="rounded-lg px-1 sm:px-1.5 py-2 text-sm font-bold tracking-wide text-gold-500 hover:text-gold-300 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-500/40">Islamic</a>
+            </nav>
             <a href="#/" class="group" aria-label="أسماء الله الحسنى">
                 <h1 class="font-naskh font-bold text-xl sm:text-2xl text-gold-300 tracking-wide">أسماء الله الحسنى</h1>
             </a>
+            <!-- موضع أيقونة البحث في الجوال -->
+            <div class="w-11 sm:hidden" aria-hidden="true"></div>
         </div>
     </header>
 
@@ -7322,7 +7329,6 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 $('#indexBtn').onclick=()=>{ addingTo=null; location.hash='#/'; };
-$('#hdrHome').onclick=()=>{ window.location.href='https://hejaili.com'; };
 $('#searchInput').addEventListener('input',e=>renderGrid(e.target.value));
 
 /* ---------- تطبيع البيانات: كل حقلٍ يصبح قائمة عناصر ---------- */
