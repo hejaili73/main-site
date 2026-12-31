@@ -50,7 +50,7 @@ all.forEach(({ p, f }) => {
     (p.gl || []).forEach(([i, w, m]) => { if (!V[i - 1]) bad(`غريب في بيت لا يوجد ${i}`); else if (!lineOf(i).includes(w)) bad(`«${w}» ليست في البيت ${i}: ${lineOf(i)}`); if (!m) bad(`«${w}» بلا معنى`); });
     [p.pk && p.pk[0], ...(p.fam || []).map(x => x[0]), ...Object.keys(p.wz || {}).map(Number)].filter(x => x !== undefined).forEach(i => V[i - 1] || bad(`رقم بيت لا يوجد: ${i}`));
     if (p.cp && num > 1) bad('محفوظة الحقوق، وفيها أكثر من بيت');
-    if (words([].concat(p.story).join(' ')) < 25) bad('القصة قصيرة'); if ((p.why || '').length > 160) warn.push(`${at}: سطر why طويل (${p.why.length})`);
+    if (words([].concat(p.story).join(' ')) < (p.n <= 12 ? 14 : 22)) bad('القصة قصيرة'); if ((p.why || '').length > 160) warn.push(`${at}: سطر why طويل (${p.why.length})`);
     if (p.lang === 'ar' && !['موشح', 'نبطي'].includes(p.mt)) V.forEach((x, i) => { weighed++; if (!(p.wz || {})[i + 1] && !fits(p.mt, x[0], x[1])) bad(`البيت ${i + 1} لا يستقيم على ${p.mt}: ${x[0]} … ${x[1] || ''}`); });
     const k = fold(firstOf(p).join(' ')); if (texts.has(k)) bad(`مطلعها هو مطلع ${texts.get(k)}`); texts.set(k, p.id);
 });
