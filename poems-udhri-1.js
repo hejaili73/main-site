@@ -645,7 +645,7 @@
             'الاحتجاج بالقدر على الهوى لا يُقبل. والمحبة لا حرج فيها ما لم تخرج إلى حرام.'
         ],
         src: 'ديوان جميل بثينة، ص 26–28',
-        see: [['poem:jamil-layta', 'جميل'], ['poem:majnun-muannisa', 'مجنون ليلى']]
+        see: [['poem:jamil-rayan', 'جميل'], ['poem:majnun-muannisa', 'مجنون ليلى']]
     },
     {
         id: 'abbas-qata',

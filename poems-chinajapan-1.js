@@ -770,7 +770,7 @@
             'البحر لا يُرى من البرج، وهو يراه بعقله.'
         ],
         src: '全唐詩، الجزء 253 (الأصل في الملك العام)',
-        see: [['poem:mutanabbi-ala-qadr', 'على قدر أهل العزم'], ['poem:ilbiri-taiyya', 'طلب العلم']],
+        see: [['poem:mutanabbi-hadath', 'على قدر أهل العزم'], ['poem:ilbiri-taiyya', 'طلب العلم']],
         ls: ['kids']
     },
     {
@@ -998,7 +998,7 @@
             'لا شيء.'
         ],
         src: '松尾芭蕉، おくのほそ道 (الأصل في الملك العام)',
-        see: [['poem:shelley-ozymandias', 'أوزيماندياس'], ['poem:buhturi-siniyya', 'إيوان كسرى']]
+        see: [['poem:shelley-ozymandias', 'أوزيماندياس'], ['poem:buhturi-iwan', 'إيوان كسرى']]
     },
     {
         id: 'nakamaro-mikasa',

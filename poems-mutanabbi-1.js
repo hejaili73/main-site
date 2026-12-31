@@ -928,7 +928,7 @@
             'عاب عليه القدماء ذكر جمال أخت الأمير في بعض أبياتها، فتُرك.'
         ],
         src: 'شرح ديوان المتنبي، البرقوقي',
-        see: [['poem:mutanabbi-umm-sayf', 'رثاء أم سيف الدولة'], ['poem:mutanabbi-waharr', 'فراق سيف الدولة']],
+        see: [['poem:mutanabbi-umm-sayf', 'رثاء أم سيف الدولة'], ['poem:mutanabbi-wa-harra', 'فراق سيف الدولة']],
         ls: ['grief']
     }
 ];
