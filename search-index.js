@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "5a8f4fb43e6c";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "e8b9e0d5ae54";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -2712,6 +2712,20 @@ window.SEARCH_INDEX = {
 ["homosexuality/states=solomon-islands","جزر سليمان","Solomon Islands","","دولة في المثلية","",1],
 ["homosexuality/states=tonga","تونغا","Tonga","","دولة في المثلية","",1],
 ["homosexuality/states=tuvalu","توفالو","Tuvalu","","دولة في المثلية","",1],
+["feminism/objections=privilege","المساواة أم الامتيازات؟","Equality or privileges","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=army","الخدمة العسكرية","Military service","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=danger","الأعمال الخطرة","Dangerous jobs","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=custody","الحضانة والنفقة","Custody and alimony","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=veil","حرية اللباس ومنع الحجاب","Freedom of dress and the veil","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=body","حرية الجسد وتجارة الجسد","Body autonomy and the sex trade","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=others","تجاهل نساء الأمم الأخرى والحروب","Ignoring other women and wars","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=woman","من هي المرأة؟","What is a woman","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=hate","كراهية الرجال","Hating men","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=paygap","«فجوة الأجور خرافة»","The pay gap","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=happiness","نالت حقوقها ونزلت سعادتها","Declining happiness","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=homes","هدم الأسرة","Breaking the family","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=boss","النساء أنفسهن يفضلن الرجل مديرًا","Women prefer male bosses","","اعتراض على النسوية في النسوية","",1],
+["feminism/objections=speaks","لا تتكلم باسم النساء","Does not speak for women","","اعتراض على النسوية في النسوية","",1],
 ["purity/countries=saudi","السعودية","Saudi Arabia","","عادة بلد في الطهارة","",1],
 ["purity/countries=uae","الإمارات","United Arab Emirates","","عادة بلد في الطهارة","",1],
 ["purity/countries=qatar","قطر","Qatar","","عادة بلد في الطهارة","",1],
