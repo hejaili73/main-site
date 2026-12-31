@@ -346,6 +346,17 @@
                 { id: 'seasons', ar: 'تقويم مواسم الفواكه والخضروات في المملكة', kind: 'أداة', sum: 'ما الذي في موسمه اليوم؟' }, { id: 'compare', ar: 'مقارنة الأطعمة', kind: 'أداة', sum: 'مقارنة القيمة الغذائية بين صنفين أو ثلاثة من الفواكه والخضروات والحبوب والمكسرات.' }
             ]; } },
 
+        // كرة القدم: ملفات القصص تُحمّل للبحث داخل النصوص. وcheck يقف عند معرّف بلا اسم أو رقم في غير موضعه
+        { key: 'football', ar: 'كرة القدم', en: 'Football', group: 'other', page: 'football.html', kind: 'نادٍ', late: true, files: ['football-numbers.js', 'football-data.js', 'football-clubs-sa.js', 'football-clubs-es.js', 'football-clubs-en.js', 'football-clubs-itdefr.js', 'football-clubs-europe.js', 'football-clubs-arab.js', 'football-clubs-america.js', 'football-comps.js', 'football-teams.js', 'football-saudi.js', 'football-stories.js'],
+            cards: (w) => { const F = w.FB, S = w.FB_STORIES; F.check(); const own = (x) => (x.see || []).map(l => l[0]).filter(k => /^(btl|emp|city):/.test(k)), cell = (b) => b.map(p => p.table ? p.table.rows.map(r => r.join(': ')) : p.replace(/^# /, '')); return [
+                ...F.CLUBS.map(c => { const x = w.FB_CLUBS.find(k => k.id === c.id), s = F.stadium(c); return { id: c.id, ref: 'club:' + c.id, ar: 'نادي ' + c.ar, en: c.en, aka: [...new Set([c.ar, c.full, ...x.nick])], sum: x.line, refs: own(x), years: [[c.y, `تأسيس نادي ${c.ar}`]], names: [...x.men.map(m => [m[0], m[1]]), ...(s ? [[s.ar, 'ملعب ' + c.ar]] : [])], body: [c.city, x.by, x.yn, x.crest, x.kit, x.story, x.men, x.boss, x.rival, x.school, x.fun].filter(Boolean) }; }),
+                ...w.FB_COMPS.list.map(c => ({ id: 'comp/' + c.id, ar: c.ar, en: c.en, kind: 'بطولة', sum: c.line, body: [c.born, c.now, c.tales, c.lost] })),
+                ...w.FB_TEAMS.map(t => ({ id: 'team/' + t.id, ar: 'منتخب ' + t.ar, en: t.en, aka: [t.nick], kind: 'منتخب', sum: t.line, names: t.men.map(m => [m[0], m[1]]), body: [t.story, t.men, t.boss, t.fun] })),
+                { id: 'saudi', ar: 'الدوري السعودي', en: 'Saudi Pro League', aka: ['دوري روشن', 'دوري المحترفين'], kind: 'بطولة', sum: 'الأندية والأبطال سنة بسنة والهدافون وأنظمته عبر الزمن', body: w.FB_SAUDI.PARTS.map(p => [p.ar, ...cell(p.body)]) },
+                ...S.list.map(s => ({ id: 'story/' + s.id, ar: s.ar, kind: 'قصة في كرة القدم', sum: s.line, refs: own(s), years: s.y && s.g !== 'odd' ? [[s.y, s.ar]] : [], body: cell(s.body) })),
+                ...[['compare', 'مقارنة ناديين'], ['map', 'خارطة ملاعب كرة القدم'], ['oldest', 'أقدم أندية كرة القدم'], ['stadiums', 'أكبر ملاعب كرة القدم'], ['records', 'أكثر الأندية تتويجًا']].map(([id, ar]) => ({ id, ar, kind: 'أداة' }))
+            ]; } },
+
         { key: 'travel', ar: 'السفر', en: 'Travel', group: 'other', page: 'travel-open.html', kind: 'دولة', files: ['colonization-data.js'], html: 'travel.html', only: 'index',
             // المدن من القائمة الثابتة في الصفحة، وأسماؤها العربية من safar.html. وما أضافه صاحب الموقع يُقرأ من جهازه
             extra: 'safar.html',
