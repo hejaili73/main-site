@@ -374,7 +374,8 @@
         { no: 53, id: "severe-cold", file: "in-depth-severe-cold.js", cat: "culture", ar: "البرد القارس", en: "Severe Cold", icon: "fa-snowflake", min: 52, hook: "عدو إذا اشتد، ومحبوب إذا لطف. من عاش فيه؟ وكيف اتقاه؟ ومتى نقول إن الجو بارد؟ ومعه حاسبة لبرودة الريح، وأين نحن اليوم من المربعانية" },
         { no: 54, id: "strong-start", file: "in-depth-strong-start.js", cat: "culture", ar: "البداية القوية", en: "The Strong Start", icon: "fa-flag-checkered", min: 57, hook: "في الخطبة والمقابلة والمباراة والمعركة: لماذا يفرق أول الشيء؟ وكيف أستعد له؟ ومن بدأ قويًا ثم سقط، ومن تعثر ثم سبق؟" },
         { no: 55, id: "birthplace", file: "in-depth-birthplace.js", cat: "culture", ar: "أين وُلدت؟", en: "Where Were You Born?", icon: "fa-location-dot", min: 51, hook: "الموقع الجغرافي: هل يحدد مصير الإنسان؟" },
-        { no: 56, id: "ages", file: "in-depth-ages.js", cat: "history", ar: "أعمار الدول والمدن", en: "Ages of States and Cities", icon: "fa-hourglass-half", min: 42, hook: "الدول والمدن كالبشر: تولد وتشب وتشيخ. متى وُلدت كل واحدة؟ ومن بناها؟ وكم عمرها اليوم؟ وهل صدق ابن خلدون في المئة والعشرين سنة؟" }
+        { no: 56, id: "ages", file: "in-depth-ages.js", cat: "history", ar: "أعمار الدول والمدن", en: "Ages of States and Cities", icon: "fa-hourglass-half", min: 42, hook: "الدول والمدن كالبشر: تولد وتشب وتشيخ. متى وُلدت كل واحدة؟ ومن بناها؟ وكم عمرها اليوم؟ وهل صدق ابن خلدون في المئة والعشرين سنة؟" },
+        { no: 57, id: "night-life", file: "in-depth-night-life.js", cat: "culture", ar: "السهر والسمر", en: "Staying Up at Night", icon: "fa-moon", min: 60, hook: "كيف قضت الأمم ليلها قبل الكهرباء وبعدها؟ وهل خسرنا النوم فعلًا؟ ومتى يبني السهر ومتى يهدم؟" },
     ];
 
     // أسماء السور بترتيب المصحف، لمواضع الكلمات في القرآن. ويقرؤها البحث الشامل أيضًا
