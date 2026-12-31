@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>القصائد والشعراء | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== القصائد والشعراء ===== */
+        :root { --po-bg: #E6E7F4; --po-bd: #C6C9E6; --po-tx: #3A3F7A; --gold: #a8772c; --paper: #fdf9ee; --paper-bd: #e6d9b8; --verse: #2a2536; }
+        html { color-scheme: light; scroll-padding-top: 70px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--po-tx); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main.wrap { flex: 1 0 auto; padding-top: 18px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; }
+        .hero { text-align: center; padding-top: 24px; margin-bottom: 18px; } .hero h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.25; } .hero p { color: var(--ink-soft); font-size: 18px; margin-top: 6px; line-height: 1.7; }
+        .count { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 12px; font-weight: 700; font-size: 15px; color: var(--ink-soft); } .count b { color: var(--po-tx); font-size: 19px; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 14px; scrollbar-width: none; justify-content: center; } @media (max-width: 640px) { .tabs { justify-content: flex-start; } .tabs a { padding: 0 11px !important; } }
+        .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--po-bg); border-color: var(--po-bd); color: var(--po-tx); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); white-space: nowrap; }
+        .btn:hover { border-color: var(--po-tx); background: var(--surface-alt); } .btn.main { background: var(--po-tx); border-color: var(--po-tx); color: #fff; } .btn.main:hover { background: #2b2f60; } .btn[aria-pressed="true"] { background: var(--po-bg); border-color: var(--po-tx); color: var(--po-tx); } .btn i { font-size: 14px; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--po-tx); outline-offset: 2px; }
+        .lnk { color: var(--po-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--po-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .in { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; } select.in.on { border-color: var(--po-tx); background: var(--po-bg); color: var(--po-tx); }
+        .none { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; } .more { display: flex; justify-content: center; margin-top: 18px; } .said { color: var(--ink-soft); font-size: 15px; font-weight: 600; margin: 2px 2px 10px; }
+        .tools { display: grid; gap: 9px; margin: 14px 0; } .tools .f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } @media (min-width: 760px) { .tools .f { grid-template-columns: repeat(5, minmax(0, 1fr)); } } @media (max-width: 759px) { .tools .f select:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+        .grid { display: grid; gap: 12px; } @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1060px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        /* بطاقة القصيدة: مطلعها بخطه، ثم صاحبها */
+        .pc { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--paper-bd); border-radius: 16px; padding: 14px 17px 12px; min-width: 0; box-shadow: 0 1px 3px var(--shadow); position: relative; } .pc:hover { border-color: var(--gold); box-shadow: 0 12px 24px -12px var(--shadow); }
+        .pc .m { font-family: 'Amiri', serif; font-size: 20.5px; line-height: 1.8; color: var(--verse); font-weight: 700; } .pc .m span { display: block; } .pc .m span + span { padding-inline-start: 1.6em; } .pc .by { font-weight: 800; font-size: 15px; color: var(--po-tx); margin-top: 3px; } .pc p { font-size: 15.5px; line-height: 1.75; margin-top: 3px; flex: 1; } .pc .meta { font-size: 13.5px; color: var(--ink-soft); margin-top: 7px; display: flex; flex-wrap: wrap; gap: 2px 12px; font-weight: 600; }
+        .shelf { margin-top: 26px; content-visibility: auto; contain-intrinsic-size: auto 320px; } .shelf > header { display: flex; align-items: baseline; gap: 2px 12px; flex-wrap: wrap; margin-bottom: 9px; } .shelf h2 { font-size: 21px; } .shelf h2 a:hover { color: var(--po-tx); } .shelf header span { font-size: 15px; color: var(--ink-soft); } .shelf header .all { margin-right: auto; font-weight: 700; font-size: 15px; color: var(--po-tx); padding: 8px 0; }
+        .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 340px); gap: 12px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; } @media (max-width: 480px) { .rail { grid-auto-columns: 82vw; } }
+        .today { background: linear-gradient(180deg, #f1f1fa, #e4e6f4); border: 1px solid var(--po-bd); border-radius: 22px; padding: 20px 22px; margin-bottom: 14px; text-align: center; } .today small { color: var(--po-tx); font-weight: 800; font-size: 14px; } .today .m { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(22px, 3.6vw, 31px); line-height: 1.85; color: var(--verse); display: flex; justify-content: center; flex-wrap: wrap; gap: 0 2.2em; margin: 4px 0; } .today p { font-size: 16.5px; line-height: 1.8; } .today .row { justify-content: center; margin-top: 12px; }
+
+        /* صفحة القصيدة */
+        .poem { max-width: 900px; margin: 0 auto; } .poem > header { text-align: center; } .poem > header h1 { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(25px, 4.4vw, 37px); line-height: 1.75; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1.8em; color: var(--verse); } .poem > header .nm { font-weight: 800; color: var(--gold); font-size: 17px; } .poem > header .by { font-size: 20px; font-weight: 800; color: var(--po-tx); } .poem > header .why { font-size: 18.5px; line-height: 1.85; margin-top: 8px; }
+        .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 14px 0 4px; } .facts > * { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; font-size: 14.5px; font-weight: 600; min-height: 34px; display: inline-flex; align-items: center; } .facts a:hover { border-color: var(--po-tx); } .facts b { font-weight: 800; margin-inline-start: 5px; }
+        .sheet { background: var(--paper); border: 1px solid var(--paper-bd); border-radius: 20px; padding: 14px 12px 20px; margin-top: 16px; box-shadow: 0 2px 10px var(--shadow), inset 0 0 0 5px #fdf9ee, inset 0 0 0 6px #eadfc3; } @media (min-width: 760px) { .sheet { padding: 20px 34px 28px; } } .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 0; }
+        .ver { display: grid; grid-template-columns: minmax(0, 1fr); font-family: 'Amiri', serif; font-size: calc(21.5px * var(--z, 1)); line-height: 2; color: var(--verse); padding: 3px 8px; border-radius: 12px; scroll-margin-top: 80px; } .ver .b { padding-inline-start: 1.3em; } .ver.pk { background: #f6e9c9; box-shadow: inset 0 0 0 1px #e2c98d; } .ver:target, .ver.hit { background: #e9eaf8; }
+        @media (min-width: 760px) { .ver { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 46px; font-size: calc(24.5px * var(--z, 1)); } .ver .b { padding-inline-start: 0; } .ver.one { grid-template-columns: minmax(0, 1fr); text-align: center; } } .ver.one { text-align: center; font-size: calc(21px * var(--z, 1)); }
+        .w { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: underline dotted var(--gold); text-decoration-thickness: 2px; text-underline-offset: 7px; line-height: inherit; } .w[aria-expanded="true"] { background: #f2dfae; border-radius: 6px; } .gls { grid-column: 1 / -1; font: 500 16.5px/1.8 'Tajawal', sans-serif; color: #5a3f0e; background: #fbf0d3; border: 1px solid #ead6a4; border-radius: 11px; padding: 7px 14px; margin: 3px 0 7px; text-align: right; } .gls b { font-weight: 800; }
+        .mean { font: 500 16.5px/1.9 'Tajawal', sans-serif; color: #4a4460; background: rgba(230, 231, 244, .6); border-right: 4px solid var(--po-bd); border-radius: 10px; padding: 8px 14px; margin: 7px 4px 15px; } .read .mean { display: none; } .gap { text-align: center; color: #8a7647; font-size: 15px; font-weight: 600; padding: 7px 0 10px; }
+        .sec { margin-top: 28px; scroll-margin-top: 70px; } .sec > h2 { font-size: 21px; margin-bottom: 7px; display: flex; gap: 10px; align-items: center; } .sec > h2 i { color: var(--po-tx); font-size: 16px; width: 20px; text-align: center; } .txt p, .txt li { font-size: 17.5px; line-height: 2; overflow-wrap: anywhere; } .txt p + p { margin-top: 11px; } .txt ul { padding: 0 18px 0 0; } .txt li { margin-top: 4px; } .txt h3 { font-size: 18.5px; color: var(--po-tx); margin: 18px 0 3px; }
+        .grade { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--k); } .grade::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--k); } .gr { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 10px 16px; margin-top: 11px; } .gr p { font-size: 16.5px; line-height: 1.85; }
+        .bty { display: grid; gap: 10px; } .bty > div { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 17px; } @media (min-width: 860px) { .bty { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } } .bty h3 { font-size: 16.5px; color: var(--gold); } .bty p { font-size: 16.5px; line-height: 1.9; }
+        .peak { text-align: center; background: linear-gradient(180deg, #fbf1d6, #f6e6bd); border: 1px solid #e2c98d; border-radius: 20px; padding: 16px 20px; } .peak .m { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(22px, 3.4vw, 29px); line-height: 1.9; color: var(--verse); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.8em; } .peak p { font-size: 17px; line-height: 1.9; margin-top: 4px; }
+        .orig { background: #eef0f6; border: 1px solid #d5d9e8; border-radius: 16px; padding: 14px 20px; } .orig .o { font-size: 22px; line-height: 1.85; } .orig .o[dir="ltr"] { text-align: left; } .orig p { font-size: 16.5px; line-height: 1.85; margin-top: 6px; } .aya { font-family: 'Amiri', serif; font-size: 1.12em; color: #17503a; }
+        .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 2px 14px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface-alt); font-weight: 700; font-size: 15px; } .pill:hover { border-color: var(--po-tx); } .pill i { color: var(--po-tx); font-size: 13px; } .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 34px; } .steps a { max-width: 48%; min-width: 0; } .steps .btn { white-space: normal; padding: 8px 14px; line-height: 1.5; }
+
+        /* الشعراء والأبيات السائرة والأغراض وفن الشعر */
+        .tile { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px 18px; box-shadow: 0 1px 3px var(--shadow); min-width: 0; } a.tile:hover { border-color: var(--po-tx); } .tile h3 { font-size: 18.5px; } .tile h3 i { color: var(--po-tx); font-size: 15px; margin-left: 8px; } .tile p { font-size: 15.5px; line-height: 1.8; color: var(--ink-soft); } .tile .s { font-weight: 700; color: var(--po-tx); font-size: 14.5px; }
+        .say { background: var(--paper); border: 1px solid var(--paper-bd); border-radius: 16px; padding: 14px 18px; } .say .m { font-family: 'Amiri', serif; font-weight: 700; font-size: 21.5px; line-height: 1.85; color: var(--verse); } .say .m span { display: block; } .say .m span + span { padding-inline-start: 1.8em; } .say p { font-size: 16px; line-height: 1.8; margin-top: 3px; } .say .s { font-size: 14.5px; color: var(--ink-soft); font-weight: 600; } .say .when { color: #6d4c12; font-weight: 700; }
+        .bio { max-width: 880px; margin: 0 auto; } .bio h1 { font-size: 34px; } .bio .life { font-weight: 700; color: var(--po-tx); font-size: 16.5px; } .bio .ln { font-size: 18.5px; line-height: 1.85; margin-top: 6px; }
+        .vs { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .vs > div { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 15px; min-width: 0; } .vs .h { grid-column: 1 / -1; background: none; border: 0; padding: 6px 0 0; font-weight: 800; color: var(--po-tx); text-align: center; } .vs p { font-size: 16px; line-height: 1.85; } .vs .m { font-family: 'Amiri', serif; font-weight: 700; font-size: 20px; line-height: 1.8; color: var(--verse); } @media (max-width: 600px) { .vs { gap: 8px; } .vs > div { padding: 10px; } .vs p { font-size: 15px; } .vs .m { font-size: 17.5px; } }
+        .tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 12px 0; } .tbl th, .tbl td { padding: 9px 12px; border-top: 1px solid var(--border); text-align: right; font-size: 16px; line-height: 1.75; vertical-align: top; } .tbl th { background: var(--surface-alt); font-weight: 800; }
+        .bahr { background: var(--paper); border: 1px solid var(--paper-bd); border-radius: 16px; padding: 13px 18px; margin: 11px 0; } .bahr h3 { margin: 0; color: var(--gold); } .bahr .taf { font-family: 'Amiri', serif; font-size: 19px; color: var(--po-tx); line-height: 1.8; } .bahr .m { font-family: 'Amiri', serif; font-size: 21px; line-height: 1.85; color: var(--verse); font-weight: 700; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .bar, .steps { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <header id="hero" class="hero ar" lang="ar"></header>
+        <div id="tabs" class="tabs" role="navigation" aria-label="Poems"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Literature · Poems</footer>
+
+    <!-- الصفحة تفتح بالإعدادات والفهرس وحدهما. ونص القصيدة وملفات الشعراء والأبيات وفن الشعر تُحمّل عند فتحها -->
+    <script src="poems-data.js"></script>
+    <script src="poems-shelves.js"></script>
+    <script src="poems-index.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const P = window.POEMS, SH = window.POEMS_SHELVES, $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+
+        /* ------------------------------ الفهرس ------------------------------ */
+
+        const ALL = window.POEMS_INDEX.map((r, i) => ({ i, id: r[0], t: r[1], po: r[2], y: r[3], era: r[4], mt: r[5], pu: r[6].split(' '), na: r[7], n: r[8], len: r[9], si: r[10] || 0, fi: r[11] || 0, why: r[12] || '', ls: (r[13] || '').split(' '), nm: r[14] || '', fam: r[15] || [] }));
+        const BY = new Map(ALL.map(p => [p.id, p])), WHO = window.POEMS_WHO || {};
+        const arab = (p) => P.NATIONS[p.na][1] === 1, who = (id) => (WHO[id] || {}).ar || id;
+        const hay = (p) => p.s || (p.s = ' ' + fold([p.t, p.nm, who(p.po), p.why, P.NATIONS[p.na][0], ...p.pu.map(x => P.THEMES[x][0]), p.mt, P.ERAS[p.era][0], ...p.fam.flat(2)].join(' ')));
+        const noun = (n, one, two, some, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`;
+        const poems = (n) => n ? noun(n, 'قصيدة واحدة', 'قصيدتان', 'قصائد', 'قصيدة') : 'لا قصائد', baits = (n) => noun(n, 'بيت واحد', 'بيتان', 'أبيات', 'بيتًا'), rows = (n) => noun(n, 'سطر واحد', 'سطران', 'أسطر', 'سطرًا');
+        const size = (p) => arab(p) ? baits(p.n) : rows(p.n), sizeOf = (p) => P.SIZES.find(s => p.len <= s[2])[0];
+        const halves = (t) => { const h = String(t).split(' … '); return h.map(x => `<span>${esc(x)}</span>`).join(''); };
+        const card = (p, note) => `<a class="pc" href="#${p.id}"><span class="m">${halves(p.t)}</span><span class="by">${esc(who(p.po))}${p.nm ? ` · ${esc(p.nm)}` : ''}</span><p>${rich(note || p.why)}</p><span class="meta"><span>${P.THEMES[p.pu[0]][0]}</span><span>${size(p)}</span><span>${esc(p.mt)}</span></span></a>`;
+
+        /* ------------------------------ التحميل والنص ------------------------------ */
+
+        const loaded = {}, script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        const full = async (p) => { const f = SH[p.si].files[p.fi]; await script(f); return window.POEMS_FILES[f].find(x => x.id === p.id); };
+        const poets = async () => { await script('poems-poets.js'); return window.POEMS_POETS; };
+        const fonts = new Set(['Amiri']), font = (k) => { const f = (P.LANGS[k] || [])[2]; if (f && !fonts.has(f)) { fonts.add(f); const a = document.createElement('link'); a.rel = 'stylesheet'; a.href = `https://fonts.googleapis.com/css2?family=${f.replace(/ /g, '+')}&display=swap`; document.head.append(a); } return `font-family:${f ? `'${f}',` : ''}'Songti TC','Hiragino Mincho ProN','Amiri',Georgia,serif`; };
+        const PATH = { btl: 'battles.html#', emp: 'empires.html#', city: 'cities.html#', ppl: 'peoples.html#', civ: 'civilizations.html#', trv: 'travelers.html#', in: 'in-depth.html#', cru: 'crusades.html#', rel: 'religions.html#', taj: 'taj.html#', book: 'books.html#', lin: 'lineages.html#', page: '', poem: '#', poet: '#poet/', craft: '#craft/' };
+        const ICON = { btl: 'fa-shield-halved', emp: 'fa-crown', city: 'fa-city', ppl: 'fa-users', civ: 'fa-scroll', trv: 'fa-route', in: 'fa-layer-group', cru: 'fa-chess-rook', rel: 'fa-place-of-worship', taj: 'fa-envelope', book: 'fa-book', lin: 'fa-sitemap', page: 'fa-file-lines', poem: 'fa-feather-pointed', poet: 'fa-user-pen', craft: 'fa-drafting-compass' };
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'poem' && !BY.has(id) ? s : `<a class="lnk" href="${PATH[k] ?? '#'}${id}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/﴿[^﴾]*﴾/g, m => `<span class="aya">${m}</span>`);
+        const paras = (l) => [].concat(l || []).map(x => `<p>${rich(x)}</p>`).join(''), fail = '<p class="none">تعذر فتحها. تأكد من الاتصال ثم أعد المحاولة.<br><button class="btn" data-do="again" style="margin-top:12px">أعد المحاولة</button></p>';
+        const links = (l) => (l || []).filter(([k]) => !k.startsWith('poem:') || BY.has(k.slice(5))).map(([k, t]) => { const i = k.indexOf(':'), a = k.slice(0, i); return `<a class="pill" href="${PATH[a]}${k.slice(i + 1)}"><i class="fa-solid ${ICON[a]}" aria-hidden="true"></i>${esc(t)}</a>`; }).join('');
+
+        /* ------------------------------ الرأس ------------------------------ */
+
+        const head = (tab, crumb, big = !crumb) => {
+            const sep = '<i class="fa-solid fa-chevron-right sep" aria-hidden="true"></i>', T = P.TABS.find(t => t[0] === tab);
+            $('breadcrumb').innerHTML = `<a href="index.html" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house"></i> Home</a>${sep}<a href="literature.html">Literature</a>${sep}${crumb || tab !== 'poems' ? `<a href="#poems">Poems</a>` : '<span>Poems</span>'}${tab !== 'poems' && T ? sep + (crumb ? `<a href="#${tab}">${T[1]}</a>` : `<span>${T[1]}</span>`) : ''}${crumb ? `${sep}<span dir="auto">${esc(crumb)}</span>` : ''}`;
+            $('tabs').innerHTML = P.TABS.map(([id, name, icon]) => `<a href="#${id}"${id === tab ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i>${name}</a>`).join('');
+            $('hero').hidden = !big;
+            if (big) { const c = (f) => new Set(ALL.map(f)).size, N = [[ALL.length, 'قصيدة', 'قصائد'], [c(p => p.po), 'شاعرًا', 'شعراء'], [c(p => p.na), 'أمة', 'أمم']]; $('hero').innerHTML = `<h1>القصائد والشعراء</h1><p>أجمل ما قاله الناس شعرًا: نصه، وقصته، وموضع جماله</p><div class="count">${N.map(([n, m, s]) => `<span><b>${n}</b> ${n % 100 >= 3 && n % 100 <= 10 ? s : m}</span>`).join('')}</div>`; }
+            document.title = `${crumb ? crumb + ' · ' : ''}القصائد والشعراء | hejaili.com`;
+        };
+
+        /* ------------------------------ القصائد ------------------------------ */
+
+        const blank = { q: '', era: '', pu: '', na: '', len: '', mt: '', shelf: '', n: 24 };
+        let F = { ...blank }; try { F = { ...blank, ...JSON.parse(sessionStorage.getItem('poems_f') || '{}') }; } catch (e) { }
+        const keep = () => { try { sessionStorage.setItem('poems_f', JSON.stringify(F)); } catch (e) { } }, active = () => Object.keys(blank).some(k => k !== 'n' && F[k]);
+        const sift = () => { const w = fold(F.q).split(' ').filter(Boolean); return ALL.filter(p => (!F.era || p.era === F.era) && (!F.pu || p.pu.includes(F.pu)) && (!F.na || p.na === F.na) && (!F.len || sizeOf(p) === F.len) && (!F.mt || p.mt === F.mt) && (!F.shelf || SH[p.si].id === F.shelf) && w.every(x => hay(p).includes(x))); };
+        const tally = (f) => { const n = {}; ALL.forEach(p => [].concat(f(p)).forEach(k => { n[k] = (n[k] || 0) + 1; })); return n; };
+        const choice = (key, label, items, n) => `<select class="in${F[key] ? ' on' : ''}" data-f="${key}" aria-label="${label}"><option value="">${label}</option>${items.filter(([k]) => n[k]).map(([k, name]) => `<option value="${k}"${F[key] === k ? ' selected' : ''}>${name} (${n[k]})</option>`).join('')}</select>`;
+        const today = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Riyadh' })), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); let step = 61; while (ALL.length % step === 0) step += 2; return ALL[(n * step) % ALL.length]; };
+        const inPick = (k) => k === 'short' ? ALL.filter(p => p.len <= 4 && p.n <= 4 || (!arab(p) && p.n <= 4)) : ALL.filter(p => p.ls.includes(k));
+        const paintList = () => {
+            const on = active(); $('clear').hidden = !on; keep();
+            if (!on) {
+                const by = SH.map(() => []); ALL.forEach(p => by[p.si].push(p)); $('said').textContent = '';
+                $('list').className = ''; $('list').innerHTML = SH.map((s, i) => by[i].length ? `<section class="shelf"><header><h2><a href="#shelf-${s.id}">${s.ar}</a></h2><span>${s.d}</span><a class="all" href="#shelf-${s.id}">${poems(by[i].length)}</a></header><div class="rail">${by[i].slice(0, 10).map(p => card(p)).join('')}</div></section>` : '').join(''); $('more').innerHTML = ''; return;
+            }
+            const r = sift(); $('said').textContent = poems(r.length); $('list').className = 'grid g3';
+            $('list').innerHTML = r.slice(0, F.n).map(p => card(p)).join('') || '<p class="none" style="grid-column:1/-1">لا قصيدة بهذه الشروط. خفّف التصفية.</p>';
+            $('more').innerHTML = r.length > F.n ? `<button class="btn" data-do="more">المزيد (${r.length - F.n})</button>` : '';
+        };
+        const poemsView = () => {
+            const s = F.shelf && SH.find(x => x.id === F.shelf); head('poems', s ? s.ar : '', !s); const d = !s && ALL.length && today(), ab = (o) => Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]);
+            view.innerHTML = `${s ? `<h1 style="font-size:30px">${s.ar}</h1><p class="said" style="font-size:17px">${s.d}</p>` : ''}${d ? `<section class="today"><small>قصيدة اليوم</small><div class="m">${halves(d.t)}</div><p><strong>${esc(who(d.po))}</strong>. ${esc(d.why)}</p><div class="row"><a class="btn main" href="#${d.id}">اقرأها</a><button class="btn" data-do="open"><i class="fa-solid fa-shuffle" aria-hidden="true"></i>افتح قصيدة</button></div></section>
+                <div class="scroll" role="navigation" aria-label="مختارات">${Object.entries(P.PICKS).filter(([k]) => inPick(k).length).map(([k, v]) => `<a class="pill" href="#picks/${k}"><i class="fa-solid ${v[1]}" aria-hidden="true"></i>${v[0]}</a>`).join('')}<a class="pill" href="#compare"><i class="fa-solid fa-code-compare" aria-hidden="true"></i>قارن قصيدتين</a></div>` : ''}
+                <div class="tools"><input class="in" id="q" type="search" value="${esc(F.q)}" placeholder="ابحث عن مطلع أو شاعر أو معنى" aria-label="بحث في القصائد" autocomplete="off" enterkeyhint="search">
+                    <div class="f">${choice('era', 'العصر', ab(P.ERAS), tally(p => p.era))}${choice('pu', 'الغرض', ab(P.THEMES), tally(p => p.pu))}${choice('na', 'الأمة', ab(P.NATIONS), tally(p => p.na))}${choice('len', 'الطول', P.SIZES, tally(sizeOf))}${choice('mt', 'البحر', P.METERS.map(m => [m, m]), tally(p => p.mt))}</div></div>
+                <div class="row" style="justify-content:space-between"><p class="said" id="said" role="status"></p><button class="btn" id="clear" data-do="clear" hidden>${s ? 'كل الرفوف' : 'إلغاء التصفية'}</button></div>
+                <div id="list"></div><div class="more" id="more"></div>`;
+            paintList();
+        };
+        const picksView = (k) => { const v = P.PICKS[k]; if (!v) return poemsView(); head('poems', v[0]); view.innerHTML = `<h1 style="font-size:28px">${v[0]}</h1><p class="said" style="font-size:16.5px">${v[2]}</p><div class="grid g3">${inPick(k).map(p => card(p)).join('')}</div>`; };
+
+        /* ------------------------------ القصيدة ------------------------------ */
+
+        const sec = (id, icon, title, body, cls = 'txt') => body ? `<section class="sec" id="s-${id}"><h2><i class="fa-solid ${icon}" aria-hidden="true"></i>${title}</h2><div class="${cls}">${body}</div></section>` : '';
+        const zoom = () => store.get('poems_z', 1);
+        const sheet = (b) => {
+            const V = b.v, ends = new Map(); let c = 0; (b.sec || []).forEach(([k, m]) => { c += k; ends.set(c, m); }); let n = 0;
+            return V.map(x => {
+                if (x.gap) return `<p class="gap">[…] ${b.lang === 'ar' ? baits(x.gap) : rows(x.gap)}${x.w ? `: ${esc(x.w)}` : ''}</p>`;
+                n++; const own = (b.gl || []).map((g, j) => [g[1], g[2], j, g[0]]).filter(g => g[3] === n), one = !Array.isArray(x), half = one ? [x] : x;
+                const parts = half.map((h, k) => { let html = esc(h); own.forEach(([w, , j]) => { const e = esc(w), at = html.indexOf(e); if (at >= 0 && !html.includes(`data-w="${j}"`) && !(k && String(half[0]).includes(w))) html = html.slice(0, at) + `<button class="w" data-w="${j}" aria-expanded="false">${e}</button>` + html.slice(at + e.length); }); return `<span class="${k ? 'b' : 'a'}">${html}</span>`; }).join('');
+                return `<div class="ver${one || half.length < 2 ? ' one' : ''}${b.pk[0] === n ? ' pk' : ''}" id="v${n}">${parts}</div>${ends.has(n) ? `<p class="mean">${rich(ends.get(n))}</p>` : ''}`;
+            }).join('');
+        };
+        const poemView = async (m) => {
+            head('poems', m.nm || m.t.split(' … ')[0]); view.innerHTML = '<p class="none">تُفتح القصيدة…</p>';
+            let b; try { b = await full(m); } catch (e) { view.innerHTML = fail; return; }
+            if (decodeURIComponent(location.hash.slice(1)) !== m.id) return;
+            const mates = ALL.filter(x => x.si === m.si), at = mates.indexOf(m), prev = mates[at - 1], next = mates[at + 1], V = b.v.filter(x => !x.gap), line = (i) => [].concat(V[i - 1]).map(x => `<span>${esc(x)}</span>`).join(''), g = P.GRADES[b.g], same = ALL.filter(x => x !== m && x.pu.includes(m.pu[0])), own = ALL.filter(x => x !== m && x.po === m.po && m.po !== 'anon'), L = P.LANGS[b.lang], W = WHO[b.po];
+            view.innerHTML = `<article class="poem"><header>${m.nm ? `<p class="nm">${esc(m.nm)}</p>` : ''}<h1>${halves(m.t)}</h1><p class="by"><a class="lnk" href="#poet/${b.po}">${esc(who(b.po))}</a></p><p class="why">${rich(b.why)}</p>
+                <div class="facts"><span>${rich(b.date)}</span><span>${P.ERAS[b.era][0]}</span>${b.mt ? `<a href="#craft/${b.mt === 'موشح' || b.mt === 'نبطي' ? 'forms' : 'bahrs'}">البحر:<b>${b.mt}</b></a>` : `<span>القالب:<b>${esc(b.fm)}</b></span>`}${b.pu.map(x => `<a href="#theme/${x}">${P.THEMES[x][0]}</a>`).join('')}<span>${size(m)}</span></div></header>
+                ${sec('story', 'fa-book-open', 'قصتها', `${paras(b.story)}<div class="gr" style="--k:${g[1]}"><span class="grade">${g[0]}</span><p>${rich(b.gw)}</p></div>`)}
+                <section class="sec" id="s-text"><h2><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>${b.lang === 'ar' ? 'النص' : 'النص مترجمًا'}</h2><div class="bar"><button class="btn" data-do="read" aria-pressed="false"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i>النص وحده</button><button class="btn" data-do="small" aria-label="تصغير الخط">أ−</button><button class="btn" data-do="big" aria-label="تكبير الخط">أ+</button></div>
+                    <div class="sheet" id="sheet" style="--z:${zoom()}">${b.cp ? '<p class="gap">النص محفوظ الحقوق، فهذا بيت واحد منه</p>' : ''}${sheet(b)}</div>${(b.gl || []).length ? '<p class="said" style="text-align:center;margin-top:9px">اضغط الكلمة التي تحتها خط لترى معناها.</p>' : ''}</section>
+                ${b.orig ? sec('orig', 'fa-language', `بلغتها: ${P.LANGS[b.orig.l || b.lang][0]}`, `<div class="orig"><div class="o" lang="${b.orig.l || b.lang}" dir="${P.LANGS[b.orig.l || b.lang][1]}" style="${font(b.orig.l || b.lang)}">${b.orig.t.map(esc).join('<br>')}</div><p><strong>النطق:</strong> ${esc(b.orig.tr)}</p>${b.orig.n ? `<p>${rich(b.orig.n)}</p>` : ''}</div>`, '') : ''}
+                ${sec('bt', 'fa-gem', 'موضع الجمال', `<div class="bty">${b.bt.map(([t, x]) => `<div><h3>${t}</h3><p>${rich(x)}</p></div>`).join('')}</div>`, '')}
+                ${sec('pk', 'fa-star', 'بيت القصيد', `<div class="peak"><div class="m">${line(b.pk[0])}</div><p>${rich(b.pk[1])}</p></div>`, '')}
+                ${b.fam ? sec('fam', 'fa-quote-right', 'منها ما سار على الألسنة', b.fam.map(([i, w]) => `<div class="say" style="margin-bottom:9px"><div class="m">${line(i)}</div><p class="when">${rich(w)}</p></div>`).join(''), '') : ''}
+                ${sec('fx', 'fa-bolt', 'أثرها', paras(b.fx))}
+                ${sec('cr', 'fa-scale-balanced', 'ما أُخذ عليها', paras(b.cr))}
+                ${b.var ? sec('var', 'fa-code-branch', 'اختلاف الروايات', `<ul>${b.var.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`) : ''}
+                ${links(b.see) ? sec('see', 'fa-link', 'في الموقع', `<div class="row">${links(b.see)}</div>`, '') : ''}
+                ${sec('src', 'fa-box-archive', 'مصدر النص', `<p>${rich(b.src)}</p>${b.by ? `<p>${rich(b.by)}</p>` : ''}`)}
+                ${same.length ? sec('vs', 'fa-code-compare', `قارنها بقصيدة في ${P.THEMES[m.pu[0]][0]}`, `<select class="in" data-vs="${m.id}" aria-label="اختر قصيدة للمقارنة" style="max-width:520px"><option value="">اختر قصيدة</option>${same.map(p => `<option value="${p.id}">${esc(who(p.po))}: ${esc(p.nm || p.t.split(' … ')[0])}</option>`).join('')}</select>`, '') : ''}
+                ${own.length ? sec('own', 'fa-user-pen', `ولـ${esc(who(b.po))} أيضًا`, `<div class="grid">${own.slice(0, 6).map(p => card(p)).join('')}</div>`, '') : ''}
+                <div class="steps">${prev ? `<a class="btn" href="#${prev.id}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>${esc(prev.nm || prev.t.split(' … ')[0])}</a>` : '<span></span>'}${next ? `<a class="btn" href="#${next.id}">${esc(next.nm || next.t.split(' … ')[0])}<i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>` : ''}</div></article>`;
+            view.poem = b;
+        };
+
+        /* ------------------------------ الشعراء ------------------------------ */
+
+        let PF = { q: '', era: '' };
+        const poetsView = async () => {
+            head('poets'); view.innerHTML = '<p class="none">تُحمّل…</p>'; let L; try { L = await poets(); } catch (e) { view.innerHTML = fail; return; }
+            if (location.hash !== '#poets') return; const n = tally(p => p.po), eras = Object.entries(P.ERAS).filter(([k]) => L.some(p => p.era === k && p.id !== 'anon'));
+            view.innerHTML = `<div class="tools"><input class="in" id="pq" type="search" value="${esc(PF.q)}" placeholder="ابحث عن شاعر" aria-label="بحث في الشعراء" autocomplete="off"><div class="scroll"><button class="btn" data-era="" aria-pressed="${!PF.era}">الكل</button>${eras.map(([k, v]) => `<button class="btn" data-era="${k}" aria-pressed="${PF.era === k}">${v[0]}</button>`).join('')}</div></div><div id="plist" class="grid g3"></div>`;
+            const paint = () => { const w = fold(PF.q).split(' ').filter(Boolean), r = L.filter(p => p.id !== 'anon' && (!PF.era || p.era === PF.era) && w.every(x => (' ' + fold([p.ar, p.line, P.NATIONS[p.na][0]].join(' '))).includes(x))); $('plist').innerHTML = r.map(p => `<a class="tile" href="#poet/${p.id}"><h3>${esc(p.ar)}</h3><span class="s">${esc(p.life)}${n[p.id] ? ` · ${poems(n[p.id])}` : ''}</span><p>${esc(p.line)}</p></a>`).join('') || '<p class="none" style="grid-column:1/-1">لا شاعر بهذا الاسم.</p>'; }; poetsView.paint = paint; paint();
+        };
+        const poetView = async (id) => {
+            head('poets', who(id)); view.innerHTML = '<p class="none">تُحمّل…</p>'; let L; try { L = await poets(); } catch (e) { view.innerHTML = fail; return; }
+            const p = L.find(x => x.id === id); if (!p) return poetsView(); if (location.hash !== '#poet/' + id) return; const own = ALL.filter(x => x.po === id);
+            view.innerHTML = `<article class="bio"><h1>${esc(p.ar)}</h1><p class="life">${esc(p.life)} · ${P.ERAS[p.era][0]} · ${P.NATIONS[p.na][0]}</p><p class="ln">${rich(p.line)}</p>${sec('bio', 'fa-user', 'نبذة', paras(p.bio))}${sec('rank', 'fa-ranking-star', 'منزلته', paras(p.rank))}${sec('best', 'fa-star', 'أشهر شعره', paras(p.best))}${sec('crit', 'fa-scale-balanced', 'ما أُخذ عليه', paras(p.crit))}${links(p.see) ? sec('see', 'fa-link', 'في الموقع', `<div class="row">${links(p.see)}</div>`, '') : ''}${own.length ? sec('own', 'fa-feather-pointed', 'قصائده هنا', `<div class="grid">${own.map(x => card(x)).join('')}</div>`, '') : ''}</article>`;
+        };
+
+        /* ------------------------------ الأبيات السائرة ------------------------------ */
+
+        let LF = { q: '', n: 40 };
+        const linesView = async () => {
+            head('lines'); view.innerHTML = '<p class="none">تُحمّل…</p>'; try { await script('poems-lines.js'); } catch (e) { view.innerHTML = fail; return; } if (location.hash !== '#lines') return;
+            const all = [...ALL.flatMap(p => p.fam.map(([t, w]) => ({ t, when: w, po: p.po, p: p.id }))), ...window.POEMS_LINES].map((l, i) => ({ ...l, i, name: l.n || who(l.po) })).sort((a, b) => fold(a.t[0]).localeCompare(fold(b.t[0]), 'ar'));
+            view.innerHTML = `<p class="said" style="font-size:16.5px;line-height:1.8">أبيات خرجت من قصائدها وصارت أمثالًا. ولكل بيت قائله وقصيدته ومتى يُقال. وما لم يُعرف صاحبه كُتب عنده ذلك.</p><div class="tools"><input class="in" id="lq" type="search" value="${esc(LF.q)}" placeholder="ابحث في الأبيات، أو في مناسبتها: صديق، سفر، صبر…" aria-label="بحث في الأبيات السائرة" autocomplete="off"></div><p class="said" id="lsaid"></p><div id="llist" class="grid"></div><div class="more" id="lmore"></div>`;
+            const paint = () => { const w = fold(LF.q).split(' ').filter(Boolean), r = all.filter(l => w.every(x => (l.s || (l.s = ' ' + fold([...l.t, l.name, l.when, l.note].join(' ')))).includes(x))); $('lsaid').textContent = baits(r.length); $('llist').innerHTML = r.slice(0, LF.n).map(l => `<div class="say"><div class="m">${l.t.map(x => `<span>${esc(x)}</span>`).join('')}</div><p class="when">${rich(l.when)}</p>${l.note ? `<p>${rich(l.note)}</p>` : ''}<p class="s">${l.po && l.po !== 'anon' && WHO[l.po] ? `<a class="lnk" href="#poet/${l.po}">${esc(l.name)}</a>` : esc(l.name)}${l.p && BY.has(l.p) ? ` · <a class="lnk" href="#${l.p}">القصيدة</a>` : l.src ? ` · ${esc(l.src)}` : ''}</p></div>`).join('') || '<p class="none" style="grid-column:1/-1">لا بيت بهذا اللفظ.</p>'; $('lmore').innerHTML = r.length > LF.n ? `<button class="btn" data-do="lmore">المزيد (${r.length - LF.n})</button>` : ''; }; linesView.paint = paint; paint();
+        };
+
+        /* ------------------------------ الأغراض وفن الشعر والمقارنة ------------------------------ */
+
+        const themesView = (k) => {
+            const t = P.THEMES[k]; head('themes', t ? t[0] : '', false); const n = tally(p => p.pu);
+            if (!t) { view.innerHTML = `<div class="grid g3">${Object.entries(P.THEMES).map(([k, v]) => `<a class="tile" href="#theme/${k}"><h3><i class="fa-solid ${v[1]}" aria-hidden="true"></i>${v[0]}</h3><span class="s">${poems(n[k] || 0)}</span><p>${v[2]}</p></a>`).join('')}</div>`; return; }
+            const own = ALL.filter(p => p.pu.includes(k)).sort((a, b) => a.pu.indexOf(k) - b.pu.indexOf(k)), pairs = P.PAIRS.filter(x => BY.has(x[0]) && BY.has(x[1]) && BY.get(x[0]).pu.includes(k) && BY.get(x[1]).pu.includes(k));
+            view.innerHTML = `<h1 style="font-size:30px">${t[0]}</h1><div class="txt"><p>${t[2]}</p><p><strong>ما الجيد منه؟</strong> ${t[3]}</p></div>${pairs.length ? `<div class="row" style="margin:14px 0">${pairs.map(x => `<a class="pill" href="#compare/${x[0]}/${x[1]}"><i class="fa-solid fa-code-compare" aria-hidden="true"></i>${x[2]}</a>`).join('')}</div>` : ''}<div class="grid g3" style="margin-top:16px">${own.map(p => card(p)).join('')}</div>`;
+        };
+        const block = (b) => typeof b === 'string' ? (b.startsWith('# ') ? `<h3>${rich(b.slice(2))}</h3>` : b.startsWith('- ') ? `<ul><li>${rich(b.slice(2))}</li></ul>` : `<p>${rich(b)}</p>`)
+            : b.bahr ? `<div class="bahr"><h3>${b.bahr}</h3><div class="taf">${esc(b.taf)}</div><div class="m">${b.t.map(esc).join(' <span style="opacity:.4">*</span> ')}</div><p>${rich(b.by)}</p>${b.d ? `<p>${rich(b.d)}</p>` : ''}</div>`
+            : b.table ? `<table class="tbl"><thead><tr>${b.table[0].map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(x => `<td>${rich(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+            : b.verse ? `<div class="say" style="margin:10px 0"><div class="m">${b.verse.map(x => `<span>${esc(x)}</span>`).join('')}</div>${b.by ? `<p class="s">${rich(b.by)}</p>` : ''}</div>` : '';
+        const craftView = async (id) => {
+            head('craft', id ? '…' : '', false); view.innerHTML = '<p class="none">تُحمّل…</p>'; try { await script('poems-craft.js'); } catch (e) { view.innerHTML = fail; return; } const C = window.POEMS_CRAFT, c = C.find(x => x.id === id); head('craft', c ? c.ar : '', false);
+            if (!c) { view.innerHTML = `<div class="grid g3">${C.map(c => `<a class="tile" href="#craft/${c.id}"><h3><i class="fa-solid ${c.icon}" aria-hidden="true"></i>${c.ar}</h3><p>${esc(c.d)}</p></a>`).join('')}</div>`; return; }
+            view.innerHTML = `<article class="bio"><h1>${c.ar}</h1><p class="ln">${esc(c.d)}</p><div class="txt" style="margin-top:14px">${c.body.map(block).join('')}</div><div class="row" style="margin-top:26px">${C.filter(x => x !== c).map(x => `<a class="pill" href="#craft/${x.id}">${x.ar}</a>`).join('')}</div></article>`;
+        };
+        const compareView = async (a, b) => {
+            const x = BY.get(a), y = BY.get(b);
+            if (!x || !y) { head('poems', 'مقارنة قصيدتين'); const opts = (s) => Object.entries(P.THEMES).map(([k, v]) => { const l = ALL.filter(p => p.pu[0] === k); return l.length ? `<optgroup label="${v[0]}">${l.map(p => `<option value="${p.id}"${p.id === s ? ' selected' : ''}>${esc(who(p.po))}: ${esc(p.nm || p.t.split(' … ')[0])}</option>`).join('')}</optgroup>` : ''; }).join(''); view.innerHTML = `<h1 style="font-size:28px">قارن قصيدتين</h1><p class="said" style="font-size:16.5px">اختر قصيدتين في غرض واحد، أو ابدأ بمقارنة مقترحة.</p><div class="tools"><div class="f" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><select class="in" id="c1" aria-label="القصيدة الأولى"><option value="">القصيدة الأولى</option>${opts(a)}</select><select class="in" id="c2" aria-label="القصيدة الثانية"><option value="">القصيدة الثانية</option>${opts(b)}</select></div></div><div class="grid">${P.PAIRS.filter(p => BY.has(p[0]) && BY.has(p[1])).map(p => `<a class="tile" href="#compare/${p[0]}/${p[1]}"><h3><i class="fa-solid fa-code-compare" aria-hidden="true"></i>${p[2]}</h3><p>${esc(who(BY.get(p[0]).po))} و${esc(who(BY.get(p[1]).po))}</p></a>`).join('')}</div>`; return; }
+            head('poems', 'مقارنة قصيدتين'); view.innerHTML = '<p class="none">تُحمّل…</p>'; let p, q; try { [p, q] = await Promise.all([full(x), full(y)]); } catch (e) { view.innerHTML = fail; return; } if (location.hash !== `#compare/${a}/${b}`) return;
+            const pair = P.PAIRS.find(r => r.includes(a) && r.includes(b)), row = (t, f) => `<div class="h">${t}</div><div>${f(p, x)}</div><div>${f(q, y)}</div>`, ln = (d) => [].concat(d.v.filter(v => !v.gap)[d.pk[0] - 1]).map(esc).join('<br>');
+            view.innerHTML = `${pair ? `<h1 style="font-size:24px;margin-bottom:10px">${pair[2]}</h1>` : ''}<div class="vs">${row('القصيدة', (d, m) => `<p class="m">${m.t.split(' … ').map(esc).join('<br>')}</p><p><a class="lnk" href="#${m.id}">${esc(who(d.po))}</a></p>`)}${row('زمنها وقالبها', (d, m) => `<p>${rich(d.date)}</p><p>${esc(m.mt)}، ${size(m)}</p>`)}${row('لماذا تُقرأ؟', d => `<p>${rich(d.why)}</p>`)}${row('قصتها', d => `<p>${rich([].concat(d.story)[0])}</p>`)}${row('بيت القصيد', d => `<p class="m">${ln(d)}</p><p>${rich(d.pk[1])}</p>`)}${row('موضع الجمال', d => d.bt.map(([t, s]) => `<p><strong>${t}:</strong> ${rich(s)}</p>`).join(''))}${row('أثرها', d => paras(d.fx))}${row('ما أُخذ عليها', d => paras(d.cr))}</div><div class="more"><a class="btn" href="#compare">مقارنة أخرى</a></div>`;
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const spots = {}; let now = null;
+        try { history.scrollRestoration = 'manual'; } catch (e) { }
+        const route = async (back) => {
+            const h = decodeURIComponent(location.hash.slice(1)), [a, b, c] = h.split('/'); if (now !== null) spots[now] = spots.last ?? 0; now = h; const k = BY.get(h);
+            if (k) await poemView(k); else if (a === 'poets') await poetsView(); else if (a === 'poet') await poetView(b); else if (a === 'lines') await linesView(); else if (a === 'themes') themesView(); else if (a === 'theme') themesView(b); else if (a === 'craft') await craftView(b); else if (a === 'picks') picksView(b); else if (a === 'compare') await compareView(b, c);
+            else { if (a.startsWith('shelf-') && SH.some(s => s.id === a.slice(6))) { if (F.shelf !== a.slice(6)) F = { ...blank, shelf: a.slice(6) }; } else F.shelf = ''; poemsView(); }
+            scrollTo({ top: back && spots[h] || 0, behavior: 'instant' });
+        };
+        addEventListener('scroll', () => { spots.last = scrollY; }, { passive: true });
+        let pressed = 0; addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) pressed = Date.now(); }, true);
+        addEventListener('hashchange', () => { const back = Date.now() - pressed > 800; pressed = 0; route(back); });
+        const go = (h) => { pressed = Date.now(); location.hash = h; };
+
+        view.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.w !== undefined) { const v = b.closest('.ver'), open = b.getAttribute('aria-expanded') === 'true'; v.querySelectorAll('.w').forEach(x => x.setAttribute('aria-expanded', 'false')); v.querySelectorAll('.gls').forEach(x => x.remove()); if (!open) { b.setAttribute('aria-expanded', 'true'); const g = view.poem.gl[+d.w]; v.insertAdjacentHTML('beforeend', `<p class="gls" role="status"><b>${esc(g[1])}:</b> ${rich(g[2])}</p>`); } return; }
+            if (d.era !== undefined) { PF.era = d.era; view.querySelectorAll('[data-era]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.era === d.era))); poetsView.paint(); }
+            else if (d.do === 'open') go(ALL[Math.floor(Math.random() * ALL.length)].id);
+            else if (d.do === 'read') { const on = $('sheet').classList.toggle('read'); b.setAttribute('aria-pressed', String(on)); b.lastChild.textContent = on ? 'أظهر المعاني' : 'النص وحده'; }
+            else if (d.do === 'big' || d.do === 'small') { const z = Math.min(1.6, Math.max(.8, +(zoom() + (d.do === 'big' ? .1 : -.1)).toFixed(2))); store.set('poems_z', z); $('sheet').style.setProperty('--z', z); }
+            else if (d.do === 'more') { F.n += 24; paintList(); } else if (d.do === 'lmore') { LF.n += 40; linesView.paint(); }
+            else if (d.do === 'clear') { const s = F.shelf; F = { ...blank }; keep(); if (s) go('poems'); else poemsView(); } else if (d.do === 'again') route();
+        });
+        view.addEventListener('input', (e) => { const t = e.target; if (t.id === 'q') { F.q = t.value; F.n = 24; clearTimeout(paintList.t); paintList.t = setTimeout(paintList, 90); } else if (t.id === 'pq') { PF.q = t.value; poetsView.paint(); } else if (t.id === 'lq') { LF.q = t.value; LF.n = 40; linesView.paint(); } });
+        view.addEventListener('change', (e) => { const t = e.target, k = t.dataset.f; if (k) { F[k] = t.value; F.n = 24; t.classList.toggle('on', !!F[k]); paintList(); } else if (t.dataset.vs && t.value) go(`compare/${t.dataset.vs}/${t.value}`); else if (t.id === 'c1' || t.id === 'c2') { if ($('c1').value && $('c2').value && $('c1').value !== $('c2').value) go(`compare/${$('c1').value}/${$('c2').value}`); } });
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

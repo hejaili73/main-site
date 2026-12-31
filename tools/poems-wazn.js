@@ -16,14 +16,14 @@ const bare = (w) => w.replace(/[\u064b-\u0652\u0670]/g, '');
 const DAGGER = [[/^([وفبكل]?)(ه)(ذا|ذه|ذي|ذان|ذين)$/, 2], [/^([وفبكل]?)(ه)(ؤلاء|ؤلا|هنا)$/, 2], [/^([وف]?ك?)(ه)(كذا)$/, 2], [/^([وفبكل]?)(ذ)(لك|لكم|لكما|لكن)$/, 2], [/^([وف]?)(ل)(كن|كنه|كنها|كني|كنني|كنك|كنما|كنا|كنهم|كنكم)$/, 2], [/^([أوفبكت]*?)(الل|لل|آلل)(ه|هم)$/, 3], [/^([وفبكل]?)(إل)(ه|هي|هنا|هكم|هه|ها)$/, 2], [/^([وفبكل]?)(الإل)(ه)$/, 2], [/^([وفبكل]?)(للإل)(ه)$/, 2], [/^([وفبكل]*)(ا?لرحم)(ن)$/, 2], [/^([وفبك]?)(أول)(ئك|ئكم)$/, 2], [/^([وف]?)(ه)(أنا|أنتم|أنت)$/, 2], [/^([وف]?)(السم)(وات)$/, 2]];
 
 // الحروف: [الحرف, الحركة أو '', شدة؟]
-const letters = (w) => { const out = []; for (const c of w) { const h = H[c]; if (!h) out.push([c, '', false]); else if (!out.length) continue; else if (h === '~') out[out.length - 1][2] = true; else if (h === 'L') out.push(['ا', '', false]); else out[out.length - 1][1] = h; } return out; };
+const letters = (w) => { w = w.replace(/([\u064b-\u0650\u0652])\u0651/g, '\u0651$1'); const out = []; for (const c of w) { const h = H[c]; if (!h) out.push([c, '', false]); else if (!out.length) continue; else if (h === '~') out[out.length - 1][2] = true; else if (h === 'L') out.push(['ا', '', false]); else out[out.length - 1][1] = h; } return out; };
 
 // أوجه الكلمة الواحدة: كل وجه [أول الكلمة وصل؟, سلسلة]. والسلسلة: 1 متحرك، 0 ساكن صحيح، L مد يسقط قبل الساكن، ? مد اختياري في آخرها
 const word = (w, first) => {
     let l = letters(w), b = bare(w), wasl = false; const alts = [];
     for (const [re] of DAGGER) { const m = b.match(re); if (m) { let at = (m[1] + m[2]).length - 1; if (!(l[at + 1] && l[at + 1][0] === 'ا')) { l = [...l.slice(0, at + 1), ['ا', '', false], ...l.slice(at + 1)]; if (/ل$/.test(m[2]) && /^ه/.test(m[3]) && /لل$/.test(m[1] + m[2])) l[at][2] = true; } break; } }
     // واو الجماعة وألفها
-    const n = l.length; if (n > 2 && l[n - 1][0] === 'ا' && !l[n - 1][1] && l[n - 2][0] === 'و' && !l[n - 2][1]) l.pop();
+    const n = l.length; if (n > 2 && l[n - 1][0] === 'ا' && !l[n - 1][1] && l[n - 2][0] === 'و' && (!l[n - 2][1] || l[n - 2][1] === 'o')) l.pop();
     // ألف التنوين وياؤه
     if (l.length > 1 && /[اى]/.test(l[l.length - 1][0]) && (l[l.length - 1][1] === 'A' || l[l.length - 2][1] === 'A')) { l[l.length - 2][1] = 'A'; l.pop(); }
     let s = '';
