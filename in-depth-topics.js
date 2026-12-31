@@ -105,6 +105,8 @@
                      frames  [ { ar: عنوان اللوحة, svg, text } ]
                      w       أصغر عرض للوحة: 138 تجعلها اثنتين في صف الجوال، و200 فأكثر واحدة
                    الكتابة داخل الرسم قليلة وكبيرة وtext-anchor="middle"، وأي id فيه لا يتكرر في الموضوع. والشرح في text ليصله البحث و«قُطوف»
+     { ticks }     { id, title, groups: [ [عنوان, [ [المفتاح, البند], ... ]], ... ] }  قائمة تُعلَّم بالضغط، وتبقى علاماتها في الجهاز وحده.
+                     ومثالها in-depth-strong-start.js. والمفتاح بالإنجليزية ولا يتكرر في القائمة، ولا يُغيَّر إذا غُيّر نص البند. وid لا يتكرر في الموضوع
      { quiz }      { items: [ { q: السؤال, of: [ أجوبة ], ok: رقم الصحيح من صفر, why: سببه, svg: رسم (اختياري) } ] }  اختبار قصير، لا تُحفظ إجاباته. ومثاله in-depth-animals.js
      { pocket }    { figs: [ { ar, svg } ], rules: [ قاعدة ] }  بطاقة تسعها شاشة الجوال: رسمان و12 سطرًا قصيرًا، نحو 40 حرفًا للسطر
 
@@ -370,7 +372,7 @@
         { no: 51, id: "charisma", file: "in-depth-charisma.js", cat: "culture", ar: "الكاريزما", en: "Charisma", icon: "fa-magnet", min: 57, hook: "لماذا يدخل رجل المجلس فتلتفت إليه العيون، ويتكلم غيره فلا يُسمع؟ وهل يولد هذا مع الإنسان أم يُكتسب؟ وما ينميه وما يذهبه؟" },
         { no: 52, id: "oud", file: "in-depth-oud.js", cat: "culture", ar: "آلة العود", en: "The Oud", icon: "fa-music", min: 47, hook: "ختم من خمسة آلاف سنة، وبربط من فارس، وعود من بغداد سماه الأوروبيون lute. من أين جاء العود؟ وأين وصل؟ وما حكم المعازف؟" },
         { no: 53, id: "severe-cold", file: "in-depth-severe-cold.js", cat: "culture", ar: "البرد القارس", en: "Severe Cold", icon: "fa-snowflake", min: 52, hook: "عدو إذا اشتد، ومحبوب إذا لطف. من عاش فيه؟ وكيف اتقاه؟ ومتى نقول إن الجو بارد؟ ومعه حاسبة لبرودة الريح، وأين نحن اليوم من المربعانية" },
-        // 54 محجوز لموضوع يأتي
+        { no: 54, id: "strong-start", file: "in-depth-strong-start.js", cat: "culture", ar: "البداية القوية", en: "The Strong Start", icon: "fa-flag-checkered", min: 57, hook: "في الخطبة والمقابلة والمباراة والمعركة: لماذا يفرق أول الشيء؟ وكيف أستعد له؟ ومن بدأ قويًا ثم سقط، ومن تعثر ثم سبق؟" },
         { no: 55, id: "birthplace", file: "in-depth-birthplace.js", cat: "culture", ar: "أين وُلدت؟", en: "Where Were You Born?", icon: "fa-location-dot", min: 51, hook: "الموقع الجغرافي: هل يحدد مصير الإنسان؟" },
         { no: 56, id: "ages", file: "in-depth-ages.js", cat: "history", ar: "أعمار الدول والمدن", en: "Ages of States and Cities", icon: "fa-hourglass-half", min: 42, hook: "الدول والمدن كالبشر: تولد وتشب وتشيخ. متى وُلدت كل واحدة؟ ومن بناها؟ وكم عمرها اليوم؟ وهل صدق ابن خلدون في المئة والعشرين سنة؟" }
     ];

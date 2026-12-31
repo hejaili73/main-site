@@ -581,6 +581,22 @@
         .reck-out h4 { font: 700 15px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
         .reck-out strong { display: block; font: 800 22px/1.5 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
 
+        /* قائمة تُعلَّم بالضغط */
+        .ticks h4 { font: 800 19px/1.6 'Tajawal', 'Inter', sans-serif; color: var(--dep-tx); }
+        .ticks-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .ticks-n { font-weight: 700; color: var(--ink-soft); }
+        .ticks-top .opt:disabled { opacity: .45; cursor: default; }
+        .ticks-bar { height: 8px; margin: 10px 0 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
+        .ticks-bar i { display: block; width: 0; height: 100%; border-radius: 4px; background: var(--dep-tx); transition: width .25s; }
+        .ticks fieldset { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; }
+        .ticks legend { padding: 0; font: 700 15.5px/1.7 'Tajawal', 'Inter', sans-serif; color: var(--ink-soft); }
+        .ticks label { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; margin-top: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); font-size: 17px; line-height: 1.7; cursor: pointer; }
+        .ticks label:hover { border-color: var(--dep-bd); }
+        .ticks input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--dep-tx); cursor: pointer; }
+        .ticks label:has(:checked) { border-color: var(--dep-bd); background: var(--dep-bg); }
+        .ticks label:has(:checked) span { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+        @media (prefers-reduced-motion: reduce) { .ticks-bar i { transition: none; } }
+
         /* رحلة المقاييس: شريط يُسحب من الأصغر إلى الأكبر، فتبتعد الصورة وتتبدل البطاقة */
         .scales-view { position: relative; height: 340px; border-radius: 16px; background: #141a38; overflow: hidden; direction: ltr; touch-action: pan-y; }
         .scales-view .lay { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform, opacity; }
@@ -1624,6 +1640,23 @@
                 <ul>${T.filter(x => x.a >= show.a && x.a < show.b).map(x => `<li class="${inIt(x) ? 'is-now' : ''}"><b>${esc(x.ar)}</b>، من ${day(x.a)} إلى ${day(x.b - 1)}: «${esc(x.saj)}». ${esc(x.mean)}</li>`).join('')}</ul></div>`;
         };
 
+        /* قائمة تُعلَّم بالضغط: { ticks: { id, title, groups } }. العلامات في الجهاز وحده، لكل موضوع وقائمة: { "strong-start/start": ["niyya", ...] } */
+        const ticksAll = () => { try { return JSON.parse(localStorage.getItem('in-depth-ticks') || '{}') || {}; } catch (e) { return {}; } };
+        BLOCKS.ticks = (c) => `<div class="reck ticks" ${UNIT} data-ticks="${esc(c.id)}">
+            <h4>${esc(c.title)}</h4><div class="ticks-top"><p class="ticks-n" role="status"></p><button type="button" class="opt" data-ticks-clear>امسح العلامات</button></div><div class="ticks-bar" aria-hidden="true"><i></i></div>
+            ${c.groups.map(([t, items]) => `<fieldset><legend>${esc(t)}</legend>${items.map(([k, x]) => `<label><input type="checkbox" data-tick="${esc(k)}"><span>${rich(x)}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
+        const ticksCount = (box) => {
+            const all = [...box.querySelectorAll('[data-tick]')], n = all.filter(x => x.checked).length;
+            box.querySelector('.ticks-n').textContent = n === all.length ? 'اكتملت القائمة. توكل على الله وابدأ' : `${n} من ${all.length}`;
+            box.querySelector('.ticks-bar i').style.width = n / all.length * 100 + '%'; box.querySelector('[data-ticks-clear]').disabled = !n;
+        };
+        const paintTicks = (box) => { const on = ticksAll()[now.t.id + '/' + box.dataset.ticks] || []; box.querySelectorAll('[data-tick]').forEach(x => { x.checked = on.includes(x.dataset.tick); }); ticksCount(box); };
+        const ticksSave = (box) => {
+            const a = ticksAll(), k = now.t.id + '/' + box.dataset.ticks, on = [...box.querySelectorAll('[data-tick]')].filter(x => x.checked).map(x => x.dataset.tick);
+            if (on.length) a[k] = on; else delete a[k];
+            try { localStorage.setItem('in-depth-ticks', JSON.stringify(a)); } catch (e) { } ticksCount(box);
+        };
+
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -1993,6 +2026,7 @@
             paintChill();
             paintColds();
             paintLots();
+            contentEl.querySelectorAll('[data-ticks]').forEach(paintTicks);
             contentEl.querySelectorAll('[data-board]').forEach(paintBoard);
             contentEl.querySelectorAll('[data-roll]').forEach(b => paintRoll(b));
             contentEl.querySelectorAll('[data-lives]').forEach(b => paintLives(b, +b.querySelector('input').value));
@@ -2214,6 +2248,7 @@
             if (d.steps) { now.walk.steps = d.steps; contentEl.querySelector('[data-walk="steps"]').value = d.steps; strideOut(); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
             if (d.calBy) { calAct(d.calBy); return; }
+            if ('ticksClear' in d) { const box = b.closest('[data-ticks]'); box.querySelectorAll('[data-tick]').forEach(x => { x.checked = false; }); ticksSave(box); box.querySelector('[data-tick]').focus({ preventScroll: true }); return; }
             if (d.quizPick) { quizPick(b); return; }
             if ('quizAgain' in d) { quizAgain(b.closest('[data-quiz]')); return; }
             if (b.closest('[data-board]')) { boardAct(b); return; }
@@ -2257,6 +2292,7 @@
             now.moved = true; now.look.q = ev.target.value; now.look.n = LEX_PAGE(); clearTimeout(typing); typing = setTimeout(() => { if (now) paintLex(); }, 90);
         });
         document.addEventListener('change', (ev) => { if (now && ev.target.matches('[data-lot]')) { now.lot[ev.target.dataset.lot] = ev.target.value; paintLots(true); } });
+        document.addEventListener('change', (ev) => { if (now && ev.target.matches('[data-tick]')) ticksSave(ev.target.closest('[data-ticks]')); });
         document.addEventListener('change', (ev) => { if (now && ev.target.matches('.scales-range')) scalesTo(Math.round(+ev.target.value), true); });
         // ما يُحفظ من بطاقة في «قُطوف» يحمل رابط كلمتها، فيعود إليها وإن لم تكن من أول ما يُعرض
         contentEl.addEventListener('pointerdown', (ev) => {
