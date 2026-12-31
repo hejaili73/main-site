@@ -153,8 +153,8 @@
                 names: b.sides.flatMap(s => (s.lead || []).map(l => [l[0], l[1]])), years: [[b.date || b.y, b.ar, 'b!']].map(x => [x[0], x[1]]), body: { ...b, y: 0 }
             })) },
 
-        { key: 'crusades', ar: 'الحروب الصليبية', en: 'Crusades', group: 'history', page: 'crusades.html', kind: 'حملة صليبية', files: ['crusades-data.js', 'crusades-battles.js'],
-            cards: (w) => { const C = w.CRUSADES, B = w.CRUSADES_BATTLES, tab = (id, ar, sum, body) => ({ id, ar, kind: 'باب', sum, body }); return [
+        { key: 'crusades', ar: 'الحروب الصليبية', en: 'Crusades', group: 'history', page: 'crusades.html', kind: 'حملة صليبية', files: ['crusades-data.js', 'crusades-battles.js', 'crusades-more.js'],
+            cards: (w) => { const C = w.CRUSADES, B = w.CRUSADES_BATTLES, X = w.CRUSADES_MORE, tab = (id, ar, sum, body) => ({ id, ar, kind: 'باب', sum, body }); return [
                 ...B.battles.map(b => ({
                     id: b.id, ar: b.ar, en: b.en, aka: b.aka, sum: b.sum, kind: /^(معركة|غزوة)/.test(b.ar) ? 'معركة' : 'حصار', refs: [...lands(b.lands), ...as('emp', b.sides.flatMap(s => (s.states || []).map(x => x[0])))],
                     names: b.sides.flatMap(s => (s.lead || []).map(l => [l[0], l[1]])), years: [[b.date, b.ar]], body: { ...b, y: 0, y0: 0, map: 0, side: 0 }
@@ -164,7 +164,19 @@
                 ...C.story.parts.map(p => ({ id: 'story/' + p.id, ar: `قصة الحروب الصليبية: ${p.ar}`, kind: 'باب', sum: `${p.span} · ${p.h}`, body: p.text })),
                 tab('why', 'لماذا جاء الصليبيون؟', 'دوافع الفرنج، وحال المسلمين قبل الحملة الأولى', C.why),
                 tab('map', 'خارطة الحروب الصليبية', 'شريط سنوات من 1095 إلى 1302م، ومسار كل حملة', C.years.map(y => y[1])),
-                tab('campaigns', C.numbering.title, 'ترقيم الحملات الصليبية ومن وضعه', C.numbering.text)
+                tab('campaigns', C.numbering.title, 'ترقيم الحملات الصليبية ومن وضعه', C.numbering.text),
+                ...X.leaders.map(l => ({ id: l.id, ar: l.ar, en: l.en, aka: l.aka, kind: l.side === 'm' ? 'قائد مسلم' : 'قائد فرنجي', sum: `${l.who}. ${plain(l.sum)}`, years: [[l.died, `وفاة ${l.ar}`]], body: { ...l, y: 0, cards: 0, links: 0, side: 0 } })),
+                ...X.orders.map(o => ({ id: o.id, ar: o.ar, en: o.en, aka: o.aka, kind: 'جماعة مقاتلة', sum: plain(o.sum), body: { ...o, links: 0, side: 0 } })),
+                ...X.jerusalem.map(j => ({ id: 'jerusalem/' + j.id, ar: `القدس: ${j.ar}`, kind: 'انتقال القدس', sum: `${j.when.join(' · ')}. ${j.how}`, body: { ...j, from: 0, to: 0 } })),
+                ...X.deeds.map(d => ({ id: d.id, ar: d.ar, kind: d.kind === 'kill' ? 'مذبحة' : 'صلح أو عهد', sum: `${d.when.join(' · ')}. ${plain(d.text)}`, years: [[d.when, d.ar]], body: { ...d, y: 0, links: 0 } })),
+                ...X.voices.map(v => ({ id: v.id, ar: `بعيون الفريقين: ${v.ar}`, kind: 'نص قديم', sum: [...new Set([...v.m, ...v.f].map(x => x.who))].join('، '), body: v })),
+                ...X.exchange.groups.map(g => ({ id: g.id, ar: `ماذا تبادل المسلمون والفرنج؟ ${g.ar}`, kind: 'باب', body: g.items.map(i => i.text) })),
+                ...X.elsewhere.map(e => ({ id: e.id, ar: `الحملات الأخرى: ${e.ar}`, kind: 'باب', sum: e.when, body: [e.text, e.points] })),
+                ...X.legacy.map(l => ({ id: l.id, ar: `أثر الحروب الصليبية: ${l.ar}`, kind: 'باب', body: l.items })),
+                ...X.sayings.map(s => ({ id: s.id, ar: s.ar, kind: s.kind, sum: `${s.who} · ${s.when}`, body: { v: (s.v || []).map(b => b.join('  ')), q: s.q, on: s.on } })),
+                ...X.myths.map(m => ({ id: m.id, ar: m.ar, kind: m.v === 'صحيح' ? 'قصة صحيحة' : 'ما لا يصح', sum: plain(m.truth), body: m })),
+                ...[X.krak, ...X.remains].map(r => ({ id: r.id, ar: r.ar, en: r.en, kind: 'قلعة أو موقع', sum: plain(r.lead || r.state), body: { ...r, at: 0, links: 0 } })),
+                tab('quiz', 'اختبار الحروب الصليبية', 'خمسة عشر سؤالًا قصيرًا', '')
             ]; } },
 
         { key: 'civilizations', ar: 'الحضارات', en: 'Civilizations', group: 'history', page: 'civilizations.html', kind: 'حضارة', files: ['civilizations-data.js'],

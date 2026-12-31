@@ -246,6 +246,12 @@
         @media (max-width: 640px) { .tbl, .tbl tbody, .tbl tr, .tbl th, .tbl td { display: block; } .tbl tr { padding: 10px 0; border-top: 1px solid var(--border); } .tbl tr:first-child { border-top: 0; } .tbl th, .tbl td { border: 0; padding: 1px 4px; } .sect { padding: 17px 16px; border-radius: 18px; } .map-box { height: 50vh; min-height: 330px; border-radius: 18px; } }
         a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--cr-tx); outline-offset: 2px; }
         @media (prefers-reduced-motion: reduce) { .fade-in, .card { animation: none; transition: none; } }
+        .quote { font-family: 'Amiri', serif; font-size: 1.28rem; line-height: 2.05; color: var(--ink-strong); }
+        .verse { font-family: 'Amiri', serif; font-size: 1.22rem; line-height: 2; color: var(--ink-strong); display: grid; gap: .35rem; }
+        .verse p { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; } .verse span:last-child { text-align: left; }
+        @media (max-width: 560px) { .verse p { grid-template-columns: 1fr; padding-bottom: .4rem; border-bottom: 1px dashed var(--border); } .verse p:last-child { border: 0; } }
+        .opt { display: flex; justify-content: space-between; align-items: center; gap: .75rem; width: 100%; text-align: right; font-weight: 600; padding: .7rem 1rem; border-radius: .75rem; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--ink-strong); min-height: 44px; }
+        .opt:not(:disabled):hover { border-color: var(--cr-tx); } .opt.is-right { background: #dcefe0; border-color: #57b27a; color: #14532d; } .opt.is-wrong { background: #fbe1e1; border-color: #e0a3a3; color: #7f1d1d; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
@@ -276,10 +282,11 @@
     <script src="crusades-map.js"></script>
     <script src="crusades-data.js"></script>
     <script src="crusades-battles.js"></script>
+    <script src="crusades-more.js"></script>
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        const D = window.CRUSADES, B = window.CRUSADES_BATTLES, MAP = window.CRUSADES_MAP;
+        const D = window.CRUSADES, B = window.CRUSADES_BATTLES, X = window.CRUSADES_MORE, MAP = window.CRUSADES_MAP;
         const $ = (id) => document.getElementById(id);
         const view = $('view'), PAGE = 'crusades.html';
         const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -296,6 +303,9 @@
         const known = (id) => CARD[id] || TABS.some(t => t[0] === id.split('/')[0]);
         const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'cr' && !known(id) ? s : `<a class="cr-link" href="${href(k, id)}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/﴿[^﴾]*﴾/g, (m) => `<span class="aya">${m}</span>`);
         const bare = (t) => String(t ?? '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\*\*/g, '');
+        // اسم القائد يفتح بطاقته أينما ورد
+        const PERSON = Object.fromEntries([...X.leaders.flatMap(l => [l.ar, ...l.aka].map(n => [n, l.id])), ['بلدوين', 'baldwin-i'], ['بلدوين الأول', 'baldwin-i'], ['بوهيموند', 'bohemond'], ['صلاح الدين', 'saladin'], ['العادل', 'al-adil'], ['فيليب الثاني', 'philip-ii'], ['ريتشارد', 'richard'], ['الأشرف خليل بن قلاوون', 'al-ashraf-khalil']]);
+        const person = (n) => { const id = PERSON[n.replace(/ \(.*\)$/, '')]; return id ? `<a class="cr-link" href="#${id}">${esc(n)}</a>` : esc(n); };
         const titleOf = (id) => { const i = CARD[id]; return i ? i.ar : id; };
         const chip = (key) => {
             const [k, id] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
@@ -552,7 +562,7 @@
                 <div class="mt-6 max-w-4xl mx-auto">${sect('fa-list-ol', N.title, paras(N.text))}</div>
                 <div class="flex justify-center gap-2 mt-5 flex-wrap" dir="rtl">${chip('pope:crusades')}</div>`;
         };
-        const step = (list, i) => `<nav class="flex gap-3 mt-6" dir="rtl" lang="ar" aria-label="السابق والتالي">${[[i - 1, 'fa-arrow-right', 'قبلها', 'text-right'], [i + 1, 'fa-arrow-left', 'بعدها', 'text-left']].map(([n, ic, t, cl]) => list[n] ? `<a class="panel ar-name flex-1 min-w-0 px-4 py-3 ${cl} hover:brightness-95" href="#${list[n].id}"><span class="block text-xs font-bold text-slate-500"><i class="fa-solid ${ic} mx-1"></i>${t}</span><b class="block text-slate-800">${esc(list[n].ar)}</b></a>` : '<span class="flex-1"></span>').join('')}</nav>`;
+        const step = (list, i, say = ['قبلها', 'بعدها']) => `<nav class="flex gap-3 mt-6" dir="rtl" lang="ar" aria-label="السابق والتالي">${[[i - 1, 'fa-arrow-right', say[0], 'text-right'], [i + 1, 'fa-arrow-left', say[1], 'text-left']].map(([n, ic, t, cl]) => list[n] ? `<a class="panel ar-name flex-1 min-w-0 px-4 py-3 ${cl} hover:brightness-95" href="#${list[n].id}"><span class="block text-xs font-bold text-slate-500"><i class="fa-solid ${ic} mx-1"></i>${t}</span><b class="block text-slate-800">${esc(list[n].ar)}</b></a>` : '<span class="flex-1"></span>').join('')}</nav>`;
         const head = (title, en, extra) => `<div class="text-center mb-6"><h1 class="ar-name text-3xl md:text-4xl font-extrabold text-slate-800 leading-tight" dir="rtl" lang="ar">${esc(title)}</h1><p class="text-lg text-slate-500 mt-1">${esc(en)}</p>${extra ? `<div class="flex flex-wrap justify-center gap-2 mt-3" dir="rtl">${extra}</div>` : ''}</div>`;
 
         const campaignCard = (c) => {
@@ -560,7 +570,7 @@
                 <div class="grid gap-4" dir="rtl"><section class="sect ar" lang="ar">${facts([['التاريخ', `${c.when[0]}<small>${c.when[1]}</small>`], ['الهدف', rich(c.goal)], ['من دعا إليها', `<span class="font-medium">${rich(c.caller)}</span>`]])}
                     <p class="mt-5"><b>المسار:</b> ${rich(c.path)}</p><div class="flex flex-wrap gap-2 mt-4">${mapBtn(c.id, 'مسارها على الخارطة')}</div>${chips(c.links)}</section>
                 <div class="grid lg:grid-cols-2 gap-4">
-                    ${sect('fa-user-shield', 'القادة', `<ul class="space-y-1.5">${c.lead.map(([n, t]) => `<li><b class="text-slate-800">${esc(n)}</b>: ${rich(t)}</li>`).join('')}</ul>`)}
+                    ${sect('fa-user-shield', 'القادة', `<ul class="space-y-1.5">${c.lead.map(([n, t]) => `<li><b class="text-slate-800">${person(n)}</b>: ${rich(t)}</li>`).join('')}</ul>`)}
                     ${sect('fa-flag-checkered', 'النتيجة', paras(c.result))}
                     ${sect('fa-timeline', 'ما جرى', ul(c.what))}
                     ${sect('fa-moon', 'ماذا فعل المسلمون؟', paras(c.muslims))}
@@ -581,7 +591,7 @@
         };
         const sideHtml = (b, i) => { const s = b.sides[i]; return `<div class="p-5 sm:p-6 min-w-0"><h3 class="ar-name text-lg font-extrabold text-slate-800">${esc(s.name)}${b.win === i ? ' <span class="badge b-n">المنتصر</span>' : ''}</h3>
             ${s.states ? `<div class="flex flex-wrap gap-2 mt-2.5">${s.states.map(([id, n]) => `<a class="cr-pill" href="empires.html#${id}"><i class="fa-solid fa-crown"></i>${n || NAMES['emp:' + id]}</a>`).join('')}</div>` : ''}
-            <p class="text-xs font-bold text-slate-500 mt-4 mb-1.5">القادة</p><ul class="space-y-1.5">${s.lead.map(([n, t]) => `<li class="leading-relaxed"><b class="text-slate-800">${esc(n)}</b>: ${esc(t)}</li>`).join('')}</ul>
+            <p class="text-xs font-bold text-slate-500 mt-4 mb-1.5">القادة</p><ul class="space-y-1.5">${s.lead.map(([n, t]) => `<li class="leading-relaxed"><b class="text-slate-800">${person(n)}</b>: ${esc(t)}</li>`).join('')}</ul>
             <p class="text-xs font-bold text-slate-500 mt-4 mb-1">القوات (تقدير)</p><p class="leading-relaxed">${esc(s.force)}</p><p class="text-xs font-bold text-slate-500 mt-4 mb-1">الخسائر (تقدير)</p><p class="leading-relaxed">${esc(s.loss)}</p></div>`; };
         const battleCard = (b) => {
             const place = `${esc(b.place)}<small>${b.lands.map(l => LANDS[l] ? `<a class="cr-link" href="travel-open.html#${LANDS[l][1]}">${LANDS[l][0]}</a>` : l).join('، ')} · <a class="cr-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${b.map}">الموقع${b.approx ? ' (تقريبي)' : ''}</a></small>`;
@@ -608,20 +618,152 @@
         const stateCard = (s) => {
             view.innerHTML = `${head(s.ar, s.en, `<span class="cr-chip">${s.span}</span><span class="cr-chip">${s.h}</span>`)}<div class="grid gap-4" dir="rtl"><section class="sect ar" lang="ar"><p class="text-lg text-slate-800">${rich(s.sum)}</p><div class="mt-4">${facts([['الحدود', `<span class="font-medium">${rich(s.borders)}</span>`], ['القلاع', `<span class="font-medium">${rich(s.castles)}</span>`], ['من أسقطها', s.by]])}</div><div class="flex flex-wrap gap-2 mt-4">${mapBtn(s.year)}</div>${chips(s.links)}</section>
                 <div class="grid lg:grid-cols-2 gap-4">${sect('fa-seedling', 'القيام', paras(s.rise))}${sect('fa-flag', 'السقوط', paras(s.fall))}
-                ${sect('fa-crown', 'الحكام', `<table class="tbl"><tbody>${s.rulers.map(r => `<tr><th>${esc(r[0])}</th><td class="whitespace-nowrap text-slate-600">${r[1]}</td><td>${rich(r[2])}</td></tr>`).join('')}</tbody></table>`, 'lg:col-span-2')}
+                ${sect('fa-crown', 'الحكام', `<table class="tbl"><tbody>${s.rulers.map(r => `<tr><th>${person(r[0])}</th><td class="whitespace-nowrap text-slate-600">${r[1]}</td><td>${rich(r[2])}</td></tr>`).join('')}</tbody></table>`, 'lg:col-span-2')}
                 ${s.note ? `<div class="note ar lg:col-span-2" lang="ar"><p>${rich(s.note)}</p></div>` : ''}</div></div>${step(D.states, D.states.indexOf(s))}`;
         };
+
+        /* ------------------------------ القادة والجماعات ------------------------------ */
+
+        const SIDE = { m: ['المسلمون', 'b-m'], f: ['الفرنج', 'b-f'], o: ['خارج الطرفين', 'b-n'] };
+        const jump = (list) => `<div class="scroll-row lg:flex-wrap lg:justify-center mb-6 ar" lang="ar">${list.map(([id, ar]) => `<a class="cr-btn" href="#${id}">${ar}</a>`).join('')}</div>`;
+        const leadersView = () => {
+            const group = (s) => `<h2 class="h2 ar mt-8" lang="ar" style="--c:${COL[s]}"><i class="fa-solid ${s === 'm' ? 'fa-moon' : 'fa-chess-rook'}" style="color:${COL[s]}"></i>${SIDE[s][0]}</h2><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" dir="rtl">${X.leaders.filter(l => l.side === s).map(l => `<a class="card ar" lang="ar" href="#${l.id}" style="--c:${COL[s]}"><b class="ar-name text-xl font-extrabold text-slate-800">${l.ar}</b><span class="text-sm font-bold text-slate-500 mt-0.5">${l.who}</span><span class="mt-2 leading-relaxed">${bare(l.sum)}</span></a>`).join('')}</div>`;
+            view.innerHTML = `${intro('القادة', 'ثلاثة وعشرون رجلًا، مرتبون بزمنهم. ولكل منهم ما يُحسب له وما يُحسب عليه.')}${group('m')}${group('f')}`;
+        };
+        const leaderCard = (l) => {
+            const same = X.leaders.filter(x => x.side === l.side);
+            view.innerHTML = `${head(l.ar, l.en, `<span class="badge ${SIDE[l.side][1]}">${SIDE[l.side][0]}</span>${l.aka.length ? `<span class="text-slate-600 ar-name">في الكتب أيضًا: ${esc(l.aka.join('، '))}</span>` : ''}`)}
+                <div class="grid gap-4" dir="rtl"><section class="sect ar" lang="ar"><p class="text-lg text-slate-800">${rich(l.sum)}</p><div class="mt-4">${facts([['من هو', `<span class="font-medium">${l.who}</span>`], ['الميلاد', `<span class="font-medium">${l.born}</span>`], ['الوفاة', `${l.died[0]}<small>${l.died[1]}</small>`]])}</div>${chips(l.cards.map(c => 'cr:' + c), 'بطاقات متصلة')}${chips(l.links)}</section>
+                <div class="grid lg:grid-cols-2 gap-4">${sect('fa-book-open', 'سيرته', paras(l.life), 'lg:col-span-2')}${sect('fa-chess', 'دوره في الحرب', ul(l.role), 'lg:col-span-2')}
+                ${sect('fa-thumbs-up', 'ما يُحسب له', ul(l.pro))}${sect('fa-thumbs-down', 'ما يُحسب عليه', ul(l.con))}
+                ${l.note ? `<div class="note ar lg:col-span-2" lang="ar"><p>${rich(l.note)}</p></div>` : ''}</div></div>${step(same, same.indexOf(l), ['قبله', 'بعده'])}`;
+        };
+        const ordersView = () => {
+            view.innerHTML = `${intro('الجماعات', 'ثلاث جماعات من الرهبان المقاتلين كانت الجيش الدائم للفرنج. ورابعة إسماعيلية قاتلت الطرفين.')}
+                <div class="grid sm:grid-cols-2 gap-4" dir="rtl">${X.orders.map(o => `<a class="card ar" lang="ar" href="#${o.id}" style="--c:${COL[o.side]}"><span class="flex items-start justify-between gap-2"><b class="ar-name text-xl font-extrabold text-slate-800">${o.ar}</b><span class="badge ${SIDE[o.side][1]} shrink-0">${SIDE[o.side][0]}</span></span><span class="text-sm font-bold text-slate-500 mt-0.5">${o.span}</span><span class="mt-2 leading-relaxed">${bare(o.sum)}</span></a>`).join('')}</div>`;
+        };
+        const orderCard = (o) => {
+            view.innerHTML = `${head(o.ar, o.en, `<span class="badge ${SIDE[o.side][1]}">${SIDE[o.side][0]}</span><span class="text-slate-600 ar-name">في الكتب أيضًا: ${esc(o.aka.join('، '))}</span>`)}
+                <div class="grid gap-4" dir="rtl"><section class="sect ar" lang="ar"><p class="text-lg text-slate-800">${rich(o.sum)}</p><p class="mt-2">${rich(o.who)}</p><div class="mt-4">${facts([['المدة', `${o.span}<small>${o.h}</small>`], ['اليوم', `<span class="font-medium">${rich(o.now)}</span>`]])}</div>${chips(o.links, 'بطاقات متصلة')}</section>
+                <div class="grid lg:grid-cols-3 gap-4">${sect('fa-seedling', 'النشأة', paras(o.rise))}${sect('fa-shield-halved', 'في الحرب', paras(o.fight))}${sect('fa-flag', 'النهاية', paras(o.end))}</div></div>${step(X.orders, X.orders.indexOf(o))}`;
+        };
+
+        /* ------------------------------ القدس بين الأيدي ------------------------------ */
+
+        const jerusalemView = () => {
+            const J = X.jerusalem, own = (k) => D.owners[k], bars = [[1095, 'seljuk'], [1098.6, 'fatimid'], [1099.5, 'jerusalem'], [1187.75, 'ayyubid'], [1229.1, 'jerusalem'], [1239.9, 'ayyubid'], [1241, 'jerusalem'], [1244.6, 'ayyubid'], [1250.3, 'mamluk'], [1302]];
+            const pc = (y) => (y - 1095) / 207 * 100;
+            view.innerHTML = `${intro('القدس بين الأيدي', 'انتقلت سبع مرات في 146 سنة: مرتين بالاقتحام، وثلاثًا بالأمان بعد حصار، ومرتين بالمعاهدات.')}
+                <div class="panel p-5 mb-6 ar" lang="ar"><div class="relative h-9 rounded-lg overflow-hidden border border-slate-200" role="img" aria-label="من حكم القدس من 1095 إلى 1302م">${bars.slice(0, -1).map(([y, o], i) => `<i class="absolute top-0 bottom-0" title="${own(o).ar}" style="right:${pc(y)}%;width:${pc(bars[i + 1][0]) - pc(y)}%;background:${own(o).c}"></i>`).join('')}</div>
+                <p class="text-sm text-slate-500 mt-1 flex justify-between"><span>1095م</span><span>1302م</span></p><div class="legend mt-2">${['seljuk', 'fatimid', 'jerusalem', 'ayyubid', 'mamluk'].map(o => `<span><i class="sw" style="--c:${own(o).c}"></i>${own(o).ar}</span>`).join('')}</div></div>
+                <div class="max-w-3xl mx-auto grid gap-4" dir="rtl">${J.map(j => `<section class="sect ar" lang="ar" id="jerusalem-${j.id}" style="border-inline-start:5px solid ${own(j.to).c}"><p class="text-sm font-bold text-slate-500">${j.when[0]} <span class="font-medium">· ${j.when[1]}</span></p><h2 class="!mb-1">${j.ar}</h2>
+                    <p class="font-bold" style="color:var(--cr-tx)">${j.how}</p><p class="mt-2">${rich(j.text)}</p><p class="mt-2"><b>الناس:</b> ${rich(j.dead)}</p>${j.note ? `<p class="mt-2 text-slate-600"><b>في الرواية:</b> ${rich(j.note)}</p>` : ''}<div class="mt-3">${mapBtn(+j.id)}</div></section>`).join('')}</div>
+                <div class="flex justify-center flex-wrap gap-2 mt-6" dir="rtl"><a class="cr-btn" href="#map/jerusalem"><i class="fa-solid fa-map"></i>القدس على الخارطة</a>${chip('city:jerusalem')}</div>`;
+        };
+
+        /* ------------------------------ المذابح والعهود ------------------------------ */
+
+        let df = '';
+        const BY = { kill: { m: 'على يد المسلمين', f: 'على يد الفرنج' }, pact: { m: 'عهد من المسلمين', f: 'عهد من الفرنج', both: 'عهد بين الطرفين' } };
+        const treatiesView = (id) => {
+            const all = X.deeds, open = all.find(d => d.id === id); if (open && df && open.kind !== df) df = '';
+            const n = (k) => all.filter(d => d.kind === k).length;
+            view.innerHTML = `${intro('المذابح والعهود', 'ما وقع من الطرفين وما وفّيا به، بترتيب الزمن. وما لم يُتفق على عدده قيل فيه ذلك.')}
+                <div class="flex flex-wrap justify-center gap-2 mb-5" dir="rtl" role="group" aria-label="النوع">${[['', `الكل (${all.length})`], ['kill', `المذابح (${n('kill')})`], ['pact', `العهود (${n('pact')})`]].map(([k, t]) => `<button class="cr-btn" data-deed="${k}" aria-pressed="${df === k}">${t}</button>`).join('')}</div>
+                <div class="max-w-3xl mx-auto grid gap-4" dir="rtl">${all.filter(d => !df || d.kind === df).map(d => `<section class="sect ar" lang="ar" id="i-${d.id}"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-bold text-slate-500">${d.when[0]} <span class="font-medium">· ${d.when[1]}</span></p><span class="badge ${d.by === 'both' ? 'b-n' : SIDE[d.by][1]}">${BY[d.kind][d.by]}</span></div>
+                    <h2 class="!mb-1 !mt-1"><i class="fa-solid ${d.kind === 'kill' ? 'fa-droplet' : 'fa-handshake'}" aria-hidden="true"></i>${d.ar}</h2><p class="mt-2">${rich(d.text)}</p>${d.num ? `<p class="mt-2"><b>العدد:</b> ${rich(d.num)}</p>` : ''}<div class="mt-2 text-slate-600">${d.view.split('\n').map((v, i) => `<p>${i || d.view.includes('\n') ? '' : '<b>كيف رآه الناس:</b> '}${rich(v)}</p>`).join('')}</div>
+                    ${d.note ? `<p class="mt-2 text-slate-600"><b>في الرواية:</b> ${rich(d.note)}</p>` : ''}${chips(d.links, 'بطاقات متصلة')}</section>`).join('')}</div>`;
+        };
+
+        /* ------------------------------ بعيون الفريقين، والتبادل ------------------------------ */
+
+        const voicesView = () => {
+            const say = (l, s) => l.map(v => `<figure class="mb-4 last:mb-0"><blockquote class="quote">${s === 'm' ? '«' + esc(v.q) + '»' : esc(v.q)}</blockquote><figcaption class="mt-1.5 text-[15px]"><b class="text-slate-800">${v.who}</b>${v.on ? `<span class="text-slate-500">، ${v.on}</span>` : ''}</figcaption></figure>`).join('');
+            view.innerHTML = `${intro('بعيون الفريقين', 'الحدث الواحد كما رواه الجانبان. كلام المسلمين بلفظه، وكلام الفرنج مترجم بالمعنى، فلا يوضع بين قوسين.')}${jump(X.voices.map(v => [v.id, v.ar]))}
+                <div class="grid gap-5" dir="rtl">${X.voices.map(v => `<section class="panel overflow-hidden ar" lang="ar" id="i-${v.id}"><h2 class="ar-name text-xl font-extrabold text-slate-800 px-5 sm:px-6 py-3 border-b border-slate-200">${v.ar}${v.y ? ` <span class="text-sm font-bold text-slate-500">${v.y}</span>` : ''}</h2>
+                    <div class="${v.f.length ? 'side-by' : ''}"><div class="p-5 sm:p-6 min-w-0" style="border-top:3px solid ${COL.m}"><p class="text-xs font-bold mb-2" style="color:${COL.m}">المسلمون</p>${say(v.m, 'm')}</div>${v.f.length ? `<div class="p-5 sm:p-6 min-w-0" style="border-top:3px solid ${COL.f}"><p class="text-xs font-bold mb-2" style="color:${COL.f}">الفرنج</p>${say(v.f, 'f')}</div>` : ''}</div>
+                    ${v.see ? `<p class="px-5 sm:px-6 py-3 border-t border-slate-200 text-slate-600 leading-relaxed">${rich(v.see)}</p>` : ''}</section>`).join('')}</div>
+                <div class="flex justify-center flex-wrap gap-2 mt-6" dir="rtl">${chip('trv:ibn-jubayr')}</div>`;
+        };
+        const exchangeView = () => {
+            const E = X.exchange, tag = { sham: 'b-m', west: 'b-f', both: 'b-n' };
+            view.innerHTML = `${intro('ماذا تبادلوا؟', E.lead)}<div class="grid lg:grid-cols-2 gap-4" dir="rtl">${E.groups.map(g => `<section class="sect ar" lang="ar" id="i-${g.id}"><h2><i class="fa-solid ${g.icon}" aria-hidden="true"></i>${g.ar}</h2><ul class="grid gap-4">${g.items.map(i => `<li><span class="badge ${tag[i.via]}">${E.via[i.via]}</span><p class="mt-1">${rich(i.text)}</p></li>`).join('')}</ul></section>`).join('')}</div>
+                <div class="flex justify-center flex-wrap gap-2 mt-6" dir="rtl">${E.links.filter(k => !k.startsWith('cr:') || known(k.slice(3))).map(chip).join('')}</div>`;
+        };
+        const elsewhereView = () => {
+            view.innerHTML = `${intro('الحملات الأخرى', 'لم تكن كل الحملات إلى المشرق. فقد دعا الباباوات إليها في الأندلس وشمال أوروبا، وعلى مسيحيين أيضًا.')}
+                <div class="grid sm:grid-cols-2 gap-4" dir="rtl">${X.elsewhere.map(e => `<section class="sect ar" lang="ar" id="i-${e.id}"><p class="text-sm font-bold text-slate-500">${e.when}</p><h2 class="!mt-1"><i class="fa-solid ${e.icon}" aria-hidden="true"></i>${e.ar}</h2><p>${rich(e.text)}</p><div class="mt-3">${ul(e.points)}</div></section>`).join('')}</div>
+                <div class="flex justify-center flex-wrap gap-2 mt-6" dir="rtl">${chip('pope:crusades')}</div>`;
+        };
+        const legacyView = () => {
+            view.innerHTML = `${intro('الأثر البعيد', 'ما بقي بعد أن خرجوا: في الشرق، وفي الغرب، وفي بيزنطة، وفي الكلام.')}<div class="grid lg:grid-cols-2 gap-4" dir="rtl">${X.legacy.map(l => `<section class="sect ar" lang="ar" id="i-${l.id}"><h2><i class="fa-solid ${l.icon}" aria-hidden="true"></i>${l.ar}</h2>${ul(l.items)}</section>`).join('')}</div>`;
+        };
+
+        /* ------------------------------ ما قيل، وما لا يصح ------------------------------ */
+
+        const sayingsView = () => {
+            const kinds = ['شعر', 'خطبة', 'رسالة', 'قول'], name = { 'شعر': 'الشعر', 'خطبة': 'الخطبة', 'رسالة': 'الرسائل', 'قول': 'الأقوال' };
+            view.innerHTML = `${intro('ما قيل', 'ما قيل في أيامه بلفظه: شعر، وخطبة الأقصى، ورسائل، وأقوال.')}${kinds.map(k => `<h2 class="h2 ar mt-8" lang="ar"><i class="fa-solid ${{ 'شعر': 'fa-feather', 'خطبة': 'fa-mosque', 'رسالة': 'fa-envelope-open-text', 'قول': 'fa-quote-right' }[k]}"></i>${name[k]}</h2><div class="grid ${k === 'خطبة' ? '' : 'lg:grid-cols-2'} gap-4" dir="rtl">${X.sayings.filter(s => s.kind === k).map(s => `
+                <section class="sect ar" lang="ar" id="i-${s.id}"><h2 class="!mb-0">${s.ar}</h2><p class="text-sm font-bold text-slate-500 mb-4">${s.who} <span class="font-medium">· ${s.when}</span></p>
+                ${s.v ? `<div class="verse">${s.v.map(b => `<p><span>${b[0]}</span><span>${b[1]}</span></p>`).join('')}</div>` : s.q.map(q => `<blockquote class="quote mb-3">«${rich(q)}»</blockquote>`).join('')}<p class="mt-4 text-slate-600">${rich(s.on)}</p></section>`).join('')}</div>`).join('')}`;
+        };
+        const mythsView = () => {
+            const tone = (v) => v === 'صحيح' ? 'b-m' : v === 'نصفه صحيح' || v === 'مبالغة' ? 'b-n' : 'b-f';
+            view.innerHTML = `${intro('ما لا يصح', 'قصص مشهورة، ومن أين جاءت. وفيها واحدة يظنها الناس خيالًا وهي صحيحة.')}<div class="grid lg:grid-cols-2 gap-4" dir="rtl">${X.myths.map(m => `<section class="sect ar" lang="ar" id="i-${m.id}"><div class="flex items-start justify-between gap-3"><h2 class="!mb-2">${m.ar}</h2><span class="badge ${tone(m.v)} shrink-0 mt-1">${m.v}</span></div><p class="text-slate-600"><b>يُقال:</b> ${rich(m.say)}</p><p class="mt-2"><b>والصحيح:</b> ${rich(m.truth)}</p></section>`).join('')}</div>`;
+        };
+
+        /* ------------------------------ ما بقي ------------------------------ */
+
+        const gmap = (at) => `https://www.google.com/maps/search/?api=1&query=${at}`;
+        const remainsView = () => {
+            const K = X.krak, lands = [...new Set(X.remains.map(r => r.land))];
+            view.innerHTML = `${intro('ما بقي', 'أين هي اليوم، وما حالها، وهل تُزار. والحال كما وُجد في ديسمبر 2026م، وقد يتغير.')}
+                <a class="card ar mb-6" lang="ar" dir="rtl" href="#krak" style="--c:#a98f3c"><b class="ar-name text-2xl font-extrabold text-slate-800"><i class="fa-solid fa-chess-rook ml-2" style="color:#a98f3c"></i>${K.ar}</b><span class="mt-1 leading-relaxed text-lg">${K.lead}</span><span class="mt-2 font-bold cr-link">القسم الخاص به</span></a>
+                ${lands.map(l => `<h2 class="h2 ar mt-8" lang="ar"><i class="fa-solid fa-location-dot"></i>${l}</h2><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" dir="rtl">${X.remains.filter(r => r.land === l).map(r => `<section class="sect ar" lang="ar" id="i-${r.id}"><h2 class="!mb-0">${r.ar}</h2><p class="text-sm font-bold text-slate-500 mb-3"><span dir="ltr">${r.en}</span> · ${r.place}</p><p>${rich(r.state)}</p><p class="mt-2"><b>الزيارة:</b> ${rich(r.visit)}</p><div class="flex flex-wrap gap-2 mt-4"><a class="cr-btn" target="_blank" rel="noopener noreferrer" href="${gmap(r.at)}"><i class="fa-solid fa-location-dot"></i>الموقع</a></div></section>`).join('')}</div>`).join('')}`;
+        };
+        const krakCard = () => {
+            const K = X.krak;
+            view.innerHTML = `${head(K.ar, K.en, '<span class="cr-chip">تراث عالمي مهدد بالخطر</span>')}<div class="grid gap-4" dir="rtl"><section class="sect ar" lang="ar"><p class="text-lg text-slate-800">${rich(K.lead)}</p><div class="mt-4">${facts(K.facts)}</div><div class="flex flex-wrap gap-2 mt-4"><a class="cr-btn" target="_blank" rel="noopener noreferrer" href="${gmap(K.at)}"><i class="fa-solid fa-location-dot"></i>الموقع</a><a class="cr-btn" href="#remains"><i class="fa-solid fa-arrow-right"></i>باقي القلاع</a></div>${chips(K.links, 'بطاقات متصلة')}</section>
+                <div class="grid lg:grid-cols-2 gap-4">${sect('fa-timeline', 'تاريخه', `<ol class="steps">${K.time.map(([d, t]) => `<li><b style="color:var(--cr-tx)">${d}</b><br>${rich(t)}</li>`).join('')}</ol>`, 'lg:row-span-2')}${sect('fa-eye', 'ماذا ترى فيه؟', ul(K.see))}${sect('fa-circle-info', 'حاله اليوم', ul(K.now))}</div></div>`;
+        };
+
+        /* ------------------------------ الاختبار ------------------------------ */
+
+        const qz = { a: [] };
+        const quizView = () => {
+            const Q = X.quiz, done = Q.filter((q, i) => qz.a[i] !== undefined).length, ok = Q.filter((q, i) => qz.a[i] === q.a).length;
+            view.innerHTML = `${intro('اختبر نفسك', `${Q.length} سؤالًا، وبعد كل جواب رابط إلى موضعه.`)}
+                <div class="max-w-2xl mx-auto grid gap-4" dir="rtl">${Q.map((q, i) => { const p = qz.a[i], did = p !== undefined; return `<section class="sect ar" lang="ar" id="quiz-${i + 1}"><h2 class="!mb-3 !text-lg"><span class="cr-chip">${i + 1}</span>${q.q}</h2><div class="grid gap-2">${q.o.map((o, n) => `<button class="opt ${did ? n === q.a ? 'is-right' : n === p ? 'is-wrong' : '' : ''}" data-quiz="${i}-${n}" ${did ? 'disabled' : ''}>${o}${did && n === q.a ? '<i class="fa-solid fa-check" aria-label="الصحيح"></i>' : did && n === p ? '<i class="fa-solid fa-xmark" aria-label="اختيارك"></i>' : ''}</button>`).join('')}</div>
+                    ${did ? `<p class="mt-3" role="status"><b>${p === q.a ? 'صحيح.' : 'ليس هذا.'}</b> ${q.w} <a class="cr-link font-bold" href="#${q.go}">اقرأ عنه</a></p>` : ''}</section>`; }).join('')}
+                <div class="panel ar p-5 text-center ${done ? 'sticky bottom-3' : ''}" lang="ar"><b class="text-lg text-slate-800">${done ? `${ok} صحيحة من ${done}` : 'لم تبدأ بعد'}</b>${done === Q.length ? `<span class="text-slate-600"> · ${ok >= 13 ? 'ممتاز' : ok >= 9 ? 'جيد جدًا' : 'أعد القصة ثم جرّب'}</span>` : ''}${done ? ` <button class="cr-btn mr-3" data-quiz="reset"><i class="fa-solid fa-rotate-right"></i>من جديد</button>` : ''}</div></div>`;
+        };
+        const moreClick = (b, d) => {
+            if (d.deed !== undefined) { df = d.deed; treatiesView(); }
+            else if (d.quiz) { const y = scrollY; if (d.quiz === 'reset') qz.a = []; else { const [i, n] = d.quiz.split('-').map(Number); qz.a[i] = n; } quizView(); scrollTo(0, d.quiz === 'reset' ? 0 : y); }
+        };
+
+        const MORE_TABS = [
+            ['leaders', 'Leaders', 'fa-chess-king', leadersView], ['orders', 'Orders', 'fa-cross', ordersView], ['jerusalem', 'Jerusalem', 'fa-mosque', jerusalemView], ['treaties', 'Massacres & Treaties', 'fa-handshake', treatiesView],
+            ['voices', 'Voices', 'fa-comments', voicesView], ['exchange', 'Exchange', 'fa-right-left', exchangeView], ['elsewhere', 'Elsewhere', 'fa-compass', elsewhereView], ['legacy', 'Legacy', 'fa-seedling', legacyView],
+            ['sayings', 'Sayings', 'fa-feather', sayingsView], ['myths', 'Myths', 'fa-ban', mythsView], ['remains', 'Remains', 'fa-landmark', remainsView], ['quiz', 'Quiz', 'fa-list-check', quizView]
+        ];
+        const MORE_CARDS = { krak: { ar: X.krak.ar, en: X.krak.en, tab: 'remains', show: krakCard } };
+        X.leaders.forEach(l => MORE_CARDS[l.id] = { ar: l.ar, en: l.en, tab: 'leaders', show: () => leaderCard(l) });
+        X.orders.forEach(o => MORE_CARDS[o.id] = { ar: o.ar, en: o.en, tab: 'orders', show: () => orderCard(o) });
+        [['treaties', X.deeds], ['voices', X.voices], ['exchange', X.exchange.groups], ['elsewhere', X.elsewhere], ['legacy', X.legacy], ['sayings', X.sayings], ['myths', X.myths], ['remains', X.remains]].forEach(([tab, list]) => list.forEach(x => MORE_CARDS[x.id] = { ar: x.ar, en: x.en || x.ar, tab }));
+
         /* ------------------------------ التبويبات والمسار ------------------------------ */
 
         const TABS = [
             ['map', 'Map', 'fa-map', mapView], ['story', 'Story', 'fa-book-open', storyView], ['why', 'Why', 'fa-circle-question', whyView],
             ['campaigns', 'Campaigns', 'fa-route', campaignsView], ['battles', 'Battles', 'fa-shield-halved', battlesView], ['states', 'States', 'fa-chess-rook', statesView]
-        ];
+        ].concat(MORE_TABS);
         // كل بطاقة: عنوانها، وتبويبها، وطريقة عرضها. ومن بطاقته داخل صفحة تبويبه فلا show له
         const CARD = {};
         D.campaigns.forEach(c => CARD[c.id] = { ar: c.ar, en: c.en, tab: 'campaigns', show: () => campaignCard(c) });
         ALLB.forEach(b => CARD[b.id] = { ar: b.ar, en: b.en || b.ar, tab: 'battles', show: () => (b.ref ? refCard : battleCard)(b) });
         D.states.forEach(s => CARD[s.id] = { ar: s.ar, en: s.en, tab: 'states', show: () => stateCard(s) });
+        Object.assign(CARD, MORE_CARDS);
 
         const paintTabs = (on) => { $('tabs').innerHTML = `<div class="scroll-row xl:flex-wrap xl:justify-center">${TABS.map(([id, t, ic]) => `<a class="cr-tab" href="#${id}" ${on === id ? 'aria-current="page"' : ''}><i class="fa-solid ${ic} text-xs" aria-hidden="true"></i>${t}</a>`).join('')}</div>`; const c = $('tabs').querySelector('[aria-current]'), r = $('tabs').firstChild; if (c) r.scrollLeft = c.offsetLeft - r.offsetLeft - (r.clientWidth - c.clientWidth) / 2; };
         const crumb = (tab, name) => {
@@ -660,6 +802,7 @@
             else if (d.frame) d.frame === 'home' ? home() : frameTo(d.frame);
             else if (b.id === 'play') play();
             else if (d.side !== undefined) { bf = d.side; battlesView(); }
+            else moreClick(b, d);
         });
         route();
     </script>
