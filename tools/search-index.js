@@ -18,6 +18,7 @@
 
    ما تكتبه، بترتيب تحميله في search.html:
      search-index.js   العناوين: الرابط والأسماء والنوع والرقم. وبه تظهر أول نتيجة
+     search-late.js    عناوين الأقسام الكبيرة التي عليها late: true، وتُحمّل بعد أول نتيجة
      search-sums.js    أوصاف البطاقات
      search-more.js    أيام السنة، والأعلام داخل البطاقات، والروابط بين الأقسام
      search-years.js   السنوات. يُحمّل عند البحث بسنة
@@ -39,7 +40,7 @@ const SKIP = {
     'login.html': 'صفحة الدخول', 'search.html': 'صفحة البحث نفسها',
     'auth-guard.js': 'برنامج لا بيانات', 'site-sync.js': 'برنامج لا بيانات', 'notebook-clip.js': 'برنامج لا بيانات', 'to-top.js': 'برنامج لا بيانات',
     'search-sources.js': 'برنامج لا بيانات', 'search-button.js': 'برنامج لا بيانات', 'search-jump.js': 'برنامج لا بيانات',
-    'search-index.js': 'الفهرس نفسه', 'search-sums.js': 'الفهرس نفسه', 'search-more.js': 'الفهرس نفسه', 'search-years.js': 'الفهرس نفسه'
+    'search-index.js': 'الفهرس نفسه', 'search-late.js': 'الفهرس نفسه', 'search-sums.js': 'الفهرس نفسه', 'search-more.js': 'الفهرس نفسه', 'search-years.js': 'الفهرس نفسه'
 };
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), has = (f) => fs.existsSync(path.join(ROOT, f));
@@ -95,12 +96,13 @@ if (wrong.length) { console.error('لم يُكتب فهرس البحث:\n  ' + [
 
 /* ---------- 4. العناوين والأسماء والأوصاف ---------- */
 const cut = (s, n) => { s = plain(s); if (s.length <= n) return s; const t = s.slice(0, n); return t.slice(0, Math.max(t.lastIndexOf(' '), n - 20)).replace(/[،.؛:\s]+$/, '') + '…'; };
-const shown = cards.filter(c => !c.quiet && !c.own && !c.src.days), at = new Map(shown.map((c, i) => [c, i]));
+// أقسام late آخرها، لأن بقية الملفات تشير إلى البطاقة برقمها
+const live = cards.filter(c => !c.quiet && !c.own && !c.src.days), shown = [...live.filter(c => !c.src.late), ...live.filter(c => c.src.late)], at = new Map(shown.map((c, i) => [c, i]));
 const trim = (r) => { while (r.length && (r[r.length - 1] === '' || r[r.length - 1] === undefined)) r.pop(); return r; };
-const index = {}, sums = shown.map(c => cut(c.sum || '', 150));   // الوصف في موضع بطاقته
+const index = {}, lateIndex = {}, sums = shown.map(c => cut(c.sum || '', 150));   // الوصف في موضع بطاقته
 shown.forEach((c, i) => {
     const aka = [...new Set([].concat(c.aka || []).map(plain).filter(a => a && a !== c.ar && a !== c.en))].join('|');
-    (index[c.src.key] = index[c.src.key] || []).push(trim([c.u || c.id, plain(c.ar), plain(c.en || ''), aka, c.kind && c.kind !== c.src.kind ? c.kind : '', c.no || '', sums[i] ? '' : 1]));   // آخرها: 1 لما لا وصف له
+    const to = c.src.late ? lateIndex : index; (to[c.src.key] = to[c.src.key] || []).push(trim([c.u || c.id, plain(c.ar), plain(c.en || ''), aka, c.kind && c.kind !== c.src.kind ? c.kind : '', c.no || '', sums[i] ? '' : 1]));   // آخرها: 1 لما لا وصف له
 });
 
 /* ---------- 5. الأعلام داخل البطاقات ---------- */
@@ -168,6 +170,7 @@ S.SOURCES.filter(s => s.inline).forEach(s => { inline[s.key] = shown.filter(c =>
 const js = (r) => JSON.stringify(r), rows = (o) => '{\n' + Object.entries(o).map(([k, l]) => `${js(k)}:[\n${l.map(js).join(',\n')}\n]`).join(',\n') + '\n}';
 const packs = [
     ['search-index.js', 'index', 'عناوين البطاقات وأسماؤها', `window.SEARCH_INDEX = ${rows(index)};\n`],
+    ['search-late.js', 'late', 'عناوين الأقسام التي عليها late في search-sources.js، وتُحمّل بعد أول نتيجة', `window.SEARCH_LATE = ${rows(lateIndex)};\n`],
     ['search-sums.js', 'sums', 'أوصاف البطاقات، بترتيبها في search-index.js', `window.SEARCH_SUMS = [\n${sums.map(js).join(',\n')}\n];\n`],
     ['search-more.js', 'more', 'أيام السنة، والأعلام داخل البطاقات، والروابط بين الأقسام', `window.SEARCH_MORE = {\n"names":[\n${names.map(js).join(',\n')}\n],\n"dep":${js(depAt)},\n"refs":${js(refs)},\n"of":${js(of)},\n"to":${js(to)},\n"said":${js(said)},\n"days":{\n${Object.entries(days).map(([k, d]) => `${js(k)}:${js(d)}`).join(',\n')}\n},\n"hijri":${js(hijri)},\n"inline":${js(inline)}\n};\n`],
     ['search-years.js', 'years', 'السنوات', `window.SEARCH_YEARS = [\n${years.map(js).join(',\n')}\n];\n`]
@@ -183,7 +186,7 @@ if (CHECK && old.length) { console.log(`فهرس البحث قديم (${old.join
 if (!CHECK) old.forEach(f => fs.writeFileSync(path.join(ROOT, f), files[f]));
 console.log(`${old.length ? 'كُتب فهرس البحث' : 'فهرس البحث محدّث'}: ${shown.length} بطاقة، و${names.length} من الأعلام داخلها، و${years.length} سطرًا في السنوات، و${Object.values(days).reduce((n, d) => n + d[0].length, 0)} حدثًا في الأيام.`);
 console.log(`قبل أول نتيجة: ${kb(first)} مضغوطة، والحد ${kb(LIMIT.first)}. وبعدها: ${later.map(([f, n]) => `${f} ${kb(n)}`).join('، و')}، والحد لكل ملف ${kb(LIMIT.later)}.`);
-if (first > LIMIT.first) console.log(`تنبيه: تجاوز ما يُحمّل قبل أول نتيجة ${kb(LIMIT.first)}. انقل مما فيه ما لا يحتاج إليه ظهور الأسماء إلى ملف يُحمّل بعده.`);
+if (first > LIMIT.first) console.log(`تنبيه: تجاوز ما يُحمّل قبل أول نتيجة ${kb(LIMIT.first)}. أضف late: true إلى قسم كبير في search-sources.js، فتنتقل عناوينه إلى search-late.js.`);
 later.filter(([, n]) => n > LIMIT.later).forEach(([f]) => console.log(`تنبيه: تجاوز ${f} ${kb(LIMIT.later)}. انقل أكبر أقسامه إلى ملف مستقل يُحمّل بعده.`));
 if (broken.size) console.log(`روابط داخل الأقسام إلى بطاقات غير موجودة، ولا تؤثر في البحث (${broken.size}): ${[...broken].slice(0, 6).join('، ')}`);
 if (missing.length) console.log('بطاقات بلا صفحة في المستودع، فلم تُدرج: ' + [...new Set(missing)].join('، '));

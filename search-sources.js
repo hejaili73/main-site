@@ -22,6 +22,7 @@
      files        ملفات بياناته
      html         أو صفحة بياناتها داخلها، ومعها read(نص الصفحة) تعيد البيانات
      cards(w)     بطاقاته. وw هو window أو ما أعاده read
+     late         true: عناوينه في search-late.js، فتظهر بعد أول نتيجة بلحظة. للأقسام الكبيرة (اختياري)
      deep         ملفات لا تُحمّل إلا للبحث داخل النصوص، إن اختلفت عن files (اختياري)
 
    حقول البطاقة، وكلها اختيارية إلا id وar:
@@ -255,7 +256,7 @@
             ]) },
 
         // تاج الرسائل: كل ملف رف وحدة تُحمّل وحدها عند البحث داخل النصوص. والرف الجديد يدخل من taj-shelves.js بلا تعديل هنا
-        { key: 'taj', ar: 'تاج الرسائل', en: 'Letters', group: 'literature', page: 'taj.html', kind: 'رسالة', files: ['taj-data.js', 'taj-shelves.js'],
+        { key: 'taj', ar: 'تاج الرسائل', en: 'Letters', group: 'literature', page: 'taj.html', kind: 'رسالة', late: true, files: ['taj-data.js', 'taj-shelves.js'],
             units: (w) => [
                 ...w.TAJ_SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.TAJ_FILES[f].map(l => ({ id: l.id, ar: l.ar, sum: l.why, names: [[l.from.n, l.ar], [l.to.n, l.ar]], years: [[l.y, l.ar]], refs: (l.see || []).filter(x => /^(btl|emp|city|ppl|civ|trv|rev|rel|exp):/.test(x)), body: { ...l, y: 0, lang: 0, pur: 0, na: 0, g: 0, see: 0, picks: 0, x: 0, at: l.at && l.at[0], to_at: 0 } })) }))),
                 { files: ['taj-tawqiat.js'], cards: (w) => w.TAJ.TAWQIAT.map(t => ({ id: 'tawqi/' + t.id, ar: `توقيع ${t.w}: ${t.t.length > 48 ? t.t.slice(0, 46).replace(/\s\S*$/, '') + '…' : t.t}`, kind: 'توقيع', sum: t.q, body: t })) },

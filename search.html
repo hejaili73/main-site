@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Inter:wght@500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 
-    <!-- الأقسام وطريقة قراءتها، ثم عناوين البطاقات، وبها تظهر أول نتيجة. وبقية الفهرس تُحمّل بعدها: search-sums.js ثم search-more.js، وsearch-years.js عند البحث بسنة.
+    <!-- الأقسام وطريقة قراءتها، ثم عناوين البطاقات، وبها تظهر أول نتيجة. وبقية الفهرس تُحمّل بعدها: search-late.js ثم search-sums.js ثم search-more.js، وsearch-years.js عند البحث بسنة.
          ويُنشأ الفهرس بالأمر: node tools/search-index.js -->
     <script defer src="search-sources.js"></script>
     <script defer src="search-index.js"></script>
@@ -200,7 +200,7 @@
         const cards = [], byUrl = new Map(); let indexed = 0;
         const buildCards = () => {
             cards.length = 0; byUrl.clear();
-            for (const [key, rows] of Object.entries(data.index || {})) if (SRC[key]) for (const [id, ar, en = '', aka = '', kind = '', no = 0, bare = 0] of rows)
+            for (const [key, rows] of [...Object.entries(data.index || {}), ...Object.entries(data.late || {})]) if (SRC[key]) for (const [id, ar, en = '', aka = '', kind = '', no = 0, bare = 0] of rows)
                 cards.push({ s: SRC[key], u: urlOf(SRC[key], /\.html/.test(id) ? { u: id } : { id }), ar, en, aka: aka ? aka.split('|') : [], sum: '', due: !bare, kind: kind || SRC[key].kind, no });
             indexed = cards.length;
             if (part.depth === 'ok') SOURCES.filter(s => s.own).forEach(s => s.own(window).forEach(c => cards.push({ s: SRC[s.key], u: urlOf(s, c), ar: c.ar, en: c.en || '', aka: [], sum: c.sum || '', kind: c.kind || s.kind, no: c.no || 0, refs: c.refs, topic: !c.kind })));
@@ -221,7 +221,7 @@
         let more = null;       // search-more.js: الأيام والأعلام والروابط
         let people = [], events = [];
         const script = (() => { const got = {}; return (f, free = false) => got[f] || (got[f] = new Promise((ok, no) => { const e = document.createElement('script'); e.async = free; e.src = f; e.onload = ok; e.onerror = () => { delete got[f]; e.remove(); no(new Error(f)); }; document.head.append(e); })); })();
-        const cardAt = (i) => i >= 0 ? cards[i] : more ? depCard(more.dep[-1 - i]) : null;
+        const cardAt = (i) => i >= 0 ? i < indexed ? cards[i] : null : more ? depCard(more.dep[-1 - i]) : null;
         const depCard = (id) => { const u = urlOf(SRC['in-depth'], { id }); return byUrl.get(u) || byUrl.get(urlOf(SRC['in-depth'], { id: id.split('/')[0] })); };
         const topicOf = (c) => c.s.key === 'in-depth' && !c.topic ? byUrl.get(c.u.split('/')[0]) : null;
 
@@ -246,8 +246,8 @@
         /* ------------------------------ تحميل الفهرس ------------------------------ */
 
         // حال كل جزء: '' لم يُطلب · wait يُحمّل · late تأخر · ok وصل · lost تعذر
-        const PARTS = { index: ['عناوين البطاقات', 'search-index.js'], depth: ['مواضيع «ملفات معمّقة»', 'in-depth-topics.js', 'in-depth-index.js'], sums: ['أوصاف البطاقات', 'search-sums.js'], more: ['الأعلام وأيام السنة', 'search-more.js'], years: ['فهرس السنوات', 'search-years.js'] };
-        const part = { index: '', depth: '', sums: '', more: '', years: '' }, data = {}, LATE = 10000; let version = '';
+        const PARTS = { index: ['عناوين البطاقات', 'search-index.js'], depth: ['مواضيع «ملفات معمّقة»', 'in-depth-topics.js', 'in-depth-index.js'], late: ['بقية العناوين', 'search-late.js'], sums: ['أوصاف البطاقات', 'search-sums.js'], more: ['الأعلام وأيام السنة', 'search-more.js'], years: ['فهرس السنوات', 'search-years.js'] };
+        const part = { index: '', depth: '', late: '', sums: '', more: '', years: '' }, data = {}, LATE = 10000; let version = '';
         const busy = (k) => part[k] === 'wait' || (!part[k] && (k === 'index' || !/late|lost/.test(part.index)));
         const lacking = () => Object.keys(PARTS).filter(k => /late|lost/.test(part[k]));
 
@@ -255,7 +255,7 @@
         const accept = (k) => {
             if (k === 'depth') { if (!window.IN_DEPTH || !window.IN_DEPTH_INDEX) return false; part.depth = 'ok'; return true; }
             const v = (window.SEARCH_V || {})[k], got = window['SEARCH_' + k.toUpperCase()]; if (!v || !got) return false;
-            if (k === 'index') { if (v !== version) ['sums', 'more', 'years'].forEach(x => { data[x] = null; if (part[x] === 'ok') part[x] = 'wait'; }); version = v; } else if (v !== version) return false;
+            if (k === 'index') { if (v !== version) ['late', 'sums', 'more', 'years'].forEach(x => { data[x] = null; if (part[x] === 'ok') part[x] = 'wait'; }); version = v; } else if (v !== version) return false;
             data[k] = got; part[k] = 'ok'; return true;
         };
         // من الخادم مباشرة، لا من نسخة محفوظة في المتصفح
@@ -264,7 +264,7 @@
         let renewing = null;
         const renew = () => renewing || (renewing = (async () => {
             await fresh(PARTS.index[1]); if (!accept('index')) throw new Error('search-index.js');
-            await Promise.all(['sums', 'more', 'years'].filter(k => part[k] && part[k] !== 'ok').map(async k => { try { await fresh(PARTS[k][1]); if (!accept(k)) throw 0; } catch (e) { part[k] = 'lost'; } }));
+            await Promise.all(['late', 'sums', 'more', 'years'].filter(k => part[k] && part[k] !== 'ok').map(async k => { try { await fresh(PARTS[k][1]); if (!accept(k)) throw 0; } catch (e) { part[k] = 'lost'; } }));
             rebuild();
         })().finally(() => { renewing = null; }));
         // how: soft محاولة أولى تتبعها أخرى · again طلبها القارئ
@@ -274,16 +274,17 @@
             try {
                 for (const f of PARTS[k].slice(1)) { if (how === 'again') await fresh(f); else await script(f, true).catch(async (e) => { if (how) throw e; await rest(2500); return script(f, true); }); }
                 await rest(); if (part[k] === 'ok') return;   // سبقتها محاولة أخرى
-                if (!accept(k)) await renew(); else if (k === 'index' || k === 'depth') rebuild(); else { if (k === 'sums') joinSums(); if (k === 'more') joinMore(); forget(); }
+                if (!accept(k)) await renew(); else if (k === 'index' || k === 'depth' || k === 'late') rebuild(); else { if (k === 'sums') joinSums(); if (k === 'more') joinMore(); forget(); }
             } catch (e) { if (part[k] !== 'ok') part[k] = how === 'soft' ? '' : 'lost'; }
             finally { clearTimeout(late); }
             settle();
         };
         const fill = async (how) => {
             await Promise.all(['index', 'depth'].map(k => get(k, how))); if (part.index !== 'ok') return;
+            await Promise.race([get('late', 'soft'), rest(5000)]);   // أقسام late: true في search-sources.js
             await Promise.race([get('sums', 'soft'), rest(5000)]);   // إن تأخرت الأوصاف فلا تؤخر ما بعدها
-            await get('more', 'soft'); if (part.sums && part.more) return;
-            await rest(1500); await Promise.all(['sums', 'more'].filter(k => !part[k]).map(k => get(k, 'again')));
+            await get('more', 'soft'); if (part.late && part.sums && part.more) return;
+            await rest(1500); await Promise.all(['late', 'sums', 'more'].filter(k => !part[k]).map(k => get(k, 'again')));
         };
         const retry = () => part.index === 'ok' ? Promise.all(lacking().map(k => get(k, 'again'))) : fill('again');
         addEventListener('online', () => { if (lacking().length) retry(); });
@@ -449,8 +450,8 @@
             // الأعلام بهذا الاسم داخل البطاقات
             const same = people.filter(p => { const k = core(p.ar); return k === q.core || (q.words.length > 1 && k.startsWith(q.core + ' ')); });
             if (!main.length && new Set(same.map(p => p.c.s.key)).size < 2) return null;
-            main.forEach(([, i]) => (M.to[i] || []).forEach(r => (M.of[r] || []).forEach(j => { if (cards[j].s.key !== 'colonization' && cards[j].s.key !== 'missions' && cards[j].s.key !== 'geography' && !(cards[j].s.key === 'travel' && country) || M.refs[r].startsWith('geo:')) add(cards[j].s.key, cards[j]); })));
-            R.forEach(r => (back[r] || []).forEach(j => add(cards[j].s.key, cards[j])));
+            main.forEach(([, i]) => (M.to[i] || []).forEach(r => (M.of[r] || []).filter(j => j < indexed).forEach(j => { if (cards[j].s.key !== 'colonization' && cards[j].s.key !== 'missions' && cards[j].s.key !== 'geography' && !(cards[j].s.key === 'travel' && country) || M.refs[r].startsWith('geo:')) add(cards[j].s.key, cards[j]); })));
+            R.forEach(r => (back[r] || []).filter(j => j < indexed).forEach(j => add(cards[j].s.key, cards[j])));
             same.forEach(p => add(p.c.s.key, p.c, p.ar === p.c.ar ? '' : p.sum, !main.length));
             R.forEach(r => (M.said[r] || []).forEach(i => { const c = cardAt(-1 - i); if (c) { const t = topicOf(c); add('in-depth', c, t ? t.ar : ''); } }));
             cards.slice(indexed).filter(c => c.refs && c.refs.some(r => R.has(M.refs.indexOf(r)))).forEach(c => add('in-depth', c, 'الملف كاملًا', true));
@@ -575,12 +576,12 @@
                 const y = raw.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).match(/^(.*?)\s*(\d{3,4}\s*(?:هـ?|م|ق\.?م)?)$/) || null, spec = y && y[1].trim() && parseYear(y[2]);
                 if (spec) { if (data.years) { const w = compile(y[1]); spec.forEach(s => rowsOfYear(s).at.forEach(x => { const f = ` ${fold(`${x.ar} ${x.kind} ${x.sum}`)} `; if (w.words.every(t => t.start.test(f) || (t.near && t.near.test(f)))) now.push({ ...x, r: 1 }); })); } else if (!part.years && part.index === 'ok') get('years'); }
                 const hub = hubOf(q); if (hub && !view.only) html += hubHtml(hub);
-                html += groupsHtml(now, list, 'a'); if (['index', 'depth', 'sums', 'more'].some(k => busy(k) || part[k] === 'late')) waits = ' (يُحمّل بقية الفهرس…)';
+                html += groupsHtml(now, list, 'a'); if (['index', 'depth', 'late', 'sums', 'more'].some(k => busy(k) || part[k] === 'late')) waits = ' (يُحمّل بقية الفهرس…)';
             }
             if (view.only && now.length && !now.some(x => x.s.key === view.only) && !view.deep) html = `<div class="ask"><p>لا نتيجة في هذا القسم.</p></div>`;
             const deepOn = !!view.deep;
             if (now.length) say(`في العناوين والأسماء: ${results(now.length)}${waits}`);
-            else if (['index', 'depth', 'sums', 'more'].some(busy)) say('يبحث…');
+            else if (['index', 'depth', 'late', 'sums', 'more'].some(busy)) say('يبحث…');
             else {
                 say(''); const near = deepOn && view.deep.rows.length ? [] : suggest(raw);
                 html = `<div class="ask"><p>${lacking().length ? 'لا نتيجة فيما وصل من الفهرس' : 'لا نتيجة في العناوين والأسماء'}${near.length ? '. أقرب ما وُجد:' : '.'}</p>${near.length ? `<div class="words">${near.map(w => `<button type="button" data-q="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}</div>`;
@@ -638,7 +639,7 @@
         const bones = (f) => f.split(' ').map(w => w.replace(/[اويء]/g, '')).filter(Boolean).join(' ');
         const build = async (u) => {
             const key = u.s;
-            if (key.inline) { if (!more) throw new Error('search-more.js'); return more.inline[key.key].map(([i, seg]) => ({ c: cards[i], u: cards[i].u, seg })); }
+            if (key.inline) { if (!more) throw new Error('search-more.js'); return more.inline[key.key].filter(([i]) => i < indexed).map(([i, seg]) => ({ c: cards[i], u: cards[i].u, seg })); }
             let list;
             if (u.html) { const w = key.read(await page(u.html)); list = key.cards(w); }
             else { if (key.before && !window.GEOGRAPHY) { if (part.index !== 'ok') throw new Error('search-index.js'); key.before(window); } await Promise.all(u.files.map(script)); list = u.cards ? u.cards() : key.cards(window); }
