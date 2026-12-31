@@ -599,6 +599,16 @@
         .gauge-kg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 4px; }
         .gauge-kg input { width: 130px; min-height: 48px; padding: 2px 14px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); color: var(--ink); font: 700 18px 'Inter', 'Tajawal', sans-serif; }
         .stride .gauge-kg, .stride .sift-row { margin-top: 14px; }
+        .stride .opt.is-sign { min-height: 48px; }
+        .colds-bar { position: relative; display: flex; gap: 2px; height: 34px; margin: 26px 0 14px; }
+        .colds-bar > i { display: block; border-radius: 6px; opacity: .55; }
+        .colds-bar > i.is-on { opacity: 1; }
+        .colds-bar > b { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-inline-start: -2px; border-radius: 2px; background: var(--ink-strong); box-shadow: 0 0 0 2px var(--surface); }
+        .colds-bar > b::before { content: 'اليوم'; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font: 700 13px/1.5 'Tajawal', sans-serif; color: var(--ink-strong); }
+        .colds-out ul { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+        .colds-out li { padding: 8px 14px; border-inline-start: 4px solid var(--dep-bd); font-size: 16px; line-height: 1.85; }
+        .colds-out li.is-now { border-color: var(--dep-tx); background: var(--dep-bg); border-radius: 0 12px 12px 0; }
+        [dir="rtl"] .colds-out li.is-now { border-radius: 12px 0 0 12px; }
         .gauge hr { border: 0; border-top: 1px solid var(--dep-bd); margin: 22px 0 18px; }
         .reck-out .gauge-worlds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
         .gauge-worlds article { padding: 10px 14px; line-height: 1.6; font-size: 15px; }
@@ -1379,6 +1389,58 @@
                 <p style="margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)">تقدير: الخطوة نحو 41% من الطول، وتطول مع السرعة. ${S.paces.map(p => `والسرعة ال${p[1]}ة: ${p[4]}`).join('. ')}. لا يُحفظ ما تكتبه ولا يُرسل.</p>`;
         };
 
+        /* برودة الريح: الحدود وأوصافها في chill من ملف الموضوع، والمعادلة هنا. وهي المعتمدة في كندا وأمريكا منذ 2001م، بالمئوية والكيلومتر في الساعة */
+        BLOCKS.chill = () => `<div class="reck gauge stride" ${UNIT} data-chill></div>`;
+        const chillOf = (t, v) => v < 5 ? t : 13.12 + .6215 * t - 11.37 * v ** .16 + .3965 * t * v ** .16;
+        const degree = (n) => { const r = Math.round(n) || 0; return `<bdi dir="ltr">${r < 0 ? '−' : ''}${Math.abs(r)}°</bdi>`; };
+        const chillHtml = (C, w) => {
+            const some = (x) => /[\d٠-٩]/.test(x), t = (w.below ? -1 : 1) * numOf(w.t), v = numOf(w.v);
+            if (!some(w.t) || !some(w.v)) return '<p class="bad">اكتب الحرارة وسرعة الريح.</p>';
+            if (!(t >= -70 && t <= 50)) return '<p class="bad">اكتب حرارة بين 70 تحت الصفر و50 فوقه.</p>';
+            if (!(v <= 150)) return '<p class="bad">اكتب سرعة ريح بين 0 و150 كيلومترًا في الساعة.</p>';
+            if (t > 10) return `<p>${esc(C.warm)}</p>`;
+            const feels = Math.round(Math.min(t, chillOf(t, v))) || 0, [, name, time, tip] = t > 0 ? C.mild : C.risk.find(r => feels >= r[0]);
+            return `<div class="gauge-worlds"><article><h4>الإحساس</h4><strong>${degree(feels)}</strong>${v < 5 ? 'الريح ضعيفة، فلا تزيد البرد' : `الهواء ${degree(t)}، والريح أنقصته ${Math.round(t) - feels}`}</article><article><h4>خطر قضمة الصقيع</h4><strong>${esc(name)}</strong>${esc(time)}</article></div><p style="margin-top:12px">${esc(tip)}${t <= 0 && v > 50 ? ' ' + esc(C.gale) : ''}</p>`;
+        };
+        const chillOut = () => {
+            const box = contentEl.querySelector('[data-chill]'), w = now.cold; now.moved = true;
+            box.querySelectorAll('[data-cold-sign]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.coldSign === '1') === w.below));
+            box.querySelector('.chill-out').innerHTML = chillHtml(now.chill, w);
+        };
+        const paintChill = () => {
+            const box = contentEl.querySelector('[data-chill]'); if (!box) return;
+            const C = now.chill, w = now.cold, field = (k, label, more = '') => `<div class="gauge-kg"><label for="cold-${k}" style="font-weight:700">${label}</label><input id="cold-${k}" data-cold="${k}" type="text" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(w[k])}">${more}</div>`;
+            box.innerHTML = `<h4 class="lead">كم تشعر؟ وهل يتجمد الجلد؟</h4>
+                ${field('t', 'حرارة الهواء', `<span class="sift-row" role="group" aria-label="فوق الصفر أو تحته" style="margin:0"><button type="button" class="opt is-sign" data-cold-sign="1" aria-pressed="${w.below}">تحت الصفر</button><button type="button" class="opt is-sign" data-cold-sign="0" aria-pressed="${!w.below}">فوق الصفر</button></span>`)}
+                ${field('v', 'سرعة الريح، كم في الساعة')}
+                <div class="sift-row" role="group" aria-label="أمثلة جاهزة"><span>أمثلة</span>${C.ready.map(([ar], i) => `<button type="button" class="opt" data-cold-ready="${i}">${esc(ar)}</button>`).join('')}</div>
+                <div class="reck-out chill-out" aria-live="polite">${chillHtml(C, w)}</div>
+                <p style="margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)">${esc(C.note)}</p>`;
+        };
+        const chillAct = (d) => {
+            const w = now.cold, fill = () => ['t', 'v'].forEach(k => { contentEl.querySelector(`[data-cold="${k}"]`).value = w[k]; });
+            if (d.coldSign) w.below = d.coldSign === '1';
+            else { const [, t, v] = now.chill.ready[+d.coldReady]; Object.assign(w, { t: String(Math.abs(t)), v: String(v), below: t < 0 }); fill(); }
+            chillOut();
+        };
+
+        /* مواسم البرد: مواعيدها في colds من ملف الموضوع، واليوم من ساعة الجهاز. والأيام تُعد من أول المواسم، فلا يقطعها رأس السنة */
+        BLOCKS.colds = () => `<div class="reck gauge stride" ${UNIT} data-colds></div>`;
+        const paintColds = (pick) => {
+            const box = contentEl.querySelector('[data-colds]'); if (!box) return;
+            const D = now.colds, first = D.seasons[0].from, d0 = new Date(), here = Date.UTC(d0.getFullYear(), d0.getMonth(), d0.getDate()), base = [d0.getFullYear(), d0.getFullYear() - 1].map(y => Date.UTC(y, first[0] - 1, first[1])).find(x => x <= here), y0 = new Date(base).getUTCFullYear();
+            const at = ([m, d]) => Math.round((Date.UTC(m * 100 + d >= first[0] * 100 + first[1] ? y0 : y0 + 1, m - 1, d) - base) / 864e5), days = (n) => n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n + (n % 100 > 2 && n % 100 < 11 ? ' أيام' : n % 100 < 3 ? ' يوم' : ' يومًا');
+            const today = Math.round((here - base) / 864e5), end = at(D.end), next = Math.round((Date.UTC(y0 + 1, first[0] - 1, first[1]) - here) / 864e5), S = D.seasons.map((x, i) => ({ ...x, a: at(x.from), b: i + 1 < D.seasons.length ? at(D.seasons[i + 1].from) : end })), T = D.stars.map(([on, ar, saj, mean], i) => ({ ar, saj, mean, a: at(on), b: i + 1 < D.stars.length ? at(D.stars[i + 1][0]) : end }));
+            const inIt = (x) => today >= x.a && today < x.b, cur = S.find(inIt), show = S.find(x => x.id === pick) || cur || S[0], day = (n) => { const x = new Date(base + n * 864e5); return `${x.getUTCDate()} ${MONTHS[x.getUTCMonth()]}`; };
+            const left = cur && cur.b - today, star = T.find(inIt);
+            box.innerHTML = `<h4 class="lead">أين نحن اليوم من مواسم البرد؟</h4>
+                <p class="colds-now">${cur ? `اليوم ${day(today)}، في <b>${esc(cur.ar)}</b>، منزلة ${esc(star.ar)}. وهو اليوم ${today - cur.a + 1} من ${cur.b - cur.a}. ${left === 1 ? 'وهو آخر أيامها.' : `ويدخل ما بعدها بعد ${days(left)}.`}` : `اليوم ${d0.getDate()} ${MONTHS[d0.getMonth()]}، خارج مواسم البرد. وأولها ${esc(S[0].ar)} بعد ${days(next)}.`}</p>
+                <div class="colds-bar" aria-hidden="true">${S.map(x => `<i style="flex:${x.b - x.a};background:${x.c}" class="${x === show ? 'is-on' : ''}"></i>`).join('')}${cur ? `<b style="inset-inline-start:${((today + .5) / end * 100).toFixed(2)}%"></b>` : ''}</div>
+                <div class="sift-row" role="group" aria-label="المواسم">${S.map(x => `<button type="button" class="opt" data-colds-pick="${x.id}" aria-pressed="${x === show}"><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${x.c}" aria-hidden="true"></i> ${esc(x.ar)}</button>`).join('')}</div>
+                <div class="reck-out colds-out" aria-live="polite"><h4 class="lead">${esc(show.ar)}: ${day(show.a)} – ${day(show.b - 1)}</h4><p>${show.b - show.a} يومًا. ${rich(show.text)}</p>
+                <ul>${T.filter(x => x.a >= show.a && x.a < show.b).map(x => `<li class="${inIt(x) ? 'is-now' : ''}"><b>${esc(x.ar)}</b>، من ${day(x.a)} إلى ${day(x.b - 1)}: «${esc(x.saj)}». ${esc(x.mean)}</li>`).join('')}</ul></div>`;
+        };
+
         const linkOf = (s) => { const i = s.indexOf(':'), k = s.slice(0, i); return HREF[k] ? HREF[k](s.slice(i + 1)) : '#'; };
         const block = (b) => {
             if (typeof b === 'string') return `<p ${UNIT}>${rich(b)}</p>`;
@@ -1692,7 +1754,7 @@
             leaveTopic();
             const parts = partsOf(d), body = parts.filter(p => !p.top), sum = parts.find(p => p.top), s = store.get(t.id);
             if (!home.seen) home.page = pageOf(t);     // فُتح من رابط مباشر: العودة إلى صفحته
-            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
+            now = { t, parts, read: new Set(s.read), dwell: {}, pct: s.pct, says: d.says, sift: { by: {} }, lex: d.lex || placesLex(d.places), look: { q: '', by: {}, n: LEX_PAGE() }, cal: d.cal, day: d.cal && calState(d.cal), wheel: d.wheel, sign: d.wheel && d.reckon && d.wheel.items[d.reckon.order[byDate(d.reckon.signs, new Date().getMonth() + 1, new Date().getDate())]].id, reckon: d.reckon, reck: { h: false, d: '', m: '', y: '', t: null }, scales: d.scales, step: { p: 0, i: 0 }, gauge: d.gauge, take: { id: d.gauge && d.gauge.items[0].id, kg: '' }, stride: d.stride, chill: d.chill, cold: d.chill && { t: String(Math.abs(d.chill.ready[0][1])), v: String(d.chill.ready[0][2]), below: d.chill.ready[0][1] < 0 }, colds: d.colds, boards: Object.fromEntries(boardsOf(d).map(B => [B.id, Object.assign({}, B, { st: { by: {}, pick: '', only: 0, n: BOARD_PAGE() } })])), walk: d.stride && { steps: String(d.stride.steps), height: String(d.stride.height), pace: d.stride.paces[1][0] } };
             document.title = `${t.ar} · In Depth | hejaili.com`;
             setBreadcrumb(t.en);
             const box = (p) => `
@@ -1729,7 +1791,7 @@
 
             now.units = [...contentEl.querySelectorAll('[data-s]')].flatMap(sec => [...sec.querySelectorAll(`[${UNIT}]`)].map((el, i) => {
                 el.dataset.u = `${sec.dataset.s}.${i}`;
-                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-board],[data-quiz]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
+                const w = (el.matches('[data-map],[data-lex],[data-cal],[data-wheel],[data-reckon],[data-scales],[data-gauge],[data-stride],[data-chill],[data-colds],[data-board],[data-quiz]') ? 'map '.repeat(40) : el.textContent).trim().split(/\s+/).length;
                 return { el, s: sec.dataset.s, i, key: el.dataset.u, w };
             }));
             now.total = now.units.reduce((n, u) => n + u.w, 0);
@@ -1741,6 +1803,8 @@
             paintScales();
             paintGauge();
             paintStride();
+            paintChill();
+            paintColds();
             contentEl.querySelectorAll('[data-board]').forEach(paintBoard);
             paintRead();
             contentEl.querySelectorAll('[data-map]').forEach(el => {
@@ -1950,6 +2014,8 @@
             if (d.phraseCopy) { copyText(d.phraseCopy).then(() => toast('نُسخت الصيغة'), () => toast('تعذر النسخ. ظلّل النص وانسخه')); return; }
             if (d.stop) { scalesTo(+d.stop, true); return; }
             if (d.take) { takeBody(d.take); return; }
+            if (d.coldSign || d.coldReady) { chillAct(d); return; }
+            if (d.coldsPick) { now.moved = true; paintColds(d.coldsPick); contentEl.querySelector(`[data-colds-pick="${d.coldsPick}"]`).focus({ preventScroll: true }); return; }
             if (d.pace) { now.walk.pace = d.pace; strideOut(); return; }
             if (d.steps) { now.walk.steps = d.steps; contentEl.querySelector('[data-walk="steps"]').value = d.steps; strideOut(); return; }
             if (d.calOpen) { calAct('open', d.calOpen); return; }
@@ -1984,6 +2050,7 @@
             if (now && ev.target.matches('[data-reckon] [data-f]')) { now.reck[ev.target.dataset.f] = ev.target.dataset.f === 'y' ? digits(ev.target.value) : ev.target.value; return; }
             if (now && ev.target.matches('.scales-range')) { scalesTo(+ev.target.value); return; }
             if (now && ev.target.matches('#gauge-kg')) { now.moved = true; now.take.kg = ev.target.value; contentEl.querySelector('.worlds-out').innerHTML = worldsHtml(now.gauge); return; }
+            if (now && ev.target.matches('[data-cold]')) { const w = now.cold, k = ev.target.dataset.cold; w[k] = ev.target.value; if (k === 't' && /[-−–]/.test(w.t)) w.below = true; chillOut(); return; }
             if (now && ev.target.matches('[data-walk]')) { now.walk[ev.target.dataset.walk] = ev.target.value; strideOut(); return; }
             if (now && ev.target.matches('[data-cal-menu]')) { calAct(`${ev.target.dataset.calMenu}:${ev.target.value}`); return; }
             if (now && ev.target.matches('[data-board-pick]')) { boardAct(ev.target); return; }
