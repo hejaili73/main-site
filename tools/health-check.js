@@ -4,6 +4,7 @@
        node tools/health-check.js     تقرأ كل ملفات التبويبات، وتتوقف إن وجدت:
      بطاقة بلا نبذة، أو بلا قيمة غذائية ولا سبب، أو بلا تحذير · فائدة بلا درجة · رقمًا خارج المعقول
      في الصيدلية المنزلية: بطاقة بلا اسم علمي، أو تنقصها خانة الأدوية أو الحمل أو الأطفال، أو فائدة بلا استعمال شعبي مقابل، أو بلا تحضير أو صور أو حفظ أو كلام للأطباء القدامى ولا سبب لغيابه
+     في الفيتامينات والمكملات: بطاقة تنقصها خانة الأدوية أو الحمل أو الأطفال، أو الحد الأعلى أو سبب غيابه، أو الزيادة والأشكال والوقت، أو فائدة بلا قول شائع مقابل، أو جدول احتياج مختل
      معرّف مجموعة مستعملًا في تبويب آخر · معرّفًا مكررًا · رابطًا إلى بطاقة أو موضوع لا وجود له · آية تخالف نص المصحف في saah.html · حديثًا بلا من أخرجه
    ===================================================================== */
 'use strict';
@@ -28,8 +29,11 @@ for (const x of H.items) {
     if (!x.n && !x.near) say(x, 'بلا قيمة غذائية ولا سبب'); if (x.n) nums(x, x.n, x.ar); if (x.nearOf && !(H.byId[x.nearOf] || {}).n) say(x, 'nearOf بلا أرقام'); if (x.n && !x.serv) say(x, 'بلا حصة'); (x.alt || []).forEach(a => nums(x, a.n, a.ar));
     if (!(x.good || []).length) say(x, 'بلا فوائد'); (x.good || []).forEach(g => { if (!H.GRADES[g[0]] || !g[1]) say(x, 'فائدة بلا درجة: ' + g); }); if (!(x.warn || []).length) say(x, 'بلا تحذير'); (x.warn || []).forEach(w => { if (!H.WARN[w[0]] || w[0] !== 'none' && !w[1]) say(x, 'تحذير بلا نوع: ' + w); });
     (x.months || []).forEach(m => m >= 1 && m <= 12 || say(x, 'شهر خطأ')); (x.links || []).forEach(l => link(x, l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1))); text(x, x);
+    if (x.tab === 'vitamins') { const w = new Set(x.warn.map(i => i[0])); ['drug', 'preg', 'child'].forEach(k => w.has(k) || say(x, 'بلا خانة ' + H.WARN[k][0])); x.good.forEach(g => g[2] || say(x, 'فائدة بلا قول شائع: ' + g[1].slice(0, 40))); ['body', 'food', 'ul', 'much', 'kinds', 'pill', 'when', 'story', 'myths'].forEach(k => x[k] && (Array.isArray(x[k]) ? x[k].length : 1) || say(x, 'ينقصه ' + k)); if (x.dri && !H.DRI[x.dri]) say(x, 'جدول احتياج لا وجود له: ' + x.dri); if (x.dri && !(x.lack || []).length) say(x, 'بلا علامات نقص');
+        if (x.food && x.food.key && !H.NUT[x.food.key]) say(x, 'مفتاح طعام لا وجود له'); ((x.food || {}).plant || []).forEach(p => H.byId[p[0]] && p[1] > 0 || say(x, 'صنف طعام خطأ: ' + p)); ((x.food || {}).meat || []).forEach(m => m[0] && m[1] > 0 && m[2] >= 0 && m[3] || say(x, 'سطر لحم ناقص: ' + m)); }
     if (x.tab === 'pharmacy') { const w = new Set(x.warn.map(i => i[0])); ['drug', 'preg', 'child'].forEach(k => w.has(k) || say(x, 'بلا خانة ' + H.WARN[k][0])); x.good.forEach(g => g[2] || say(x, 'فائدة بلا استعمال شعبي: ' + g[1].slice(0, 40))); ['sci', 'prep', 'forms', 'use', 'season', 'story'].forEach(k => (x[k] || []).length || say(x, 'ينقصه ' + k)); if (!(x.old || []).length && !(x.name || []).length) say(x, 'بلا كلام القدامى ولا الاسم'); }
 }
+Object.entries(H.DRI || {}).forEach(([k, d]) => { const x = { id: 'DRI/' + k }; if (d.r.length !== 22 || d.r.some(v => !(v > 0))) say(x, 'حاجة اليوم ناقصة'); if (d.ul && (d.ul.length !== 14 || d.ul.some((v, i) => v != null && i > 0 && i < 6 && d.ul[i - 1] != null && v < d.ul[i - 1]))) say(x, 'الحد الأعلى مختل'); if (d.ul && !d.sup) [[2, 2], [3, 3], [6, 6], [12, 6], [8, 8]].forEach(([r, u]) => d.ul[u] != null && d.r[r] > d.ul[u] && say(x, `الحاجة ${d.r[r]} فوق الحد ${d.ul[u]}`)); });
 Object.entries(H.intro).forEach(([t, I]) => text({ id: t + '/before' }, I));
 wrong.push(...twice);
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }

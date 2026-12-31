@@ -68,7 +68,8 @@
             { id: 'fruits', en: 'Fruits', ar: 'الفواكه', one: 'فاكهة', icon: 'fa-apple-whole', files: ['health-fruits.js'] },
             { id: 'vegetables', en: 'Vegetables', ar: 'الخضروات', one: 'خضار', icon: 'fa-carrot', files: ['health-vegetables.js'], noSeason: 'لا موسم محلي مدوّن' },
             { id: 'grains', en: 'Grains, Legumes & Nuts', ar: 'الحبوب والبقوليات والمكسرات', one: 'صنف', icon: 'fa-wheat-awn', files: ['health-grains.js'], noSeason: 'يُخزن طول السنة' },
-            { id: 'pharmacy', en: 'Kitchen Pharmacy', ar: 'الصيدلية المنزلية', one: 'عشبة', icon: 'fa-mortar-pestle', files: ['health-pharmacy.js', 'health-pharmacy-2.js', 'health-pharmacy-3.js'], noSeason: 'يُجفف ويُخزن طول السنة' }
+            { id: 'pharmacy', en: 'Kitchen Pharmacy', ar: 'الصيدلية المنزلية', one: 'عشبة', icon: 'fa-mortar-pestle', files: ['health-pharmacy.js', 'health-pharmacy-2.js', 'health-pharmacy-3.js'], noSeason: 'يُجفف ويُخزن طول السنة' },
+            { id: 'vitamins', en: 'Vitamins & Supplements', ar: 'الفيتامينات والمكملات', one: 'مكمل', icon: 'fa-capsules', files: ['health-vitamins.js', 'health-vitamins-2.js'], noSeason: 'مكمل لا طعام' }
         ],
         // درجات الدليل: الاسم، والرمز (ترسمه الصفحة: دائرة ممتلئة، ونصفها، وفارغة)، ومعناها
         GRADES: {
