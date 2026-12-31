@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "e179d664bd42";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "00944b89ae92";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -875,6 +875,20 @@ window.SEARCH_INDEX = {
 ["dhafir","الظفير","Al-Dhafir","الضفير|ظفيري|الظفيري"],
 ["bali-today","بلي","Bali","بلوي|البلوي"],
 ["huwaytat","الحويطات","Al-Huwaytat","حويطي|الحويطي"],
+["buqum","البقوم","Al-Buqum","بقمي|البقمي"],
+["balharith","بلحارث","Balharith","بنو الحارث|حارثي|الحارثي|الشلاوى|بنيوس|ناصرة"],
+["harb-today","حرب","Harb","حربي"],
+["bani-malik","بنو مالك (بجيلة)","Bani Malik (Bajila)","مالكي|المالكي|بجيلة|بجلي"],
+["sulaym-today","بنو سليم","Banu Sulaym","سلمي|السلمي|سليم"],
+["thaqif-today","ثقيف","Thaqif","ثقفي|الثقفي|النمور|ثقيف ترعة"],
+["khuzaa-today","خزاعة","Khuzaa","خزاعي|الخزاعي"],
+["utaybah","عتيبة","Utaybah","عتيبي|العتيبي|برقا|الروقة|بنو سعد"],
+["adwan-today","عدوان","Adwan","عدواني|العدواني"],
+["juhaynah-today","جهينة","Juhaynah","جهني"],
+["fahm-today","فهم","Fahm","فهمي|الفهمي"],
+["kinana-today","كنانة تهامة","Kinana","كناني|الجحادلة|بنو شعبة|جحدلي"],
+["muzayna-today","مزينة","Muzayna","مزيني|المزيني|مزينة سيناء"],
+["hudhayl-today","هذيل","Hudhayl","هذلي|الهذلي"],
 ["about/ayah","الآية ومعناها (الأنساب)","The Verse","","باب"],
 ["about/quran","النسب في القرآن","In the Quran","","باب"],
 ["about/sunnah","النسب في السنة","In the Sunnah","","باب"],
