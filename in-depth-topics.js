@@ -320,6 +320,7 @@
         { no: 37, id: "clothing", file: "in-depth-clothing.js", cat: "culture", ar: "اللباس والعري", en: "Dress and Nudity", icon: "fa-vest", min: 44, hook: "كيف تغيّر حد الستر عند الأمم، ومن غيّره، والفرق بين الحشمة والتعري" },
         { no: 40, id: "purity", file: "in-depth-purity.js", cat: "culture", ar: "الطهارة", en: "Purification", icon: "fa-hands-bubbles", min: 43, hook: "كيف تطهّرت الأمم بعد قضاء الحاجة: من غسل بالماء، ومن مسح بغيره، ومن تحوّل" },
         { no: 46, id: "spread-of-islam", file: "in-depth-spread-of-islam.js", cat: "muslim", ar: "انتشار الإسلام", en: "The Spread of Islam", icon: "fa-chart-line", min: 40, hook: "«أسرع الأديان نموًا»: دخول أم مواليد؟ كم يسلم، وكم يخرج، بلدًا بلدًا، وهل العبارة خدعة؟" },
+        { no: 49, id: "wine", file: "in-depth-wine.js", cat: "culture", ar: "الخمر", en: "Wine and Alcohol", icon: "fa-wine-bottle", min: 45, hook: "من أقدم أثر إلى اليوم: الأديان والأمم والأرقام، وكيف حرّمها الإسلام، ولماذا تشتريها شركات طيران" },
         { no: 50, id: "nostalgia", file: "in-depth-nostalgia.js", cat: "culture", ar: "الحنين إلى الماضي", en: "Nostalgia", icon: "fa-clock-rotate-left", min: 40, hook: "لماذا نشتاق إلى أيام زمان؟ وهل كانت أجمل حقًا؟ ومتى ينفع الحنين ومتى يضر؟" }
     ];
 
