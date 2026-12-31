@@ -25,7 +25,7 @@ window.POEMS_SHELVES = [
     { id: 'persian', ar: 'الفرس', d: 'الرودكي والفردوسي وسعدي والرومي وحافظ', files: ['poems-persian-1.js'] },
     { id: 'turkindia', ar: 'الترك والهند', d: 'يونس أمره وغالب وإقبال وطاغور', files: ['poems-turkindia-1.js'] },
     { id: 'chinajapan', ar: 'الصين واليابان', d: 'لي باي ودو فو وسو شي، وأهل الهايكو', files: ['poems-chinajapan-1.js'] },
-    { id: 'ancient', ar: 'الشرق القديم', d: 'سومر وبابل ومصر: أقدم ما بقي من الشعر', files: [] },
+    { id: 'ancient', ar: 'الشرق القديم', d: 'سومر وبابل ومصر: أقدم ما بقي من الشعر', files: ['poems-ancient-1.js'] },
     { id: 'greekroman', ar: 'اليونان والرومان', d: 'هوميروس وسافو وهوراس وكاتولوس', files: ['poems-greekroman-1.js'] },
     { id: 'europe', ar: 'أوروبا', d: 'من دانتي وشكسبير إلى بوشكين وريلكه', files: ['poems-europe-1.js'] },
     { id: 'afroamerica', ar: 'أفريقيا والأمريكتان', d: 'ويتمان وديكنسون ومارتي، وشعراء تمبكتو والساحل', files: ['poems-afroamerica-1.js'] }
