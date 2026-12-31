@@ -331,6 +331,7 @@
         { no: 48, id: "fortune-telling", file: "in-depth-fortune-telling.js", cat: "culture", ar: "التنجيم وادعاء الغيب", en: "Fortune Telling", icon: "fa-eye", min: 48, hook: "من قال إنه يعرف ما سيقع؟ وماذا قال؟ وكم أصاب؟ من دلفي وشق وسطيح إلى نوستراداموس وسهرة رأس السنة، مع كشف حساب 2026" },
         { no: 49, id: "wine", file: "in-depth-wine.js", cat: "culture", ar: "الخمر", en: "Wine and Alcohol", icon: "fa-wine-bottle", min: 45, hook: "من أقدم أثر إلى اليوم: الأديان والأمم والأرقام، وكيف حرّمها الإسلام، ولماذا تشتريها شركات طيران" },
         { no: 50, id: "nostalgia", file: "in-depth-nostalgia.js", cat: "culture", ar: "الحنين إلى الماضي", en: "Nostalgia", icon: "fa-clock-rotate-left", min: 40, hook: "لماذا نشتاق إلى أيام زمان؟ وهل كانت أجمل حقًا؟ ومتى ينفع الحنين ومتى يضر؟" },
+        { no: 51, id: "charisma", file: "in-depth-charisma.js", cat: "culture", ar: "الكاريزما", en: "Charisma", icon: "fa-magnet", min: 57, hook: "لماذا يدخل رجل المجلس فتلتفت إليه العيون، ويتكلم غيره فلا يُسمع؟ وهل يولد هذا مع الإنسان أم يُكتسب؟ وما ينميه وما يذهبه؟" },
         { no: 52, id: "oud", file: "in-depth-oud.js", cat: "culture", ar: "آلة العود", en: "The Oud", icon: "fa-music", min: 47, hook: "ختم من خمسة آلاف سنة، وبربط من فارس، وعود من بغداد سماه الأوروبيون lute. من أين جاء العود؟ وأين وصل؟ وما حكم المعازف؟" }
     ];
 
