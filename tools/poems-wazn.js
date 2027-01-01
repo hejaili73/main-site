@@ -21,7 +21,7 @@ const letters = (w) => { w = w.replace(/([\u064b-\u0650\u0652])\u0651/g, '\u0651
 // أوجه الكلمة الواحدة: كل وجه [أول الكلمة وصل؟, سلسلة]. والسلسلة: 1 متحرك، 0 ساكن صحيح، L مد يسقط قبل الساكن، ? مد اختياري في آخرها
 const word = (w, first) => {
     let l = letters(w), b = bare(w), wasl = false; const alts = [];
-    for (const [re] of DAGGER) { const m = b.match(re); if (m && !(b === 'بلله' && l[0][1] === 'a')) { let at = (m[1] + m[2]).length - 1; if (!(l[at + 1] && l[at + 1][0] === 'ا')) { l = [...l.slice(0, at + 1), ['ا', '', false], ...l.slice(at + 1)]; if (/ل$/.test(m[2]) && /^ه/.test(m[3]) && /لل$/.test(m[1] + m[2])) l[at][2] = true; } break; } }
+    for (const [re] of DAGGER) { const m = b.match(re); if (m && !(b === 'بلله' && l[0][1] === 'a')) { let at = (m[1] + m[2]).length - 1; if (!(l[at + 1] && l[at + 1][0] === 'ا')) { l = [...l.slice(0, at + 1), ['ا', '', false], ...l.slice(at + 1)]; if (/ل$/.test(m[2]) && /^ه/.test(m[3]) && /لل$/.test(m[1] + m[2])) l[at][2] = true; if (m[2] === 'أول') l.splice(at - 1, 1); } break; } }
     // واو الجماعة وألفها
     const n = l.length; if (n > 2 && l[n - 1][0] === 'ا' && !l[n - 1][1] && l[n - 2][0] === 'و' && (!l[n - 2][1] || l[n - 2][1] === 'o')) l.pop();
     // ألف التنوين وياؤه
