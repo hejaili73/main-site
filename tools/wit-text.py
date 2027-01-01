@@ -184,17 +184,24 @@ def add(path):
             t = grab(p, kind[sh] != 'r'); ref = p.split('|')[0].strip(); c['q'] = 1; c.setdefault('src', []); c['src'] = [ref] + [x for x in c['src'] if x != ref]
             if kind[sh] == 'r': j = [' '.join(t).strip(), ' '.join(grab(pb, False)).strip()] if pb else None; j = fix(j); c['a'], c['b'] = j
             else: c['t'] = fix(t)
-        o = {k: c[k] for k in order if k in c}; o.update({k: v for k, v in c.items() if k not in o}); by.setdefault(last[sh], []).append(o); done.append(c['id'])
+        o = {k: c[k] for k in order if k in c}; o.update({k: v for k, v in c.items() if k not in o and k != 'cand'}); by.setdefault(last[sh], []).append(o); done.append(c['id'])
         body = ' '.join((c.get('t') or []) + [c.get('a') or '', c.get('b') or '']).strip(); print(f"— {c['id']} ({len(body.split())} كلمة): {body if os.environ.get('V') else body[:90]}")
     for f, l in by.items():
         fp = os.path.join(ROOT, f); s = open(fp, encoding='utf8').read().rstrip(); new = {o['id'] for o in l}; s = '\n'.join(r for r in s.split('\n') if not (re.match(r'^    \{id: "([^"]+)"', r) and re.match(r'^    \{id: "([^"]+)"', r)[1] in new)).replace(',\n];', '\n];'); assert s.endswith('];'); s = s[:-2].rstrip(); s += ('' if s.endswith('[') else ',') + '\n' + ',\n'.join('    ' + re.sub(r'"([a-z]+)": ', r'\1: ', json.dumps(o, ensure_ascii=False)) for o in l) + '\n];\n'; open(fp, 'w', encoding='utf8').write(s)
     tsv = os.path.join(ROOT, 'tools/wit-candidates.tsv')
     if os.path.exists(tsv):
-        R = open(tsv, encoding='utf8').read().split('\n'); n = 0
+        R = open(tsv, encoding='utf8').read().split('\n'); n = 0; G = lambda t: (lambda w: {tuple(w[i:i+3]) for i in range(len(w)-2)})(fold(t).split())
+        C = {c['id']: (G(' '.join((c.get('t') or []) + [c.get('ctx') or '', c.get('a') or '', c.get('b') or ''])), [s for s in c.get('src', [])], c.get('cand')) for _, c in L}
         for i, r in enumerate(R):
             x = r.split('\t')
-            if r[:1] != '#' and len(x) > 7 and x[0] in done: x[7] = 'مكتوبة'; R[i] = '\t'.join(x); n += 1
-        open(tsv, 'w', encoding='utf8').write('\n'.join(R)); print(f'أضيفت {len(done)}، ومنها في القائمة {n}')
+            if r[:1] == '#' or len(x) < 8 or x[7].startswith('مكتوبة') and x[0] not in C: continue
+            for id, (g, src, cand) in C.items():
+                own = G(x[3]); near = any((a := re.match(r'([a-z]{3}) (\d+)/(\d+)', s)) and re.search(rf'{a[1]} {a[2]}/({int(a[3])-1}|{a[3]}|{int(a[3])+1})\b', x[5]) for s in src)
+                if x[0] in (id, cand) or (near and own and len(own & g) >= min(4, .5 * len(own))): x[0] = id; x[7] = 'مكتوبة'; R[i] = '\t'.join(x); n += 1; break
+        here = {r.split('\t')[0] for r in R}; K = {'n': 'نادرة', 'r': 'جواب مسكت', 'd': 'مناظرة'}; R = R[:-1] if R and not R[-1] else R
+        for sh, c in L:
+            if c['id'] not in here: R.append('\t'.join([c['id'], K[kind[sh]], sh, c['ti'], ' | '.join(x[0] for x in c['x']) if 'x' in c else '', '؛ '.join(c['src'])[:120], '1', 'مكتوبة']))
+        R.append(''); open(tsv, 'w', encoding='utf8').write('\n'.join(R)); print(f'أضيفت {len(done)}، ومنها في القائمة {n}')
 def check():
     root = ROOT
     js = "const fs=require('fs'),vm=require('vm');const b=vm.createContext({});b.window=b;const L=f=>vm.runInContext(fs.readFileSync(f,'utf8'),b);['wit-data.js','wit-shelves.js'].forEach(L);const o=[];b.WIT_SHELVES.forEach(s=>s.files.forEach(f=>{L(f);b.WIT_FILES[f].forEach(c=>{if(c.q)o.push([c.id,[].concat(c.t||[],c.a||[],c.b||[]).join(' … '),c.src,c.fx||[]])})}));console.log(JSON.stringify(o))"
