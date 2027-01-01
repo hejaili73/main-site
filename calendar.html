@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Calendar | hejaili.com</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fdfbf6">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --page: #f4efe6; --surface: #fdfbf6; --alt: #f9f5ec; --ink: #3f3a33; --strong: #2c2823; --soft: #645d53;
+            --border: #e7e0d3; --edge: #d8cfbe; --accent: #6e4608; --accent-bg: #f5e9cf; --accent-bd: #e5cf9f;
+            --annual: #1f6b42; --comp: #1d5f9a; --sick: #b4491a; --mission: #6b3fa0; --training: #a8326e; --task: #44566c; --absence: #8f1230;
+            --ram: #e9ebf7; --l10: #cfd4ef; --eid: #f3c651; --araf: #bfe0c9; --week: #f1e8d8; --hol: #c98a12;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        [hidden] { display: none !important; }
+        body { font: 500 17px/1.65 'Tajawal', 'Inter', sans-serif; background: var(--page); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; background: none; border: 0; touch-action: manipulation; }
+        a { color: inherit; }
+        svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        nav.top { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px rgba(80, 60, 30, .1); }
+        nav.top > div { max-width: 1180px; margin: 0 auto; padding: 0 16px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .crumb { display: flex; align-items: center; gap: 8px; font: 600 14px 'Inter', sans-serif; color: var(--soft); white-space: nowrap; }
+        .crumb a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-weight: 700; }
+        .crumb a:hover { color: var(--accent); }
+        .crumb svg { width: 16px; height: 16px; }
+        .crumb span:last-child { color: var(--strong); }
+        #sync { font-size: 13px; font-weight: 700; line-height: 1.3; text-decoration: none; min-width: 0; }
+
+        main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 16px 16px 90px; }
+        h2 { font-size: 19px; font-weight: 800; color: var(--strong); line-height: 1.4; }
+        .soft { color: var(--soft); }
+        small { font-size: 14px; color: var(--soft); }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; }
+
+        /* السنة */
+        .year { display: flex; align-items: center; gap: 6px; padding: 12px 8px; text-align: center; }
+        .year > div { flex: 1; min-width: 0; }
+        .year h1 { font-size: 24px; font-weight: 800; color: var(--strong); line-height: 1.35; }
+        .year h1 button { vertical-align: middle; color: var(--soft); width: 44px; height: 44px; margin: -12px -4px; display: inline-grid; place-items: center; }
+        .year h1 button svg { width: 16px; height: 16px; }
+        .ayah { font: 400 21px/2.1 'Amiri Quran', 'Amiri', serif; color: var(--accent); }
+        .ayah small { font: 500 13px 'Tajawal', sans-serif; white-space: nowrap; }
+        .arrow { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); flex: none; }
+        .arrow:hover { background: var(--accent-bg); } .arrow:disabled { opacity: .25; cursor: default; background: none; }
+
+        /* اللوحة */
+        .dash { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+        .tile { padding: 12px 12px 10px; line-height: 1.35; min-width: 0; }
+        .tile b { display: block; font-size: 24px; font-weight: 800; color: var(--strong); line-height: 1.25; }
+        .tile span { font-size: 14px; font-weight: 700; color: var(--soft); }
+        .tile small { display: block; font-size: 13px; line-height: 1.4; margin-top: 2px; }
+        .tile.main { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: linear-gradient(135deg, #1f5d3c, #2c7a52); border-color: #1f5d3c; color: #eef7f1; }
+        .tile.main b { font-size: 58px; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+        .tile.main span { font-size: 18px; color: #fff; display: block; } .tile.main small { color: #dcefe3; font-size: 15px; }
+
+        .alerts { display: grid; gap: 8px; margin-top: 10px; }
+        .alert { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 14px; border-radius: 14px; background: #fdf1d3; border: 1px solid #ecd08f; color: #5d3c05; font-size: 16px; line-height: 1.5; }
+        .alert.hot { background: #fbe3dc; border-color: #eab5a3; color: #7c2410; }
+        .alert p { flex: 1 1 220px; }
+        .alert button { min-height: 40px; padding: 0 14px; border-radius: 10px; background: rgba(255, 255, 255, .7); font-weight: 700; }
+
+        /* العرض */
+        .cols { display: grid; gap: 14px; margin-top: 14px; }
+        .tabs { display: flex; gap: 6px; padding: 8px; }
+        .tabs button { flex: 1; min-height: 44px; border-radius: 12px; font: 700 15px 'Inter', sans-serif; color: var(--soft); }
+        .tabs button[aria-selected=true] { background: var(--accent); color: #fff; }
+        .tabs .add { flex: 0 0 48px; background: var(--annual); color: #fff; display: grid; place-items: center; }
+
+        .mhead { display: flex; align-items: center; gap: 4px; padding: 2px 6px 6px; text-align: center; }
+        .mhead > div { flex: 1; min-width: 0; line-height: 1.35; }
+        .mhead h2 { font-size: 23px; }
+        .mhead small { display: block; }
+        .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 9px; border-radius: 99px; background: var(--accent-bg); color: var(--accent); vertical-align: middle; }
+        .link { min-height: 44px; padding: 0 10px; color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent-bd); }
+
+        .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 0 6px 8px; user-select: none; -webkit-user-select: none; }
+        .grid .dn { text-align: center; font-size: 13px; font-weight: 700; color: var(--soft); padding: 4px 0; overflow: hidden; }
+        .dn i { font-style: normal; } .dn .full { display: none; }
+        .day { position: relative; min-height: 64px; border-radius: 10px; background: var(--alt); display: flex; flex-direction: column; align-items: center; padding: 5px 0 15px; line-height: 1.15; border: 1px solid transparent; -webkit-tap-highlight-color: transparent; }
+        .day b { font-size: 21px; font-weight: 800; color: var(--strong); font-variant-numeric: tabular-nums; }
+        .day span { font-size: 12px; font-weight: 500; color: var(--soft); white-space: nowrap; }
+        @media (max-width: 420px) { .day .gm { font-size: 11px; letter-spacing: -.3px; } .year h1 { font-size: 22px; } }
+        .wk { background: var(--week); } .ram { background: var(--ram); } .l10 { background: var(--l10); } .araf { background: var(--araf); } .eid { background: var(--eid); }
+        .eid span, .l10 span, .araf span { color: #4a4338; }
+        .wk b { color: #8a5a12; }
+        .hol::before { content: ''; position: absolute; inset: 0 6px auto; height: 3px; border-radius: 0 0 3px 3px; background: var(--hol); }
+        .day.today { border: 2px solid var(--strong); } .day.today b { background: var(--strong); color: #fff; border-radius: 8px; padding: 1px 7px; margin: -3px 0 1px; }
+        .day.sel { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-bg); }
+        .dot { position: absolute; top: 6px; inset-inline-end: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--training); }
+        .day .ico { position: absolute; bottom: 12px; inset-inline-start: 2px; font-size: 12px; line-height: 1.2; }
+        .bars { position: absolute; inset: auto -4px 4px; display: grid; gap: 2px; }
+        .bar { height: 7px; } .bar.a { margin-inline-start: 7px; border-start-start-radius: 4px; border-end-start-radius: 4px; } .bar.z { margin-inline-end: 7px; border-start-end-radius: 4px; border-end-end-radius: 4px; }
+        .bars:has(.bar + .bar) { bottom: 2px; } .bar + .bar, .bars:has(.bar + .bar) .bar { height: 5px; }
+        .c-annual { --c: var(--annual); } .c-comp { --c: var(--comp); } .c-sick { --c: var(--sick); } .c-mission { --c: var(--mission); } .c-training { --c: var(--training); } .c-task { --c: var(--task); } .c-absence { --c: var(--absence); }
+        .fill { background: var(--c); } .fill.plan { background: repeating-linear-gradient(-45deg, var(--c) 0 3px, #fff 3px 6px); box-shadow: inset 0 0 0 1px var(--c); }
+
+        .pickbar { position: sticky; bottom: 10px; z-index: 10; margin: 0 8px 8px; padding: 10px 14px; background: var(--strong); color: #fff; border-radius: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5); line-height: 1.4; font-size: 16px; }
+        .pickbar p { flex: 1 1 110px; } .pickbar button { min-height: 44px; padding: 0 12px; border-radius: 10px; background: rgba(255, 255, 255, .16); font-weight: 700; }
+
+        .notes { list-style: none; border-top: 1px solid var(--border); padding: 6px 14px 10px; }
+        .notes li, .up li { display: flex; align-items: center; gap: 10px; padding: 7px 0; line-height: 1.4; }
+        .notes li + li, .up li + li { border-top: 1px solid var(--border); }
+        .key { width: 16px; height: 16px; border-radius: 5px; flex: none; position: relative; overflow: hidden; border: 1px solid rgba(0, 0, 0, .12); }
+        .key.hol::before { inset: 0 0 auto; height: 6px; border-radius: 0; } .key.round { border-radius: 50%; width: 9px; height: 9px; margin: 0 4px; background: var(--training); border: 0; }
+        .notes .g { margin-inline-start: auto; text-align: left; font-size: 14px; color: var(--soft); white-space: nowrap; }
+        .notes button, .up button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start; min-height: 30px; }
+
+        .ygrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 4px 8px 12px; }
+        .mini { border: 1px solid var(--border); border-radius: 12px; padding: 6px 5px 8px; text-align: center; background: var(--surface); width: 100%; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; }
+        .mini:hover { border-color: var(--accent); }
+        .mini strong { font-size: 15px; color: var(--strong); } .mini small { display: block; font-size: 12px; margin: -2px 0 3px; white-space: nowrap; }
+        .mini .g7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
+        .mini i { font: 600 12px/20px 'Tajawal', sans-serif; border-radius: 4px; position: relative; font-variant-numeric: tabular-nums; }
+        .mini i.hol::before { inset: 0 3px auto; height: 2px; } .mini i.td { box-shadow: inset 0 0 0 2px var(--strong); }
+        .mini i.p { background: var(--c); color: #fff; } .mini i.p.plan { background: #fff; color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--surface); font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
+        .chip[aria-pressed=true], .chip[aria-checked=true] { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); color: #fff; }
+        .up { list-style: none; padding: 4px 14px 12px; } .up .when { margin-inline-start: auto; text-align: left; white-space: nowrap; font-weight: 700; font-size: 15px; } .up small { display: block; }
+
+        /* الأرصدة */
+        .box { padding: 14px 16px; } .box > header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+        .pot { padding: 9px 0; line-height: 1.45; } .pot + .pot { border-top: 1px solid var(--border); }
+        .pot p { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; color: var(--strong); }
+        .pot.off { opacity: .6; }
+        .stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #e9e1d0; margin: 5px 0 4px; }
+        .stack i { display: block; } .stack .left { background: #a9d3b8; } .stack .gone { background: #d9b3a6; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+
+        .tools { display: grid; gap: 10px; margin-top: 14px; align-items: start; }
+        details.card > summary { cursor: pointer; min-height: 56px; padding: 8px 16px; display: flex; align-items: center; gap: 10px; list-style: none; font-weight: 800; color: var(--strong); }
+        details.card > summary::-webkit-details-marker { display: none; }
+        details.card > summary em { font: 700 15px 'Inter', sans-serif; direction: ltr; } details.card > summary small { font-weight: 500; }
+        details.card > summary svg { margin-inline-start: auto; transition: transform .2s; color: var(--soft); } details[open].card > summary svg { transform: rotate(180deg); }
+        .in { padding: 4px 16px 16px; display: grid; gap: 12px; }
+
+        /* حقول */
+        .f > label, .lab { display: block; font-size: 15px; font-weight: 700; color: var(--soft); margin-bottom: 4px; }
+        .inp, select { width: 100%; min-height: 46px; padding: 6px 10px; border: 1.5px solid var(--edge); border-radius: 12px; background: #fff; font-size: 17px; }
+        textarea.inp { min-height: 46px; resize: vertical; line-height: 1.5; }
+        .hp { display: grid; grid-template-columns: 42px 50px minmax(0, 1fr) 64px 42px; gap: 5px; align-items: center; }
+        .hp button { height: 46px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--alt); font-size: 20px; font-weight: 700; }
+        .hp select { padding: 4px 2px; text-align: center; text-align-last: center; appearance: none; -webkit-appearance: none; } .hp small { grid-column: 1 / -1; font-size: 15px; }
+        .two { display: grid; gap: 12px; }
+        .btn { min-height: 48px; padding: 0 20px; border-radius: 13px; font-weight: 800; background: var(--alt); border: 1.5px solid var(--edge); }
+        .btn.go { background: var(--annual); border-color: var(--annual); color: #fff; flex: 1; } .btn.del { color: var(--absence); border-color: #e6bfc7; background: #fff; } .btn:disabled { opacity: .45; cursor: default; }
+        .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+        .calc { background: var(--alt); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; line-height: 1.6; }
+        .calc dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; } .calc dt { color: var(--soft); } .calc dd { font-weight: 700; color: var(--strong); text-align: left; }
+        .calc .big { font-size: 22px; } .warn { color: #7c2410; font-weight: 700; }
+        .opts label { display: flex; align-items: center; gap: 10px; min-height: 44px; line-height: 1.4; } .opts input, .ck input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+        .ck { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; }
+        .nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; } .nums label { font-size: 15px; font-weight: 700; color: var(--soft); }
+
+        table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; } th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: start; } th { font-size: 14px; color: var(--soft); } td.n, th.n { text-align: center; font-variant-numeric: tabular-nums; } tfoot td { font-weight: 800; }
+
+        dialog { border: 0; background: var(--surface); color: var(--ink); width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; padding: 0; overflow: auto; overscroll-behavior: contain; box-shadow: 0 -10px 40px -10px rgba(40, 25, 5, .5); }
+        dialog::backdrop { background: rgba(44, 32, 15, .45); }
+        dialog[open] { animation: up .2s ease; } @keyframes up { from { transform: translateY(40px); opacity: .4; } }
+        .sh { display: grid; gap: 13px; padding: 6px 16px calc(16px + env(safe-area-inset-bottom)); }
+        .sh > header { position: sticky; top: 0; z-index: 2; margin: 0 -16px; padding: 8px 16px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+        .sh > .acts:last-child { position: sticky; bottom: 0; margin: 0 -16px calc(-16px - env(safe-area-inset-bottom)); padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); }
+
+        #toast { position: fixed; z-index: 60; inset: auto 12px calc(14px + env(safe-area-inset-bottom)); max-width: 460px; margin: 0 auto; background: var(--strong); color: #fff; border-radius: 14px; padding: 8px 16px; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .6); line-height: 1.4; }
+        #toast button { min-height: 40px; padding: 0 14px; border-radius: 10px; background: rgba(255, 255, 255, .18); font-weight: 800; }
+        #paper { display: none; }
+
+        @media (min-width: 620px) {
+            .dash { grid-template-columns: 1.5fr 1fr 1fr 1fr; } .tile.main { grid-column: auto; }
+            .ygrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .two { grid-template-columns: 1fr 1fr; }
+            .dn i { display: none; } .dn .full { display: inline; }
+            dialog { width: 540px; margin: auto; border-radius: 20px; }
+        }
+        @media (min-width: 980px) {
+            .cols { grid-template-columns: minmax(0, 1fr) 350px; align-items: start; } .tools { grid-template-columns: 1fr 1fr; }
+            .day { min-height: 82px; padding-top: 9px; } .day b { font-size: 24px; } .day span { font-size: 13px; } .day:hover { border-color: var(--accent-bd); } .day .ico { font-size: 16px; bottom: 14px; inset-inline-start: 6px; }
+            .ygrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mini small { font-size: 11.5px; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+        @media print {
+            body { background: #fff; } nav.top, main, dialog, #toast, footer { display: none !important; }
+            #paper { display: block; padding: 0; font-size: 12pt; color: #000; } #paper h1 { font-size: 18pt; margin-bottom: 8pt; } #paper h2 { margin: 12pt 0 4pt; } #paper table { font-size: 11pt; } #paper th { color: #333; }
+        }
+        footer { border-top: 1px solid var(--border); padding: 20px; text-align: center; font: 500 14px 'Inter', sans-serif; color: var(--soft); background: var(--surface); }
+    </style>
+
+    <!-- (2) حارس الدخول -->
+    <script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+    <svg hidden aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></svg>
+
+    <nav class="top">
+        <div dir="ltr">
+            <div class="crumb" lang="en"><a href="index.html" title="العودة للمستودع الرئيسي"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a><span aria-hidden="true">›</span><span>Calendar</span></div>
+            <a id="sync" role="status" dir="rtl"></a>
+        </div>
+    </nav>
+
+    <main dir="rtl" lang="ar" data-notebook>
+        <section id="year" class="card year" aria-label="السنة"></section>
+        <section id="dash" class="dash" aria-label="الرصيد"></section>
+        <section id="alerts" class="alerts" aria-label="تنبيهات"></section>
+        <div class="cols">
+            <section class="card" aria-label="التقويم">
+                <div class="tabs" role="tablist" dir="ltr" id="tabs">
+                    <button role="tab" data-view="month">Month</button><button role="tab" data-view="year">Year</button><button role="tab" data-view="upcoming">Upcoming</button>
+                    <button class="add" data-do="new" aria-label="تسجيل فترة" title="تسجيل فترة"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+                <div id="view"></div>
+            </section>
+            <aside style="display:grid;gap:14px">
+                <section class="card box" id="pots" aria-label="رصيد كل سنة"></section>
+                <section class="card box" id="credits" aria-label="أرصدة التعويضية"></section>
+            </aside>
+        </div>
+        <section class="tools" id="tools" aria-label="أدوات"></section>
+    </main>
+    <footer>© <span id="now"></span> hejaili.com | Calendar</footer>
+
+    <dialog id="sheet" dir="rtl" lang="ar" data-notebook></dialog>
+    <div id="toast" role="status" dir="rtl" lang="ar" hidden></div>
+    <div id="paper" dir="rtl" lang="ar"></div>
+
+    <script src="calendar-data.js"></script>
+    <script src="calendar-rules.js"></script>
+    <script>
+    (() => {
+        'use strict';
+        const C = window.CALENDAR, R = window.CAL, { num, iso } = R, KEY = 'calendar_v1', AT = 'calendar_at';
+        const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+        const icon = (n) => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+        const copy = (x) => JSON.parse(JSON.stringify(x)), eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const todayNum = () => { if (window.CAL_TODAY) return num(window.CAL_TODAY); const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+        $('#now').textContent = new Date().getFullYear();
+
+        /* ------------------------------ البيانات: في الجهاز أولًا، ثم الحساب ------------------------------ */
+        const load = () => { try { return R.clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return R.blank(); } };
+        let data = load(), K = R.make(C, data.shifts), today = todayNum(), sync = null, warned = false;
+        const store = () => {
+            try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+            catch (e) { if (!warned) { warned = true; toast('تعذر الحفظ في هذا الجهاز. قد تكون مساحة المتصفح ممتلئة أو معطلة.'); } return false; }
+        };
+        const SECTIONS = ['periods', 'credits', 'settings', 'shifts', 'names'];
+        // كل تعديل يمر من هنا، فله تراجع واحد. والتراجع يعيد ما تغير وحده، فلا يمحو ما وصل من جهاز آخر
+        const commit = (fn, say) => {
+            const was = copy(data); fn(data); data = R.clean(data); if (eq(was, data)) return;
+            const now = copy(data); save();
+            toast(say, () => {
+                SECTIONS.forEach(s => new Set([...Object.keys(was[s]), ...Object.keys(now[s])]).forEach(k => { if (!eq(was[s][k], now[s][k])) { if (was[s][k] === undefined) delete data[s][k]; else data[s][k] = was[s][k]; } }));
+                save(); toast('أُعيد كما كان');
+            });
+        };
+        const save = () => { const ok = store(); if (ok) try { localStorage.setItem(AT, String(Date.now())); } catch (e) { } refresh(); sync?.changed(); };
+        const refresh = () => { K = R.make(C, data.shifts); render(); };
+        const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+        /* ------------------------------ الكلام ------------------------------ */
+        const days = (n, of) => n === 0 ? 'لا شيء' : n === 1 ? 'يوم واحد' : n === 2 ? (of ? 'يومين' : 'يومان') : n % 100 > 2 && n % 100 < 11 ? n + ' أيام' : n % 100 > 10 ? n + ' يومًا' : n + ' يوم';
+        const unit = (n) => n % 100 > 2 && n % 100 < 11 ? 'أيام' : n % 100 > 10 ? 'يومًا' : 'يوم';
+        const ahead = (n) => n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : n === 2 ? 'بعد غد' : 'بعد ' + days(n, 1);
+        const hij = (n, { y = true, w = false } = {}) => { const h = K.toHijri(n); return h ? `${w ? C.DAYS[R.dow(n)] + ' ' : ''}${h.d} ${C.MONTHS[h.m - 1]}${y ? ' ' + h.y : ''}` : greg(n); };
+        const greg = (n, y = true) => { const [Y, M, D] = iso(n).split('-'); return `${+D} ${C.G_MONTHS[M - 1]}${y ? ' ' + Y + 'م' : ''}`; };
+        const gspan = (a, b, y = true) => { const [p, q] = [iso(a), iso(b)]; return a === b ? greg(a, y) : p.slice(0, 7) === q.slice(0, 7) ? `${+p.slice(8)} – ${greg(b, y)}` : `${greg(a, y && p.slice(0, 4) !== q.slice(0, 4))} – ${greg(b, y)}`; };
+        const hspan = (a, b) => { const p = K.toHijri(a), q = K.toHijri(b); return a === b ? hij(a) : p && q && p.y === q.y ? (p.m === q.m ? `${p.d} – ${q.d} ${C.MONTHS[p.m - 1]} ${p.y}` : `${hij(a, { y: false })} – ${hij(b)}`) : `${hij(a)} – ${hij(b)}`; };
+        const nameOf = (y) => data.names[y] || C.years[y]?.name || '';
+        const est = (y, m) => C.est.includes(y + '-' + m) && !data.shifts[y + '-' + m];
+        const label = (p) => R.TYPES[p.t].ar + (p.t === 'absence' ? ` (${R.ABSENCE[p.x]})` : '');
+        const potName = (k) => k === 'old' ? 'رصيد سابق' : `رصيد ${k}`;
+
+        /* ------------------------------ الحال ------------------------------ */
+        const inRange = (n) => Math.min(Math.max(n, K.shown.a), K.shown.b);
+        let cur = (({ y, m }) => ({ y, m }))(K.toHijri(inRange(today))), view = 'month', pick = null, only = 'all', drag = null, skip = false;
+        const go = (y, m, v) => { cur = { y, m }; if (v) view = v; render(); address(); };
+        const address = () => { const h = view === 'month' ? `${cur.y}-${cur.m}` : view === 'year' ? `year-${cur.y}` : 'upcoming'; history.replaceState(null, '', '#' + h); };
+        const step = (d) => { let { y, m } = cur; m += d; if (m < 1) { y--; m = 12; } if (m > 12) { y++; m = 1; } if (y >= C.first && y <= C.last) go(y, m); };
+
+        /* ------------------------------ الرأس واللوحة ------------------------------ */
+        const drawYear = () => {
+            const y = cur.y, Y = C.years[y];
+            $('#year').innerHTML = `<button class="arrow" data-do="year" data-d="-1" aria-label="السنة السابقة" ${y <= C.first ? 'disabled' : ''}>${icon('r')}</button>
+                <div><h1>${y}هـ · ${esc(nameOf(y))} <button data-do="names" aria-label="تعديل أسماء السنوات" title="تعديل أسماء السنوات">${icon('pen')}</button></h1>
+                <p class="ayah">﴿${Y.ayah}﴾ <small>${Y.surah}: ${Y.n}</small></p></div>
+                <button class="arrow" data-do="year" data-d="1" aria-label="السنة التالية" ${y >= C.last ? 'disabled' : ''}>${icon('l')}</button>`;
+        };
+        const LEAVE = ['annual', 'comp', 'sick'];
+        const drawDash = (A, M) => {
+            const y = K.toHijri(today)?.y, T = y ? R.takenIn(K, data, y) : { annual: 0, comp: 0, cut: 0, plan: 0 }, S = y ? R.scattered(K, data, y) : { all: 0 };
+            const list = R.sorted(data), on = list.find(p => LEAVE.includes(p.t) && num(p.a) <= today && num(p.b) >= today), next = list.find(p => LEAVE.includes(p.t) && num(p.a) > today);
+            const hol = K.spans.find(s => s.o.kind === 'off' && s.a > today), back = on && R.backAt(K, num(on.b));
+            $('#dash').innerHTML = `
+                <div class="card tile main"><b>${A.left}</b><div><span>رصيد الاعتيادية المتبقي</span><small>${A.expect !== A.left ? `المتوقع بعد المخطط لها: ${days(A.expect)}` : 'لا إجازة مخطط لها من هذا الرصيد'}</small></div></div>
+                <div class="card tile"><span>التعويضية</span><b>${M.left}</b><small>${M.next ? `${days(M.next.left + M.next.plan)} تنتهي ${hij(M.next.b, { y: false })}، ${ahead(M.next.days)}` : 'لا رصيد'}</small></div>
+                <div class="card tile"><span>المأخوذ</span><b>${T.annual + T.comp + T.cut}</b><small>${y ? `في ${y}. ` : ''}${T.comp || T.cut ? `اعتيادية ${T.annual + T.cut}، تعويضية ${T.comp}. ` : ''}المتفرقة ${S.all} من ${R.SMALL_MAX}</small></div>
+                <div class="card tile"><span>${on ? 'أنت في إجازة' : next ? 'القادمة بعد' : 'القادمة'}</span><b style="${on || next ? '' : 'font-size:18px'}">${on ? `<span style="font-size:18px;color:inherit">تباشر ${ahead(back - today)}</span>` : next ? `${num(next.a) - today} <span>${unit(num(next.a) - today)}</span>` : 'لا شيء'}</b><small>${on ? hij(back, { y: false, w: true }) : next ? `${R.TYPES[next.t].short}، ${hij(num(next.a), { y: false })}` : hol ? `${hol.o.ar} ${ahead(hol.a - today)}` : ''}</small></div>`;
+        };
+        const drawAlerts = () => {
+            const say = {
+                annual: (x) => [`${potName(x.y)}: بقي منه ${days(x.n)}${x.free !== x.n ? `، ومنها ${days(x.n - x.free, 1)} في إجازة مخطط لها` : ''}. يسقط بعد ${hij(x.on)} (${ahead(x.days)}).`],
+                lapsed: (x) => [`سقط ${days(x.n)} من ${potName(x.y)} بعد ${hij(x.on)}. فإن أُجّل إلى سنة رابعة بموافقة الجهة فعلّمه في الإعدادات.`, 'Settings', 'settings'],
+                comp: (x) => [`تعويضية${x.w ? ` (${esc(x.w)})` : ''}: ${days(x.n)} تنتهي ${hij(x.on)}، ${ahead(x.days)}.${x.free !== x.n ? ` والمخطط منها ${days(x.n - x.free)}.` : ''}`],
+                past: (x) => [`${label(x.p)} ${hspan(num(x.p.a), num(x.p.b))}: مرّ موعدها وهي «مخطط لها».`, 'تمت', 'finish', x.p.id, 'عدّل'],
+                small: (x) => [`الإجازات المتفرقة في ${x.y}: ${days(x.n)}، والحد ${R.SMALL_MAX} أيام في السنة لما قل عن خمسة أيام.`],
+                cap: (x) => [`الاعتيادية في ${x.y}: ${days(x.n)}، والحد ${x.cap} في السنة.`],
+                short: (x) => [`${label(x.p)} ${hspan(num(x.p.a), num(x.p.b))}: ${days(x.n)} بلا رصيد.`, '', '', x.p.id, 'عدّل']
+            };
+            const out = R.alerts(K, data, today).map(x => { const [t, b, act, id, e] = say[x.k](x); return `<div class="alert ${x.level > 1 ? 'hot' : ''}"><p>${t}</p>${b ? `<button data-do="${act}" data-id="${esc(id || '')}">${b}</button>` : ''}${e ? `<button data-do="edit" data-id="${esc(id)}">${e}</button>` : ''}</div>`; });
+            R.badMonths(K).forEach(x => {
+                const i = K.list.findIndex(q => q.y === x.y && q.m === x.m), me = K.list[i], nx = K.list[i + 1], sh = (q) => data.shifts[q.y + '-' + q.m] || 0;
+                const fix = x.len < 29 ? (nx && sh(nx) === -1 ? [me, -1] : nx && [nx, 1]) : (nx && sh(nx) === 1 ? [me, 1] : nx && [nx, -1]);
+                out.unshift(`<div class="alert hot"><p>صار ${C.MONTHS[x.m - 1]} ${x.y} ${days(x.len)} بعد التعديل، والشهر 29 أو 30.</p>${fix && Math.abs(sh(fix[0]) + fix[1]) < 2 ? `<button data-do="shift" data-k="${fix[0].y}-${fix[0].m}" data-v="${sh(fix[0]) + fix[1]}">${fix[1] > 0 ? 'أخّر' : 'قدّم'} ${C.MONTHS[fix[0].m - 1]} يومًا</button>` : ''}<button data-do="month-start" data-k="${x.y}-${x.m}">بداية ${C.MONTHS[x.m - 1]}</button></div>`);
+            });
+            $('#alerts').innerHTML = out.join(''); $('#alerts').hidden = !out.length;
+        };
+
+        /* ------------------------------ الشهر والسنة والقادم ------------------------------ */
+        // الفترات في كل يوم
+        let per = new Map();
+        const mapDays = () => { per = new Map(); R.sorted(data).forEach(p => { const a = num(p.a), b = num(p.b); for (let n = a; n <= b; n++) (per.get(n) || per.set(n, []).get(n)).push({ p, a: n === a, z: n === b }); }); };
+        const tint = (n) => { const o = K.occ(n), has = (k) => o.some(x => x.kind === k); return has('eid') ? 'eid' : has('arafah') ? 'araf' : has('last10') ? 'l10' : has('ramadan') ? 'ram' : R.weekend(n) ? 'wk' : ''; };
+        const occNames = (n) => { const o = K.occ(n).filter(x => x.kind !== 'off' && (data.settings.dots || x.kind !== 'dot')).map(x => x.ar), k = K.offKind(n); if (k && k !== 'week') o.push(R.OFF[k]); return o; };
+        const drawMonth = () => {
+            const { y, m } = cur, a = K.start(y, m), L = K.len(y, m), sh = data.shifts[y + '-' + m], cells = [];
+            for (let i = 0; i < R.dow(a); i++) cells.push('<span></span>');
+            for (let i = 0; i < L; i++) {
+                const n = a + i, [, M, D] = iso(n).split('-').map(Number), list = (per.get(n) || []).slice(0, 2), names = occNames(n), dot = data.settings.dots && K.occ(n).some(o => o.kind === 'dot');
+                const say = [hij(n, { w: true }), greg(n), ...names, ...(per.get(n) || []).map(x => label(x.p) + (x.p.s === 'plan' ? '، مخطط لها' : ''))].join('، ');
+                cells.push(`<button class="day ${tint(n)} ${K.holiday(n) ? 'hol' : ''} ${n === today ? 'today' : ''} ${n === pick ? 'sel' : ''}" data-n="${n}" aria-label="${esc(say)}" title="${esc(names.join('، '))}" ${n === today ? 'aria-current="date"' : ''}>${list.filter(x => x.a || n === a).slice(0, 1).map(x => `<span class="ico">${R.TYPES[x.p.t].icon}</span>`).join('')}${dot ? '<i class="dot"></i>' : ''}<b>${i + 1}</b><span${D === 1 || i === 0 ? ` class="gm">${D} ${C.G_MONTHS[M - 1]}` : `>${D}`}</span>${list.length ? `<div class="bars">${list.map(x => `<i class="bar fill c-${x.p.t} ${x.p.s} ${x.a ? 'a' : ''} ${x.z ? 'z' : ''}"></i>`).join('')}</div>` : ''}</button>`);
+            }
+            // ما في هذا الشهر: هو نفسه دليل الألوان
+            const z = a + L - 1, notes = [];
+            K.spans.filter(s => s.a <= z && s.b >= a && (data.settings.dots || s.o.kind !== 'dot')).forEach(s => notes.push([Math.max(s.a, a), `<i class="key ${{ eid: 'eid', arafah: 'araf', ramadan: 'ram', last10: 'l10', off: 'hol', dot: 'round' }[s.o.kind]}"></i><span>${s.o.ar}${s.o.note ? `<br><small>${s.o.note}</small>` : ''}</span><span class="g">${s.a === s.b ? hij(s.a, { y: false }) : hspan(s.a, s.b).replace(/ \d{4}$/, '')}<br>${gspan(s.a, s.b, false)}</span>`]));
+            for (let n = a; n <= z; n++) { const k = K.offKind(n); if (k === 'bridge' || k === 'sub') notes.push([n, `<i class="key hol"></i><span>${k === 'bridge' ? 'عطلة: يوم عمل واحد بين عطلتين' : 'عطلة: تعويض عن يوم وافق نهاية الأسبوع'}</span><span class="g">${hij(n, { y: false })}<br>${greg(n, false)}</span>`]); }
+            R.sorted(data).filter(p => num(p.a) <= z && num(p.b) >= a).forEach(p => notes.push([Math.max(num(p.a), a), `<button data-do="edit" data-id="${p.id}"><i class="key fill c-${p.t} ${p.s}"></i><span>${R.TYPES[p.t].icon} ${label(p)}${p.s === 'plan' ? ' · مخطط لها' : ''}${p.n ? `<br><small>${esc(p.n)}</small>` : ''}</span><span class="g">${hspan(num(p.a), num(p.b)).replace(/ \d{4}$/, '')}<br>${days(R.daysOf(K, p, data.settings.weekend).length)}</span></button>`]));
+            notes.sort((p, q) => p[0] - q[0]);
+            $('#view').innerHTML = `<div class="mhead"><button class="arrow" data-do="step" data-d="-1" aria-label="الشهر السابق" ${y === C.first && m === 1 ? 'disabled' : ''}>${icon('r')}</button>
+                <div><h2>${C.MONTHS[m - 1]} ${y} ${est(y, m) ? '<span class="tag">تقديري</span>' : ''}${sh ? '<span class="tag">معدّل</span>' : ''}</h2><small>${gspan(a, z)}</small></div>
+                <button class="arrow" data-do="step" data-d="1" aria-label="الشهر التالي" ${y === C.last && m === 12 ? 'disabled' : ''}>${icon('l')}</button></div>
+                <div class="grid">${C.DAYS.map(d => `<div class="dn"><i>${d.replace('ال', '').replace('اثنين', 'اثن').replace('ثلاثاء', 'ثلاث').replace('أربعاء', 'أربع')}</i><span class="full">${d}</span></div>`).join('')}${cells.join('')}</div>
+                ${pick !== null ? `<div class="pickbar"><p>من ${hij(pick, { w: true, y: false })}. اضغط يوم النهاية.</p><button data-do="one">يوم واحد</button><button data-do="unpick">إلغاء</button></div>` : ''}
+                <div class="row" style="justify-content:space-between;padding:0 8px 4px"><button class="link" data-do="today">اليوم</button><button class="link" data-do="month-start" data-k="${y}-${m}">تعديل بداية الشهر</button></div>
+                ${notes.length ? `<ul class="notes">${notes.map(x => `<li>${x[1]}</li>`).join('')}</ul>` : ''}`;
+        };
+        const drawFull = () => {
+            const y = cur.y; let out = '';
+            for (let m = 1; m <= 12; m++) {
+                const a = K.start(y, m), L = K.len(y, m); let c = '<i></i>'.repeat(R.dow(a));
+                for (let i = 0; i < L; i++) { const n = a + i, p = (per.get(n) || [])[0]?.p; c += `<i class="${p ? `p c-${p.t} ${p.s}` : tint(n)} ${K.holiday(n) ? 'hol' : ''} ${n === today ? 'td' : ''}">${i + 1}</i>`; }
+                out += `<button class="mini" data-do="open" data-m="${m}" aria-label="${C.MONTHS[m - 1]} ${y}"><strong>${C.MONTHS[m - 1]}</strong>${est(y, m) ? ' <span class="tag">تقديري</span>' : ''}<small>${gspan(a, a + L - 1, false)}</small><div class="g7" aria-hidden="true">${c}</div></button>`;
+            }
+            const k = (c, t) => `<span class="row" style="gap:6px"><i class="key ${c}"></i>${t}</span>`;
+            $('#view').innerHTML = `<div class="ygrid">${out}</div><div class="row" style="padding:0 14px 14px;font-size:15px">${k('ram', 'رمضان')}${k('l10', 'العشر الأواخر')}${k('eid', 'العيد')}${k('araf', 'عرفة')}${k('wk', 'نهاية الأسبوع')}${k('hol', 'عطلة رسمية')}${Object.entries(R.TYPES).filter(([t]) => R.sorted(data).some(p => p.t === t)).map(([t, x]) => k('fill c-' + t, x.ar)).join('')}</div>`;
+        };
+        const drawNext = () => {
+            const out = [], add = (n, kind, html, when = n) => out.push({ n, kind, html, when });
+            let white = false;
+            K.spans.filter(s => s.b >= today && s.a <= K.shown.b && (data.settings.dots || s.o.kind !== 'dot')).forEach(s => { if (s.o.id === 'white-days') { if (white) return; white = true; } add(s.a, s.o.kind === 'off' ? 'off' : 'occ', `<i class="key ${{ eid: 'eid', arafah: 'araf', ramadan: 'ram', last10: 'l10', off: 'hol', dot: 'round' }[s.o.kind]}"></i><span>${s.o.ar}<small>${hspan(s.a, s.b)} · ${gspan(s.a, s.b, false)}</small></span>`); });
+            R.sorted(data).filter(p => num(p.b) >= today).forEach(p => add(num(p.a), 'mine', `<i class="key fill c-${p.t} ${p.s}"></i><span>${R.TYPES[p.t].icon} ${label(p)}<small>${hspan(num(p.a), num(p.b))} · ${days(R.daysOf(K, p, data.settings.weekend).length)}${p.n ? ' · ' + esc(p.n) : ''}</small></span>`, num(p.a)) || (out[out.length - 1].id = p.id));
+            R.comp(K, data, today).pots.filter(p => !p.lapsed && p.left + p.plan).forEach(p => add(p.b, 'mine', `<i class="key" style="background:var(--comp)"></i><span>آخر يوم للتعويضية: ${days(p.left + p.plan)}<small>${hij(p.b)}${p.w ? ' · ' + esc(p.w) : ''}</small></span>`));
+            R.annual(K, data, today).pots.filter(p => !p.lapsed && p.b !== null && p.b <= K.shown.b && p.left + p.plan && p.key !== 'old').forEach(p => add(p.b, 'mine', `<i class="key" style="background:var(--annual)"></i><span>آخر يوم لـ${potName(p.key)}<small>${hij(p.b)} · الباقي ${days(p.left + p.plan)}</small></span>`));
+            for (let y = C.first; y <= C.last; y++) if (K.yearStart(y) > today) add(K.yearStart(y), 'mine', `<i class="key" style="background:#a9d3b8"></i><span>بداية ${y} ${esc(nameOf(y))}<small>${hij(K.yearStart(y))} · يُضاف ${days(data.settings.years[y] ?? data.settings.annual)} إلى الاعتيادية</small></span>`);
+            const list = out.filter(x => only === 'all' || (only === 'off' ? x.kind === 'off' : x.kind === 'mine')).sort((a, b) => a.n - b.n), cap = 30;
+            $('#view').innerHTML = `<div class="chips" style="padding:2px 12px 6px">${[['all', 'الكل'], ['mine', 'إجازاتي ومهامي'], ['off', 'العطل الرسمية']].map(([k, t]) => `<button class="chip" data-do="only" data-k="${k}" aria-pressed="${only === k}">${t}</button>`).join('')}</div>
+                <ul class="up">${list.slice(0, cap).map(x => { const w = `<span class="when">${x.when <= today ? 'الآن' : ahead(x.when - today)}</span>`; return `<li>${x.id ? `<button data-do="edit" data-id="${x.id}">${x.html}${w}</button>` : x.html + w}</li>`; }).join('') || '<li class="soft">لا شيء</li>'}</ul>`;
+        };
+
+        /* ------------------------------ الأرصدة ------------------------------ */
+        const drawPots = (A) => {
+            const far = (p) => !p.live && !p.lapsed && !p.plan && !p.done, line = (p) => {
+                const w = (n) => `width:${p.n ? n / p.n * 100 : 0}%`, future = !p.live && !p.lapsed, lim = p.key === 'old' ? 'لا يُتابع سقوطه' : p.b === null ? `مهلته إلى نهاية ${+p.key + 3 + (data.settings.defer[p.key] ? 1 : 0)}` : p.lapsed ? `انتهت مهلته ${hij(p.b)}` : `مهلته إلى ${hij(p.b)}`;
+                return `<div class="pot ${far(p) ? 'off' : ''}"><p><span>${p.key === 'old' ? 'رصيد سابق' : p.key}${nameOf(p.key) ? ' · ' + esc(nameOf(p.key)) : ''}</span><span>${p.lapsed ? `سقط ${p.left + p.plan}` : `الباقي ${p.left}`}</span></p>
+                    <div class="stack" role="img" aria-label="المأخوذ ${p.done}، المخطط ${p.plan}، الباقي ${p.left}"><i class="fill c-annual" style="${w(p.done)}"></i><i class="fill c-annual plan" style="${w(p.plan)}"></i><i class="${p.lapsed ? 'gone' : 'left'}" style="${w(p.left)}"></i></div>
+                    <small>المستحق ${p.n} · المأخوذ ${p.done} · المخطط ${p.plan}<br>${future ? `يُضاف ${hij(p.a)} · ` : ''}${lim}</small></div>`;
+            }, all = A.pots.filter(p => p.n || p.done || p.plan), later = all.filter(far), wasOpen = $('#pots details')?.open;
+            $('#pots').innerHTML = `<header><h2>الاعتيادية</h2><button class="link" data-do="settings">Settings</button></header>${all.filter(p => !far(p)).map(line).join('')}${later.length ? `<details ${wasOpen ? 'open' : ''}><summary class="link" style="padding:10px 0;cursor:pointer">السنوات القادمة (${later.length})</summary>${later.map(line).join('')}</details>` : ''}`;
+        };
+        const drawCredits = (M) => {
+            const rows = M.pots.slice().sort((a, b) => a.lapsed - b.lapsed || a.b - b.b).map(p => { const left = p.left + p.plan; return `<button class="pot" style="display:block;width:100%;text-align:start;${p.lapsed || !left ? 'opacity:.6' : ''}" data-do="credit" data-id="${esc(p.key)}"><p><span>${p.w ? esc(p.w) : 'رصيد'} · ${days(p.n)}</span><span>${p.lapsed ? (p.left ? `انتهى وسقط ${p.left}` : 'انتهى') : `الباقي ${left}`}</span></p><small>${p.lapsed ? `انتهى ${hij(p.b)}` : p.a > today ? `يبدأ ${hij(p.a)}` : `ينتهي ${hij(p.b)}، ${ahead(p.days)}`}${p.plan ? ` · المخطط ${p.plan}` : ''}</small></button>`; });
+            $('#credits').innerHTML = `<header><h2>التعويضية</h2><button class="link" data-do="credit">إضافة رصيد</button></header>${rows.join('') || '<p class="soft" style="font-size:16px">لا أرصدة. أضف أيام التكليف في العطل الرسمية.</p>'}`;
+        };
+
+        const render = () => {
+            $$('#tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
+            mapDays(); const A = R.annual(K, data, today), M = R.comp(K, data, today);
+            drawYear(); drawDash(A, M); drawAlerts(); ({ month: drawMonth, year: drawFull, upcoming: drawNext })[view](); drawPots(A); drawCredits(M); tools.forEach(t => t.draw());
+        };
+
+        /* ------------------------------ اختيار التاريخ بالهجري ------------------------------ */
+        const picker = (el, n, on, [lo, hi] = [K.shown.a, K.shown.b]) => {
+            const ys = []; for (let y = K.toHijri(lo).y; y <= K.toHijri(hi).y; y++) ys.push(y);
+            const set = (v, tell = true) => { n = Math.min(Math.max(v, lo), hi); draw(); if (tell) on(n); };
+            const draw = () => {
+                const h = K.toHijri(n), L = K.len(h.y, h.m), opt = (v, t, s) => `<option value="${v}" ${s ? 'selected' : ''}>${t}</option>`, was = document.activeElement?.dataset?.h;
+                el.innerHTML = `<button type="button" data-h="-" aria-label="اليوم السابق">−</button><select data-h="d" aria-label="اليوم">${Array.from({ length: L }, (_, i) => opt(i + 1, i + 1, i + 1 === h.d)).join('')}</select><select data-h="m" aria-label="الشهر">${C.MONTHS.map((t, i) => opt(i + 1, t, i + 1 === h.m)).join('')}</select><select data-h="y" aria-label="السنة">${ys.map(y => opt(y, y, y === h.y)).join('')}</select><button type="button" data-h="+" aria-label="اليوم التالي">+</button><small>${C.DAYS[R.dow(n)]} ${greg(n)}</small>`;
+                if (was && el.contains(el.querySelector(`[data-h="${was}"]`)) && el.dataset.on) el.querySelector(`[data-h="${was}"]`).focus();
+            };
+            el.classList.add('hp'); el.dataset.on = ''; draw();
+            el.onclick = (e) => { const k = e.target.closest('button')?.dataset.h; if (k) { el.dataset.on = 1; set(n + (k === '+' ? 1 : -1)); } };
+            el.onchange = () => { el.dataset.on = 1; const g = (k) => +$(`[data-h=${k}]`, el).value, y = g('y'), m = g('m'); set(K.start(y, m) + Math.min(g('d'), K.len(y, m)) - 1); };
+            return { get n() { return n; }, set: (v) => set(v, false) };
+        };
+
+        /* ------------------------------ النافذة ------------------------------ */
+        const D = $('#sheet'), head = (t) => `<header><h2>${t}</h2><button class="arrow" data-do="close" aria-label="إغلاق">${icon('x')}</button></header>`;
+        const sheet = (html) => { D.innerHTML = `<div class="sh">${html}</div>`; if (!D.open) D.showModal(); D.scrollTop = 0; };
+        const close = () => D.close();
+        D.addEventListener('click', (e) => { if (e.target === D) close(); });
+        D.addEventListener('close', () => { D.innerHTML = ''; if (pick !== null) { pick = null; render(); } });
+
+        // ما يُخصم وما يبقى. يُستعمل في التسجيل وفي «ماذا لو؟»
+        const calc = (p, self) => {
+            const x = R.trial(K, data, p, self, today), money = R.TYPES[p.t] && (p.t === 'annual' || p.t === 'comp' || (p.t === 'absence' && p.x === 'deduct')), row = (a, b, c = '') => `<dt>${a}</dt><dd class="${c}">${b}</dd>`, out = [];
+            out.push(row(money ? 'المخصوم' : 'الأيام', days(x.days), 'big'));
+            if (x.all !== x.days) out.push(row('المدة كلها', `${days(x.all)}${x.hol && money ? `، منها عطلة رسمية ${x.hol}` : ''}${x.week && (money || p.t === 'absence') ? `، ونهاية أسبوع لم تُحسب ${x.week}` : ''}`));
+            if (money) out.push(row('الرصيد قبلها وبعدها', `${x.before} ← ${x.after}`, x.short ? 'warn' : ''), ...(Object.keys(x.from).length > 1 && p.t !== 'comp' ? [row('تُخصم من', Object.entries(x.from).map(([k, n]) => `${potName(k)}: ${n}`).join('، '))] : []));
+            if (p.t !== 'absence') out.push(row('المباشرة', `${hij(x.back, { w: true, y: false })}`), ...(LEAVE.includes(p.t) && x.rest.n > x.all ? [row('الراحة المتصلة', days(x.rest.n))] : []));
+            const notes = [];
+            if (x.short) notes.push(`<p class="warn">${days(x.short)} بلا رصيد في تاريخها.</p>`);
+            if (x.small) Object.entries(x.small).forEach(([y, n]) => notes.push(`<p class="${n > R.SMALL_MAX ? 'warn' : 'soft'}">فترة أقل من خمسة أيام. المتفرقة في ${y}: ${n} من ${R.SMALL_MAX}.</p>`));
+            if (money && x.cross) notes.push('<p class="soft">تمتد بين سنتين هجريتين، فتُقسم بينهما في الملخص، ويُضاف رصيد السنة الجديدة في 1 محرم.</p>');
+            return { x, html: `<div class="calc"><dl>${out.join('')}</dl>${notes.join('')}</div>` };
+        };
+
+        const editPeriod = (p, id) => {
+            p = { t: 'annual', x: 'deduct', n: '', ...p }; let choice = '', auto = !id && !p.s, follow = !id && p.a === p.b;   // يوم واحد لم تُحدد نهايته: تتبع النهاية البداية
+            if (!p.s) p.s = num(p.b) < today ? 'done' : 'plan';
+            sheet(`${head(id ? 'تعديل الفترة' : 'تسجيل فترة')}
+                <div class="chips" role="radiogroup" aria-label="النوع" id="e-t">${Object.entries(R.TYPES).map(([k, x]) => `<button type="button" class="chip c-${k}" role="radio" data-t="${k}">${x.icon} ${k === 'annual' || k === 'comp' || k === 'sick' ? x.short : x.ar}</button>`).join('')}</div>
+                <div class="f" id="e-x"><label for="e-xs">الغياب</label><select id="e-xs">${Object.entries(R.ABSENCE).map(([k, t]) => `<option value="${k}" ${p.x === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+                <div class="two"><div><span class="lab">من</span><div id="e-a"></div></div><div><span class="lab">إلى</span><div id="e-b"></div></div></div>
+                <div class="chips" role="radiogroup" aria-label="الحالة" id="e-s"><button type="button" class="chip" role="radio" data-s="plan">مخطط لها</button><button type="button" class="chip" role="radio" data-s="done">تمت</button></div>
+                <div id="e-c" aria-live="polite"></div><div id="e-o"></div>
+                <div class="f"><label for="e-n">ملاحظة (اختيارية)</label><textarea class="inp" id="e-n" rows="1" maxlength="500">${esc(p.n)}</textarea></div>
+                <div class="acts"><button class="btn go" id="e-save">حفظ</button>${id ? '<button class="btn del" id="e-del">حذف</button>' : ''}</div>`);
+            const now = () => ({ t: p.t, a: p.a, b: p.b, s: p.s, ...($('#e-n').value.trim() ? { n: $('#e-n').value.trim() } : {}), ...(p.t === 'absence' ? { x: p.x } : {}) });
+            const draw = () => {
+                $$('#e-t button').forEach(b => b.setAttribute('aria-checked', b.dataset.t === p.t)); $$('#e-s button').forEach(b => b.setAttribute('aria-checked', b.dataset.s === p.s)); $('#e-x').hidden = p.t !== 'absence';
+                const { x, html } = calc(now(), id); $('#e-c').innerHTML = html;
+                if (!x.over.length) choice = '';
+                $('#e-o').innerHTML = x.over.length ? `<div class="alert hot"><div class="opts" style="width:100%"><p>تتداخل مع: ${x.over.map(q => `${label(q)} ${hspan(num(q.a), num(q.b))}`).join('، و')}.</p>
+                    <label><input type="radio" name="o" value="cut" ${choice === 'cut' ? 'checked' : ''}>اقطع القديمة: تحل هذه محل أيامها المتداخلة</label><label><input type="radio" name="o" value="keep" ${choice === 'keep' ? 'checked' : ''}>أبقِ الفترتين معًا</label><small>أو غيّر التاريخ أعلاه.</small></div></div>` : '';
+                $('#e-save').disabled = x.over.length > 0 && !choice; $('#e-save').textContent = x.over.length && !choice ? 'اختر ما يُفعل بالتداخل' : 'حفظ';
+            };
+            const A = picker($('#e-a'), num(p.a), n => { const len = num(p.b) - num(p.a); p.a = iso(n); if (p.b < p.a || follow) { p.b = iso(Math.min(n + len, K.shown.b)); B.set(num(p.b)); } stat(); }), B = picker($('#e-b'), num(p.b), n => { follow = false; p.b = iso(n); if (p.b < p.a) { p.a = p.b; A.set(n); } stat(); });
+            const stat = () => { if (auto) p.s = num(p.b) < today ? 'done' : 'plan'; draw(); };
+            $('#e-t').onclick = (e) => { const b = e.target.closest('button'); if (b) { p.t = b.dataset.t; draw(); } };
+            $('#e-s').onclick = (e) => { const b = e.target.closest('button'); if (b) { p.s = b.dataset.s; auto = false; draw(); } };
+            $('#e-xs').onchange = (e) => { p.x = e.target.value; draw(); };
+            $('#e-o').onchange = (e) => { choice = e.target.value; draw(); };
+            $('#e-save').onclick = () => {
+                const v = now(), over = R.overlaps(data, v, id); if (over.length && !choice) return;
+                close(); const h = K.toHijri(num(v.a)); if (view === 'month') cur = { y: h.y, m: h.m };
+                commit(d => { if (choice === 'cut') over.forEach(q => { const rest = R.cutOut(q, v); delete d.periods[q.id]; rest.forEach((r, i) => { d.periods[i ? newId() : q.id] = r; }); }); d.periods[id || newId()] = v; }, id ? 'حُفظ التعديل' : 'سُجّلت'); render();
+            };
+            if (id) $('#e-del').onclick = () => { close(); commit(d => { delete d.periods[id]; }, 'حُذفت الفترة'); };
+            draw();
+        };
+
+        const editCredit = (id) => {
+            const c = id ? data.credits[id] : { n: 1, d: iso(inRange(today)), w: '' }; let d = num(c.d);
+            sheet(`${head(id ? 'تعديل الرصيد' : 'إضافة رصيد تعويضي')}
+                <div class="f"><label for="c-n">عدد الأيام المستحقة</label><input class="inp" id="c-n" type="number" inputmode="numeric" min="1" max="200" value="${c.n}"></div>
+                <p class="soft" style="font-size:15px">عن كل يوم عمل في العطلة يوم، وعن يوم العيد واليومين بعده يومان لكل يوم.</p>
+                <div><span class="lab">تاريخ الاستحقاق: آخر يوم في التكليف</span><div id="c-d"></div></div>
+                <div class="calc" id="c-e"></div>
+                <div class="f"><label for="c-w">السبب (اختياري)</label><input class="inp" id="c-w" maxlength="200" value="${esc(c.w || '')}"></div>
+                <div class="acts"><button class="btn go" id="c-save">حفظ</button>${id ? '<button class="btn del" id="c-del">حذف</button>' : ''}</div>`);
+            const draw = () => { const e = R.expiry(K, d); $('#c-e').innerHTML = `آخر يوم للتمتع به: <b>${hij(e, { w: true })}</b>${e >= today ? ` (${ahead(e - today)})` : ' <span class="warn">(انتهى)</span>'}`; };
+            picker($('#c-d'), d, n => { d = n; draw(); }, [K.first, K.shown.b]); draw();
+            $('#c-save').onclick = () => { const n = Math.round(+$('#c-n').value); if (!(n > 0 && n <= 200)) { $('#c-n').focus(); return toast('اكتب عدد الأيام'); } const w = $('#c-w').value.trim(); close(); commit(x => { x.credits[id || newId()] = { n, d: iso(d), ...(w ? { w } : {}) }; }, id ? 'حُفظ التعديل' : 'أُضيف الرصيد'); };
+            if (id) $('#c-del').onclick = () => { close(); commit(x => { delete x.credits[id]; }, 'حُذف الرصيد'); };
+        };
+
+        const monthStart = (k) => {
+            const [y, m] = k.split('-').map(Number), base = K.list.find(x => x.y === y && x.m === m).base, v = data.shifts[k] || 0;
+            sheet(`${head(`بداية ${C.MONTHS[m - 1]} ${y}`)}<p>إن خالفت الرؤية التقويم فعدّل البداية، فتنتقل معها المناسبات والعطل. أما إجازاتك المسجلة فتبقى في أيامها الميلادية.</p>
+                <div style="display:grid;gap:8px">${[[-1, 'قبله بيوم'], [0, 'كما في التقويم'], [1, 'بعده بيوم']].map(([d, t]) => `<button class="chip" style="justify-content:space-between;min-height:54px" data-do="shift" data-k="${k}" data-v="${d}" aria-pressed="${v === d}"><span>${t}</span><span>${C.DAYS[R.dow(base + d)]} ${greg(base + d)}</span></button>`).join('')}</div>`);
+        };
+
+        const editNames = () => {
+            const ys = Object.keys(C.years);
+            sheet(`${head('أسماء السنوات')}${ys.map(y => `<div class="f"><label for="n-${y}">${y} <span class="soft">· ${C.years[y].surah} ${C.years[y].n}</span></label><input class="inp" id="n-${y}" maxlength="40" value="${esc(nameOf(y))}" placeholder="${C.years[y].name}"></div>`).join('')}<div class="acts"><button class="btn go" id="n-save">حفظ</button></div>`);
+            $('#n-save').onclick = () => { const v = ys.map(y => [y, $('#n-' + y).value.trim()]); close(); commit(d => v.forEach(([y, t]) => { if (!t || t === C.years[y].name) delete d.names[y]; else d.names[y] = t; }), 'حُفظت الأسماء'); };
+        };
+
+        const settings = () => {
+            const S = data.settings, prev = [C.first - 4, C.first - 3, C.first - 2, C.first - 1], ys = Object.keys(C.years), val = (v) => v === undefined ? '' : v, box = (id, l, v, ph = '') => `<label>${l}<input class="inp" type="number" inputmode="numeric" min="0" max="400" id="${id}" value="${val(v)}" placeholder="${ph}"></label>`;
+            sheet(`${head('الإعدادات')}
+                <div class="f"><label for="s-annual">أيام الاعتيادية في السنة</label><input class="inp" type="number" inputmode="numeric" min="0" max="200" id="s-annual" value="${S.annual}"></div>
+                <div><span class="lab">سنة بعينها، إن اختلف استحقاقها</span><div class="nums">${ys.map(y => box('s-y' + y, y, S.years[y], S.annual)).join('')}</div></div>
+                <div><span class="lab">الرصيد السابق المرحّل: ما بقي من كل سنة</span><div class="nums">${prev.map(y => box('s-c' + y, y, S.carry[y], '0')).join('')}${box('s-cold', 'بلا تحديد', S.carry.old, '0')}</div><small>«بلا تحديد» يُخصم أولًا، ولا يُتابع سقوطه.</small></div>
+                <div><span class="lab">أُجّل إلى سنة رابعة بموافقة الجهة</span><div class="row">${[...prev, ...ys].map(y => `<label class="ck"><input type="checkbox" id="s-d${y}" ${S.defer[y] ? 'checked' : ''}>${y}</label>`).join('')}</div></div>
+                <div class="f"><label for="s-week">الجمعة والسبت داخل الإجازة</label><select id="s-week"><option value="middle" ${S.weekend === 'middle' ? 'selected' : ''}>يُحسبان في وسطها، لا في أولها وآخرها</option><option value="never" ${S.weekend === 'never' ? 'selected' : ''}>لا يُحسبان أبدًا</option></select></div>
+                <div class="f"><label for="s-cap">أكثر ما يؤخذ من الاعتيادية في السنة</label><select id="s-cap"><option value="108">108 أيام</option><option value="144" ${S.cap === 144 ? 'selected' : ''}>144 يومًا (خدمة 25 سنة أو عمر 50)</option></select></div>
+                <label class="ck"><input type="checkbox" id="s-dots" ${S.dots ? 'checked' : ''}>إظهار المناسبات الصغيرة: عاشوراء، والأيام البيض، وعشر ذي الحجة، ونحوها</label>
+                <div><span class="lab">النسخة الاحتياطية</span><div class="acts"><button class="btn" data-do="backup">تنزيل نسخة</button><button class="btn" data-do="restore">استعادة نسخة</button></div></div>
+                <div class="acts"><button class="btn go" id="s-save">حفظ</button></div>`);
+            $('#s-save').onclick = () => {
+                const g = (id) => { const v = $('#' + id).value.trim(); return v === '' ? undefined : Math.max(0, Math.round(+v)); }, put = (o, k, v) => { if (v === undefined) delete o[k]; else o[k] = v; };
+                const s = copy(S); s.annual = g('s-annual') ?? 36; s.weekend = $('#s-week').value; s.cap = +$('#s-cap').value; s.dots = $('#s-dots').checked;
+                ys.forEach(y => put(s.years, y, g('s-y' + y))); prev.forEach(y => put(s.carry, y, g('s-c' + y) || undefined)); put(s.carry, 'old', g('s-cold') || undefined); [...prev, ...ys].forEach(y => put(s.defer, y, $('#s-d' + y).checked ? 1 : undefined));
+                close(); commit(d => { d.settings = s; }, 'حُفظت الإعدادات');
+            };
+        };
+
+        /* ------------------------------ النسخة الاحتياطية ------------------------------ */
+        const backup = () => {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'hejaili-calendar', v: 1, saved: new Date().toISOString(), data }, null, 1)], { type: 'application/json' }));
+            a.download = `calendar-backup-${iso(todayNum())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        };
+        const restore = () => {
+            const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.id = 'file'; f.hidden = true; document.body.append(f);
+            f.onchange = async () => {
+                let d = null; try { const j = JSON.parse(await f.files[0].text()); if (j.app === 'hejaili-calendar' && j.data) d = R.clean(j.data); } catch (e) { } f.remove();
+                if (!d) return toast('هذا الملف ليس نسخة احتياطية من التقويم');
+                const c = (x) => `الفترات: ${Object.keys(x.periods).length}، وأرصدة التعويضية: ${Object.keys(x.credits).length}`;
+                sheet(`${head('استعادة نسخة')}<p>في الملف: ${c(d)}.<br>وعندك الآن: ${c(data)}.</p><p>ما في الملف يحل محل ما عندك كله، في هذا الجهاز وفي حسابك. ويمكنك التراجع بعدها مباشرة.</p><div class="acts"><button class="btn go" id="r-go">استعد النسخة</button><button class="btn" data-do="close">إلغاء</button></div>`);
+                $('#r-go').onclick = () => { close(); commit(x => SECTIONS.forEach(s => { x[s] = d[s]; }), 'استُعيدت النسخة'); };
+            };
+            f.click();
+        };
+
+        /* ------------------------------ الأدوات ------------------------------ */
+        const tool = (id, en, ar, body, draw) => {
+            const el = document.createElement('details'); el.className = 'card'; el.id = 't-' + id;
+            el.innerHTML = `<summary><em lang="en">${en}</em><small>${ar}</small>${icon('down')}</summary><div class="in">${body}</div>`; $('#tools').append(el);
+            const t = { el, draw: () => { if (el.open) draw(el); } }; el.addEventListener('toggle', () => t.draw()); return t;
+        };
+        const yearSel = (id, y) => `<select id="${id}" aria-label="السنة">${Object.keys(C.years).map(k => `<option value="${k}" ${+k === y ? 'selected' : ''}>${k} · ${esc(nameOf(k))}</option>`).join('')}</select>`;
+        let wi = null, sumText = '';
+        const tools = [
+            tool('whatif', 'What If', 'ماذا لو أخذت إجازة؟', `<div class="chips" role="radiogroup" aria-label="النوع" id="w-t"><button class="chip c-annual" role="radio" data-t="annual">🌴 اعتيادية</button><button class="chip c-comp" role="radio" data-t="comp">🔁 تعويضية</button></div><div class="two"><div><span class="lab">من</span><div id="w-a"></div></div><div><span class="lab">إلى</span><div id="w-b"></div></div></div><div id="w-c" aria-live="polite"></div><div class="acts"><button class="btn" id="w-go">سجّلها</button></div>`, () => {
+                const show = () => { $$('#w-t button').forEach(b => b.setAttribute('aria-checked', b.dataset.t === wi.t)); const { x, html } = calc({ t: wi.t, a: iso(wi.a), b: iso(wi.b), s: 'plan' }); $('#w-c').innerHTML = html + (x.over.length ? `<p class="warn">تتداخل مع ${x.over.map(q => label(q)).join('، و')}.</p>` : ''); };
+                if (!wi) { let a = inRange(today + 1); while (R.dow(a) !== 0 && a < K.shown.b) a++; wi = { t: 'annual', a, b: Math.min(a + 4, K.shown.b) }; }
+                const A = picker($('#w-a'), wi.a, n => { const len = wi.b - wi.a; wi.a = n; if (wi.b < n) { wi.b = Math.min(n + len, K.shown.b); B.set(wi.b); } show(); }), B = picker($('#w-b'), wi.b, n => { wi.b = n; if (n < wi.a) { wi.a = n; A.set(n); } show(); });
+                $('#w-t').onclick = (e) => { const b = e.target.closest('button'); if (b) { wi.t = b.dataset.t; show(); } }; $('#w-go').onclick = () => editPeriod({ t: wi.t, a: iso(wi.a), b: iso(wi.b) }); show();
+            }),
+            tool('best', 'Best Times', 'أقل خصم لأطول راحة', `<div class="two"><div class="f"><label for="b-y">السنة</label><div id="b-ys"></div></div><div class="f"><label for="b-n">أكثر ما تخصمه</label><select id="b-n">${[1, 2, 3, 4, 5, 7, 10, 15].map(n => `<option value="${n}" ${n === 5 ? 'selected' : ''}>${days(n)}</option>`).join('')}</select></div></div><div id="b-r" aria-live="polite"></div>`, () => {
+                const y = +($('#b-y')?.value || cur.y); $('#b-ys').innerHTML = yearSel('b-y', y);
+                const show = () => { const L = R.best(K, data, +$('#b-y').value, +$('#b-n').value, today + 1); $('#b-r').innerHTML = L.length ? `<ul class="up" style="padding:0">${L.map(x => `<li><span>${R.OFF[x.k]}: راحة ${days(x.rest.n, 1)} بخصم ${days(x.cost, 1)}<small>الإجازة ${hspan(x.a, x.b)} (${gspan(x.a, x.b, false)})<br>والعطلة وحدها ${days(x.base)}${x.cost < R.SMALL ? '. وهي من المتفرقة' : ''}</small></span><span class="when"><button class="chip" style="width:auto" data-do="take" data-a="${x.a}" data-b="${x.b}">سجّلها</button></span></li>`).join('')}</ul>` : '<p class="soft">لا عطل رسمية قادمة في هذه السنة.</p>'; };
+                $('#b-y').onchange = $('#b-n').onchange = show; show();
+            }),
+            tool('summary', 'Summary', 'ملخص السنة', `<div id="y-ys"></div><div id="y-r" style="overflow-x:auto"></div><div class="acts"><button class="btn" id="y-copy">نسخ</button><button class="btn" id="y-print">طباعة</button></div>`, () => {
+                const y = +($('#y-y')?.value || cur.y); $('#y-ys').innerHTML = yearSel('y-y', y);
+                const show = () => { const s = summaryOf(+$('#y-y').value); $('#y-r').innerHTML = s.html; $('#paper').innerHTML = `<h1>${s.title}</h1>${s.html}`; sumText = s.text; };
+                $('#y-y').onchange = show; show();
+                $('#y-copy').onclick = async () => { try { await navigator.clipboard.writeText(sumText); toast('نُسخ الملخص'); } catch (e) { toast('تعذر النسخ في هذا المتصفح'); } }; $('#y-print').onclick = () => print();
+            }),
+            tool('convert', 'Converter', 'هجري إلى ميلادي، وعكسه', `<div><span class="lab">من الهجري</span><div id="v-h"></div></div><div class="f"><label for="v-g">من الميلادي</label><input class="inp" type="date" id="v-g"></div><p id="v-r" class="calc" aria-live="polite"></p>`, () => {
+                const g = $('#v-g'); let n = g.value ? num(g.value) : inRange(today); if (!K.inside(n)) n = inRange(today); g.min = iso(K.first); g.max = iso(K.lastDay); g.value = iso(n);
+                const show = (v) => { n = v; const h = K.toHijri(n); $('#v-r').innerHTML = `<b>${hij(n, { w: true })}هـ</b>${est(h.y, h.m) ? ' <span class="tag">تقديري</span>' : ''}<br>${greg(n)}`; };
+                const H = picker($('#v-h'), n, v => { g.value = iso(v); show(v); }, [K.first, K.lastDay]); show(n);
+                g.onchange = () => { if (!g.value) return; const v = num(g.value); if (!K.inside(v)) { $('#v-r').textContent = `خارج ما في التقويم: من ${greg(K.first)} إلى ${greg(K.lastDay)}`; return; } H.set(v); show(v); };
+            }),
+            tool('dates', 'Occasions', 'متى توافق في السنوات الست؟', `<select id="o-s" aria-label="المناسبة">${C.OCC.map(o => `<option value="${o.id}" ${o.id === 'ramadan' ? 'selected' : ''}>${o.ar}</option>`).join('')}</select><div id="o-r" style="overflow-x:auto"></div>`, () => {
+                const show = () => { const id = $('#o-s').value, L = K.spans.filter(s => s.o.id === id && s.a >= K.shown.a && s.a <= K.shown.b && (id !== 'white-days' || s.b >= today)).slice(0, 12); $('#o-r').innerHTML = `<table><tbody>${L.map(s => `<tr><td>${hspan(s.a, s.b)}</td><td>${s.a === s.b ? C.DAYS[R.dow(s.a)] + ' ' : ''}${gspan(s.a, s.b)}</td></tr>`).join('')}</tbody></table>`; };
+                $('#o-s').onchange = show; show();
+            }),
+            tool('rules', 'Rules', 'كيف تُحسب؟', `<ul style="padding-inline-start:20px;display:grid;gap:6px;line-height:1.7">
+                <li>الاعتيادية 36 يومًا عن كل سنة (المادة 130)، وتُضاف هنا في 1 محرم.</li>
+                <li>يُتمتع برصيد السنة خلال ثلاث سنوات من نهايتها. ويؤجل إلى سنة رابعة بموافقة الجهة، وإلا سقط (131).</li>
+                <li>لا تقل الفترة عن خمسة أيام. ويجوز أقل منها بما لا يتجاوز عشرة أيام في السنة (131).</li>
+                <li>أكثر ما يؤخذ من الرصيد في السنة 108 أيام، و144 لمن بلغت خدمته 25 سنة أو عمره 50 (132).</li>
+                <li>عطلة العيدين واليوم الوطني ويوم التأسيس داخل الإجازة لا تُحسب منها (160).</li>
+                <li>إذا وافق اليوم الوطني أو يوم التأسيس السبت عُوّض بالأحد، أو الجمعة عُوّض بالخميس، ما لم يوافق عطلة أخرى (127).</li>
+                <li>يوم العمل الواحد بين عطلتين رسميتين عطلة (128). ولم يُذكر في المادة 160، ويُعامل هنا كالعطلة فلا يُخصم.</li>
+                <li>الجمعة والسبت وسط الإجازة: لا نص صريح في اللائحة، فاختر طريقة جهتك من الإعدادات.</li>
+                <li>التعويضية يوم بيوم، ويوم العيد واليومان بعده بيومين. وتؤخذ خلال سنة من نهاية التكليف (129).</li>
+                <li>المرضية في كل أربع سنوات: ستة أشهر براتب كامل، ثم ستة بنصفه، ثم سنة بربعه. وتبدأ الأربع من أول إجازة مرضية (141). وللأمراض الخطيرة وإصابة العمل أحكام أخرى.</li>
+                <li>الغياب بعذر تقبله الجهة يجوز حسمه من الاعتيادية، فإن لم يكن رصيد فبلا راتب (156). وتُحسب هنا أيام العمل وحدها.</li>
+                <li>المرضية والانتداب والتدريب والمهمة: كل الأيام بين التاريخين.</li></ul>`, () => { })
+        ];
+        const summaryOf = (y) => {
+            const S = R.summary(K, data, y), A = R.annual(K, data, today), pot = A.pots.find(p => p.key === y), rows = [], lines = [];
+            [...Object.keys(R.TYPES).filter(t => t !== 'absence'), ...Object.keys(R.ABSENCE).map(x => 'absence:' + x)].forEach(k => { const r = S[k]; if (!r) return; const [t, x] = k.split(':'), name = R.TYPES[t].ar + (x ? `: ${R.ABSENCE[x]}` : ''); rows.push(`<tr><td>${name}</td><td class="n">${r.doneN}</td><td class="n">${r.done}</td><td class="n">${r.plan || ''}</td></tr>`); lines.push([name, r.doneN, r.done, r.plan].join('\t')); });
+            const list = Object.values(S).flatMap(r => r.list).sort((a, b) => a.a < b.a ? -1 : 1), sm = R.scattered(K, data, y), ill = R.sick(K, data, today), title = `ملخص ${y}هـ · ${esc(nameOf(y))}`;
+            const facts = [`رصيد ${y}: المستحق ${pot.n}، والمأخوذ ${pot.done}، والمخطط ${pot.plan}، والباقي ${pot.left}.`, `المتفرقة: ${sm.all} من ${R.SMALL_MAX}.`, ...(ill.now ? [`المرضية في أربع السنوات التي بدأت ${hij(ill.now.a)}: ${days(ill.now.n)}.`] : [])];
+            const html = rows.length ? `<table><thead><tr><th>النوع</th><th class="n">الفترات</th><th class="n">الأيام</th><th class="n">المخطط</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+                <h2 style="margin-top:12px">الفترات</h2><table><tbody>${list.map(p => `<tr><td>${label(p)}${p.s === 'plan' ? ' (مخطط لها)' : ''}${p.n ? `<br><small>${esc(p.n)}</small>` : ''}</td><td>${hspan(num(p.a), num(p.b))}<br><small>${gspan(num(p.a), num(p.b))}</small></td><td class="n">${p.days}</td></tr>`).join('')}</tbody></table>` : '<p class="soft">لا فترات مسجلة في هذه السنة.</p>';
+            return { title, html: html + `<p style="margin-top:10px">${facts.join('<br>')}</p>`, text: [`ملخص ${y}هـ · ${nameOf(y)}`, '', 'النوع\tالفترات\tالأيام\tالمخطط', ...lines, '', ...list.map(p => `${label(p)}${p.s === 'plan' ? ' (مخطط لها)' : ''}\t${hspan(num(p.a), num(p.b))}\t${days(p.days)}${p.n ? '\t' + p.n : ''}`), '', ...facts].join('\n') };
+        };
+
+        /* ------------------------------ رسالة قصيرة وتراجع ------------------------------ */
+        let clock = 0;
+        function toast(t, undo) { const T = $('#toast'); clearTimeout(clock); T.innerHTML = `<span>${esc(t)}</span>${undo ? '<button>تراجع</button>' : ''}`; T.hidden = false; if (undo) $('button', T).onclick = () => { T.hidden = true; undo(); }; clock = setTimeout(() => { T.hidden = true; }, undo ? 9000 : 4500); }
+
+        /* ------------------------------ الضغط ------------------------------ */
+        const choose = (a, b) => { if (a > b) [a, b] = [b, a]; pick = null; editPeriod({ a: iso(a), b: iso(b) }); if (view === 'month') drawMonth(); };
+        const tapDay = (n) => {
+            if (pick !== null) return choose(pick, n);
+            const here = (per.get(n) || []).map(x => x.p);
+            if (here.length === 1) return editAsk(here[0], n);
+            if (here.length) return sheet(`${head(hij(n, { w: true }))}${here.map(p => `<button class="chip c-${p.t}" style="min-height:52px" data-do="edit" data-id="${p.id}"><i class="key fill c-${p.t} ${p.s}"></i>${label(p)}: ${hspan(num(p.a), num(p.b))}</button>`).join('')}<button class="btn" data-do="from" data-n="${n}">سجّل فترة تبدأ من هذا اليوم</button>`);
+            pick = n; drawMonth();
+        };
+        const editAsk = (p, n) => { const { id, ...v } = p; editPeriod(v, id); const b = document.createElement('button'); b.className = 'btn'; b.dataset.do = 'from'; b.dataset.n = n; b.textContent = 'فترة أخرى من هذا اليوم'; $('.acts', D).before(b); };
+        const acts = {
+            step: (e) => step(+e.d), year: (e) => { const y = cur.y + +e.d; if (y >= C.first && y <= C.last) go(y, cur.m); }, today: () => { const h = K.toHijri(inRange(today)); go(h.y, h.m); }, open: (e) => go(cur.y, +e.m, 'month'),
+            new: () => { const n = inRange(today); editPeriod({ a: iso(n), b: iso(n) }); }, one: () => choose(pick, pick), unpick: () => { pick = null; drawMonth(); }, from: (e) => { const n = +e.n; close(); pick = n; if (view !== 'month') view = 'month'; render(); },
+            edit: (e) => { const p = data.periods[e.id]; if (p) editPeriod(p, e.id); }, finish: (e) => commit(d => { if (d.periods[e.id]) d.periods[e.id].s = 'done'; }, 'صارت «تمت»'),
+            credit: (e) => editCredit(e.id), names: editNames, settings, backup, restore, close, only: (e) => { only = e.k; drawNext(); }, take: (e) => editPeriod({ t: 'annual', a: iso(+e.a), b: iso(+e.b) }),
+            'month-start': (e) => monthStart(e.k), shift: (e) => { if (D.open) close(); commit(d => { if (+e.v) d.shifts[e.k] = +e.v; else delete d.shifts[e.k]; }, 'عُدّلت بداية الشهر'); }
+        };
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-do]'); if (b && !b.disabled) return acts[b.dataset.do](b.dataset);
+            const t = e.target.closest('[data-view]'); if (t) { view = t.dataset.view; if (view !== 'month') pick = null; render(); return address(); }
+            const c = e.target.closest('.day'); if (c) { if (skip) { skip = false; return; } tapDay(+c.dataset.n); }
+        });
+        // السحب بالفأرة على الكمبيوتر
+        const paint = (a, b) => $$('.day').forEach(x => x.classList.toggle('sel', +x.dataset.n >= Math.min(a, b) && +x.dataset.n <= Math.max(a, b)));
+        document.addEventListener('pointerdown', (e) => { skip = false; const c = e.pointerType === 'mouse' && e.button === 0 && e.target.closest('.day'); drag = c ? { a: +c.dataset.n, b: +c.dataset.n } : null; });
+        document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const c = e.target.closest?.('.day'); if (!c) return; const n = +c.dataset.n; if (drag && e.buttons === 1) { drag.b = n; if (drag.a !== n || drag.moved) { drag.moved = true; paint(pick ?? drag.a, n); } } else if (pick !== null) paint(pick, n); });
+        document.addEventListener('pointerup', () => { if (drag && drag.moved && drag.a !== drag.b) { skip = true; const { a, b } = drag; drag = null; choose(pick ?? a, b); setTimeout(() => { skip = false; }, 50); } else { if (drag?.moved) paint(pick ?? -1, pick ?? -1); drag = null; } });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && pick !== null && !D.open) { pick = null; drawMonth(); }
+            const c = document.activeElement?.closest?.('.day'); if (!c || D.open) return; const d = { ArrowLeft: 1, ArrowRight: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]; if (!d) return;
+            const t = $(`.day[data-n="${+c.dataset.n + d}"]`); if (t) { e.preventDefault(); t.focus(); }
+        });
+
+        /* ------------------------------ الرابط والبداية ------------------------------ */
+        // #1448-9 شهر · #year-1449 سنة · #upcoming القادم · #occ-ramadan مناسبة · #tool-whatif أداة
+        const route = () => {
+            const h = decodeURIComponent(location.hash.slice(1)); let q;
+            if ((q = h.match(/^(\d{4})-(\d{1,2})$/)) && C.years[q[1]] && q[2] >= 1 && q[2] <= 12) { cur = { y: +q[1], m: +q[2] }; view = 'month'; }
+            else if ((q = h.match(/^year-(\d{4})$/)) && C.years[q[1]]) { cur.y = +q[1]; view = 'year'; }
+            else if (h === 'upcoming') view = 'upcoming';
+            else if ((q = h.match(/^(occ|tool)-([a-z-]+)$/))) { const el = $('#t-' + (q[1] === 'occ' ? 'dates' : q[2])); if (el) { if (q[1] === 'occ' && C.OCC.some(o => o.id === q[2])) $('#o-s').value = q[2]; el.open = true; requestAnimationFrame(() => el.scrollIntoView({ block: 'center' })); } }
+            render();
+        };
+        addEventListener('hashchange', route); route();
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && today !== todayNum()) { today = todayNum(); render(); } });
+        addEventListener('storage', (e) => { if (e.key === KEY && !D.open) { data = load(); refresh(); } });
+
+        // المزامنة بالحساب. وإن تعذرت بقي كل شيء في الجهاز
+        let tries = 0;
+        const connect = async () => {
+            if (sync) return;
+            try {
+                const { startSync } = await import('./site-sync.js' + (tries ? '?r=' + tries : ''));
+                sync = startSync({ id: 'calendar', localKey: KEY, defaults: R.blank(), savedAt: +localStorage.getItem(AT) || 0, status: $('#sync'), read: () => data, write: (d) => { data = R.clean(d); store(); refresh(); }, busy: () => D.open || pick !== null || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) });
+            } catch (e) { tries++; $('#sync').textContent = 'غير متزامن · محفوظ في هذا الجهاز فقط'; $('#sync').style.color = '#b45309'; }
+        };
+        connect(); addEventListener('online', connect);
+    })();
+    </script>
+</body>
+</html>
