@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "5cf3aee7d0bb";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "d3734a9978dc";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
