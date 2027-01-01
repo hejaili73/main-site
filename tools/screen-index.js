@@ -21,8 +21,8 @@ const words = (s) => (String(s || '').match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu) 
 const LIST = 'tools/screen-candidates.tsv', KN = { m: 'فيلم', s: 'مسلسل', d: 'وثائقي' };
 const cand = new Map(read(LIST).split('\n').filter(l => l && l[0] !== '#').map(l => l.split('\t')).map(r => [r[0], r]));
 
-const ALWAYS = ['id', 'k', 'ar', 'y', 'dir', 'sit', 'len', 'co', 'lg', 'line', 'story', 'when', 'at', 'tr', 'tw', 'ok', 'shot', 'fun', 'aw', 'said', 'crit', 'wn', 'fam', 'next'];
-const DOC = ['made', 'voice', 'took', 'found', 'acc'], KNOWN = new Set([...ALWAYS, ...DOC, 'orig', 'y2', 'cast', 'eps', 'end', 't', 'ev', 'ch', 'hi', 'bud', 'gro', 'money', 'img', 'v', 's', 'l', 'fiq', 'see']);
+const ALWAYS = ['id', 'k', 'ar', 'y', 'dir', 'sit', 'len', 'co', 'lg', 'line', 'story', 'when', 'at', 'tr', 'tw', 'ok', 'aw', 'wn', 'fam', 'next'];
+const DOC = ['made', 'voice', 'took', 'found', 'acc'], KNOWN = new Set([...ALWAYS, ...DOC, 'shot', 'fun', 'said', 'crit', 'orig', 'y2', 'cast', 'eps', 'end', 't', 'ev', 'ch', 'hi', 'bud', 'gro', 'money', 'img', 'v', 's', 'l', 'fiq', 'see']);
 const RESERVED = new Set([...S.TABS.map(t => t[0]), 'compare', 'quiz', ...S.SHELVES.map(s => 'shelf-' + s.id)]);
 
 S.SHELVES.forEach((s, si) => s.files.forEach((f, fi) => {
