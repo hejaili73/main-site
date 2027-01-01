@@ -416,9 +416,9 @@
             const zakat = ({ cash = 0, stocks = 0, trade = 0, debts = 0, silver = 0, gold = [], goldPrice = 0, silverPrice = 0, basis = 'silver', scale = 'a' }) => {
                 const N = NISAB[scale], pure = gold.reduce((n, [g, k]) => n + g * k / 24, 0), parts = [['النقد والمدخرات', cash], ['الذهب', pure * goldPrice], ['الفضة', silver * silverPrice], ['الأسهم', stocks], ['عروض التجارة', trade], ['الديون المرجوة', debts]], total = parts.reduce((n, x) => n + x[1], 0);
                 const need = []; if ((pure || basis === 'gold') && !goldPrice) need.push('سعر جرام الذهب'); if ((silver || basis === 'silver') && !silverPrice) need.push('سعر جرام الفضة');
-                const nisab = N[basis] * (basis === 'gold' ? goldPrice : silverPrice); let base = total >= nisab ? total : 0, alone = '';
+                const nisab = N[basis] * (basis === 'gold' ? goldPrice : silverPrice); const at = (x, y) => x >= y - 1e-6; let base = at(total, nisab) ? total : 0, alone = '';
                 // قد يبلغ الذهب أو الفضة نصابه بوزنه ولو لم يبلغ المجموع النصاب المختار
-                if (!base && pure >= N.gold) { base += pure * goldPrice; alone = 'الذهب وحده بلغ نصابه بالوزن'; } if (!base && silver >= N.silver) { base += silver * silverPrice; alone = 'الفضة وحدها بلغت نصابها بالوزن'; }
+                if (!base && at(pure, N.gold)) { base += pure * goldPrice; alone = 'الذهب وحده بلغ نصابه بالوزن'; } if (!base && at(silver, N.silver)) { base += silver * silverPrice; alone = 'الفضة وحدها بلغت نصابها بالوزن'; }
                 return { need, pure, parts, total, nisab, grams: N[basis], base, alone, due: base * RATE };
             };
             const money = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -437,7 +437,7 @@
                     <section class="d-card p-5 grid sm:grid-cols-2 gap-5"><h2 class="sec-h sm:col-span-2">النصاب</h2><div class="fld"><span class="cap">يُحسب على</span><div class="seg"><button class="chip" data-basis="silver" aria-pressed="true">الفضة</button><button class="chip" data-basis="gold" aria-pressed="false">الذهب</button></div><small>الفضة هي المعتمدة في دليل الهيئة وعند ابن باز واللجنة، لأنها أدنى النصابين.</small></div>
                     <div class="fld"><span class="cap">التقدير بالجرام</span><div class="seg"><button class="chip" data-scale="a" aria-pressed="true">85 ذهبًا و595 فضة</button><button class="chip" data-scale="b" aria-pressed="false">92 ذهبًا و644 فضة</button></div><small>الأول لهيئة الزكاة وابن عثيمين، والثاني لابن باز.</small></div></section>
                     <div id="out" aria-live="polite"></div>
-                    <div class="d-card p-5 text-[17px] leading-loose"><p>الديون التي عليك لا تُخصم عند ابن باز وابن عثيمين واللجنة والهيئة. <a class="underline underline-offset-4" href="#zakat/duyun/alayka">تفصيلها</a></p><p>الحساب للسنة الهجرية. والزروع والأنعام لها <a class="underline underline-offset-4" href="#zakat/zuru">حساب آخر</a>.</p><button class="chip mt-3" data-wipe><i class="fa-solid fa-eraser"></i>امسح الأرقام</button></div></div>
+                    <div class="d-card p-5 text-[17px] leading-loose"><p>الديون التي عليك لا تُخصم عند ابن باز وابن عثيمين واللجنة والهيئة. <a class="underline underline-offset-4" href="#zakat/duyun/alayka">تفصيلها</a></p><p>الحاسبة تضم الذهب إلى الفضة، وهو قول ابن باز والجمهور. ولا يضمهما ابن عثيمين. <a class="underline underline-offset-4" href="#zakat/shurut/damm">تفصيله</a></p><p>الحول سنة هجرية، ولا يُحسب بالميلادية. والزروع والأنعام لها <a class="underline underline-offset-4" href="#zakat/zuru">حساب آخر</a>.</p><button class="chip mt-3" data-wipe><i class="fa-solid fa-eraser"></i>امسح الأرقام</button></div></div>
                     <p class="mt-8"><a class="chip" href="#zakat"><i class="fa-solid fa-chevron-right text-xs"></i>أبواب الزكاة</a></p></div>`;
                 compute();
             };
