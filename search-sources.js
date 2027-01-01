@@ -458,6 +458,13 @@
                 ...[['drops', 'كم هبط؟ وكم احتاج ليعود؟', 'هبوط الأسواق وعودتها بمقياس واحد'], ['compare', 'مقارنة أزمتين', 'ما اشتركتا فيه وما افترقتا'], ['back', 'حساب العودة بعد الهبوط', 'كم يجب أن يرتفع الثمن ليعود؟']].map(([id, ar, sum]) => ({ id: 'tool/' + id, ar, kind: 'أداة', sum }))
             ]; } },
 
+        // معجم المصطلحات: كل مصطلح بطاقة. وأرقامه من ثلاثة ملفات، فلا يُكرر رقم
+        { key: 'terms', ar: 'معجم المصطلحات الاقتصادية', en: 'Glossary', group: 'other', page: 'economy-terms.html', kind: 'مصطلح اقتصادي', late: true, files: ['economy-numbers-currencies.js', 'economy-numbers-crises.js', 'economy-numbers-terms.js', 'economy-terms.js'],
+            cards: (w) => { const T = w.TERMS, V = { '': w.ECO_TRM.V, cur: w.ECO_CUR.V, cri: w.ECO_CRI.V }; T.check(w.ECO_TRM, w.ECO_CUR, w.ECO_CRI); const said = (s) => String(s || '').replace(/\{\{(?:(\w+):)?(\w+)(\.y)?\}\}/g, (m, f, k, y) => { const v = V[f || ''][k]; return y ? v.y : v.v + (v.u || ''); }); return [
+                ...T.list.map(t => ({ id: t.id, ar: t.ar, en: t.en, aka: t.aka ? [t.aka] : [], sum: t.d, body: [t.x, t.w, t.m, said(t.n), t.sh || '', t.h || '', t.near.map(n => n[1])] })),
+                { id: 'quiz', ar: 'اختبار المصطلحات الاقتصادية', kind: 'أداة', sum: 'عشرة أسئلة: تقرأ المثال وتختار المصطلح' }
+            ]; } },
+
         // الأفلام والمسلسلات والوثائقيات: في الفهرس العنوان والسطر والمخرج. وبطاقة العمل تُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في screen-data.js بلا تعديل هنا
         { key: 'screen', ar: 'الأفلام والمسلسلات والوثائقيات', en: 'Movies & Series', group: 'other', page: 'screen.html', kind: 'فيلم', late: true, files: ['screen-data.js'],
             units: (w) => { const S = w.SCREEN; return [

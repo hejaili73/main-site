@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>معجم المصطلحات الاقتصادية | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== المعجم ===== */
+        :root { --ac: #4D5730; --ac-bg: #E6E8DC; --ac-bd: #CACFB8; --aya: #1f5b43; --k1: #3f51c4; --k2: #b87a00; --k3: #1787a8; --k4: #d0562f; --k5: #14865a; }
+        html { color-scheme: light; scroll-padding-top: 76px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--ac); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main.wrap { flex: 1 0 auto; padding-top: 22px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; text-wrap: balance; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 18px; scrollbar-width: none; justify-content: safe center; } .tabs::-webkit-scrollbar, .scroll::-webkit-scrollbar { display: none; }
+        .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--ac-bg); border-color: var(--ac-bd); color: var(--ac); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); line-height: 1.5; }
+        .btn:hover { border-color: var(--ac); background: var(--surface-alt); } .btn[aria-pressed="true"], .btn[aria-current] { background: var(--ac-bg); border-color: var(--ac); color: var(--ac); } .btn i { font-size: 14px; } .btn.full { background: var(--ac); border-color: var(--ac); color: #fffaf0; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, path:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+        .lnk { color: var(--ac); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ac-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .panel { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); padding: 18px 20px; box-shadow: 0 1px 3px var(--shadow); }
+        .in { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; }
+        label.f { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); } label.f .in { margin-top: 5px; color: var(--ink-strong); font-size: 18px; }
+        .none, .wait { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; }
+
+        .cap, .hero p.cap { font-size: 15px; line-height: 1.8; color: var(--ink-soft); margin-top: 8px; } @media (min-width: 920px) { .hero { grid-template-columns: 5fr 6fr; gap: 44px; padding-bottom: 34px; } }
+        .grp { margin-top: 26px; } .grp h2 { font-size: 20px; margin-bottom: 10px; } .chs { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; } @media (min-width: 760px) { .chs { grid-template-columns: 1fr 1fr; } .chs > a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+        .chs a { background: var(--surface); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; } .chs a:hover { background: #fffdf7; } .chs .ic { width: 42px; height: 42px; border-radius: 50%; background: var(--ac-bg); border: 1px solid var(--ac-bd); color: var(--ac); display: grid; place-items: center; font-size: 16px; flex: none; margin-top: 2px; } .chs h3 { font-size: 18.5px; line-height: 1.5; } .chs p { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); } .chs a > div { min-width: 0; } .chs small { color: var(--ac); font-weight: 700; font-size: 13.5px; }
+
+        /* القراءة */
+        .one { max-width: 800px; margin: 0 auto; } .one.wide { max-width: 1060px; } .top h1 { font-size: clamp(29px, 6vw, 42px); line-height: 1.35; } .top p { font-size: 18px; line-height: 1.85; color: var(--ink-soft); margin-top: 4px; } .top .mt { font-size: 14.5px; font-weight: 700; color: var(--ac); margin-top: 6px; } .jump { margin: 16px 0 6px; } .jump button { font-size: 14.5px; min-height: 40px; padding: 0 13px; white-space: nowrap; }
+        .txt > * + * { margin-top: 14px; } .txt p, .txt li { font-size: 18px; line-height: 2; overflow-wrap: anywhere; } .txt h2 { font-size: 24px; margin-top: 38px; scroll-margin-top: 76px; } .txt strong { color: var(--ink-strong); font-weight: 800; }
+        ul.pts { list-style: none; padding: 0; } ul.pts li { position: relative; padding-right: 20px; } ul.pts li + li { margin-top: 6px; } ul.pts li::before { content: ""; position: absolute; right: 2px; top: .86em; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); }
+        ol.stp { list-style: none; padding: 0; counter-reset: s; } ol.stp li { counter-increment: s; position: relative; padding: 0 46px 18px 0; } ol.stp li:last-child { padding-bottom: 0; } ol.stp li::before { content: counter(s); position: absolute; right: 0; top: 3px; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ac-bd); color: var(--ac); font: 800 15px/26px 'Inter', sans-serif; text-align: center; } ol.stp li:not(:last-child)::after { content: ""; position: absolute; right: 14px; top: 38px; bottom: -1px; width: 2px; background: var(--ac-bd); } ol.stp b { display: block; color: var(--ink-strong); font-size: 18px; line-height: 1.8; } ol.stp span { display: block; }
+        .tale { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px 18px; } .tale h3 { font-size: 20px; color: var(--ac); } .tale .g { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); display: block; margin-top: 8px; } .tale .g i { margin-left: 6px; }
+        .note { background: var(--surface-alt); border: 1px dashed var(--border-strong); border-radius: 14px; padding: 12px 16px; } .txt .note p { font-size: 16.5px; line-height: 1.9; }
+        .say { padding: 4px 22px 4px 0; border-right: 3px solid var(--ac-bd); } .txt .say p { font-size: 20px; line-height: 2; color: var(--ink-strong); font-weight: 500; } .say cite { font-style: normal; font-size: 15px; color: var(--ink-soft); font-weight: 600; display: block; margin-top: 2px; }
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; color: var(--aya); font-size: 1.1em; line-height: 2.1; } .vers { text-align: center; padding: 8px 4px; } .vers .aya { font-size: 25px; line-height: 2.3; display: block; } .vers cite, .hdt cite { font-style: normal; font-size: 14.5px; color: var(--ink-soft); font-weight: 600; display: block; line-height: 1.8; } .hdt { text-align: center; padding: 6px 4px; } .txt .hdt p { font-family: 'Amiri', serif; font-size: 24px; line-height: 2; color: var(--ink-strong); }
+        .poem { text-align: center; font-family: 'Amiri', serif; } .poem div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; font-size: 22px; line-height: 2.1; color: var(--ink-strong); } .poem div span:first-child { text-align: left; } .poem div span:last-child { text-align: right; } .poem cite { font: 600 14.5px 'Tajawal', sans-serif; color: var(--ink-soft); } @media (max-width: 620px) { .poem div { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; } .poem div span:first-child { text-align: right; } .poem div span:last-child { text-align: left; } }
+        .two { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; } .two > div { background: var(--surface); padding: 14px 18px 16px; } .two h3 { font-size: 18px; margin-bottom: 4px; } .txt .two li { font-size: 17px; line-height: 1.9; } @media (min-width: 720px) { .two { grid-template-columns: 1fr 1fr; } }
+
+        .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 36px; } .steps .btn { padding: 8px 14px; max-width: 49%; }
+        .ev h2 { font-size: 23px; } .ev p { font-size: 18px; line-height: 1.95; } .ch { display: grid; gap: 8px; margin-top: 14px; } .ch .btn { justify-content: flex-start; text-align: right; padding: 10px 16px; min-height: 52px; font-size: 16.5px; } .log { margin-top: 14px; display: grid; gap: 6px; font-size: 15.5px; line-height: 1.8; } .log b { color: var(--ink-strong); }
+
+        .hd { padding: 8px 0 16px; max-width: 46em; } .hd h1 { font-size: clamp(34px, 7vw, 54px); line-height: 1.25; } .hd p { font-size: 18px; line-height: 1.9; margin-top: 6px; }
+        .find { position: relative; } .find i { position: absolute; right: 17px; top: 20px; color: var(--ink-soft); } .find .in { min-height: 56px; padding-right: 46px; font-size: 18px; } .btn small { font-weight: 600; opacity: .7; }
+        .day { display: grid; gap: 6px 26px; background: var(--ac-bg); border: 1px solid var(--ac-bd); border-radius: 18px; padding: 16px 22px 18px; margin-top: 14px; } .day:hover { border-color: var(--ac); } .day small { font-size: 14px; font-weight: 700; color: var(--ac); } .day h2 { font-size: 27px; line-height: 1.35; } .day span { font-size: 15px; color: var(--ink-soft); font-weight: 600; } .day p { font-size: 17.5px; line-height: 1.95; } @media (min-width: 760px) { .day { grid-template-columns: 2fr 5fr; align-items: center; } }
+        .grp h2 i { color: var(--ac); font-size: .8em; margin-left: 10px; } .tms { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .tm { background: var(--surface); padding: 12px 18px 14px; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; } .tm:hover { background: #fffdf7; } .tm h3 { font-size: 18.5px; } .tm span { font-size: 14px; color: var(--ink-soft); font-weight: 600; text-align: left; } .tm p { grid-column: 1 / -1; font-size: 16px; line-height: 1.75; color: var(--ink-soft); } @media (min-width: 820px) { .tms { grid-template-columns: 1fr 1fr; } .tms > :last-child:nth-child(odd) { grid-column: 1 / -1; } .ev .tms { grid-template-columns: 1fr; } }
+        .top .en { font-size: 18px; font-weight: 600; text-align: right; margin-top: 0; } .def { font-size: 22px; line-height: 1.85; font-weight: 500; color: var(--ink-strong); margin-top: 12px; } .sh { border-right: 3px solid var(--aya); padding: 2px 18px 2px 0; margin-top: 16px; } .sh h2 { font-size: 15px; color: var(--aya); } .sh p { font-size: 19px; line-height: 1.95; color: var(--ink-strong); }
+        .sec { display: grid; gap: 1px; margin-top: 20px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; } .sec section { background: var(--surface); padding: 14px 20px 16px; } .sec h2 { font-size: 15.5px; color: var(--ac); } .sec p { font-size: 18px; line-height: 1.95; } .sec .er { background: #fbf3ea; } .sec .er h2 { color: #9a4a1c; } .hdt { margin-top: 20px; } .h { font-size: 21px; margin: 28px 0 10px; }
+        .nr { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .nr a { background: var(--surface); padding: 11px 18px 12px; display: grid; gap: 0 18px; } .nr a:hover { background: #fffdf7; } .nr dt { font-weight: 800; font-size: 17.5px; color: var(--ac); } .nr dd { margin: 0; font-size: 17px; line-height: 1.75; } @media (min-width: 640px) { .nr a { grid-template-columns: 1fr 2fr; align-items: baseline; } }
+        .ch .btn:disabled { opacity: 1; cursor: default; color: var(--ink-soft); } .ch .good, .ch .good:disabled { background: #e0efe5; border-color: #14865a; color: #0e5c3e; } .ch .bad, .ch .bad:disabled { background: #f8e2dc; border-color: #b23b2c; color: #8c2c20; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .steps, .jump, .tools, .zoom { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <div id="tabs" class="tabs" role="navigation" aria-label="Glossary"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Economy · Glossary</footer>
+
+    <!-- الأرقام المتغيرة أولًا، ومنها أرقام العملات والأزمات كي لا تُكرر -->
+    <script src="economy-numbers-currencies.js"></script>
+    <script src="economy-numbers-crises.js"></script>
+    <script src="economy-numbers-terms.js"></script>
+    <script src="economy-terms.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const T = window.TERMS, L = T.list, BY = Object.fromEntries(L.map(t => [t.id, t])), TOP = Object.fromEntries(T.TOPICS.map(t => [t[0], t])), $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').trim();
+        const few = (n, one, two, some, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`;
+        const plainNum = (n, d) => n.toLocaleString('en-US', { maximumFractionDigits: d });
+        const V = { '': window.ECO_TRM.V, cur: window.ECO_CUR.V, cri: window.ECO_CRI.V };
+        const token = (k) => { const y = k.endsWith('.y'), [, f, n] = (y ? k.slice(0, -2) : k).match(/^(?:(\w+):)?(\w+)$/), v = V[f || ''][n]; if (!v) throw new Error('رقم غير موجود: ' + k); return y ? `${v.y}، ${v.k}` : typeof v.v === 'number' ? plainNum(v.v, 2) + (v.u || '') : v.v; };
+        const PATH = { c: 'crises.html#', case: 'crises.html#case/', t: 'crises.html#tool/', in: 'in-depth.html#', page: '' };
+        const href = (l) => { const i = l.indexOf(':'); return PATH[l.slice(0, i)] + l.slice(i + 1); };
+        const rich = (t) => esc(t).replace(/\{\{([^}]+)\}\}/g, (m, k) => token(k)).replace(/﴿([^﴾]*)﴾/g, '<span class="aya">﴿$1﴾</span>').replace(/\[\[([a-z]+:[^\]|]+)\|([^\]]*)\]\]/g, (m, l, s) => `<a class="lnk" href="${href(l)}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        // البحث بلا تشكيل ولا همزات ولا «ال»، والاسم قبل الشرح
+        const bare = (s) => fold(s).replace(/ء/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).map(w => /^ال.{2,}/.test(w) ? w.slice(2) : w).filter(Boolean).join(' ');
+        const IX = L.map(t => ({ t, name: bare(t.ar + ' ' + t.en), aka: bare(t.aka), d: bare(t.d), all: bare([t.x, t.w, t.m, (t.sh || []).join(' ')].join(' ')) }));
+        const find = (q) => {
+            const ws = bare(q).split(' ').filter(Boolean); if (!ws.length) return null;
+            return IX.map(x => { let s = 0; for (const w of ws) { const n = ' ' + x.name, r = n.includes(' ' + w + ' ') || n.endsWith(' ' + w) ? 9 : n.includes(' ' + w) ? 6 : (' ' + x.aka + ' ').includes(' ' + w + ' ') ? 7 : (' ' + x.aka).includes(' ' + w) ? 5 : w.length > 2 && x.name.includes(w) ? 4 : x.d.includes(w) ? 2 : w.length > 2 && x.all.includes(w) ? 1 : 0; if (!r) return null; s += r; } return [s - x.name.length / 400, x.t]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+        };
+        const byName = (a, b) => bare(a.ar).localeCompare(bare(b.ar), 'ar');
+        const ui = { q: '', top: '' };
+
+        /* ------------------------------ القائمة ------------------------------ */
+
+        const today = () => { const d = new Date(), n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2027, 0, 1)) / 864e5); return L[(((n * 67) % L.length) + L.length) % L.length]; };
+        const card = (t) => `<a class="tm" href="#${t.id}"><h3>${esc(t.ar)}</h3><span dir="ltr" lang="en">${esc(t.en)}</span><p>${esc(t.d)}</p></a>`;
+        const viewHome = () => {
+            const d = today();
+            view.innerHTML = `<header class="hd"><h1>معجم المصطلحات</h1><p>${L.length} مصطلحًا اقتصاديًا بلغة سهلة. لكل واحد مثال من حياة الناس، وخطأ شائع في فهمه، وما يشبهه ويختلف عنه.</p></header>
+                <div class="find"><i class="fa-solid fa-magnifying-glass"></i><input class="in" id="tq" type="search" autocomplete="off" placeholder="اكتب مصطلحًا، بالعربية أو الإنجليزية" aria-label="ابحث في المعجم" value="${esc(ui.q)}"></div>
+                <div class="scroll" role="group" aria-label="الموضوع" style="margin:12px 0 4px"><button class="btn" data-top="" aria-pressed="${!ui.top}">الكل <small>${L.length}</small></button>${T.TOPICS.map(([k, ar, ic]) => `<button class="btn" data-top="${k}" aria-pressed="${ui.top === k}"><i class="fa-solid ${ic}"></i>${ar} <small>${L.filter(t => t.t === k || t.also === k).length}</small></button>`).join('')}</div>
+                <a class="day" id="td" href="#${d.id}"><div><small>مصطلح اليوم</small><h2>${esc(d.ar)}</h2><span dir="ltr" lang="en">${esc(d.en)}</span></div><p>${rich(d.x).replace(/<\/?a[^>]*>/g, '')}</p></a><div id="tl"></div>`;
+            drawList();
+        };
+        const drawList = () => {
+            const box = $('tl'); if (!box) return; const hit = find(ui.q), ok = (t) => !ui.top || t.t === ui.top || t.also === ui.top, rows = hit ? hit.filter(ok) : L.filter(ok); $('td').hidden = !!(hit || ui.top);
+            document.querySelectorAll('[data-top]').forEach(b => b.setAttribute('aria-pressed', b.dataset.top === ui.top));
+            const else_ = hit && ui.top && !rows.length && hit.length;
+            box.innerHTML = `<p class="cap" aria-live="polite">${hit ? rows.length ? few(rows.length, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة') : '' : ''}</p>${!rows.length ? `<p class="none">${else_ ? `لا نتيجة في هذا الموضوع. وفي غيره ${few(hit.length, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة')}: <button class="btn" data-top="">ابحث في الكل</button>` : 'لا يوجد هذا المصطلح هنا. جرّب كلمة أقصر، أو الاسم بالإنجليزية.'}</p>`
+                : hit ? `<div class="tms">${rows.map(card).join('')}</div>` : T.TOPICS.filter(k => !ui.top || k[0] === ui.top).map(([k, ar, ic]) => `<section class="grp"><h2><i class="fa-solid ${ic}"></i>${ar}</h2><div class="tms">${rows.filter(t => t.t === k || (ui.top && t.also === k)).sort(byName).map(card).join('')}</div></section>`).join('')}`;
+        };
+
+        /* ------------------------------ المصطلح ------------------------------ */
+
+        // فرع لم تُرفع صفحته بعد لا يظهر رابطه
+        const seen = {}, there = (u) => seen[u] || (seen[u] = fetch(u, { method: 'HEAD' }).then(r => r.ok, () => false));
+        const viewTerm = (t) => {
+            const S = L.filter(x => x.t === t.t).sort(byName), i = S.indexOf(t), P = S[i - 1], X = S[i + 1], back = L.filter(x => x !== t && !(t.near || []).some(n => n[0] === x.id) && (x.near || []).some(n => n[0] === t.id));
+            view.innerHTML = `<article class="one"><header class="top"><p class="mt"><a class="lnk" href="#" data-all="${t.t}">${TOP[t.t][1]}</a></p><h1>${esc(t.ar)}</h1><p class="en" dir="ltr" lang="en">${esc(t.en)}</p></header>
+                <p class="def">${rich(t.d)}</p>${t.sh && t.sh[0] ? `<div class="sh"><h2>عند الفقهاء</h2><p>${esc(t.sh[0])}</p></div>` : ''}
+                <div class="sec"><section><h2>مثال</h2><p>${rich(t.x)}</p></section><section><h2>لماذا يهمك؟</h2><p>${rich(t.w)}</p></section>${t.n ? `<section class="nm"><h2>بالأرقام</h2><p>${rich(t.n)}</p></section>` : ''}<section class="er"><h2>خطأ شائع</h2><p>${rich(t.m)}</p></section>${t.sh && t.sh[1] ? `<section><h2>ما فيه من خلاف</h2><p>${rich(t.sh[1])}</p></section>` : ''}</div>
+                ${t.h ? `<div class="hdt"><p>«${esc(t.h[0])}»</p><cite>${esc(t.h[1])}</cite></div>` : ''}
+                <h2 class="h">قريب منه، والفرق</h2><dl class="nr">${t.near.map(([id, d]) => `<a href="#${id}"><dt>${esc(BY[id].ar)}</dt><dd>${rich(d)}</dd></a>`).join('')}</dl>${back.length ? `<p class="cap">ويُذكر مع: ${back.slice(0, 6).map(x => `<a class="lnk" href="#${x.id}">${esc(x.ar)}</a>`).join('، ')}.</p>` : ''}
+                <div class="row" id="br" style="margin-top:22px">${(t.see || []).map(s => `<a class="btn" href="${href(s[0])}"><i class="fa-solid fa-link"></i>${esc(s[1])}</a>`).join('')}</div>
+                <div class="steps">${P ? `<a class="btn" href="#${P.id}"><i class="fa-solid fa-arrow-right"></i>${esc(P.ar)}</a>` : '<span></span>'}${X ? `<a class="btn" href="#${X.id}">${esc(X.ar)}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+            const box = $('br'), B = (t.b || '').split(' ').filter(Boolean).map(k => T.BRANCH[k]);
+            Promise.all(B.map(b => there(b[0]))).then(ok => { if (box.isConnected) box.insertAdjacentHTML('beforeend', B.filter((b, i) => ok[i]).map(b => `<a class="btn" href="${b[0]}"><i class="fa-solid fa-chart-line"></i>فرع ${b[1]}</a>`).join('')); });
+        };
+
+        /* ------------------------------ الاختبار: عشرة أسئلة، والخيارات من الموضوع نفسه ------------------------------ */
+
+        let quiz = null;
+        const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+        // المثال الذي يذكر اسم المصطلح يكشف الجواب، فلا يُسأل به
+        const hides = (t, s) => !bare(t.ar.replace(/\(.*?\)/g, '')).split(' ').some(w => w.length > 2 && bare(s).includes(w.slice(0, Math.max(3, w.length - 1))));
+        const startQuiz = (top) => {
+            const pool = L.filter(t => (!top || t.t === top || t.also === top) && (hides(t, t.d) || hides(t, t.x))), pick = mix(pool).slice(0, 10);
+            quiz = { top, n: 0, ok: 0, miss: [], done: null, q: pick.map(t => { const k = hides(t, t.x) && (Math.random() < .6 || !hides(t, t.d)) ? 'x' : 'd', near = t.near.map(n => BY[n[0]]), same = mix(L.filter(o => o.t === t.t && o !== t && !near.includes(o))), opts = [...mix(near), ...same].filter((o, i, a) => a.indexOf(o) === i && o.ar.replace(/ \(.*/, '') !== t.ar.replace(/ \(.*/, '')).slice(0, 3); return { t, k, opts: mix([t, ...opts]) }; }) };
+        };
+        const viewQuiz = () => { if (!quiz) startQuiz(ui.top); view.innerHTML = `<div class="one"><header class="top"><h1>اختبار قصير</h1><p>عشرة أسئلة: تقرأ التعريف أو المثال، وتختار المصطلح.</p></header><label class="f" style="margin-top:14px">الموضوع<select class="in" id="qt"><option value="">كل المواضيع</option>${T.TOPICS.map(k => `<option value="${k[0]}"${k[0] === quiz.top ? ' selected' : ''}>${k[1]}</option>`).join('')}</select></label><div id="qz" style="margin-top:14px"></div></div>`; drawQuiz(); };
+        const drawQuiz = () => {
+            const o = $('qz'), z = quiz; if (!o) return;
+            if (z.n >= z.q.length) { const s = z.ok, all = z.q.length; o.innerHTML = `<div class="panel ev"><h2>${s} من ${all}</h2><p>${s === all ? 'كلها صحيحة.' : s >= all * .7 ? 'معرفة جيدة. وبقي القليل.' : s >= all * .4 ? 'نصف الطريق. والأخطاء أدناه أحسن مكان لتبدأ.' : 'كل هذه المصطلحات هنا، وقراءة المصطلح أقل من دقيقة.'}</p>${z.miss.length ? `<p style="margin-top:8px">اقرأ ما فاتك:</p><div class="tms" style="margin-top:10px">${z.miss.map(card).join('')}</div>` : ''}<div class="row" style="margin-top:16px"><button class="btn full" data-q="new">اختبار جديد</button></div></div>`; return; }
+            const q = z.q[z.n], d = z.done;
+            o.innerHTML = `<div class="panel ev"><span class="said">السؤال ${z.n + 1} من ${z.q.length} · الصحيح ${z.ok}</span><h2>${q.k === 'x' ? 'ما المصطلح الذي يوضحه هذا المثال؟' : 'ما المصطلح؟'}</h2><p>${rich(q.t[q.k])}</p><div class="ch">${q.opts.map((t, i) => `<button class="btn${d !== null ? t === q.t ? ' good' : i === d ? ' bad' : '' : ''}" data-q="${i}"${d !== null ? ' disabled' : ''}>${d !== null && (t === q.t || i === d) ? `<i class="fa-solid ${t === q.t ? 'fa-check' : 'fa-xmark'}"></i>` : ''}${esc(t.ar)}</button>`).join('')}</div>${d !== null ? `<div class="note" style="margin-top:14px" aria-live="polite"><p style="font-size:16.5px;line-height:1.9"><strong>${q.opts[d] === q.t ? 'صحيح.' : `الجواب: ${esc(q.t.ar)}.`}</strong> ${q.k === 'x' ? rich(q.t.d) : rich(q.t.m)}</p></div><div class="row" style="margin-top:14px"><button class="btn full" data-q="next">${z.n + 1 < z.q.length ? 'السؤال التالي' : 'النتيجة'}</button><a class="btn" href="#${q.t.id}">اقرأ عنه</a></div>` : ''}</div>`;
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const TABS = [['', 'Terms', 'fa-book-open'], ['quiz', 'Quiz', 'fa-circle-question']];
+        let shown = null, top0 = 0;
+        const go = () => {
+            const at = decodeURIComponent(location.hash.slice(1)), t = BY[at], on = at === 'quiz' ? 'quiz' : '', name = t ? t.ar : on ? 'Quiz' : ''; if (TOP[at]) { ui.top = at; ui.q = ''; }
+            $('tabs').innerHTML = TABS.map(t => `<a href="#${t[0]}"${t[0] === on ? ' aria-current="page"' : ''}><i class="fa-solid ${t[2]}"></i>${t[1]}</a>`).join('');
+            $('breadcrumb').innerHTML = `<a href="index.html"><i class="fa-solid fa-house"></i> Home</a><i class="fa-solid fa-chevron-right sep"></i><a href="economy.html">Economy</a><i class="fa-solid fa-chevron-right sep"></i>${name ? `<a href="#">Glossary</a><i class="fa-solid fa-chevron-right sep"></i><span dir="auto">${esc(name)}</span>` : '<span>Glossary</span>'}`; $('breadcrumb').scrollLeft = 999;
+            document.title = (name ? name + ' | ' : '') + 'معجم المصطلحات الاقتصادية | hejaili.com';
+            if (t) viewTerm(t); else if (on) viewQuiz(); else viewHome();
+            if (shown !== null) scrollTo(0, t || on ? 0 : top0); shown = at;
+        };
+        addEventListener('hashchange', go);
+        // الرجوع إلى القائمة يعيدك إلى موضعك منها
+        addEventListener('scroll', () => { if ($('tl')) top0 = scrollY; }, { passive: true });
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('[data-all]'); if (a) { ui.top = a.dataset.all; ui.q = ''; top0 = 0; return; }
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.top !== undefined) { ui.top = d.top; top0 = 0; drawList(); }
+            else if (d.q === 'new') { startQuiz(quiz.top); drawQuiz(); } else if (d.q === 'next') { quiz.n++; quiz.done = null; drawQuiz(); scrollTo(0, 0); }
+            else if (d.q) { const q = quiz.q[quiz.n]; quiz.done = +d.q; if (q.opts[+d.q] === q.t) quiz.ok++; else quiz.miss.push(q.t); drawQuiz(); const n = document.querySelector('[data-q="next"]'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
+        });
+        document.addEventListener('input', (e) => { if (e.target.id === 'tq') { ui.q = e.target.value; drawList(); } });
+        document.addEventListener('change', (e) => { if (e.target.id === 'qt') { startQuiz(e.target.value); drawQuiz(); } });
+        go();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
