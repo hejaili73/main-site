@@ -4,7 +4,7 @@
 # المطلع والصفحة استُخرجا من ملف المصدر نفسه بالأداة tools/poems-text.py. وغير العربية: المطلع بمعناه، والمصدر أول النص بلغته للبحث عنه.
 muallaqat-imru	jahili	امرؤ القيس	قفا نبك من ذكرى حبيب ومنزل / بسقط اللوى بين الدخول فحومل	90	ghazal	شرح المعلقات السبع، الزوزني، ص 35 · 0486IbnAhmadZuzani.SharhMucallaqat.Shamela0011253-ara1	1	مكتوبة
 imru-tallal-bali	jahili	امرؤ القيس	ألا عم صباحا أيها الطلل البالي / وهل يعمن من كان في العصر الخالي	54	ghazal	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 12 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مرشحة
-imru-qaysar	jahili	امرؤ القيس	سما لك شوق بعدما كان أقصرا / وحلت سليمى بطن قو فعرعرا	54	hanin	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 15 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مرشحة
+imru-qaysar	jahili	امرؤ القيس	سما لك شوق بعدما كان أقصرا / وحلت سليمى بطن قو فعرعرا	54	hanin	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 15 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مكتوبة
 imru-jaratna	jahili	امرؤ القيس	أجارتنا إن المزار قريب / وإني مقيم ما أقام عسيب	2	hanin	شرح المعلقات السبع، الزوزني، ص 31 · 0486IbnAhmadZuzani.SharhMucallaqat.Shamela0011253-ara1	1	مكتوبة
 muallaqat-tarafa	jahili	طرفة بن العبد	لخولة أطلال ببرقة ثهمد / تلوح كباقي الوشم في ظاهر اليد	104	hikma	شرح المعلقات السبع، الزوزني، ص 89 · 0486IbnAhmadZuzani.SharhMucallaqat.Shamela0011253-ara1	1	مكتوبة
 muallaqat-zuhayr	jahili	زهير بن أبي سلمى	أمن أم أوفى دمنة لم تكلم / بحومانة الدراج، فالمتثلم؟	73	hikma	شرح المعلقات السبع، الزوزني، ص 126 · 0486IbnAhmadZuzani.SharhMucallaqat.Shamela0011253-ara1	1	مكتوبة
@@ -163,7 +163,7 @@ akhtal-khaffa	umawi	الأخطل	خف القطين فراحوا منك أو بك
 umar-num	umawi	عمر بن أبي ربيعة	أمن آل نعم أنت غاد فمبكر / غداة غد أو رائح فمهجر	74	ghazal	منتهى الطلب من أشعار العرب، ابن ميمون، ص 150 · 0597IbnMubarakBaghdadi.MuntahaTalab.Shamela0000732-ara1	1	مرشحة
 umar-hind	umawi	عمر بن أبي ربيعة	ليت هندا أنجزتنا ما تعد / وشفت أنفسنا مما تجد	4	ghazal	ديوان عمر بن أبي ربيعة · 1371ZakiMubarak.HubbIbnAbiRabicaWaShicruhu.Hindawi050704646-ara1	1	مرشحة
 umar-thurayya	umawi	عمر بن أبي ربيعة	أيها المنكح الثريا سهيلا / عمرك الله كيف يلتقيان	3	ghazal	خزانة الأدب، عبد القادر البغدادي، 2: 28 · 1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732-ara1	1	مرشحة
-arji	umawi	العرجي	أضاعوني وأي فتى أضاعوا / ليوم كريهة وسداد ثغر	19	fakhr	ديوان ابن نباتة المصري، ص 1056 · 0768IbnNubataShacir.Diwan.JK007636-ara1	1	مرشحة
+arji	umawi	العرجي	أضاعوني وأي فتى أضاعوا / ليوم كريهة وسداد ثغر	19	fakhr	ديوان ابن نباتة المصري، ص 1056 · 0768IbnNubataShacir.Diwan.JK007636-ara1	1	مكتوبة
 dhurrumma-baiyya	umawi	ذو الرمة	ما بال عينك منها الماء ينسكب / كأنه من كلى مفرية سرب	122	wasf	جمهرة أشعار العرب، أبو زيد القرشي، ص 744 · 0170AbuZaydQurashi.JamharatAshcarCarab.Shamela0001487-ara1	1	مرشحة
 dhurrumma-mayy	umawi	ذو الرمة	أمنزلتي مي سلام عليكما / هل الأزمن اللائي مضين رواجع	43	ghazal	ديوان ذي الرمة، ص 78 · 0117DhuRumma.Diwan.JK007551-ara1	1	مرشحة
 dhurrumma-islami	umawi	ذو الرمة	ألا يا اسلمى يا دار مي على البلي / ولا زال منهلا يجزعائك القطر	4	ghazal	شرح ديوان المتنبي، العكبري، 3: 259 · 0616MuhibbDinCukbari.SharhDiwanMutanabbi.JK006914-ara1	1	مرشحة
@@ -298,7 +298,7 @@ mutanabbi-hadath	mutanabbi	المتنبي	على قدر أهل العزم تأت
 mutanabbi-wa-harra	mutanabbi	المتنبي	وا حر قلباه ممن قلبه شبم / ومن بجسمي وحالي عنده سقم	37	ikhwan	شرح ديوان المتنبي، البرقوقي · 1363CabdRahmanBarquqi.SharhDiwanMutanabbi.Hindawi082959503-ara1	1	مكتوبة
 mutanabbi-id	mutanabbi	المتنبي	عيد بأية حال عدت يا عيد / بما مضى أم بأمر فيك تجديد	28	hija	شرح ديوان المتنبي، الواحدي، ص 343 · 0468IbnAhmadWahidiNaysaburi.SharhDiwanMutanabbi.JK010754-ara1	1	مكتوبة
 mutanabbi-kafa	mutanabbi	المتنبي	كفى بك داء أن ترى الموت شافيا / وحسب المنايا أن يكن أمانيا	8	madih	شرح ديوان المتنبي، الواحدي، ص 310 · 0468IbnAhmadWahidiNaysaburi.SharhDiwanMutanabbi.JK010754-ara1	1	مكتوبة
-mutanabbi-taawwada	mutanabbi	المتنبي	لكل امرئ من دهره ما تعودا / وعادات سيف الدولة الطعن في العدا	5	madih	شرح ديوان المتنبي، البرقوقي · 1363CabdRahmanBarquqi.SharhDiwanMutanabbi.Hindawi082959503-ara1	1	مرشحة
+mutanabbi-taawwada	mutanabbi	المتنبي	لكل امرئ من دهره ما تعودا / وعادات سيف الدولة الطعن في العدا	5	madih	شرح ديوان المتنبي، البرقوقي · 1363CabdRahmanBarquqi.SharhDiwanMutanabbi.Hindawi082959503-ara1	1	مكتوبة
 mutanabbi-ray	mutanabbi	المتنبي	الرأي قبل شجاعة الشجعان / هو أول وهي المحل الثاني	46	hamasa	شرح ديوان المتنبي، الواحدي، ص 296 · 0468IbnAhmadWahidiNaysaburi.SharhDiwanMutanabbi.JK010754-ara1	1	مكتوبة
 mutanabbi-humma	mutanabbi	المتنبي	ملومكما يجل عن الملام / ووقع فعاله فوق الكلام	39	wasf	شرح ديوان المتنبي، الواحدي، ص 335 · 0468IbnAhmadWahidiNaysaburi.SharhDiwanMutanabbi.JK010754-ara1	1	مكتوبة
 mutanabbi-taallul	mutanabbi	المتنبي	بم التعلل لا أهل ولا وطن / ولا نديم ولا كأس ولا سكن	57	hanin	شرح ديوان المتنبي، الواحدي، ص 331 · 0468IbnAhmadWahidiNaysaburi.SharhDiwanMutanabbi.JK010754-ara1	1	مكتوبة
@@ -381,7 +381,7 @@ dakhil-rakib	andalus	عبد الرحمن الداخل	أيها الراكب ال
 husri-layl	andalus	الحصري القيرواني	يا ليل الصب متى غده / أقيام الساعة موعده	25	ghazal	زهر الآداب، الحصري، ص 9 · 0413AbuIshaqHusri.ZahrAdab.Shamela0010768-ara1	1	مكتوبة
 ibn-abbar	andalus	ابن الأبار	أدرك بخيلك خيل الله أندلسا / إن السبيل إلى منجاتها درسا	5	hamasa	ظهر الإسلام، أحمد أمين · 1373AhmadAmin.ZuhrIslam.Hindawi092963020-ara1	1	مرشحة
 ibn-sahl-hal-dara	andalus	ابن سهل	هل درى ظبي الحمى أن قد حمى / قلب صب حله عن مكنس	2	ghazal	ديوان ابن سهل، ص 237 · 0649IbnSahlAndalusi.Diwan.JK007569-ara1	1	مرشحة
-khatib-jadaka	andalus	لسان الدين بن الخطيب	جادك الغيث إذا الغيث همى / يا زمان الوصل بالأندلس	2	hanin	نفح الطيب، المقري، 7: 11 · 1041Maqqari.NafhTib.Shamela0001002-ara1	1	مرشحة
+khatib-jadaka	andalus	لسان الدين بن الخطيب	جادك الغيث إذا الغيث همى / يا زمان الوصل بالأندلس	2	hanin	نفح الطيب، المقري، 7: 11 · 1041Maqqari.NafhTib.Shamela0001002-ara1	1	مكتوبة
 khatib-baudna	andalus	لسان الدين بن الخطيب	بعدنا وإن جاورتنا البيوت / وجئنا بوعظ ونحن صموت	7	zuhd	نفح الطيب، المقري، 5: 111 · 1041Maqqari.NafhTib.Shamela0001002-ara1	1	مرشحة
 ibn-zuhr-farkh	andalus	ابن زهر	ولي واحد مثل فرخ القطاة / صغير تخلفت قلبي لديه	1	hanin	نفح الطيب، المقري، 2: 248 · 1041Maqqari.NafhTib.Shamela0001002-ara1	1	مرشحة
 rusafi-balansiyya	andalus	الرصافي البلنسي	خليلي ما للبيد قد عبقت نشرا / وما لرءوس الركب قد رنحت سكرا	18	hanin	ديوان الرصافي، ص 32 · 0572RusafiBalansi.Diwan.JK007575-ara1	1	مرشحة
@@ -392,27 +392,27 @@ ghazal-tud	andalus	يحيى الغزال	كلفت يا قلبي هوى متعب�
 ibn-zuhr-saqi	andalus	ابن زهر	أيها الساقي إليك المشتكى / قد دعوناك وإن لم تسمع	5	ghazal	المطرب من أشعار أهل المغرب، ابن دحية، ص 205 · 0633IbnDihyaJumayyilKalbi.MutribMinAshcar.Shamela0000093-ara1	2	مرشحة
 ibn-zumruk	andalus	ابن زمرك	سل الأفق بالزهر الكواكب حاليا / فإني قد أودعته شرح حاليا	36	wasf	ديوان ابن زمرك، ص 292 · 0795IbnZumruq.Diwan.JK007567-ara1	2	مرشحة
 tutili-dahik	andalus	الأعمى التطيلي	ضاحك عن جمان / سافر عن بدر	2	ghazal	دار الطراز، ابن سناء الملك، ص 1 · 0608IbnSanaMulk.DarTiraz.JK010570-ara1	2	مرشحة
-bahaa-ghayri	mamluk	البهاء زهير	غيري على السلوان قادر / وسواي في العشاق غادر	16	ghazal	ديوان زهير بن أبي سلمى، ص 220 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	1	مرشحة
-bahaa-yuahid	mamluk	البهاء زهير	يعاهدني لا خانني ثم ينكث / وأحلف لا كلمته ثم أحنث	10	ghazal	ديوان زهير بن أبي سلمى، ص 74 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	1	مرشحة
-bahaa-taarafna	mamluk	البهاء زهير	من اليوم تعارفنا / ونطوي ما جرى منا	6	ikhwan	ديوان زهير بن أبي سلمى، ص 515 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	1	مكتوبة
-bahaa-thaqil	mamluk	البهاء زهير	كلما قلت استرحنا / جاءنا شغل جديد	5	taraif	ديوان زهير بن أبي سلمى، ص 122 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	1	مرشحة
+bahaa-ghayri	mamluk	البهاء زهير	غيري على السلوان قادر / وسواي في العشاق غادر	16	ghazal	ديوان البهاء زهير، ص 220 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	1	مكتوبة
+bahaa-yuahid	mamluk	البهاء زهير	يعاهدني لا خانني ثم ينكث / وأحلف لا كلمته ثم أحنث	10	ghazal	ديوان البهاء زهير، ص 74 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	1	مكتوبة
+bahaa-taarafna	mamluk	البهاء زهير	من اليوم تعارفنا / ونطوي ما جرى منا	6	ikhwan	ديوان البهاء زهير، ص 515 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	1	مكتوبة
+bahaa-thaqil	mamluk	البهاء زهير	كلما قلت استرحنا / جاءنا شغل جديد	5	taraif	ديوان البهاء زهير، ص 122 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	1	مكتوبة
 hilli-sali	mamluk	صفي الدين الحلي	سلي الرماح العوالي عن معالينا / واستشهدي البيض هل خاب الرجا فينا	33	fakhr	ديوان صفي الدين الحلي، ص 11 · 0750SafiDinHilli.Diwan.JK007639-ara1	1	مكتوبة
-hilli-majd	mamluk	صفي الدين الحلي	لا يمتطي المجد من لم يركب الخطرا / ولا ينال العلى من قدم الحذرا	6	hikma	مجاني الأدب، لويس شيخو، 6: 57 · 1346LuisShikhuYasuci.MajaniAdab.Sham19Y0000259-ara1	1	مرشحة
-hilli-rabi	mamluk	صفي الدين الحلي	ورد الربيع، فمرحبا بوروده / وبنور بهجته، ونور وروده	9	wasf	ديوان صفي الدين الحلي، ص 928 · 0750SafiDinHilli.Diwan.JK007639-ara1	1	مرشحة
-zarif-ashwaq	mamluk	الشاب الظريف	لا تخف ما صنعت بك الأشواق / واشرح هواك فكلنا عشاق	12	ghazal	ديوان الشاب الظريف، ص 261 · 0688ShabZarif.Diwan.JK007607-ara1	1	مرشحة
-usama-dirs	mamluk	أسامة بن منقذ	و صاحب لا أمل الدهر صحبته / يعبس الموت فيه كلما ابتسما	24	taraif	ديوان السري الرفاء، ص 827 · 0362SariRaffa.Diwan.JK007606-ara1	1	مرشحة
-sana-mulk	mamluk	ابن سناء الملك	سواي يهاب الموت أو يرهب الردى / وغيري يهوى أن يعيش مخلدا	14	fakhr	جواهر الأدب، أحمد الهاشمي، 2: 265 · 1362AhmadHashimi.JawahirAdab.Sham19Y0021505-ara1	1	مرشحة
-ibn-abi-yusr-baghdad	mamluk	تقي الدين ابن أبي اليسر	لسائل الدمع عن بغداد أخبار		ritha	يُبحث عن نصه في كتاب قديم	1	مرشحة
-kufi-baghdad	mamluk	شمس الدين الكوفي	عندي لأجل فراقكم آلام / فإلام أعذل فيكم والام	23	ritha	فوات الوفيات، ابن شاكر الكتبي، 2: 232 · 0764IbnShakirKutubi.FawatWafayat.Shamela0001003-ara1	1	مرشحة
-jazzar-jizara	mamluk	أبو الحسين الجزار	كيف لا أشكر الجزارة ما عشت		taraif	يُبحث عن نصه في كتاب قديم	1	مرشحة
-arrajani-shawir	mamluk	الأرجاني	شاور سواك إذا نابتك نائبة / يوما وإن كانت من أهل المشورات	1	hikma	وفيات الأعيان، ابن خلكان، 1: 152 · 0681IbnKhallikan.WafayatAcyan.Shamela0001000-ara1	1	مرشحة
+hilli-majd	mamluk	صفي الدين الحلي	لا يمتطي المجد من لم يركب الخطرا / ولا ينال العلى من قدم الحذرا	6	hikma	مجاني الأدب، لويس شيخو، 6: 57 · 1346LuisShikhuYasuci.MajaniAdab.Sham19Y0000259-ara1	1	مكتوبة
+hilli-rabi	mamluk	صفي الدين الحلي	ورد الربيع، فمرحبا بوروده / وبنور بهجته، ونور وروده	9	wasf	ديوان صفي الدين الحلي، ص 928 · 0750SafiDinHilli.Diwan.JK007639-ara1	1	مكتوبة
+zarif-ashwaq	mamluk	الشاب الظريف	لا تخف ما صنعت بك الأشواق / واشرح هواك فكلنا عشاق	12	ghazal	ديوان الشاب الظريف، ص 261 · 0688ShabZarif.Diwan.JK007607-ara1	1	مكتوبة
+usama-dirs	mamluk	أسامة بن منقذ	و صاحب لا أمل الدهر صحبته / يعبس الموت فيه كلما ابتسما	24	taraif	ديوان السري الرفاء، ص 827 · 0362SariRaffa.Diwan.JK007606-ara1	1	مكتوبة
+sana-mulk	mamluk	ابن سناء الملك	سواي يهاب الموت أو يرهب الردى / وغيري يهوى أن يعيش مخلدا	14	fakhr	جواهر الأدب، أحمد الهاشمي، 2: 265 · 1362AhmadHashimi.JawahirAdab.Sham19Y0021505-ara1	1	مكتوبة
+ibn-abi-yusr-baghdad	mamluk	تقي الدين ابن أبي اليسر	لسائل الدمع عن بغداد أخبار		ritha	يُبحث عن نصه في كتاب قديم	1	مكتوبة
+kufi-baghdad	mamluk	شمس الدين الكوفي	عندي لأجل فراقكم آلام / فإلام أعذل فيكم والام	23	ritha	فوات الوفيات، ابن شاكر الكتبي، 2: 232 · 0764IbnShakirKutubi.FawatWafayat.Shamela0001003-ara1	1	مكتوبة
+jazzar-jizara	mamluk	أبو الحسين الجزار	كيف لا أشكر الجزارة ما عشت		taraif	يُبحث عن نصه في كتاب قديم	1	مكتوبة
+arrajani-shawir	mamluk	الأرجاني	شاور سواك إذا نابتك نائبة / يوما وإن كانت من أهل المشورات	1	hikma	وفيات الأعيان، ابن خلكان، 1: 152 · 0681IbnKhallikan.WafayatAcyan.Shamela0001000-ara1	1	مكتوبة
 abiwardi-quds	mamluk	الأبيوردي	مزجنا دماء بالدموع السواجم / فلم يبق منا عرصة للمراحم	20	hamasa	ديوان الأبيوردي، ص 644 · 0507AbiwardiShacir.Diwan.JK007598-ara1	1	مكتوبة
-qayyim-jannat	mamluk	ابن القيم	فحي على جنات عدن فإنها		zuhd	يُبحث عن نصه في كتاب قديم	1	مرشحة
-bahaa-murid	mamluk	البهاء زهير	أيها المعرض عن أحبابه / ليس إعراضك شيئا هينا	5	ghazal	ديوان زهير بن أبي سلمى، ص 518 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	2	مرشحة
-farid-qalbi	mamluk	ابن الفارض	قلبي يحدثني بأنك متلفي / روحي فداك عرفت أم لم تعرف	51	ghazal	ديوان ابن الفارض، ص 146 · 0632SharafDinIbnFarid.Diwan.JK007590-ara1	2	مرشحة
+qayyim-jannat	mamluk	ابن القيم	فحي على جنات عدن فإنها		zuhd	يُبحث عن نصه في كتاب قديم	1	مكتوبة
+bahaa-murid	mamluk	البهاء زهير	أيها المعرض عن أحبابه / ليس إعراضك شيئا هينا	5	ghazal	ديوان البهاء زهير، ص 518 · 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1	2	مكتوبة
+farid-qalbi	mamluk	ابن الفارض	قلبي يحدثني بأنك متلفي / روحي فداك عرفت أم لم تعرف	51	ghazal	ديوان ابن الفارض، ص 146 · 0632SharafDinIbnFarid.Diwan.JK007590-ara1	2	مكتوبة
 farid-zidni	mamluk	ابن الفارض	زدني بفرط الحب فيك تحيرا / وارحم حشى بلظي هواك تسعرا	11	ghazal	ديوان ابن الفارض، ص 161 · 0632SharafDinIbnFarid.Diwan.JK007590-ara1	2	مرشحة
-ibn-danyal	mamluk	ابن دانيال	قد عقلنا والعقل أي وثاق / وصبرنا والصبر مر المذاق	1	taraif	فوات الوفيات، ابن شاكر الكتبي، 3: 333 · 0764IbnShakirKutubi.FawatWafayat.Shamela0001003-ara1	2	مرشحة
-qaysarani-ruha	mamluk	القيسراني	هذي العزائم لا ما تدعي القضب / وذي المكارم لا ما قالت الكتب	52	hamasa	ديوان ابن القيسراني، ص 14 · 0548IbnQaysaraniShacir.Diwan.JK007591-ara1	2	مرشحة
+ibn-danyal	mamluk	ابن دانيال	قد عقلنا والعقل أي وثاق / وصبرنا والصبر مر المذاق	1	taraif	فوات الوفيات، ابن شاكر الكتبي، 3: 333 · 0764IbnShakirKutubi.FawatWafayat.Shamela0001003-ara1	2	مكتوبة
+qaysarani-ruha	mamluk	القيسراني	هذي العزائم لا ما تدعي القضب / وذي المكارم لا ما قالت الكتب	52	hamasa	ديوان ابن القيسراني، ص 14 · 0548IbnQaysaraniShacir.Diwan.JK007591-ara1	2	مكتوبة
 khansa-qadha	shawair	الخنساء	قذى بعينك ام بالعين عوار / ام ذرفت اذخلت من اهلها الدار	35	ritha	ديوان الخنساء، ص 34 · 0024TumadirBinCamrKhansa.Diwan.JK007532-ara1	1	مكتوبة
 khansa-jooda	shawair	الخنساء	أعيني جودا ولا تجمدا / ألا تبكيان لصخر الندى؟	8	ritha	ديوان الخنساء، ص 20 · 0024TumadirBinCamrKhansa.Diwan.JK007532-ara1	1	مرشحة
 khansa-tadhakkur	shawair	الخنساء	يؤرقني التذكر حين أمسي / فأصبح قد بليت بفرط نكس	15	ritha	ديوان الخنساء، ص 67 · 0024TumadirBinCamrKhansa.Diwan.JK007532-ara1	1	مكتوبة
@@ -428,7 +428,7 @@ bint-tarif-shajar	shawair	ليلى بنت طريف	أيا شجر الخابور 
 janub	shawair	جنوب الهذلية	سألت بعمرو أخي صحبه / فأفظعني حين ردوا السؤالا	19	ritha	خزانة الأدب، عبد القادر البغدادي، 10: 383 · 1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732-ara1	1	مرشحة
 safiyya-bahiliyya	shawair	صفية الباهلية	كنا كغصنين في جرثومة سموا / حينا بأحسن ما تسمو له الشجر	5	ritha	عيون الأخبار، ابن قتيبة، 3: 75 · 0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790-ara1	1	مرشحة
 atika-zubayr	shawair	عاتكة بنت زيد	غدر ابن جرموز بفارس بهمة / يوم اللقاء وكان غير معرد	6	ritha	خزانة الأدب، عبد القادر البغدادي، 10: 378 · 1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732-ara1	1	مكتوبة
-safiyya-nabi	shawair	صفية بنت عبد المطلب	ألا يا رسول الله كنت رجاءنا		ritha	يُبحث عن نصه في كتاب قديم	1	مرشحة
+safiyya-nabi	shawair	صفية بنت عبد المطلب	ألا يا رسول الله كنت رجاءنا		ritha	يُبحث عن نصه في كتاب قديم	1	مكتوبة
 rabia-hubbayn	shawair	رابعة العدوية	أحبك حبين حب الهوى / وحبا لأنك أهل لذاكا	4	zuhd	نفح الطيب، المقري، 5: 325 · 1041Maqqari.NafhTib.Shamela0001002-ara1	1	مكتوبة
 wallada-tafarruq	shawair	ولادة بنت المستكفي	ألا هل لنا من بعد هذا التفرق / سبيل فيشكو كل صب بما لقي؟	4	ghazal	ديوان ابن زيدون، ص 294 · 0463IbnZaydun.Diwan.JK007568-ara1	1	مكتوبة
 hamda-wadi	shawair	حمدة بنت زياد	وقانا لفحه الرمضاء واد / وقاه مضاعف النبت العميم	4	wasf	وفيات الأعيان، ابن خلكان، 1: 143 · 0681IbnKhallikan.WafayatAcyan.Shamela0001000-ara1	1	مكتوبة
@@ -466,7 +466,7 @@ barudi-tayf	nahda	محمود سامي البارودي	تأوب طيف من سم
 shawqi-siniyya	nahda	أحمد شوقي	اختلاف النهار والليل ينسي / اذكر إلى الصبا وأيام أنسي	7	hanin	في الأدب الحديث، عمر الدسوقي، 2: 175 · 1400CumarDasuqi.FiAdabHadith.Sham19Y0011565-ara1	1	مكتوبة
 shawqi-dimashq	nahda	أحمد شوقي	سلام من صبا بردى أرق / ودمع لا يكفكف يا دمشق	4	hamasa	فيض الخاطر، أحمد أمين · 1373AhmadAmin.FaydKhatir.Hindawi059616186Vols-ara1	1	مكتوبة
 shawqi-muallim	nahda	أحمد شوقي	قم للمعلم وفه التبجيلا / كاد المعلم أن يكون رسولا	1	hikma	ديوان أحمد شوقي (الشوقيات)، ص 82 · 1351AhmadShawqi.Diwan.ShamAY0037923-ara1	1	مكتوبة
-shawqi-talh	nahda	أحمد شوقي	يا نائح الطلح أشباه عوادينا / نشجى لواديك أم نأسى لوادينا؟	26	hanin	شعراء الوطنية، عبد الرحمن الرافعي · 1386CabdRahmanRafici.ShucaraWataniyya.Hindawi094053925-ara1	1	مرشحة
+shawqi-talh	nahda	أحمد شوقي	يا نائح الطلح أشباه عوادينا / نشجى لواديك أم نأسى لوادينا؟	26	hanin	شعراء الوطنية، عبد الرحمن الرافعي · 1386CabdRahmanRafici.ShucaraWataniyya.Hindawi094053925-ara1	1	مكتوبة
 shawqi-mudnak	nahda	أحمد شوقي	مضناك جفاه مرقده / وبكاه ورحم عوده	28	ghazal	زهر الآداب، الحصري، ص 11 · 0413AbuIshaqHusri.ZahrAdab.Shamela0010768-ara1	1	مرشحة
 shawqi-nil	nahda	أحمد شوقي	من أي عهد في القرى تتدفق / وبأي كف في المدائن تغدق	36	wasf	شعراء الوطنية، عبد الرحمن الرافعي · 1386CabdRahmanRafici.ShucaraWataniyya.Hindawi094053925-ara1	1	مرشحة
 shawqi-khadauha	nahda	أحمد شوقي	خدعوها بقولهم حسناء / والغواني يغرهن الثناء	10	ghazal	الشوقيات، أحمد شوقي · 1351AhmadShawqi.Shawqiyyat.Hindawi070706142-ara1	1	مرشحة
@@ -483,7 +483,7 @@ hafiz-umm	nahda	حافظ إبراهيم	كم ذا يكابد عاشق ويلاق
 rusafi-armala	nahda	معروف الرصافي	لقيتها ليتني ما كنت ألقاها		wasf	يُبحث عن نصه في ديوان مطبوع	1	مكتوبة
 rusafi-akhlaq	nahda	معروف الرصافي	هي الأخلاق تنبت كالنبات / إذا سقيت بماء المكرمات	1	hikma	QalbCiraq · 1359AminRihani.QalbCiraq.Hindawi042409306-ara1	1	مرشحة
 rusafi-shajara	nahda	معروف الرصافي	انظر لتلك الشجره		wasf	يُبحث عن نصه في ديوان مطبوع	1	مرشحة
-jarim-lugha	nahda	علي الجارم	ماذا طحا بك يا صناجة الأدب / هلا شدوت بأمداح ابنة العرب؟	32	hanin	ديوان علي الجارم · 1368CaliJarim.DiwanCaliJarim.Hindawi048252913-ara1	1	مرشحة
+jarim-lugha	nahda	علي الجارم	ماذا طحا بك يا صناجة الأدب / هلا شدوت بأمداح ابنة العرب؟	32	hanin	ديوان علي الجارم · 1368CaliJarim.DiwanCaliJarim.Hindawi048252913-ara1	1	مكتوبة
 tuqan-muallim	nahda	إبراهيم طوقان	شوقي يقول وما درى بمصيبتي		taraif	يُبحث عن نصه في ديوان مطبوع	1	مكتوبة
 shabbi-hayat	nahda	أبو القاسم الشابي	إذا الشعب يوما أراد الحياة / فلا بد أن يستجيب القدر	1	hamasa	InsanMinLubnan · 1376MustafaFarrukh.InsanMinLubnan.Hindawi036861464-ara1	1	مرشحة
 shabbi-salawat	nahda	أبو القاسم الشابي	عذبة أنت كالطفولة كالأحلام		ghazal	يُبحث عن نصه في ديوان مطبوع	1	مرشحة
