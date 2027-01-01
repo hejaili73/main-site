@@ -380,7 +380,8 @@
         const LAYERS = [
             { key: 'prophets', file: 'atlas-prophets.js', en: 'Prophets', ar: 'أطلس الأنبياء', icon: 'fa-book-quran' },
             { key: 'companions', file: 'atlas-companions.js', en: 'Companions', ar: 'أطلس الصحابة', icon: 'fa-people-group' },
-            { key: 'conquests', file: 'atlas-conquests.js', en: 'Conquests', ar: 'أطلس الفتوحات', icon: 'fa-flag' }
+            { key: 'conquests', file: 'atlas-conquests.js', en: 'Conquests', ar: 'أطلس الفتوحات', icon: 'fa-flag' },
+            { key: 'madhahib', file: 'atlas-madhahib.js', en: 'Schools', ar: 'انتشار المذاهب', icon: 'fa-scale-balanced' }
         ];
 
         const MAP = window.GEO_MAP;
@@ -652,6 +653,12 @@
             else if (shape === 'square') g.rect(x - r * .92, y - r * .92, r * 1.84, r * 1.84); else g.arc(x, y, r, 0, 7);
             g.lineJoin = 'round'; g.strokeStyle = '#fdfbf6'; g.lineWidth = 5; g.stroke(); g.fillStyle = fill; g.fill(); g.strokeStyle = line; g.lineWidth = 2.4; g.stroke();
         };
+        // خطوط مائلة بلون ثان، لمساحة فيها أمران (mix في مساحات الطبقة). وعرضها ثابت على الشاشة مهما كُبرت الخارطة
+        const HATCH = {};
+        const hatch = (c) => {
+            const p = HATCH[c] = HATCH[c] || (() => { const t = document.createElement('canvas'), g = t.getContext('2d'); t.width = t.height = 20; g.strokeStyle = c; g.lineWidth = 6; [-20, 0, 20].forEach(x => { g.beginPath(); g.moveTo(x - 4, 24); g.lineTo(x + 24, -4); g.stroke(); }); return ctx.createPattern(t, 'repeat'); })();
+            p.setTransform(new DOMMatrix([.5 / view.k, 0, 0, .5 / view.k, 0, 0])); return p;
+        };
         let spots = [];                                             // مواضع العلامات على الشاشة، للضغط
         function drawLayers() {
             const z = view.k / view.min(), big = view.w > 640, one = picked();
@@ -659,7 +666,7 @@
             enter(ctx);
             if (ui.land && landOf[ui.land]) landOf[ui.land].parts.forEach(p => { ctx.fillStyle = 'rgba(27,94,67,.16)'; ctx.fill(p.path, 'evenodd'); stroke(ctx, p.path, '#1B5E43', 1.6); });
             shown().forEach(l => { const list = areasOf(l).filter(a => seen(a.box)); if (!list.length) return; ctx.save(); if (l.clip) ctx.clip(z > 3.6 ? coastPath() : lowLand, 'evenodd');
-                list.forEach(a => { ctx.globalAlpha = a.fill || .32; ctx.fillStyle = a.color || l.color; ctx.fill(a.path); ctx.globalAlpha = a.line || 1; ctx.setLineDash(a.deg === 'known' ? [7 / view.k, 6 / view.k] : []); stroke(ctx, a.path, a.color || l.color, a.px || 1.6); ctx.setLineDash([]); }); ctx.restore(); });
+                list.forEach(a => { ctx.globalAlpha = a.fill || .32; ctx.fillStyle = a.color || l.color; ctx.fill(a.path); if (a.mix) { ctx.globalAlpha = .6; ctx.fillStyle = hatch(a.mix); ctx.fill(a.path); } ctx.globalAlpha = a.line || 1; ctx.setLineDash(a.deg === 'known' ? [7 / view.k, 6 / view.k] : []); stroke(ctx, a.path, a.color || l.color, a.px || 1.6); ctx.setLineDash([]); }); ctx.restore(); });
             shown().forEach(l => routesOf(l).forEach(r => {
                 if (!seen(r.box)) return; const c = l.colorOf(r.item), strong = one || l !== main();
                 ctx.globalAlpha = strong ? .9 : .7; stroke(ctx, r.path, '#fdfbf6', strong ? 6 : 4.4);
