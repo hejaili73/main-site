@@ -3,7 +3,7 @@
 # الدرجة: 1 لا تفوت، 2 جميلة تستحق. والحال: مرشحة، أو مكتوبة، أو مرفوضة وسببها.
 # المطلع والصفحة استُخرجا من ملف المصدر نفسه بالأداة tools/poems-text.py. وغير العربية: المطلع بمعناه، والمصدر أول النص بلغته للبحث عنه.
 muallaqat-imru	jahili	امرؤ القيس	قفا نبك من ذكرى حبيب ومنزل / بسقط اللوى بين الدخول فحومل	90	ghazal	شرح المعلقات السبع، الزوزني، ص 35 · 0486IbnAhmadZuzani.SharhMucallaqat.Shamela0011253-ara1	1	مكتوبة
-imru-tallal-bali	jahili	امرؤ القيس	ألا عم صباحا أيها الطلل البالي / وهل يعمن من كان في العصر الخالي	54	ghazal	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 12 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مرشحة
+imru-tallal-bali	jahili	امرؤ القيس	ألا عم صباحا أيها الطلل البالي / وهل يعمن من كان في العصر الخالي	54	ghazal	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 12 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مكتوبة
 imru-qaysar	jahili	امرؤ القيس	سما لك شوق بعدما كان أقصرا / وحلت سليمى بطن قو فعرعرا	54	hanin	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 15 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مكتوبة
 imru-jaratna	jahili	امرؤ القيس	أجارتنا إن المزار قريب / وإني مقيم ما أقام عسيب	2	hanin	شرح المعلقات السبع، الزوزني، ص 31 · 0486IbnAhmadZuzani.SharhMucallaqat.Shamela0011253-ara1	1	مكتوبة
 muallaqat-tarafa	jahili	طرفة بن العبد	لخولة أطلال ببرقة ثهمد / تلوح كباقي الوشم في ظاهر اليد	104	hikma	شرح المعلقات السبع، الزوزني، ص 89 · 0486IbnAhmadZuzani.SharhMucallaqat.Shamela0011253-ara1	1	مكتوبة
@@ -27,33 +27,33 @@ alqama-taha	jahili	علقمة الفحل	طحا بك قلب في الحسان ط
 alqama-maktum	jahili	علقمة الفحل	هل ما علمت وما استودعت مكتوم / أم حبلها إذ نأتك اليوم مصروم	57	hikma	المفضليات، المفضل الضبي، ص 397 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
 aws-jaza	jahili	أوس بن حجر	أيتها النفس أجملي جزعا / إن الذي تحذرين قد وقعا	12	ritha	منتهى الطلب من أشعار العرب، ابن ميمون، ص 60 · 0597IbnMubarakBaghdadi.MuntahaTalab.Shamela0000732-ara1	1	مكتوبة
 samawal-ird	jahili	السموأل	إذا المرء لم يدنس من اللؤم عرضه / فكل راء يرتديه جميل	23	fakhr	منتهى الطلب من أشعار العرب، ابن ميمون، ص 368 · 0597IbnMubarakBaghdadi.MuntahaTalab.Shamela0000732-ara1	1	مكتوبة
-laqit-indhar	jahili	لقيط بن يعمر	يا دار عمرة من محتلها الجرعا / هاجت لي الهم والأحزان والوجعا	56	hamasa	مختارات شعراء العرب، ابن الشجري، ص 1 · 0542IbnCaliDiyaDinIbnShajari.MukhtaratShucara.Shamela0000740-ara1	1	مرشحة
-afwah-amad	jahili	الأفوه الأودي	البيت لا يبتنى إلا له عمد / ولا عماد إذا لم ترس أوتاد	9	hikma	الحماسة البصرية، صدر الدين البصري، 2: 69 · 0659SadrDinBasri.Hamasa.Shamela0006901-ara1	1	مرشحة
-muthaqqib-fatim	jahili	المثقب العبدي	أفاطم قبل بينك متعيني / ومنعك ما سألت كأن تبيني	45	ghazal	المفضليات، المفضل الضبي، ص 288 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
-adi-shamit	jahili	عدي بن زيد	أيها الشامت المعير بالدهر / أأنت المبرأ الموفور	17	zuhd	شعراء النصرانية، لويس شيخو · 1346LuisShikhuYasuci.ShucaraNasraniyya.Shamela0021525-ara1	1	مرشحة
+laqit-indhar	jahili	لقيط بن يعمر	يا دار عمرة من محتلها الجرعا / هاجت لي الهم والأحزان والوجعا	56	hamasa	مختارات شعراء العرب، ابن الشجري، ص 1 · 0542IbnCaliDiyaDinIbnShajari.MukhtaratShucara.Shamela0000740-ara1	1	مكتوبة
+afwah-amad	jahili	الأفوه الأودي	البيت لا يبتنى إلا له عمد / ولا عماد إذا لم ترس أوتاد	9	hikma	الحماسة البصرية، صدر الدين البصري، 2: 69 · 0659SadrDinBasri.Hamasa.Shamela0006901-ara1	1	مكتوبة
+muthaqqib-fatim	jahili	المثقب العبدي	أفاطم قبل بينك متعيني / ومنعك ما سألت كأن تبيني	45	ghazal	المفضليات، المفضل الضبي، ص 288 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مكتوبة
+adi-shamit	jahili	عدي بن زيد	أيها الشامت المعير بالدهر / أأنت المبرأ الموفور	17	zuhd	شعراء النصرانية، لويس شيخو · 1346LuisShikhuYasuci.ShucaraNasraniyya.Shamela0021525-ara1	1	مكتوبة
 adi-umm-mabad	jahili	عدي بن زيد	أتعرف رسم الدار من أم معبد / نعم ورماك الشوق قبل التجلد	8	hikma	شعراء النصرانية، لويس شيخو · 1346LuisShikhuYasuci.ShucaraNasraniyya.Shamela0021525-ara1	1	مرشحة
 aswad-nama	jahili	الأسود بن يعفر	نام الخلي وما أحس رقادى / والهم محتضر لدي وسادي	35	zuhd	المفضليات، المفضل الضبي، ص 216 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
 bishr-umayra	jahili	بشر بن أبي خازم	أسائلة عميرة عن أبيها / خلال الجيش تعترف الركابا	20	ritha	مختارات شعراء العرب، ابن الشجري، 2: 32 · 0542IbnCaliDiyaDinIbnShajari.MukhtaratShucara.Shamela0000740-ara1	1	مرشحة
 abd-yaghuth	jahili	عبد يغوث الحارثي	ألا لا تلوماني كفى اللوم ما بيا / وما لكما في اللوم خير ولا ليا	20	ritha	المفضليات، المفضل الضبي، ص 155 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مكتوبة
-dhul-isba	jahili	ذو الإصبع العدواني	يا من لقلب شديد الهم محزون / أمسى تذكر ريا أم هارون	36	fakhr	المفضليات، المفضل الضبي، ص 161 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
+dhul-isba	jahili	ذو الإصبع العدواني	يا من لقلب شديد الهم محزون / أمسى تذكر ريا أم هارون	36	fakhr	المفضليات، المفضل الضبي، ص 161 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مكتوبة
 amr-qamia-shabab	jahili	عمرو بن قميئة	يالهف نفسي على الشباب ولم / أفقد به إذ فقدته أمما	4	hanin	شرح ديوان الحماسة، المرزوقي، 1: 795 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مرشحة
 quss-dhahibin	jahili	قس بن ساعدة	فى الذاهبين الأولين / من القرون لنا بصائر	5	zuhd	الحماسة البصرية، صدر الدين البصري، 2: 406 · 0659SadrDinBasri.Hamasa.Shamela0006901-ara1	1	مكتوبة
 umayya-walad	jahili	أمية بن أبي الصلت	غذوتك مولودا وعلتك يافعا / تعل بما أحنى عليك وتنهل	8	hikma	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 93 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مكتوبة
-umayya-hajati	jahili	أمية بن أبي الصلت	أأذكر حاجتي أم قد كفاني / حياؤك إن شيمتك الحياء	7	madih	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 94 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مرشحة
+umayya-hajati	jahili	أمية بن أبي الصلت	أأذكر حاجتي أم قد كفاني / حياؤك إن شيمتك الحياء	7	madih	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 94 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مكتوبة
 muhalhil-kulayb	jahili	المهلهل	كليب لا خير في الدنيا ومن فيها / إن أنت خليتها في من يخليها	1	ritha	ديوان المهلهل، ص 61 · 0001MuhalhilIbnRabica.Diwan.JK007529-ara1	1	مرشحة
 muhalhil-idkar	jahili	المهلهل	أهاج قذاء عيني الادكار؟ / هدوءا فالدموع لها انهمار	26	ritha	جواهر الأدب، أحمد الهاشمي، 2: 380 · 1362AhmadHashimi.JawahirAdab.Sham19Y0021505-ara1	1	مرشحة
 muhalhil-husum	jahili	المهلهل	أليلتنا بذي حسم أنيري / إذا أنت انقضيت فلا تحوري	36	ritha	ديوان المهلهل، ص 16 · 0001MuhalhilIbnRabica.Diwan.JK007529-ara1	1	مكتوبة
 harith-ubad-naama	jahili	الحارث بن عباد	كل شيء مصيره للزوال / غير ربي وصالح الأعمال	81	hamasa	شعراء النصرانية، لويس شيخو · 1346LuisShikhuYasuci.ShucaraNasraniyya.Shamela0021525-ara1	1	مكتوبة
 abu-talib-lamiyya	jahili	أبو طالب	ولما رأيت القوم لا ود فيهم / وقد قطعوا كل العرى والوسائل	95	fakhr	السيرة النبوية، ابن هشام، 1: 245 · 0213IbnHisham.SiraNabawiyya.Shamela0007450-ara1	1	مكتوبة
 hatim-mawiyya	jahili	حاتم الطائي	أماوي قد طال التجنب والهجر / وقد عذرتني في طلابكم عذر	17	hikma	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 119 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مكتوبة
-hatim-akila	jahili	حاتم الطائي	أيا ابنة عبد الله وابنة مالك / ويا ابنة ذي البردين والفرس والورد	16	fakhr	شرح ديوان الحماسة، المرزوقي، 1: 129 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1 · تنبيه: المصدر الآلي التبس بما بعدها في الحماسة، فيؤخذ أولها فقط	1	مرشحة
+hatim-akila	jahili	حاتم الطائي	أيا ابنة عبد الله وابنة مالك / ويا ابنة ذي البردين والفرس والورد	16	fakhr	شرح ديوان الحماسة، المرزوقي، 1: 129 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1 · تنبيه: المصدر الآلي التبس بما بعدها في الحماسة، فيؤخذ أولها فقط	1	مكتوبة
 hatim-adhila	jahili	عدي بن زيد	وعاذلة هبت بليل تلومني / فلما غلت في اللوم قلت لها اقصدي	25	hikma	جمهرة أشعار العرب، أبو زيد القرشي، ص 391 · 0170AbuZaydQurashi.JamharatAshcarCarab.Shamela0001487-ara1	1	مرشحة
 durayd-abdallah	jahili	دريد بن الصمة	أرث جديد الحبل من أم معبد / بعاقبة وأخلفت كل موعد	26	ritha	الأصمعيات، الأصمعي، ص 106 · 0216IbnQuraybAsmaci.Asmaciyyat.Shamela0006905-ara1	1	مرشحة
 mutammim-malik	jahili	متمم بن نويرة	لعمري وما دهري بتأبين هالك / ولا جزع مما أصاب فأوجعا	51	ritha	المفضليات، المفضل الضبي، ص 265 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مكتوبة
 abu-dhuayb	jahili	أبو ذؤيب الهذلي	أمن المنون وريبها تتوجع / والدهر ليس بمعتب من يجزع	65	ritha	المفضليات، المفضل الضبي، ص 421 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مكتوبة
 suwayd-rabia	jahili	سويد بن أبي كاهل	بسطت رابعة الحبل لنا / فوصلنا الحبل منها ما اتسع	108	fakhr	المفضليات، المفضل الضبي، ص 191 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
-mumazzaq	jahili	الممزق العبدي	هل للفتي من بنات الدهر من واق / أم هل له من حمام الموت من راق	15	ritha	المفضليات، المفضل الضبي، ص 300 · 0168MufaddalDabbi.Mufaddaliyyat.JK006911-ara1	1	مرشحة
-abd-qays-jubayl	jahili	عبد قيس بن خفاف	أجبيل إن أباك كارب يومه / فإذا دعيت إلى العظائم فاعجل	18	hikma	المفضليات، المفضل الضبي، ص 384 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
+mumazzaq	jahili	الممزق العبدي	هل للفتي من بنات الدهر من واق / أم هل له من حمام الموت من راق	15	ritha	المفضليات، المفضل الضبي، ص 300 · 0168MufaddalDabbi.Mufaddaliyyat.JK006911-ara1	1	مكتوبة
+abd-qays-jubayl	jahili	عبد قيس بن خفاف	أجبيل إن أباك كارب يومه / فإذا دعيت إلى العظائم فاعجل	18	hikma	المفضليات، المفضل الضبي، ص 384 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مكتوبة
 imru-umm-jundub	jahili	امرؤ القيس	خليلي مرا بي على أم جندب / لتقضى لبانات الفؤاد المعذب	65	ghazal	تاريخ آداب العرب، الرافعي، 3: 145 · 1356MustafaSadiqRafici.TarikhAdabCarab.Shamela0010548-ara1	2	مرشحة
 imru-ithmid	jahili	امرؤ القيس	تطاول ليلك بالأثمد / نام الخلي ولم ترقد	16	hanin	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 22 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	2	مرشحة
 tarafa-hirr	jahili	طرفة بن العبد	أصحوت اليوم أم شاقتك هر / ومن الحب جنون مستعر	65	fakhr	مختارات شعراء العرب، ابن الشجري، ص 33 · 0542IbnCaliDiyaDinIbnShajari.MukhtaratShucara.Shamela0000740-ara1	2	مرشحة
@@ -73,14 +73,14 @@ munakhkhal	jahili	المنخل اليشكري	إن كنت عاذلتي فسير�
 qays-khatim	jahili	قيس بن الخطيم	أتعرف رسما كاطراد المذاهب / لعمرة وحشا غير موقف راكب	37	fakhr	منتهى الطلب من أشعار العرب، ابن ميمون، ص 281 · 0597IbnMubarakBaghdadi.MuntahaTalab.Shamela0000732-ara1	2	مرشحة
 uhayha	jahili	أحيحة بن الجلاح	صحوت عن الصبا، والدهر غول / ونفس المرء، آونة، قتول	21	hikma	جمهرة أشعار العرب، أبو زيد القرشي، ص 517 · 0170AbuZaydQurashi.JamharatAshcarCarab.Shamela0001487-ara1	2	مرشحة
 shanfara-lamiyya	fursan	الشنفرى	أقيموا بني أمي صدور مطيكم / فإني إلى أهل سواكم لأميل	67	fakhr	مختارات شعراء العرب، ابن الشجري، ص 18 · 0542IbnCaliDiyaDinIbnShajari.MukhtaratShucara.Shamela0000740-ara1	1	مكتوبة
-shanfara-taiyya	fursan	الشنفرى	ألا أم عمرو أجمعت فاستقلت / وما ودعت جيرانها إذ تولت	36	ghazal	المفضليات، المفضل الضبي، ص 108 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
+shanfara-taiyya	fursan	الشنفرى	ألا أم عمرو أجمعت فاستقلت / وما ودعت جيرانها إذ تولت	36	ghazal	المفضليات، المفضل الضبي، ص 108 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مكتوبة
 taabbata-ibraq	fursan	تأبط شرا	يا عيد مالك من شوق وإيراق / ومر طيف على الأهوال طراق	26	fakhr	المفضليات، المفضل الضبي · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
 taabbata-hila	fursan	تأبط شرا	إذا المرء لم يحتل وقد جد جده / أضاع وقاسى أمره وهو مدبر	10	hikma	ديوان تأبط شرًا، ص 17 · 0001TaabbataSharran.Diwan.JK007513-ara1	1	مرشحة
 taabbata-sal	fursan	تأبط شرا	إن بالشعب الذي دون سلع / لقتيلا دمه ما يطل	49	ritha	الأشباه والنظائر، الخالديان، ص 78 · 0380Khalidiyyan.AshbahWaNazair.Shamela0010806-ara1	1	مرشحة
 urwa-mundhir	fursan	عروة بن الورد	أقلي علي اللوم يا بنت منذر		fakhr	يُبحث عن نصه في كتاب قديم	1	مرشحة
 urwa-inai	fursan	عروة بن الورد	إني امرؤ عافى إنائي شركة / وأنت امرؤ عافى إنائك واحد	4	fakhr	شرح ديوان الحماسة، المرزوقي، 1: 1157 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مكتوبة
 urwa-ghina	fursan	عروة بن الورد	دعيني للغنى أسعى، فإني / رأيت الناس شرهم الفقير	5	hikma	ديوان عروة بن الورد، ص 23 · 0001CurwaIbnWard.Diwan.JK007521-ara1	1	مكتوبة
-umm-sulayk	fursan	أم السليك	طاف يبغي نجوة / من هلاك فهلك	6	ritha	شرح ديوان الحماسة، المرزوقي، 1: 645 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مرشحة
+umm-sulayk	fursan	أم السليك	طاف يبغي نجوة / من هلاك فهلك	6	ritha	شرح ديوان الحماسة، المرزوقي، 1: 645 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مكتوبة
 antara-hutuf	fursan	عنترة بن شداد	بكرت تخوفني الحتوف كأنني / أصبحت عن غرض الحتوف بمعزل	32	hamasa	أشعار الشعراء الستة الجاهليين، الأعلم الشنتمري، ص 82 · 0476AclamShantamari.AshcarShucara.Shamela0005449-ara1	1	مكتوبة
 amr-jamal	fursan	عمرو بن معدي كرب	ليس الجمال بمئزر / فاعلم وإن رديت بردا	17	fakhr	شرح ديوان الحماسة، المرزوقي، 1: 129 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مكتوبة
 amr-rayhana	fursan	عمرو بن معدي كرب	أمن ريحانة الداعي السميع / يؤرقني وأصحابي هجوع	35	hamasa	الأصمعيات، الأصمعي · 0216IbnQuraybAsmaci.Asmaciyyat.Shamela0006905-ara1	1	مرشحة
@@ -88,10 +88,10 @@ amir-hawazin	fursan	عامر بن الطفيل	لقد علمت عليا هواز
 amir-sayyid	fursan	عامر بن الطفيل	وإني وإن كنت ابن سيد عامر / وفارسها المشهور في كل موكب	5	fakhr	العقد الفريد، ابن عبد ربه، 2: 149 · 0328IbnCabdRabbih.CiqdFarid.Shamela0023789-ara1	1	مكتوبة
 qatari-shaa	fursan	قطري بن الفجاءة	أقول لها وقد طارت شعاعا / من الأبطال ويحك لا تراعي	6	hamasa	وفيات الأعيان، ابن خلكان، 4: 94 · 0681IbnKhallikan.WafayatAcyan.Shamela0001000-ara1	1	مكتوبة
 qurayt-mazin	fursan	قريط بن أنيف	لو كنت من مازن لم تستبح إبلي / بنو اللقيطة من ذهل بن شيبانا	8	hamasa	العقد الفريد، ابن عبد ربه، 2: 332 · 0328IbnCabdRabbih.CiqdFarid.Shamela0023789-ara1	1	مكتوبة
-bashama	fursan	بشامة بن حزن	إنا محيوك يا سلمى فحيينا / وإن سقيت كرام الناس فاسقينا	13	fakhr	شرح ديوان الحماسة، المرزوقي، 1: 75 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مرشحة
+bashama	fursan	بشامة بن حزن	إنا محيوك يا سلمى فحيينا / وإن سقيت كرام الناس فاسقينا	13	fakhr	شرح ديوان الحماسة، المرزوقي، 1: 75 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مكتوبة
 suhaym-jala	fursan	سحيم بن وثيل	أنا ابن جلا وطلاع الثنايا / متى أضع العمامة تعرفوني	12	fakhr	الأصمعيات، الأصمعي · 0216IbnQuraybAsmaci.Asmaciyyat.Shamela0006905-ara1	1	مكتوبة
 malik-rayb	fursan	مالك بن الريب	ألا ليت شعري هل أبيتن ليلة / بجنب الغضا، أزجي القلاص النواجيا	51	ritha	جمهرة أشعار العرب، أبو زيد القرشي، ص 607 · 0170AbuZaydQurashi.JamharatAshcarCarab.Shamela0001487-ara1	1	مكتوبة
-jahdar	fursan	جحدر العكلي	أليس الليل يجمع أم عمرو / وإيانا فذاك لنا تداني	10	hanin	الأمالي، أبو علي القالي، 1: 282 · 0356AbuCaliQali.AmaliFiLugha.Shamela0009160-ara1	1	مرشحة
+jahdar	fursan	جحدر العكلي	أليس الليل يجمع أم عمرو / وإيانا فذاك لنا تداني	10	hanin	الأمالي، أبو علي القالي، 1: 282 · 0356AbuCaliQali.AmaliFiLugha.Shamela0009160-ara1	1	مكتوبة
 sad-nashib	fursan	سعد بن ناشب	سأغسل عني العار بالسيف جالبا / علي قضاء الله ما كان جالبا	10	hamasa	شرح ديوان الحماسة، المرزوقي، 1: 52 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مكتوبة
 bishr-asad	fursan	بشر بن عوانة	أفاطم لو شهدت ببطن خبت / وقد لاقى الهزبر أخاك بشرا	23	hamasa	الحماسة البصرية، صدر الدين البصري · 0659SadrDinBasri.Hamasa.Shamela0006901-ara1	1	مكتوبة
 husayn-humam	fursan	الحصين بن الحمام	جزى الله أفناء العشيرة كلها / بدارة موضوع عقوقا ومأثما	42	hamasa	المفضليات، المفضل الضبي، ص 64 · 0168MufaddalDabbi.Mufaddaliyyat.Shamela0006904-ara1	1	مرشحة
@@ -101,7 +101,7 @@ ubayd-ayyub	fursan	عبيد بن أيوب	لقد خفت حتى لو تمر حم�
 uhaymir-dhib	fursan	الأحيمر السعدي	عوى الذئب فاستأنست بالذئب إذ عوى / وصوت إنسان فكدت أطير	8	fakhr	الشعر والشعراء، ابن قتيبة، 2: 774 · 0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785-ara1	1	مكتوبة
 abu-khirash	fursan	أبو خراش الهذلي	حمدت إلهى بعد عروة إذ نجا / خراش وبعض الشر أهون من بعض	9	ritha	ديوان الهذليين، 2: 157 · 0725Anonymous.DiwanHudhaliyyin.Sham19Y0017904-ara1	1	مكتوبة
 kab-ghanawi	fursan	كعب بن سعد الغنوي	تقول سليمى: ما لجسمك شاحبا / كأنك يحميك الشراب طبيب	41	ritha	جمهرة أشعار العرب، أبو زيد القرشي، ص 555 · 0170AbuZaydQurashi.JamharatAshcarCarab.Shamela0001487-ara1	1	مكتوبة
-abd-shariq	fursan	عبد الشارق الجهني	ألا حييت عنا يا ردينا / نحييها وإن كرمت علينا	15	hamasa	شرح ديوان الحماسة، المرزوقي، 1: 319 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مرشحة
+abd-shariq	fursan	عبد الشارق الجهني	ألا حييت عنا يا ردينا / نحييها وإن كرمت علينا	15	hamasa	شرح ديوان الحماسة، المرزوقي، 1: 319 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مكتوبة
 muqanna	fursan	المقنع الكندي	يعاتبني في الدين قومي وإنما / ديوني في أشياء تكسبهم حمدا	11	hikma	شرح ديوان الحماسة، المرزوقي، 1: 828 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مكتوبة
 man-awjal	fursan	معن بن أوس	لعمرك ما أدرى وإني لأوجل / على أينا تعدو المنية أول	13	hikma	شرح ديوان الحماسة، المرزوقي، 1: 791 · 0421IbnMuhammadMarzuqi.SharhDiwanHamasa.Shamela0026536-ara1	1	مكتوبة
 man-rahim	fursan	معن بن أوس	وذي رحم قلمت أظفار ضغنه / بحلمي عنه وهو ليس له حلم	30	hikma	منتهى الطلب من أشعار العرب، ابن ميمون، ص 127 · 0597IbnMubarakBaghdadi.MuntahaTalab.Shamela0000732-ara1	1	مكتوبة
