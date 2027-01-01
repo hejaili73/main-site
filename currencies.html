@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>العملات | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== العملات ===== */
+        :root { --ac: #75500F; --ac-bg: #F5E8C9; --ac-bd: #DEC68F; --aya: #1f5b43; --k1: #3f51c4; --k2: #b87a00; --k3: #1787a8; --k4: #d0562f; --k5: #14865a; }
+        html { color-scheme: light; scroll-padding-top: 76px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--ac); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main.wrap { flex: 1 0 auto; padding-top: 22px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; text-wrap: balance; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 18px; scrollbar-width: none; justify-content: safe center; } .tabs::-webkit-scrollbar, .scroll::-webkit-scrollbar { display: none; }
+        .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--ac-bg); border-color: var(--ac-bd); color: var(--ac); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); line-height: 1.5; }
+        .btn:hover { border-color: var(--ac); background: var(--surface-alt); } .btn[aria-pressed="true"], .btn[aria-current] { background: var(--ac-bg); border-color: var(--ac); color: var(--ac); } .btn i { font-size: 14px; } .btn.full { background: var(--ac); border-color: var(--ac); color: #fffaf0; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, path:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+        .lnk { color: var(--ac); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ac-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .panel { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); padding: 18px 20px; box-shadow: 0 1px 3px var(--shadow); }
+        .in { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; }
+        label.f { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); } label.f .in { margin-top: 5px; color: var(--ink-strong); font-size: 18px; }
+        .none, .wait { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; }
+
+        /* الواجهة: أربع قطع أُكل منها ما أكله الغلاء */
+        .hero { display: grid; gap: 22px; align-items: center; padding: 14px 0 26px; } .hero h1 { font-size: clamp(38px, 8vw, 62px); line-height: 1.2; } .hero p { font-size: 18px; line-height: 1.9; color: var(--ink); margin-top: 8px; max-width: 34em; }
+        .worn { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .worn button { background: none; border: 0; cursor: pointer; padding: 8px 2px; border-radius: 14px; text-align: center; font-family: inherit; } .worn button:hover { background: var(--surface-alt); } .worn svg { width: 100%; max-width: 128px; height: auto; display: block; margin: 0 auto 6px; } .worn b { display: block; font-size: 16px; color: var(--ink-strong); } .worn span { display: block; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+        .cap, .hero p.cap { font-size: 15px; line-height: 1.8; color: var(--ink-soft); margin-top: 8px; } @media (min-width: 920px) { .hero { grid-template-columns: 5fr 6fr; gap: 44px; padding-bottom: 34px; } }
+        .grp { margin-top: 26px; } .grp h2 { font-size: 20px; margin-bottom: 10px; } .chs { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; } @media (min-width: 760px) { .chs { grid-template-columns: 1fr 1fr; } .chs > a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+        .chs a { background: var(--surface); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; } .chs a:hover { background: #fffdf7; } .chs .ic { width: 42px; height: 42px; border-radius: 50%; background: var(--ac-bg); border: 1px solid var(--ac-bd); color: var(--ac); display: grid; place-items: center; font-size: 16px; flex: none; margin-top: 2px; } .chs h3 { font-size: 18.5px; line-height: 1.5; } .chs p { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); } .chs a > div { min-width: 0; } .chs small { color: var(--ac); font-weight: 700; font-size: 13.5px; }
+
+        /* القراءة */
+        .one { max-width: 800px; margin: 0 auto; } .one.wide { max-width: 1060px; } .top h1 { font-size: clamp(29px, 6vw, 42px); line-height: 1.35; } .top p { font-size: 18px; line-height: 1.85; color: var(--ink-soft); margin-top: 4px; } .top .mt { font-size: 14.5px; font-weight: 700; color: var(--ac); margin-top: 6px; } .jump { margin: 16px 0 6px; } .jump button { font-size: 14.5px; min-height: 40px; padding: 0 13px; white-space: nowrap; }
+        .txt > * + * { margin-top: 14px; } .txt p, .txt li { font-size: 18px; line-height: 2; overflow-wrap: anywhere; } .txt h2 { font-size: 24px; margin-top: 38px; scroll-margin-top: 76px; } .txt strong { color: var(--ink-strong); font-weight: 800; }
+        ul.pts { list-style: none; padding: 0; } ul.pts li { position: relative; padding-right: 20px; } ul.pts li + li { margin-top: 6px; } ul.pts li::before { content: ""; position: absolute; right: 2px; top: .86em; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); }
+        ol.stp { list-style: none; padding: 0; counter-reset: s; } ol.stp li { counter-increment: s; position: relative; padding: 0 46px 18px 0; } ol.stp li:last-child { padding-bottom: 0; } ol.stp li::before { content: counter(s); position: absolute; right: 0; top: 3px; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ac-bd); color: var(--ac); font: 800 15px/26px 'Inter', sans-serif; text-align: center; } ol.stp li:not(:last-child)::after { content: ""; position: absolute; right: 14px; top: 38px; bottom: -1px; width: 2px; background: var(--ac-bd); } ol.stp b { display: block; color: var(--ink-strong); font-size: 18px; line-height: 1.8; } ol.stp span { display: block; }
+        .tale { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px 18px; } .tale h3 { font-size: 20px; color: var(--ac); } .tale .g { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); display: block; margin-top: 8px; } .tale .g i { margin-left: 6px; }
+        .note { background: var(--surface-alt); border: 1px dashed var(--border-strong); border-radius: 14px; padding: 12px 16px; } .txt .note p { font-size: 16.5px; line-height: 1.9; }
+        .say { padding: 4px 22px 4px 0; border-right: 3px solid var(--ac-bd); } .txt .say p { font-size: 20px; line-height: 2; color: var(--ink-strong); font-weight: 500; } .say cite { font-style: normal; font-size: 15px; color: var(--ink-soft); font-weight: 600; display: block; margin-top: 2px; }
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; color: var(--aya); font-size: 1.1em; line-height: 2.1; } .vers { text-align: center; padding: 8px 4px; } .vers .aya { font-size: 25px; line-height: 2.3; display: block; } .vers cite, .hdt cite { font-style: normal; font-size: 14.5px; color: var(--ink-soft); font-weight: 600; display: block; line-height: 1.8; } .hdt { text-align: center; padding: 6px 4px; } .txt .hdt p { font-family: 'Amiri', serif; font-size: 24px; line-height: 2; color: var(--ink-strong); }
+        .poem { text-align: center; font-family: 'Amiri', serif; } .poem div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; font-size: 22px; line-height: 2.1; color: var(--ink-strong); } .poem div span:first-child { text-align: left; } .poem div span:last-child { text-align: right; } .poem cite { font: 600 14.5px 'Tajawal', sans-serif; color: var(--ink-soft); } @media (max-width: 620px) { .poem div { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; } .poem div span:first-child { text-align: right; } .poem div span:last-child { text-align: left; } }
+        .two { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; } .two > div { background: var(--surface); padding: 14px 18px 16px; } .two h3 { font-size: 18px; margin-bottom: 4px; } .txt .two li { font-size: 17px; line-height: 1.9; } @media (min-width: 720px) { .two { grid-template-columns: 1fr 1fr; } }
+
+        /* الجداول والرسوم */
+        .tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); } table { width: 100%; border-collapse: collapse; } th, td { padding: 10px 14px; text-align: right; font-size: 16.5px; line-height: 1.75; border-top: 1px solid var(--border); vertical-align: top; } thead th { border-top: 0; background: var(--surface-alt); font-size: 14.5px; color: var(--ink-soft); font-weight: 700; } tbody th { font-weight: 700; color: var(--ink-strong); min-width: 92px; } .tt { font-size: 17px; font-weight: 800; color: var(--ink-strong); margin-bottom: 7px; } @media (max-width: 620px) { .tw.m4 table { min-width: 620px; } th, td { padding: 9px 11px; } }
+        .bars { display: grid; gap: 7px; } .bars > div { display: grid; grid-template-columns: minmax(74px, auto) minmax(0, 1fr); gap: 10px; align-items: center; font-size: 15.5px; font-weight: 700; } .bars .b { display: flex; align-items: center; gap: 9px; min-width: 0; } .bars .b i { height: 20px; border-radius: 4px; background: var(--ac); display: block; min-width: 3px; flex: none; } .bars .b span { white-space: nowrap; font-variant-numeric: tabular-nums; } .bars small { font-weight: 500; color: var(--ink-soft); font-size: 14px; } .bars.r > div { grid-template-columns: minmax(116px, 176px) minmax(0, 1fr); }
+        .plot svg { direction: ltr; display: block; width: 100%; height: auto; overflow: visible; } .plot text { font: 700 13px 'Tajawal', 'Inter', sans-serif; fill: var(--ink-soft); } .plot .ln { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } .plot .gr { stroke: var(--border); stroke-width: 1; } .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; font-weight: 700; margin-bottom: 8px; } .key i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-left: 7px; vertical-align: middle; } .plot .tip { font-size: 15px; min-height: 26px; color: var(--ink); font-weight: 600; text-align: center; margin-top: 4px; }
+
+        /* السجل */
+        .tools { display: grid; gap: 9px; margin-bottom: 12px; grid-template-columns: 1fr 1fr; } .tools .in:first-child { grid-column: 1 / -1; } @media (min-width: 720px) { .tools { grid-template-columns: 2fr 1.3fr 1.3fr; } .tools .in:first-child { grid-column: auto; } } .said { color: var(--ink-soft); font-size: 15px; font-weight: 600; line-height: 1.8; }
+        .reg th button { background: none; border: 0; cursor: pointer; font: inherit; color: inherit; padding: 4px 0; display: inline-flex; gap: 6px; align-items: center; text-align: right; } .reg th[aria-sort] button { color: var(--ac); } .reg td { font-variant-numeric: tabular-nums; } .reg .nm { font-weight: 800; color: var(--ink-strong); } .reg .lv { display: block; height: 5px; border-radius: 3px; background: var(--ac-bd); margin-top: 5px; } .reg .lv i { display: block; height: 100%; border-radius: 3px; background: var(--ac); } .reg small { display: block; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+        @media (max-width: 860px) { .reg thead { display: none; } .reg, .reg tbody, .reg tr, .reg td { display: block; } .reg tr { border-top: 1px solid var(--border); padding: 12px 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; } .reg tbody tr:first-child { border-top: 0; } .reg td { border: 0; padding: 0; font-size: 16px; } .reg td[data-l]::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); } .reg .w { grid-column: 1 / -1; } .reg .nm { font-size: 18.5px; } }
+        .cg { display: grid; gap: 10px; } @media (min-width: 640px) { .cg { grid-template-columns: 1fr 1fr; } } .cc { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 17px; display: block; } .cc:hover { border-color: var(--ac-bd); box-shadow: 0 10px 22px -12px var(--shadow); } .cc h3 { font-size: 19px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; } .cc h3 small { font-size: 14px; color: var(--ink-soft); font-weight: 600; } .txt .cc p { font-size: 16px; line-height: 1.8; } .cc .pk { font-size: 15px; font-weight: 700; color: var(--ac); }
+        .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 16px; } .facts > div { background: var(--surface); padding: 10px 15px; } .facts dt { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); } .facts dd { font-size: 17px; line-height: 1.7; font-weight: 600; margin: 0; overflow-wrap: anywhere; color: var(--ink-strong); } .facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .tl { border-right: 2px solid var(--ac-bd); padding-right: 20px; margin-right: 7px; } .tl > div { position: relative; padding: 6px 0 10px; } .tl > div::before { content: ""; position: absolute; right: -27px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--ac)); border: 2px solid var(--page-bg); } .tl b { display: block; font-size: 15.5px; color: var(--ink-soft); line-height: 1.6; } .tl span { font-size: 17.5px; line-height: 1.85; }
+        .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 36px; } .steps .btn { padding: 8px 14px; max-width: 49%; }
+
+        /* الأدوات */
+        .tg { display: grid; gap: 12px; } @media (min-width: 720px) { .tg { grid-template-columns: 1fr 1fr; } } .tg .cc { display: flex; gap: 15px; } .tg .cc i { font-size: 24px; color: var(--ac); width: 34px; text-align: center; padding-top: 5px; } .tg .cc p { font-size: 16px; line-height: 1.8; }
+        .inp { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; } .inp > :first-child { grid-column: 1 / -1; } @media (min-width: 640px) { .inp { grid-template-columns: repeat(3, 1fr); } .inp > :first-child { grid-column: auto; } } .out { margin-top: 16px; } .res .big { font-size: clamp(25px, 6vw, 36px); font-weight: 800; color: var(--ac); line-height: 1.4; display: block; } .out p { font-size: 17px; line-height: 1.9; } .res { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .res > div { background: var(--surface); padding: 13px 17px; } .res span { font-size: 15px; font-weight: 700; color: var(--ink-soft); } @media (min-width: 640px) { .res { grid-template-columns: 1fr 1fr; } .res > .w { grid-column: 1 / -1; } }
+        .gs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; } .gs div { font-size: 15px; font-weight: 700; } .gs .v { float: left; font-variant-numeric: tabular-nums; } .gs .m { clear: both; height: 9px; border-radius: 5px; background: var(--border); margin-top: 5px; overflow: hidden; } .gs .m i { display: block; height: 100%; background: var(--k5); border-radius: 5px; transition: width .4s; } .gs .bad i { background: #b23b2c; } .gs .mid i { background: var(--k2); } @media (min-width: 640px) { .gs { grid-template-columns: repeat(3, 1fr); } }
+        .ev h2 { font-size: 23px; } .ev p { font-size: 18px; line-height: 1.95; } .ch { display: grid; gap: 8px; margin-top: 14px; } .ch .btn { justify-content: flex-start; text-align: right; padding: 10px 16px; min-height: 52px; font-size: 16.5px; } .log { margin-top: 14px; display: grid; gap: 6px; font-size: 15.5px; line-height: 1.8; } .log b { color: var(--ink-strong); }
+        .map { position: relative; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: #e3ecef; } .map svg { display: block; width: 100%; height: auto; aspect-ratio: 1830 / 850; max-height: 74vh; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .map svg.in2 { touch-action: none; } .map path { stroke: #fdfbf6; stroke-width: .6; vector-effect: non-scaling-stroke; } .map path[data-c] { cursor: pointer; } .map path.on { stroke: #2c2823; stroke-width: 2.2; } .zoom { position: absolute; bottom: 12px; left: 12px; display: grid; gap: 6px; } .zoom button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; } .kinds { display: grid; gap: 8px; margin-top: 12px; } .kinds details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; } .kinds summary { padding: 11px 16px; cursor: pointer; font-weight: 800; font-size: 17px; list-style: none; display: flex; gap: 11px; align-items: center; } .kinds summary::-webkit-details-marker { display: none; } .kinds summary i { width: 17px; height: 17px; border-radius: 5px; flex: none; } .kinds summary small { margin-right: auto; color: var(--ink-soft); font-size: 15px; } .kinds p { padding: 0 16px 13px; font-size: 16px; line-height: 1.95; }
+        @media (max-width: 480px) { .inp.p2 { grid-template-columns: 1fr !important; } }
+        @media (max-width: 620px) { .map svg { aspect-ratio: 5 / 4; } .plot text { font-size: 14px; } }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .steps, .jump, .tools, .zoom { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <div id="tabs" class="tabs" role="navigation" aria-label="Currencies"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Economy · Currencies</footer>
+
+    <!-- الأرقام المتغيرة أولًا، ثم النصوص. والخارطة تُحمّل عند فتحها -->
+    <script src="economy-numbers-currencies.js"></script>
+    <script src="currencies-data.js"></script>
+    <script src="currencies-collapse.js"></script>
+    <script src="currencies-more.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const C = window.CURRENCY, N = window.ECO_CUR, $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').trim();
+        const few = (n, one, two, some, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`;
+        const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        const ym = (d) => { if (!d) return ''; const [y, m] = d.split('-').map(Number); return `${MONTHS[m - 1]} ${y}م`; };
+
+        /* ------------------------------ الأرقام ------------------------------ */
+
+        const SCALE = [[1e33, 'ديسيليون'], [1e30, 'نونيليون'], [1e27, 'أوكتيليون'], [1e24, 'سبتيليون'], [1e21, 'سكستيليون'], [1e18, 'كوينتليون'], [1e15, 'كوادريليون'], [1e12, 'تريليون'], [1e9, 'مليار'], [1e6, 'مليون']];
+        const plainNum = (n, d) => n.toLocaleString('en-US', { maximumFractionDigits: d });
+        // الرقم مقروءًا: الصغير بكسوره، والكبير باسمه، وما جاوز الأسماء بالأسّ
+        const num = (n) => {
+            if (!Number.isFinite(n)) return 'أكبر من أن يُكتب'; const a = Math.abs(n); if (a === 0) return '0';
+            if (a >= 1e36) { const e = Math.floor(Math.log10(a)); return `${(n / 10 ** e).toFixed(1)} وبعدها ${e} خانة`; }
+            const s = SCALE.find(x => a >= x[0]); if (s) return `${plainNum(n / s[0], a / s[0] < 100 ? 2 : 0)} ${s[1]}`;
+            if (a < 1e-6) return 'أقل من جزء من مليون'; return plainNum(n, a >= 1000 ? 0 : a >= 100 ? 0 : a >= 1 ? 2 : Math.min(6, 2 - Math.floor(Math.log10(a))));
+        };
+        const RATES = N.RATES.trim().split('\n').map(l => { const [id, ar, a, b, c, note] = l.split('|'); return { id, ar, old: a ? +a : null, mid: b ? +b : null, now: +c, note }; }), RATE = Object.fromEntries(RATES.map(r => [r.id, r]));
+        const CPI = Object.fromEntries(N.CPI.map(([id, ar, from, to, a, b]) => [id, { id, ar, from, to, x: b / a, keep: 1000 * a / b, pct: ((b / a) ** (1 / (to - from)) - 1) * 100 }]));
+        const token = (k) => {
+            let m;
+            if ((m = k.match(/^rate:(\w\w)$/))) return num(RATE[m[1]].now);
+            if ((m = k.match(/^keep:(\w+)$/))) return num(Math.round(CPI[m[1]].keep));
+            if ((m = k.match(/^times:(\w+)$/))) return plainNum(CPI[m[1]].x, 1);
+            const y = k.endsWith('.y'), v = N.V[y ? k.slice(0, -2) : k]; if (!v) throw new Error('رقم غير موجود: ' + k);
+            return y ? `${v.y}، ${v.k}` : typeof v.v === 'number' ? plainNum(v.v, 2) + (v.u || '') : v.v;
+        };
+
+        /* ------------------------------ النص والروابط ------------------------------ */
+
+        const PATH = { c: '#', case: '#case/', t: '#tool/', in: 'in-depth.html#', emp: 'empires.html#', trv: 'travelers.html#', rev: 'revolutions.html#', col: 'colonization.html#', prv: 'proverbs.html#', city: 'cities.html#', page: '' };
+        const href = (l) => { const i = l.indexOf(':'); return PATH[l.slice(0, i)] + l.slice(i + 1); };
+        const rich = (t) => esc(t).replace(/\{\{([^}]+)\}\}/g, (m, k) => token(k)).replace(/﴿([^﴾]*)﴾/g, '<span class="aya">﴿$1﴾</span>').replace(/\[\[([a-z]+:[^\]|]+)\|([^\]]*)\]\]/g, (m, l, s) => `<a class="lnk" href="${href(l)}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        const GRADE = { sure: ['fa-circle-check', 'ثابتة'], told: ['fa-book', 'مروية في كتاب من زمنها أو قريب منه'], fame: ['fa-comment-dots', 'مشهورة، ولم نقف على أصلها'] };
+        const table = (t) => `<div>${t.title ? `<div class="tt">${esc(t.title)}</div>` : ''}<div class="tw${t.head.length > 3 ? ' m4' : ''}"><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${rich(c)}</td>` : `<th scope="row">${rich(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+        const bars = (b, cls = '') => { const top = Math.max(...b.rows.map(r => r[1])); return `<div><div class="tt">${esc(b.title)}${b.unit ? ` <small style="font-weight:600;color:var(--ink-soft)">(${esc(b.unit)})</small>` : ''}</div><div class="bars ${cls}">${b.rows.map(r => `<div><span>${esc(r[0])}</span><span class="b"><i style="width:${(r[1] / top * 68).toFixed(2)}%"></i><span>${num(r[1])}${r[2] ? ` <small>${esc(r[2])}</small>` : ''}</span></span></div>`).join('')}</div></div>`; };
+        const pts = (l) => `<ul class="pts">${l.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`;
+        const slug = (i) => 'h' + i;
+
+        // رسم خطي: السنوات من اليسار إلى اليمين، واللمس يقرأ القيم
+        let plots = [];
+        const line = (o) => {
+            const slim = innerWidth < 620, W = slim ? 400 : 720, H = slim ? 260 : 300, L = 44, R = slim ? 62 : 96, T = 14, B = 30, all = o.series.flatMap(s => s.pts), x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0])), top = o.top || Math.max(...all.map(p => p[1])) * 1.05 || 1;
+            const X = (x) => L + (x - x0) / ((x1 - x0) || 1) * (W - L - R), Y = (y) => H - B - y / top * (H - T - B), step = ((x1 - x0) > 60 ? 20 : (x1 - x0) > 25 ? 5 : (x1 - x0) > 12 ? 3 : (x1 - x0) > 6 ? 2 : 1) * (slim && x1 - x0 > 12 ? 2 : 1), ticks = []; for (let x = x0; x <= x1 - step * .6; x += step) ticks.push(x); ticks.push(x1);
+            const id = plots.push({ o, X, x0, x1, W }) - 1;
+            return `<div class="plot" data-plot="${id}">${o.title ? `<div class="tt">${esc(o.title)}</div>` : ''}${o.series.length > 1 ? `<div class="key">${o.series.map(s => `<span><i style="background:${s.c}"></i>${esc(s.ar)}</span>`).join('')}</div>` : ''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title || o.label || 'رسم')}">${[0, .25, .5, .75, 1].map(f => `<line class="gr" x1="${L}" x2="${W - R}" y1="${Y(top * f)}" y2="${Y(top * f)}"/><text x="${L - 7}" y="${Y(top * f) + 4}" text-anchor="end">${num(Math.round(top * f))}</text>`).join('')}${ticks.map(x => `<text x="${X(x)}" y="${H - 8}" text-anchor="middle">${x}</text>`).join('')}${o.series.map(s => { const e = s.pts[s.pts.length - 1]; return `<path class="ln" stroke="${s.c}" d="M${s.pts.map(p => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('L')}"/><circle cx="${X(e[0])}" cy="${Y(e[1])}" r="5" fill="${s.c}"/><text x="${X(e[0]) + 10}" y="${Y(e[1]) + 5}" style="fill:${s.c};font-size:15px" direction="ltr">${num(e[1])}${o.unit || ''}</text>`; }).join('')}<line class="cur" y1="${T}" y2="${H - B}" stroke="#2c2823" stroke-width="1" visibility="hidden"/></svg><div class="tip" aria-live="polite">${o.note ? '<span class="cap">' + rich(o.note) + '</span>' : ''}</div></div>`;
+        };
+        document.addEventListener('pointermove', (e) => {
+            const box = e.target.closest && e.target.closest('.plot svg'); if (!box) return; const p = plots[box.parentNode.dataset.plot], r = box.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * p.W, xs = [...new Set(p.o.series.flatMap(s => s.pts.map(q => q[0])))], x = xs.reduce((a, b) => Math.abs(p.X(b) - px) < Math.abs(p.X(a) - px) ? b : a);
+            const cur = box.querySelector('.cur'); cur.setAttribute('x1', p.X(x)); cur.setAttribute('x2', p.X(x)); cur.setAttribute('visibility', 'visible');
+            box.parentNode.querySelector('.tip').textContent = `${p.o.year || ''}${x}${p.o.year ? '' : 'م'}: ` + p.o.series.map(s => { const q = s.pts.find(q => q[0] === x); return q ? `${s.ar} ${num(q[1])}${p.o.unit || ''}` : ''; }).filter(Boolean).join(' · ');
+        });
+
+        const trilemma = () => `<figure style="margin:0;text-align:center"><svg viewBox="0 0 520 380" style="width:100%;max-width:500px;height:auto" role="img" aria-label="مثلث: سعر ثابت، وحرية حركة المال، واستقلال القرار. كل ضلع يجمع اثنين ويترك الثالث"><path d="M260 62 L468 322 L52 322 Z" fill="#F5E8C9" stroke="#75500F" stroke-width="3" stroke-linejoin="round"/>${[[260, 62], [468, 322], [52, 322]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="#75500F"/>`).join('')}<g font-family="Tajawal" font-weight="800" fill="#2c2823" text-anchor="middle"><text x="260" y="36" font-size="21">سعر ثابت</text><text x="440" y="362" font-size="19">حرية حركة المال</text><text x="82" y="362" font-size="19">قرار نقدي مستقل</text><g font-size="17" fill="#75500F"><text transform="translate(392 176) rotate(51)">السعودية وهونغ كونغ</text><text transform="translate(128 176) rotate(-51)">الصين</text><text x="260" y="308">أمريكا وبريطانيا واليابان</text></g></g></svg><figcaption class="cap">اختر ضلعًا: تأخذ الرأسين في طرفيه، وتترك الرأس المقابل.</figcaption></figure>`;
+
+        const TYPE = { birth: ['#b87a00', 'نشأة'], islam: ['#14865a', 'المسلمون'], gold: ['#8a3f9e', 'النظام العالمي'], saudi: ['#1787a8', 'الريال'], fall: ['#d0562f', 'غلاء وانهيار'], digital: ['#3f51c4', 'الرقمية'] };
+        const block = (b, i) => {
+            if (typeof b === 'string') return `<p>${rich(b)}</p>`;
+            if (b.h) return `<h2 id="${slug(i)}">${rich(b.h)}</h2>`;
+            if (b.list) return pts(b.list);
+            if (b.steps) return `<ol class="stp">${b.steps.map(s => `<li><b>${rich(s[0])}</b><span>${rich(s[1])}</span></li>`).join('')}</ol>`;
+            if (b.story) return `<div class="tale"><h3>${esc(b.story[0])}</h3><p>${rich(b.story[1])}</p><span class="g"><i class="fa-solid ${GRADE[b.story[2]][0]}"></i>${GRADE[b.story[2]][1]}</span></div>`;
+            if (b.note) return `<div class="note"><p>${rich(b.note)}</p></div>`;
+            if (b.table) return table(b.table); if (b.bars) return bars(b.bars);
+            if (b.line) return line({ ...b.line, series: b.line.series.map(s => ({ ...s, pts: s.pts || N[b.line.from][s.key] })) });
+            if (b.quote) return `<blockquote class="say" style="margin-right:0"><p>«${rich(b.quote[0])}»</p><cite>${esc(b.quote[1])}، ${esc(b.quote[2])}</cite></blockquote>`;
+            if (b.aya) return `<div class="vers"><span class="aya">﴿${b.aya[0]}﴾</span><cite>${esc(b.aya[1])}</cite></div>`;
+            if (b.hadith) return `<div class="hdt"><p>«${esc(b.hadith[0])}»</p><cite>${esc(b.hadith[1])}</cite></div>`;
+            if (b.verse) return `<div class="poem">${b.verse.map(v => `<div><span>${v[0]}</span><span>${v[1]}</span></div>`).join('')}<cite>${esc(b.by)}</cite></div>`;
+            if (b.two) return `<div class="two">${b.two.map(t => `<div><h3>${esc(t[0])}</h3>${pts(t[1])}</div>`).join('')}</div>`;
+            if (b.fig) return trilemma();
+            if (b.register) return '<div id="reg"></div>';
+            if (b.cases) return `<div class="cg">${C.cases.filter(c => c.k === b.cases).map(caseCard).join('')}</div>`;
+            if (b.dear) { const d = RATES.filter(r => r.now < 1.0000001).sort((a, b) => a.now - b.now).slice(0, b.dear); return bars({ title: `كم دولارًا تساوي الوحدة الواحدة؟ (${N.day})`, unit: 'دولار', rows: d.map(r => [r.ar, +(1 / r.now).toFixed(2)]) }, 'r'); }
+            if (b.time) return `<div class="key">${Object.values(TYPE).map(t => `<span><i style="background:${t[0]};height:11px;width:11px;border-radius:50%"></i>${t[1]}</span>`).join('')}</div><div class="tl">${b.time.map(t => `<div style="--c:${TYPE[t[2]][0]}"><b>${esc(t[0])}</b><span>${rich(t[1])}</span></div>`).join('')}</div>`;
+            return '';
+        };
+        const words = (v) => typeof v === 'string' ? v.split(/\s+/).length : v && typeof v === 'object' ? Object.values(v).reduce((n, x) => n + words(x), 0) : 0;
+        const minutes = (c) => Math.max(1, Math.round((words(c.body) + (c.id === 'records' ? words(C.cases) : 0)) / 190));
+
+        /* ------------------------------ سجل التضخم المفرط ------------------------------ */
+
+        const span = (a, b) => { const [y, m] = a.split('-').map(Number), [z, n] = b.split('-').map(Number); return (z - y) * 12 + n - m + 1; };
+        const REG = C.REG.trim().split('\n').map(l => { const [id, ar, from, to, peak, rate, coin, why, end, card] = l.split('|'); return { id, ar, from, to, peak, rate: +rate, coin, why, end, card, months: to ? span(from, to) : null, dbl: Math.LN2 / Math.log1p(+rate / 100) * 30.4 }; });
+        const dbl = (d) => d < 2 ? `${(d * 24).toFixed(d * 24 < 20 ? 0 : 1)} ساعة` : `${plainNum(+d.toFixed(1), 1)} ${d < 11 ? 'أيام' : 'يومًا'}`;
+        const pc = (n) => `${num(n)} %`;
+        const months = (n) => n ? few(n, 'شهر', 'شهران', 'أشهر', 'شهرًا') : 'لم تُحدد نهايتها';
+        const ERAS = { a: ['قبل 1914م', 0, 1913], b: ['الحربان وما بينهما', 1914, 1950], c: ['1951 – 1989م', 1951, 1989], d: ['بعد 1990م', 1990, 3000] };
+        const ui = { q: '', why: '', era: '', by: 'rate', dir: -1, a: 'sa', b: 'eg', sum: 1000, amt: '1000', pct: '10', yrs: '20', pre: '' };
+        const drawReg = (all) => {
+            const box = $('reg'); if (!box) return;
+            if (all) box.innerHTML = `<div class="tools"><input class="in" id="rq" type="search" placeholder="اسم بلد أو عملة" value="${esc(ui.q)}" aria-label="بحث في السجل"><select class="in" id="rw" aria-label="السبب"><option value="">كل الأسباب</option>${Object.entries(C.CAUSES).filter(([k]) => REG.some(r => r.why === k)).map(([k, t]) => `<option value="${k}"${ui.why === k ? ' selected' : ''}>${t} (${REG.filter(r => r.why === k).length})</option>`).join('')}</select><select class="in" id="re" aria-label="الزمن"><option value="">كل الأزمنة</option>${Object.entries(ERAS).map(([k, t]) => `<option value="${k}"${ui.era === k ? ' selected' : ''}>${t[0]}</option>`).join('')}</select></div><div class="row" role="group" aria-label="الترتيب" style="margin-bottom:10px">${[['rate', 'الأشد'], ['from', 'الأقدم'], ['months', 'الأطول'], ['ar', 'الاسم']].map(([k, t]) => `<button class="btn" data-by="${k}">${t}</button>`).join('')}</div><p class="said" id="rn" style="margin-bottom:8px" aria-live="polite"></p><div class="tw" id="rt"></div>`;
+            const q = fold(ui.q), e = ERAS[ui.era], rows = REG.filter(r => (!ui.why || r.why === ui.why) && (!e || (+r.peak.slice(0, 4) >= e[1] && +r.peak.slice(0, 4) <= e[2])) && (!q || fold(r.ar + ' ' + r.coin).includes(q)));
+            const key = { rate: r => r.rate, from: r => r.from, months: r => r.months || 0, ar: r => r.ar }[ui.by]; rows.sort((a, b) => { const x = key(a), y = key(b); return (typeof x === 'string' ? x.localeCompare(y, 'ar') : x - y) * ui.dir || b.rate - a.rate; });
+            document.querySelectorAll('[data-by]').forEach(b => b.setAttribute('aria-pressed', b.dataset.by === ui.by));
+            $('rn').textContent = rows.length ? `${few(rows.length, 'حالة واحدة', 'حالتان', 'حالات', 'حالة')} من ${REG.length}. والشريط بمقياس مضاعف، كل جزء منه عشرة أمثال ما قبله.` : '';
+            const th = (k, t) => `<th${ui.by === k ? ` aria-sort="${ui.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button data-by="${k}" data-flip="1">${t}${ui.by === k ? `<i class="fa-solid fa-caret-${ui.dir > 0 ? 'up' : 'down'}"></i>` : ''}</button></th>`, max = Math.log10(4.19e16 / 40);
+            $('rt').innerHTML = rows.length ? `<table class="reg"><thead><tr>${th('ar', 'البلد')}${th('from', 'المدة')}${th('rate', 'أعلى تضخم في الشهر')}<th>تضاعفت الأسعار كل</th><th>السبب الأول</th><th>كيف انتهى</th></tr></thead><tbody>${rows.map(r => `<tr><td class="w"><span class="nm">${r.card ? `<a class="lnk" href="#case/${r.card}">${esc(r.ar)}</a>` : esc(r.ar)}</span><small>${esc(r.coin)}</small></td><td data-l="المدة">${r.from === r.to ? ym(r.from) : `${ym(r.from)} – ${r.to ? ym(r.to) : ''}`}<small>${months(r.months)}</small></td><td data-l="أعلى تضخم في الشهر">${pc(r.rate)}<small>${ym(r.peak)}</small><span class="lv"><i style="width:${Math.max(3, Math.log10(r.rate / 40) / max * 100).toFixed(1)}%"></i></span></td><td data-l="تضاعفت الأسعار كل">${dbl(r.dbl)}</td><td data-l="السبب الأول">${C.CAUSES[r.why]}</td><td class="w" data-l="كيف انتهى">${esc(r.end)}</td></tr>`).join('')}</tbody></table>` : '<p class="none">لا حالة بهذه الشروط. امسح البحث أو غيّر السبب.</p>';
+        };
+        const regOf = (c) => REG.filter(r => r.card === c.id).sort((a, b) => b.rate - a.rate);
+        const caseCard = (c) => { const r = regOf(c)[0]; return `<a class="cc" href="#case/${c.id}"><h3>${esc(c.ar)}<small>${esc(c.y)}</small></h3><p>${rich(c.line)}</p>${r && c.k === 'hyper' ? `<span class="pk">${pc(r.rate)} في الشهر</span>` : ''}</a>`; };
+        const viewCase = (id) => {
+            const i = C.cases.findIndex(c => c.id === id), c = C.cases[i]; if (!c) return viewHome(); const r = c.k === 'hyper' ? regOf(c)[0] : null, P = C.cases[i - 1], X = C.cases[i + 1];
+            const facts = [...(r ? [['أعلى تضخم في شهر', `${pc(r.rate)}، ${ym(r.peak)}`], ['تضاعفت الأسعار كل', dbl(r.dbl)], ['مدة التضخم المفرط', `${months(r.months)}${r.to ? `، من ${ym(r.from)} إلى ${ym(r.to)}` : ''}`]] : []), ...c.facts];
+            view.innerHTML = `<article class="one"><header class="top"><p class="mt"><a class="lnk" href="#records">سجل الانهيارات</a></p><h1>${esc(c.ar)} <small style="font-size:.55em;color:var(--ink-soft);font-weight:700">${esc(c.y)}</small></h1><p>${rich(c.line)}</p></header><dl class="facts">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${rich(f[1])}</dd></div>`).join('')}</dl>
+                <div class="txt"><h2>لماذا؟</h2>${block({ steps: c.why })}<h2>كيف جرى؟</h2><div class="tl">${c.how.map(h => `<div><b>${esc(h[0])}</b><span>${rich(h[1])}</span></div>`).join('')}</div><h2>كيف عاش الناس؟</h2>${c.life.map(p => `<p>${rich(p)}</p>`).join('')}<h2>${c.k === 'hyper' ? 'كيف انتهى؟' : 'إلى أين وصلت؟'}</h2>${c.end.concat(c.now || []).map(p => `<p>${rich(p)}</p>`).join('')}${regOf(c).length > 1 ? `<p class="said">ولها في السجل ${few(regOf(c).length, '', 'حالتان', 'حالات', 'حالة')}: ${regOf(c).map(x => `${ym(x.peak)} (${pc(x.rate)})`).join('، ')}.</p>` : ''}${c.see.length ? `<div class="row">${c.see.map(s => `<a class="btn" href="${href(s[0])}"><i class="fa-solid fa-link"></i>${esc(s[1])}</a>`).join('')}</div>` : ''}</div>
+                <div class="steps">${P ? `<a class="btn" href="#case/${P.id}"><i class="fa-solid fa-arrow-right"></i>${P.ar}</a>` : '<span></span>'}${X ? `<a class="btn" href="#case/${X.id}">${X.ar}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ الصفحات ------------------------------ */
+
+        // قطعة نقد بقي منها نصيبها، وأُكل الباقي من حافتها
+        const coin = (f, i) => { const R = 46, a = Math.max(.02, f) * Math.PI * 2, p = (t, r) => `${(60 + Math.sin(t) * r).toFixed(1)} ${(60 - Math.cos(t) * r).toFixed(1)}`, teeth = Array.from({ length: 48 }, (_, k) => `<line x1="${60 + Math.sin(k * Math.PI / 24) * 50}" y1="${60 - Math.cos(k * Math.PI / 24) * 50}" x2="${60 + Math.sin(k * Math.PI / 24) * 54}" y2="${60 - Math.cos(k * Math.PI / 24) * 54}"/>`).join(''), full = f > .995, wedge = full ? '' : `M60 60 L${p(0, 56)} A56 56 0 ${a > Math.PI ? 1 : 0} 1 ${p(a, 56)} Z`;
+            return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#cdbf9d" stroke-width="1.5" stroke-dasharray="3 4"/><defs><clipPath id="cw${i}">${full ? '<circle cx="60" cy="60" r="58"/>' : `<path d="${wedge}"/>`}</clipPath></defs><g clip-path="url(#cw${i})"><circle cx="60" cy="60" r="54" fill="#C9973A"/><g stroke="#75500F" stroke-width="1.6">${teeth}</g><circle cx="60" cy="60" r="${R}" fill="#E3BC66" stroke="#75500F" stroke-width="1.6"/><path d="M60 26l8 18h19l-15 12 6 19-18-12-18 12 6-19-15-12h19z" fill="#C9973A" stroke="#75500F" stroke-width="1.2" stroke-linejoin="round"/></g></svg>`; };
+        const viewHome = () => {
+            const W = [['sa', 'السعودية'], ['eg', 'مصر'], ['tr', 'تركيا'], ['lb', 'لبنان']], total = C.chapters.reduce((n, c) => n + minutes(c), 0);
+            view.innerHTML = `<header class="hero"><div><h1>العملات</h1><p>لماذا تساوي ورقةٌ خروفًا في سنة، ورغيفًا في سنة أخرى؟ ستة عشر قسمًا من ملح الصحراء إلى العملات الرقمية، وفي وسطها أسباب الانهيار وسجله.</p><div class="row" style="margin-top:16px"><a class="btn full" href="#money">ابدأ القراءة</a><a class="btn" href="#causes">لماذا تنهار؟</a></div></div>
+                <div><div class="worn">${W.map(([k, ar], i) => { const x = CPI[k]; return `<button data-pre="${k}" aria-label="${ar}: بقي من الألف ${num(Math.round(x.keep))}. افتح حاسبة التضخم">${coin(x.keep / 1000, i)}<b>${num(Math.round(x.keep))}</b><span>${ar}<br>${x.from} – ${x.to}م</span></button>`; }).join('')}</div><p class="cap">ما بقي من قدرة الألف على الشراء بعملة كل بلد، بين السنتين تحته. والضغط على القطعة يفتح الحساب.</p></div></header>
+                ${C.GROUPS.map(g => `<section class="grp"><h2>${g.ar}</h2><div class="chs">${g.of.map(id => { const c = C.chapters.find(x => x.id === id); return `<a href="#${id}"><span class="ic"><i class="fa-solid ${c.icon}"></i></span><div><h3>${C.chapters.indexOf(c) + 1}. ${c.ar}</h3><p>${c.one}</p><small>${few(minutes(c), 'دقيقة', 'دقيقتان', 'دقائق', 'دقيقة')}</small></div></a>`; }).join('')}</div></section>`).join('')}
+                <section class="grp"><h2>أدوات</h2>${toolCards()}</section><p class="cap" style="margin-top:22px">مجموع القراءة نحو ${total} دقيقة. وآخر تحديث للأرقام ${N.day}. والقسم للمعرفة، وليس فيه نصيحة ببيع ولا شراء ولا استثمار.</p>`;
+        };
+        const viewChapter = (c) => {
+            const i = C.chapters.indexOf(c), P = C.chapters[i - 1], X = C.chapters[i + 1], hs = c.body.map((b, k) => b.h ? [k, b.h] : null).filter(Boolean);
+            view.innerHTML = `<article class="one${c.id === 'records' ? ' wide' : ''}"><header class="top"><h1>${c.ar}</h1><p>${c.one}</p><p class="mt">القسم ${i + 1} من ${C.chapters.length} · ${few(minutes(c), 'دقيقة', 'دقيقتان', 'دقائق', 'دقيقة')}</p></header>${hs.length > 2 ? `<div class="jump scroll">${hs.map(h => `<button class="btn" data-go="${slug(h[0])}">${esc(h[1].replace(/\*\*/g, ''))}</button>`).join('')}</div>` : ''}<div class="txt" style="margin-top:18px">${c.body.map(block).join('')}</div>
+                <div class="steps">${P ? `<a class="btn" href="#${P.id}"><i class="fa-solid fa-arrow-right"></i>${P.ar}</a>` : '<span></span>'}${X ? `<a class="btn" href="#${X.id}">${X.ar}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+            drawReg(1);
+        };
+
+        /* ------------------------------ الأدوات ------------------------------ */
+
+        const TOOLS = [['inflation', 'fa-hourglass-half', 'ماذا يفعل التضخم بألف ريال؟', 'اكتب المبلغ والنسبة والسنوات، وانظر ما يبقى.'], ['crisis', 'fa-gamepad', 'محاكاة الانهيار', 'أنت محافظ البنك المركزي في بلد خيالي. ثماني جولات، وفي كل جولة قرار.'], ['compare', 'fa-scale-balanced', 'مقارنة العملات', 'سعر كل عملة أمام الدولار اليوم وقبل عشر سنوات وعشرين.'], ['map', 'fa-earth-africa', 'خارطة أنظمة الصرف', 'من ثبّت عملته، ومن تركها، ومن يستعمل عملة غيره.']];
+        const toolCards = () => `<div class="tg">${TOOLS.map(t => `<a class="cc" href="#tool/${t[0]}"><i class="fa-solid ${t[1]}"></i><div><h3>${t[2]}</h3><p>${t[3]}</p></div></a>`).join('')}</div>`;
+        const head = (t, p) => `<header class="top"><h1>${t}</h1><p>${p}</p></header>`;
+        // يقبل الأرقام العربية والفواصل والمسافات وعلامة النسبة. وما لا يُقرأ يعود null
+        const read = (s) => { const t = String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/٫/g, '.').replace(/[٬,،\s%٪]/g, '').replace(/^[−–]/, '-'); return /^-?(\d+\.?\d*|\.\d+)(e\d{1,2})?$/i.test(t) ? +t : null; };
+
+        const viewInflation = () => {
+            view.innerHTML = `<div class="one">${head('ماذا يفعل التضخم بألف ريال؟', 'المبلغ نقد محفوظ في البيت، لا يزيد ولا ينقص. والأسعار حوله ترتفع.')}<div class="panel" style="margin-top:16px"><div class="inp"><label class="f">المبلغ<input class="in" id="ia" inputmode="decimal" autocomplete="off" value="${esc(ui.amt)}"></label><label class="f">التضخم في السنة (%)<input class="in" id="ip" inputmode="decimal" autocomplete="off" value="${esc(ui.pct)}"></label><label class="f">السنوات<input class="in" id="iy" inputmode="decimal" autocomplete="off" value="${esc(ui.yrs)}"></label></div><p class="said" style="margin:14px 0 6px">أو خذ نسبة وقعت فعلًا، وهي متوسط السنة:</p><div class="scroll">${Object.values(CPI).map(c => `<button class="btn" data-pre="${c.id}" aria-pressed="${ui.pre === c.id}">${c.ar}: ${plainNum(c.pct, 1)}%</button>`).join('')}</div></div><div class="out" id="io" aria-live="polite"></div></div>`;
+            drawInflation();
+        };
+        const drawInflation = () => {
+            const o = $('io'); if (!o) return; const a = read(ui.amt), p = read(ui.pct), y = read(ui.yrs), bad = (t) => { o.innerHTML = `<p class="none">${t}</p>`; };
+            if (a === null || p === null || y === null) return bad('اكتب أرقامًا في الخانات الثلاث.');
+            if (a <= 0) return bad('اكتب مبلغًا أكبر من صفر.'); if (a > 1e15) return bad('المبلغ كبير جدًا. جرّب ما دون ألف تريليون.'); if (y <= 0) return bad('اكتب عدد السنوات، أكبر من صفر.'); if (y > 200) return bad('جرّب 200 سنة أو أقل.'); if (p <= -50) return bad('لم تهبط الأسعار إلى النصف في سنة في اقتصاد معروف. جرّب نسبة أعلى من -50.'); if (p > 1e9) return bad('هذه نسبة لا تُقاس بالسنة. ومثلها في سجل الانهيارات تُقاس بالشهر والساعة.');
+            const g = 1 + p / 100, k = g ** y, keep = a / k, need = a * k, n = Math.min(40, Math.max(6, Math.ceil(y))), pt = Array.from({ length: n + 1 }, (_, i) => [+(y * i / n).toFixed(y < 6 ? 2 : 1), a / g ** (y * i / n)]), half = p > 0 ? Math.LN2 / Math.log(g) : null, unit = (v, one, two, some, many) => Number.isInteger(+v.toFixed(1)) ? few(+v.toFixed(1), one, two, some, many) : `${plainNum(v, 1)} ${many}`, yr = (v) => v < .96 ? unit(v * 12, 'شهر', 'شهرين', 'أشهر', 'شهرًا') : unit(v, 'سنة', 'سنتين', 'سنوات', 'سنة');
+            const say = p === 0 ? 'الأسعار ثابتة، فالمبلغ كما هو.' : p < 0 ? 'الأسعار تهبط، فالمبلغ نفسه يشتري أكثر. وهذا هو الانكماش. يفرح به المدخر، ويؤجل الناس الشراء فتقف المصانع.' : p >= 12875 ? 'هذا تضخم مفرط: أكثر من 50% في كل شهر.' : p > 100 ? 'عند هذه النسبة ينفق الناس المال يوم قبضه.' : p <= 3 ? 'لا يشعر به أحد في سنة، ويظهر في جيل.' : '';
+            o.innerHTML = `<div class="res"><div><span>المبلغ بعد ${yr(y)} يشتري ما كان يشتريه</span><b class="big">${num(keep)}</b></div><div><span>وما ثمنه اليوم ${num(a)} يصير ثمنه</span><b class="big">${num(need)}</b></div>${half ? `<div class="w"><span>تنزل القيمة إلى النصف كل</span> <b style="font-size:19px">${half < .164 ? dbl(half * 365) : yr(half)}</b><p>${say}</p></div>` : `<div class="w"><p>${say}</p></div>`}</div><div class="panel" style="margin-top:14px">${line({ label: 'ما يبقى من القدرة على الشراء', year: 'السنة ', unit: '', top: Math.max(...pt.map(q => q[1])), series: [{ ar: 'يبقى', c: '#75500F', pts: pt.map(([x, v]) => [x, v]) }] })}</div>${half ? `<p class="cap">قاعدة سريعة: اقسم 70 على النسبة تعرف كم سنة تحتاج الأسعار لتتضاعف. 70 ÷ ${plainNum(p, 2)} = ${plainNum(70 / p, 1)}.${p > 20 ? ' وهي تصدق في النسب الصغيرة، وتبتعد في الكبيرة كهذه.' : ''}</p>` : ''}`;
+        };
+
+        const viewCompare = () => {
+            const opt = (v) => RATES.map(r => `<option value="${r.id}"${r.id === v ? ' selected' : ''}>${r.ar}</option>`).join('');
+            view.innerHTML = `<div class="one">${head('مقارنة العملات', `كم وحدة تشتري الدولار؟ اليوم هو ${N.day}، والقديم متوسط السنة للسعر الرسمي.`)}<div class="panel" style="margin-top:16px"><div class="inp p2" style="grid-template-columns:1fr 1fr"><label class="f" style="grid-column:auto">الأولى<select class="in" id="ca">${opt(ui.a)}</select></label><label class="f">الثانية<select class="in" id="cb">${opt(ui.b)}</select></label></div></div><div id="co" style="margin-top:14px"></div></div>`; drawCompare();
+        };
+        const drawCompare = () => {
+            const o = $('co'); if (!o) return; const A = RATE[ui.a], B = RATE[ui.b], [y0, y1] = N.RATE_YEARS, one = B.now / A.now, left = (r, k) => r[k] ? 1000 * r[k] / r.now : null, chg = (r, k) => { if (!r[k]) return 'لا رقم'; const d = (r[k] / r.now - 1) * 100; return Math.abs(d) < .5 ? 'كما هي' : d > 0 ? `زادت ${plainNum(d, 0)}%` : `فقدت ${plainNum(-d, d < -99 ? 1 : 0)}%`; };
+            const cell = (v) => v ? num(v) : 'لا رقم', all = RATES.filter(r => r.old && r.id !== 'us').map(r => [r.ar, Math.round(left(r, 'old')), r.id]).sort((a, b) => b[1] - a[1]);
+            o.innerHTML = `<div class="res"><div class="w"><span>كل وحدة من ${A.ar} تساوي الآن</span><b class="big">${num(one)}</b><p>${B.ar}${A.id === B.id ? '. اخترت العملة نفسها مرتين.' : ''}</p></div></div><div style="margin-top:14px">${table({ head: ['', A.ar, B.ar], rows: [[`الدولار سنة ${y0}م`, cell(A.old), cell(B.old)], [`الدولار سنة ${y1}م`, cell(A.mid), cell(B.mid)], ['الدولار اليوم', num(A.now), num(B.now)], ['منذ عشر سنوات', chg(A, 'mid'), chg(B, 'mid')], ['منذ عشرين سنة', chg(A, 'old'), chg(B, 'old')], ...(A.note || B.note ? [['ملاحظة', A.note || '', B.note || '']] : [])] })}</div>
+                <div class="txt"><h2>ألف دولار تحت البلاطة منذ ${y0}م</h2><p>لو بدّل رجل ألف دولار سنة ${y0}م بنقد بلده وخبأه في البيت، فكم دولارًا يجد اليوم؟</p><div class="bars r">${all.map(([ar, v, id]) => `<div><span>${ar}</span><span class="b"><i style="width:${Math.min(62, v / all[0][1] * 62).toFixed(2)}%;${id === A.id || id === B.id ? '' : 'background:var(--ac-bd)'}"></i><span>${num(v)}</span></span></div>`).join('')}</div><div class="note"><p>هذا حساب سعر الصرف وحده. ولا يدخل فيه ربح من استثمر ماله، ولا أن الدولار نفسه نقصت قدرته على الشراء في هذه السنين. واختيار السنة يغيّر الترتيب. وما عليه علامة «سوق» في الجدول هو سعر التعامل، لا السعر الرسمي.</p></div></div>`;
+        };
+
+        /* محاكاة الانهيار: القرارات في currencies-more.js، والحساب هنا. والسعر الموازي يبتعد كلما قلت الثقة أو الاحتياطي أو كثر النقد */
+        let sim = null;
+        const gapOf = (s) => Math.max(0, (68 - s.t) / 75) + s.m / 110 + (s.r < 14 ? (14 - s.r) / 22 : 0) - (s.fx - 10) * .03;
+        const startSim = () => { sim = { ...C.CRISIS.start, debt: 0, n: 0, pi: 2, log: [], over: '' }; sim.mkt = sim.fx; };
+        const turn = (s, k) => {
+            const R = C.CRISIS.rounds[s.n], [name, e, say] = R.of[k], was = s.fx * (1 + Math.max(0, gapOf(s)));
+            s.r += e.r || 0; s.m += e.m || 0; s.t += e.t || 0; s.g += e.g || 0; s.d += e.d || 0; s.fx += e.fx || 0; if (e.debt) s.debt += e.debt;
+            s.r += -1.6 + Math.min(1.2, (s.t - 72) * .05) + (s.fx - 10) * .25; if (R.pay && s.debt) { s.r -= s.debt * .6; }
+            if (s.r < 10) s.t -= 4; if (s.m > 30) s.t -= 3; s.t = Math.max(0, Math.min(100, s.t)); s.n++;
+            const gap = Math.max(0, gapOf(s)); let broke = false;
+            if (e.float) { s.fx = +(s.fx * (1 + gap * (s.t < 45 || s.r < 6 ? 1.8 : 1.05))).toFixed(1); s.float = 1; s.t += s.r > 10 ? 6 : -4; }
+            if (s.r <= 0) { s.r = 0; broke = true; s.fx = +(s.fx * (1 + gap * 2 + .5)).toFixed(1); s.t = Math.max(0, s.t - 20); }
+            s.t = Math.max(0, Math.min(100, s.t)); s.mkt = +(s.fx * (1 + (s.float ? 0 : Math.max(0, gapOf(s))))).toFixed(1);
+            s.pi = Math.max(.5, +(1 + (e.m || 0) * .55 + Math.max(0, s.mkt / was - 1) * 22 + Math.max(0, 50 - s.t) * .22 + s.m * .06).toFixed(1));
+            s.log.push([R.h, name, say]); if (broke) s.over = 'broke'; else if (s.n === C.CRISIS.rounds.length) s.over = 'end'; return s;
+        };
+        const verdict = (s) => {
+            const fall = (s.fx / 10 - 1) * 100, gap = (s.mkt / s.fx - 1) * 100;
+            if (s.over === 'broke') return s.m > 35 ? ['فرار من النقد', 'نفد الاحتياطي والمطبعة تعمل. لم يبق للناس سبب ليمسكوا الدرّة ساعة. وهذه بداية التضخم المفرط.'] : ['سقوط السعر', 'نفد الاحتياطي فسقط السعر في ليلة، وذهب إلى أبعد مما كان يستحق. هذا ما وقع في تايلاند سنة 1997م.'];
+            if (s.m > 45) return ['تضخم لا يتوقف', 'بقي في الخزانة شيء، لكن النقد كثر حتى صار الراتب سباقًا. سيعود السؤال نفسه بعد شهور.'];
+            if (gap > 35) return ['أزمة مؤجلة', 'السعر الرسمي قائم على الورق، والناس يتعاملون بغيره. سلّمت الأزمة إلى من بعدك.'];
+            if (fall > 45) return ['انهيار ثم استقرار', 'فقدت الدرّة كثيرًا من قيمتها، ووقف السعر. الغلاء قاس، والطريق مفتوح.'];
+            if (fall > 4) return ['خفض بلا انهيار', 'دفع الناس ثمنًا معروفًا، ولم تضع مدخراتهم. وهذا أحسن ما يُرجى في أكثر الأزمات.'];
+            return s.r > 9 ? ['ثبت السعر', 'نجوت والسعر في مكانه. والثمن نمو أبطأ وغضب كثير. ولا يقدر عليه إلا من بدأ مبكرًا.'] : ['ثبت على الحافة', 'السعر في مكانه والخزانة شبه فارغة. صدمة واحدة تكفي.'];
+        };
+        const viewCrisis = () => { if (!sim) startSim(); view.innerHTML = `<div class="one">${head('محاكاة الانهيار', C.CRISIS.intro)}<div id="so" style="margin-top:16px"></div></div>`; drawSim(); };
+        const drawSim = () => {
+            const s = sim, R = C.CRISIS.rounds[s.n], gap = Math.max(0, s.mkt / s.fx - 1) * 100, lv = (x, a, b) => x >= a ? '' : x >= b ? 'mid' : 'bad', G = (t, v, w, c) => `<div><span>${t}</span><span class="v">${v}</span><div class="m ${c}"><i style="width:${Math.max(2, Math.min(100, w))}%"></i></div></div>`, last = s.log[s.log.length - 1];
+            const V = s.over ? verdict(s) : null;
+            $('so').innerHTML = `<div class="panel"><div class="gs">${G('الاحتياطي', `${plainNum(s.r, 1)} مليار`, s.r / 36 * 100, lv(s.r, 16, 8))}${G('ثقة الناس', `${Math.round(s.t)} من 100`, s.t, lv(s.t, 60, 38))}${G('التضخم في الشهر', `${plainNum(s.pi, 1)}%`, s.pi * 3, s.pi < 4 ? '' : s.pi < 12 ? 'mid' : 'bad')}${G('الدولار في البنك', `${plainNum(s.fx, 1)} درّة`, s.fx / 30 * 100, lv(30 - s.fx, 17, 12))}${G('الدولار في السوق', `${plainNum(s.mkt, 1)} درّة`, s.mkt / 30 * 100, gap < 12 ? '' : gap < 35 ? 'mid' : 'bad')}${G('نمو الاقتصاد', `${plainNum(s.g, 1)}%`, (s.g + 6) * 10, lv(s.g, 1, -2))}</div></div>
+                ${last ? `<div class="note" style="margin-top:12px"><p style="font-size:16.5px;line-height:1.9"><strong>${esc(last[1])}:</strong> ${esc(last[2])}</p></div>` : ''}
+                ${V ? `<div class="panel ev" style="margin-top:12px"><h2>${V[0]}</h2><p>${V[1]}</p><p style="margin-top:8px">كان الدولار بعشر درّات، وصار بـ${plainNum(s.mkt, 1)}${s.n < 8 ? `، في الجولة ${s.n} من 8` : ''}.</p><div class="row" style="margin-top:14px"><button class="btn full" data-sim="new">العب مرة أخرى</button><a class="btn" href="#causes">كيف يقع الانهيار؟</a></div><div class="log">${s.log.map((l, i) => `<div><b>${i + 1}. ${esc(l[0])}:</b> ${esc(l[1])}</div>`).join('')}</div></div>`
+                    : `<div class="panel ev" style="margin-top:12px"><span class="said">الجولة ${s.n + 1} من ${C.CRISIS.rounds.length}</span><h2>${esc(R.h)}</h2><p>${esc(R.t)}</p><div class="ch">${R.of.map((o, i) => `<button class="btn" data-sim="${i}">${esc(o[0])}</button>`).join('')}</div></div>${s.n ? '<div class="row" style="margin-top:12px"><button class="btn" data-sim="new">ابدأ من جديد</button></div>' : ''}`}<p class="cap" style="margin-top:12px">نموذج مبسط للتعليم. لا يصف بلدًا، ولا يُقاس عليه قرار.</p>`;
+        };
+
+        /* ------------------------------ الخارطة ------------------------------ */
+
+        const KINDS = [['peg', '#3f51c4', 'مثبّت', 'بعملة أو سلة، أو بمجلس عملة'], ['managed', '#b87a00', 'بين بين', 'شبه مثبت، أو زاحف، أو موجّه'], ['float', '#1787a8', 'معوّم', 'السعر للسوق'], ['other', '#d0562f', 'يستعمل عملة غيره', 'دولرة وما يشبهها'], ['shared', '#14865a', 'عملة مشتركة', 'اليورو، وفرنك غرب أفريقيا ووسطها، ودولار شرق الكاريبي']];
+        const KIND = {}; KINDS.forEach(k => N.REGIMES[k[0]].split(' ').forEach(i => KIND[i] = k));
+        const ANCH = {}; Object.entries(N.PEGGED_TO).forEach(([k, v]) => v.split(' ').forEach(i => ANCH[i] = { usd: 'بالدولار الأمريكي', eur: 'باليورو', mix: 'بسلة عملات', near: 'بعملة جار كبير' }[k]));
+        const loaded = {}, script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        let SHAPES = null;
+        const shapes = () => SHAPES || (SHAPES = (() => {
+            const M = window.GEO_MAP, K = {}; 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.split('').forEach((c, i) => K[c] = i);
+            const decode = (t) => { const o = []; let x = 0, y = 0, v = 0, sh = 0, odd = false; for (const c of t) { const d = K[c]; v |= (d & 31) << sh; sh += 5; if (d & 32) continue; const n = v & 1 ? -(v >>> 1) : v >>> 1; if (odd) { y += n; o.push([x, y]); } else x += n; odd = !odd; v = 0; sh = 0; } return o; }, arcs = M.arcs.split(' ').map(decode);
+            const ring = (ids) => { const o = []; ids.forEach((id, n) => { const a = id < 0 ? [...arcs[~id]].reverse() : arcs[id]; o.push(...(n ? a.slice(1) : a)); }); return o; };
+            const d = (g) => g.flat().map(r => 'M' + ring(r).map(p => (p[0] / 100).toFixed(1) + ' ' + (p[1] / 100).toFixed(1)).join('L') + 'Z').join('');
+            const S = Math.sqrt(3) / 2, proj = (lon, lat) => { const t = Math.asin(S * Math.sin(lat * Math.PI / 180)), t2 = t * t, t6 = t2 ** 3; return [(lon * Math.PI / 180 * Math.cos(t) / (S * (1.340264 - .243318 * t2 + t6 * (.006251 + .034164 * t2))) * M.S + M.W / 2) / 100, (M.H / 2 - t * (1.340264 - .081106 * t2 + t6 * (.000893 + .003796 * t2)) * M.S) / 100]; };
+            return { M, list: Object.entries(M.countries).filter(([k]) => k !== 'aq').map(([iso, c]) => ({ iso, ar: c.ar, p: c.p, d: d(c.g) })), zones: M.zones.filter(z => z.own && z.g).map(z => ({ ar: z.ar, note: z.note, d: d(z.g) })), box: (v) => { const P = [proj(v[0], v[1]), proj(v[2], v[3]), proj(v[0], v[3]), proj(v[2], v[1]), proj((v[0] + v[2]) / 2, v[3]), proj((v[0] + v[2]) / 2, v[1])], xs = P.map(p => p[0]), ys = P.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; } };
+        })());
+        const kindOf = (c) => KIND[c.iso] || (c.p && c.p !== 'gb' ? KIND[c.p] : null), nameOf = (iso) => window.GEO_MAP.countries[iso].ar;
+        const viewMap = async () => {
+            const route = location.hash; view.innerHTML = `<div>${head('خارطة أنظمة الصرف', `كما صنف صندوق النقد الدولي الدول بحسب الواقع سنة ${N.REGIME_YEAR}، لا بحسب إعلانها. وعُدّلت فيه بلغاريا، فقد دخلت اليورو في أول 2026م.`)}<p class="wait">تُحمّل الخارطة…</p></div>`;
+            try { await script('geography-map.js'); } catch (e) { view.querySelector('.wait').textContent = 'تعذر تحميل الخارطة. تحقق من الاتصال ثم أعد فتح الصفحة.'; return; }
+            if (location.hash !== route) return; await new Promise(r => setTimeout(r)); const S = shapes(), V = { world: 'العالم', asia: 'آسيا', africa: 'أفريقيا', europe: 'أوروبا', 'north-america': 'أمريكا الشمالية', 'south-america': 'أمريكا الجنوبية' };
+            view.querySelector('.wait').outerHTML = `<div class="scroll" style="margin:12px 0 8px">${Object.entries(V).map(([k, t]) => `<button class="btn" data-see="${k}" aria-pressed="${k === 'world'}">${t}</button>`).join('')}</div><div class="map"><svg id="ms" role="group" aria-label="خارطة العالم ملونة بنظام الصرف">${S.list.map(c => { const k = kindOf(c); return `<path data-c="${c.iso}" d="${c.d}" fill="${k ? k[1] : '#cfc6b4'}"><title>${esc(c.ar)}</title></path>`; }).join('')}${S.zones.map(z => `<path d="${z.d}" fill="#cfc6b4"><title>${esc(z.ar)}: ${esc(z.note)}</title></path>`).join('')}</svg><div class="zoom"><button data-zoom="1.6" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button><button data-zoom=".625" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button></div></div><p class="panel" id="mi" aria-live="polite" style="margin-top:10px;font-size:17px;line-height:1.9">اضغط دولة لتقرأ نظامها.</p>
+                <div class="kinds">${KINDS.map(k => { const l = N.REGIMES[k[0]].split(' ').map(i => nameOf(i)).sort((a, b) => a.localeCompare(b, 'ar')); return `<details><summary><i style="background:${k[1]}"></i><span>${k[2]}<br><small style="font-weight:600">${k[3]}</small></span><small>${l.length}</small></summary><p>${l.join('، ')}.</p></details>`; }).join('')}<div class="note"><p style="font-size:16.5px;line-height:1.9">الرمادي بلا تصنيف: كوبا وكوريا الشمالية ليستا في الصندوق، وتايوان والصحراء الغربية وبعض الأقاليم ليست في قائمته. ويعيد الصندوق التصنيف كل سنة، وتغيّر بعدها حال دول، منها مصر التي تركت سعرها للسوق في مارس 2024م، وإثيوبيا في يوليو من السنة نفسها. والحدود في الخارطة للتوضيح، لا لرأي في نزاع.</p></div><div class="row"><a class="btn" href="#price"><i class="fa-solid fa-link"></i>ميزة كل نظام وثمنه</a></div></div>`;
+            const svg = $('ms'), full = [90, 20, 1830, 850]; let b = [...full]; const set = () => { b[2] = Math.max(60, Math.min(full[2], b[2])); b[3] = Math.max(28, Math.min(full[3], b[3])); b[0] = Math.max(full[0], Math.min(full[0] + full[2] - b[2], b[0])); b[1] = Math.max(full[1], Math.min(full[1] + full[3] - b[3], b[1])); svg.setAttribute('viewBox', b.map(n => n.toFixed(1)).join(' ')); svg.classList.toggle('in2', b[2] < full[2] * .98); };
+            const by = (f) => { const cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2, w = Math.max(60, Math.min(full[2], b[2] / f)), h = w * b[3] / b[2]; b = [cx - w / 2, cy - h / 2, w, h]; set(); }; set();
+            const tell = (iso) => { const c = S.list.find(x => x.iso === iso), k = kindOf(c); svg.querySelectorAll('.on').forEach(p => p.classList.remove('on')); const p = svg.querySelector(`[data-c="${iso}"]`); p.classList.add('on'); svg.appendChild(p); const r = RATE[iso], e = ({ hk: 1, ba: 1, dj: 1, bn: 1, mo: 1 })[iso]; $('mi').innerHTML = `<strong>${esc(c.ar)}:</strong> ${k ? `${k[2]}${ANCH[iso] ? ' ' + ANCH[iso] : ''}${e ? '، بمجلس عملة' : ''}.` : 'لا تصنيف له عند الصندوق.'}${r ? ` الدولار بـ${num(r.now)} (${esc(r.ar)}).` : ''}${!KIND[iso] && c.p ? ` يتبع ${esc(nameOf(c.p))}.` : ''}`; };
+            let from = null, moved = 0; const P = new Map();
+            svg.addEventListener('pointerdown', e => { P.set(e.pointerId, [e.clientX, e.clientY]); from = [e.clientX, e.clientY]; moved = 0; });
+            svg.addEventListener('pointermove', e => { if (!P.has(e.pointerId)) return; const q = P.get(e.pointerId), r = svg.getBoundingClientRect(), s = Math.max(b[2] / r.width, b[3] / r.height), dx = e.clientX - q[0], dy = e.clientY - q[1]; if (P.size === 2) { const [o] = [...P].filter(x => x[0] !== e.pointerId).map(x => x[1]), d0 = Math.hypot(q[0] - o[0], q[1] - o[1]), d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (d0 > 8) by(d1 / d0); moved = 99; } else if (svg.classList.contains('in2')) { b[0] -= dx * s; b[1] -= dy * s; set(); } moved += Math.abs(dx) + Math.abs(dy); P.set(e.pointerId, [e.clientX, e.clientY]); });
+            ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => svg.addEventListener(t, e => P.delete(e.pointerId)));
+            svg.addEventListener('click', e => { const c = e.target.closest('[data-c]'); if (c && moved < 8) tell(c.dataset.c); });
+            svg.addEventListener('wheel', e => { if (!e.ctrlKey && !svg.classList.contains('in2')) return; e.preventDefault(); by(e.deltaY < 0 ? 1.2 : 1 / 1.2); }, { passive: false });
+            viewMap.zoom = by; viewMap.see = (k) => { b = k === 'world' ? [...full] : S.box(S.M.views[k]); set(); }; tell('sa');
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const TABS = [['', 'Guide', 'fa-book-open'], ['records', 'Collapse Records', 'fa-table-list'], ['tools', 'Tools', 'fa-sliders'], ['tool/map', 'Map', 'fa-earth-africa'], ['timeline', 'Timeline', 'fa-timeline']];
+        let shown = null;
+        const go = () => {
+            const at = decodeURIComponent(location.hash.slice(1)), [a, b] = at.split('/'), c = C.chapters.find(x => x.id === a), cs = a === 'case' && C.cases.find(x => x.id === b), tl = a === 'tool' && TOOLS.find(t => t[0] === b); plots = [];
+            const on = at === 'tool/map' ? 'tool/map' : a === 'records' || cs ? 'records' : a === 'tools' || tl ? 'tools' : a === 'timeline' ? 'timeline' : '', name = c ? c.ar : cs ? cs.ar : tl ? tl[2] : a === 'tools' ? 'Tools' : '';
+            $('tabs').innerHTML = TABS.map(t => `<a href="#${t[0]}"${t[0] === on ? ' aria-current="page"' : ''}><i class="fa-solid ${t[2]}"></i>${t[1]}</a>`).join('');
+            $('breadcrumb').innerHTML = `<a href="index.html"><i class="fa-solid fa-house"></i> Home</a><i class="fa-solid fa-chevron-right sep"></i><a href="economy.html">Economy</a><i class="fa-solid fa-chevron-right sep"></i>${name ? `<a href="#">Currencies</a><i class="fa-solid fa-chevron-right sep"></i><span dir="auto">${esc(name)}</span>` : '<span>Currencies</span>'}`;
+            const cur = $('tabs').querySelector('[aria-current]'); $('tabs').scrollLeft = Math.max(0, cur.offsetLeft - $('tabs').offsetLeft - 60); $('breadcrumb').scrollLeft = 999;
+            document.title = (name ? name + ' | ' : '') + 'العملات | hejaili.com';
+            if (c) viewChapter(c); else if (cs) viewCase(b); else if (tl) ({ inflation: viewInflation, crisis: viewCrisis, compare: viewCompare, map: viewMap })[b](); else if (a === 'tools') view.innerHTML = head('أدوات', 'أربع أدوات تجرب بها ما قرأته.') + `<div style="margin-top:16px">${toolCards()}</div>`; else viewHome();
+            if (shown !== null) scrollTo(0, 0); shown = at;
+        };
+        addEventListener('hashchange', go);
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.go) { const h = $(d.go); if (h) h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+            else if (d.by) { if (d.flip && ui.by === d.by) ui.dir = -ui.dir; else { ui.by = d.by; ui.dir = ['from', 'ar'].includes(d.by) ? 1 : -1; } drawReg(); }
+            else if (d.pre) { const c = CPI[d.pre]; ui.pre = c.id; ui.pct = String(+c.pct.toFixed(2)); ui.yrs = String(c.to - c.from); ui.amt = '1000'; if (location.hash === '#tool/inflation') viewInflation(); else location.hash = '#tool/inflation'; }
+            else if (d.sim) { if (d.sim === 'new') startSim(); else turn(sim, +d.sim); drawSim(); const r = $('so').getBoundingClientRect(); if (r.top < 60) scrollTo({ top: scrollY + r.top - 76, behavior: 'auto' }); }
+            else if (d.see) { document.querySelectorAll('[data-see]').forEach(x => x.setAttribute('aria-pressed', x === b)); viewMap.see(d.see); }
+            else if (d.zoom) viewMap.zoom(+d.zoom);
+        });
+        document.addEventListener('input', (e) => {
+            const t = e.target, v = t.value; if (t.id === 'rq') { ui.q = v; drawReg(); }
+            else if (['ia', 'ip', 'iy'].includes(t.id)) { ui[{ ia: 'amt', ip: 'pct', iy: 'yrs' }[t.id]] = v; ui.pre = ''; document.querySelectorAll('[data-pre]').forEach(x => x.setAttribute('aria-pressed', 'false')); plots = []; drawInflation(); }
+        });
+        document.addEventListener('change', (e) => { const t = e.target; if (t.id === 'rw') { ui.why = t.value; drawReg(); } else if (t.id === 're') { ui.era = t.value; drawReg(); } else if (t.id === 'ca' || t.id === 'cb') { ui[t.id === 'ca' ? 'a' : 'b'] = t.value; drawCompare(); } });
+        go();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

@@ -393,6 +393,14 @@
                 ...[['compare', 'مقارنة ناديين'], ['map', 'خارطة ملاعب كرة القدم'], ['oldest', 'أقدم أندية كرة القدم'], ['stadiums', 'أكبر ملاعب كرة القدم'], ['records', 'أكثر الأندية تتويجًا']].map(([id, ar]) => ({ id, ar, kind: 'أداة' }))
             ]; } },
 
+        // الاقتصاد: لكل فرع سطره. والعملات: الأقسام والحالات والأدوات، وcheck يقف عند رقم مطلوب غير موجود أو رابط داخلي مكسور
+        { key: 'currencies', ar: 'العملات', en: 'Currencies', group: 'other', page: 'currencies.html', kind: 'قسم في العملات', late: true, files: ['economy-numbers-currencies.js', 'currencies-data.js', 'currencies-collapse.js', 'currencies-more.js'],
+            cards: (w) => { const C = w.CURRENCY, V = w.ECO_CUR.V; C.check(w.ECO_CUR); const said = (v) => typeof v === 'string' ? v.replace(/\{\{([^}]+)\}\}/g, (m, k) => V[k] ? V[k].v + (V[k].u || '') : '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).filter(x => typeof x !== 'number').map(said) : ''; return [
+                ...C.chapters.map(c => ({ id: c.id, ar: c.ar, sum: c.one, years: c.body.flatMap(b => b.time || []).map(t => [t[0], t[1]]), names: c.body.filter(b => b.story).map(b => [b.story[0], 'قصة في العملات']), body: said(c.body) })),
+                ...C.cases.map(c => ({ id: 'case/' + c.id, ar: 'انهيار العملة في ' + c.ar, aka: [c.ar], kind: 'انهيار عملة', sum: said(c.line), body: said([c.y, c.facts, c.why, c.how, c.life, c.end, c.now || '']) })),
+                ...[['inflation', 'حاسبة التضخم', 'ماذا يبقى من مبلغك بعد سنوات؟'], ['crisis', 'محاكاة انهيار عملة', 'أنت محافظ البنك المركزي، وفي كل جولة قرار'], ['compare', 'مقارنة أسعار العملات', 'السعر أمام الدولار اليوم وقبل عشر سنوات وعشرين'], ['map', 'خارطة أنظمة الصرف', 'المثبت والمعوّم والدولرة والعملات المشتركة']].map(([id, ar, sum]) => ({ id: 'tool/' + id, ar, kind: 'أداة', sum }))
+            ]; } },
+
         // الأفلام والمسلسلات والوثائقيات: في الفهرس العنوان والسطر والمخرج. وبطاقة العمل تُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في screen-data.js بلا تعديل هنا
         { key: 'screen', ar: 'الأفلام والمسلسلات والوثائقيات', en: 'Movies & Series', group: 'other', page: 'screen.html', kind: 'فيلم', late: true, files: ['screen-data.js'],
             units: (w) => { const S = w.SCREEN; return [
