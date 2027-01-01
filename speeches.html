@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>الخطب والوصايا | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== الخطب والوصايا ===== */
+        :root { --po-bg: #F3E3DC; --po-bd: #E0C3B6; --po-tx: #7C3A24; --gold: #a8772c; --paper: #fdf9ee; --paper-bd: #e6d9b8; --verse: #2a2536; }
+        html { color-scheme: light; scroll-padding-top: 70px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--po-tx); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main.wrap { flex: 1 0 auto; padding-top: 18px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; }
+        .hero { text-align: center; padding-top: 24px; margin-bottom: 18px; } .hero h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.25; } .hero p { color: var(--ink-soft); font-size: 18px; margin-top: 6px; line-height: 1.7; }
+        .count { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 12px; font-weight: 700; font-size: 15px; color: var(--ink-soft); } .count b { color: var(--po-tx); font-size: 19px; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 14px; scrollbar-width: none; justify-content: center; } @media (max-width: 640px) { .tabs { justify-content: flex-start; } .tabs a { padding: 0 11px !important; } }
+        .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--po-bg); border-color: var(--po-bd); color: var(--po-tx); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); white-space: nowrap; }
+        .btn:hover { border-color: var(--po-tx); background: var(--surface-alt); } .btn.main { background: var(--po-tx); border-color: var(--po-tx); color: #fff; } .btn.main:hover { background: #5f2a18; } .btn[aria-pressed="true"] { background: var(--po-bg); border-color: var(--po-tx); color: var(--po-tx); } .btn i { font-size: 14px; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--po-tx); outline-offset: 2px; }
+        .lnk { color: var(--po-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--po-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .in { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; } select.in.on { border-color: var(--po-tx); background: var(--po-bg); color: var(--po-tx); }
+        .none { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; } .more { display: flex; justify-content: center; margin-top: 18px; } .said { color: var(--ink-soft); font-size: 15px; font-weight: 600; margin: 2px 2px 10px; }
+        .tools { display: grid; gap: 9px; margin: 14px 0; } .tools .f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } @media (min-width: 760px) { .tools .f { grid-template-columns: repeat(5, minmax(0, 1fr)); } } @media (max-width: 759px) { .tools .f select:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+        .grid { display: grid; gap: 12px; } @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1060px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        /* بطاقة الخطبة: عبارتها بخطها، ثم صاحبها */
+        .pc { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--paper-bd); border-radius: 16px; padding: 14px 17px 12px; min-width: 0; box-shadow: 0 1px 3px var(--shadow); } .pc:hover { border-color: var(--po-tx); box-shadow: 0 12px 24px -12px var(--shadow); } .pc h3 { font-size: 18.5px; line-height: 1.55; } .pc .by { font-weight: 800; font-size: 15px; color: var(--po-tx); margin-top: 1px; } .pc p { font-size: 15.5px; line-height: 1.75; margin-top: 4px; flex: 1; } .pc .meta { font-size: 13.5px; color: var(--ink-soft); margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-weight: 600; }
+        .lw { background: var(--paper); border: 1px solid var(--paper-bd); border-radius: 16px; padding: 15px 19px; display: block; } .lw:hover { border-color: var(--po-tx); } .lw q { quotes: none; display: block; font-family: 'Amiri', serif; font-weight: 700; font-size: 22px; line-height: 1.85; color: var(--verse); } .lw b { color: var(--po-tx); font-size: 15.5px; } .lw p { font-size: 15.5px; line-height: 1.8; margin-top: 3px; } .lw .meta { margin-top: 6px; font-size: 13.5px; }
+        .shelf { margin-top: 26px; content-visibility: auto; contain-intrinsic-size: auto 320px; } .shelf > header { display: flex; align-items: baseline; gap: 2px 12px; flex-wrap: wrap; margin-bottom: 9px; } .shelf h2 { font-size: 21px; } .shelf h2 a:hover { color: var(--po-tx); } .shelf header span { font-size: 15px; color: var(--ink-soft); } .shelf header .all { margin-right: auto; font-weight: 700; font-size: 15px; color: var(--po-tx); padding: 8px 0; }
+        .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 340px); gap: 12px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; } @media (max-width: 480px) { .rail { grid-auto-columns: 82vw; } }
+        .today { background: linear-gradient(180deg, #fbf1ea, #f4e2d8); border: 1px solid var(--po-bd); border-radius: 22px; padding: 20px 22px; margin-bottom: 14px; text-align: center; } .today small { color: var(--po-tx); font-weight: 800; font-size: 14px; } .today q { quotes: none; display: block; font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(22px, 3.6vw, 31px); line-height: 1.85; color: var(--verse); margin: 4px auto; max-width: 850px; } .today p { font-size: 16.5px; line-height: 1.8; } .today .row { justify-content: center; margin-top: 12px; }
+        .grade { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 15px; color: var(--k); } .grade::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--k); } .meta .grade { font-size: 13.5px; } .meta .grade::before { width: 8px; height: 8px; }
+
+        /* صفحة الخطبة */
+        .sp { max-width: 860px; margin: 0 auto; } .sp > header { text-align: center; } .sp > header h1 { font-size: clamp(26px, 4.6vw, 38px); line-height: 1.5; } .sp .kind { font-weight: 800; color: var(--gold); font-size: 15.5px; } .sp > header .by { font-size: 20px; font-weight: 800; color: var(--po-tx); } .sp > header .whom { font-size: 16px; color: var(--ink-soft); } .sp > header .why { font-size: 18.5px; line-height: 1.85; margin-top: 8px; }
+        .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 14px 0 4px; } .facts > * { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; font-size: 14.5px; font-weight: 600; min-height: 34px; display: inline-flex; align-items: center; gap: 7px; } .facts a:hover { border-color: var(--po-tx); } .facts i { color: var(--po-tx); font-size: 13px; }
+        .sheet { background: var(--paper); border: 1px solid var(--paper-bd); border-radius: 20px; padding: 18px 18px 22px; margin-top: 14px; box-shadow: 0 2px 10px var(--shadow), inset 0 0 0 5px #fdf9ee, inset 0 0 0 6px #eadfc3; } @media (min-width: 760px) { .sheet { padding: 26px 44px 32px; } } .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 6px 0 0; }
+        .sheet p { font-family: 'Amiri', serif; font-size: calc(22px * var(--z, 1)); line-height: 2.05; color: var(--verse); overflow-wrap: anywhere; } .sheet p + p { margin-top: .55em; } .sheet h3 { color: var(--gold); font-size: 17px; margin: 20px 0 2px; } .sheet h3:first-child { margin-top: 0; } .sheet .gap { color: #8a7647; } .sheet.sum p { font-family: 'Tajawal', sans-serif; font-size: calc(18px * var(--z, 1)); } .sheet mark { background: #f6e9c9; color: inherit; border-radius: 6px; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+        .w { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: underline dotted var(--gold); text-decoration-thickness: 2px; text-underline-offset: 7px; line-height: inherit; } .w[aria-expanded="true"] { background: #f2dfae; border-radius: 6px; } .sheet .gls { font: 500 16.5px/1.8 'Tajawal', sans-serif; color: #5a3f0e; background: #fbf0d3; border: 1px solid #ead6a4; border-radius: 11px; padding: 7px 14px; margin: 4px 0 8px; } .gls b { font-weight: 800; }
+        body.reading nav, body.reading footer, body.reading #tabs, body.reading .sp > header, body.reading .sec:not(#s-text), body.reading .steps, body.reading #s-text > h2 { display: none; } body.reading .sheet { border: 0; box-shadow: none; background: none; padding: 10px 4px 60px; } body.reading .sheet p { font-size: calc(30px * var(--z, 1)); line-height: 2.15; } body.reading .sheet.sum p { font-size: calc(24px * var(--z, 1)); } body.reading .sec { margin-top: 0; } @media (min-width: 760px) { body.reading .sheet p { font-size: calc(38px * var(--z, 1)); } } body.reading .bar { position: sticky; top: 0; background: var(--page-bg); padding: 10px 0; z-index: 5; }
+        .sec { margin-top: 26px; scroll-margin-top: 70px; } .sec > h2 { font-size: 21px; margin-bottom: 7px; display: flex; gap: 10px; align-items: center; } .sec > h2 i { color: var(--po-tx); font-size: 16px; width: 20px; text-align: center; } .txt p, .txt li { font-size: 17.5px; line-height: 2; overflow-wrap: anywhere; } .txt p + p { margin-top: 11px; } .txt ul { padding: 0 18px 0 0; } .txt li { margin-top: 4px; } .txt h3 { font-size: 18.5px; color: var(--po-tx); margin: 20px 0 3px; }
+        .gr { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 11px 17px; } .gr p { font-size: 16.5px; line-height: 1.85; }
+        .peak { text-align: center; background: linear-gradient(180deg, #fbf1d6, #f6e6bd); border: 1px solid #e2c98d; border-radius: 20px; padding: 16px 20px; } .peak q { quotes: none; font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(22px, 3.4vw, 29px); line-height: 1.9; color: var(--verse); }
+        .orig { background: #eef0f6; border: 1px solid #d5d9e8; border-radius: 16px; padding: 13px 20px; font: 20px/1.75 'EB Garamond', Georgia, 'Songti TC', serif; } .aya { font-family: 'Amiri', serif; font-size: 1.06em; color: #17503a; }
+        .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 2px 14px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface-alt); font-weight: 700; font-size: 15px; } .pill:hover { border-color: var(--po-tx); } .pill i { color: var(--po-tx); font-size: 13px; } .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 34px; } .steps a { max-width: 48%; min-width: 0; } .steps .btn { white-space: normal; padding: 8px 14px; line-height: 1.5; }
+
+        /* بقية التبويبات */
+        .tile { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px 18px; box-shadow: 0 1px 3px var(--shadow); min-width: 0; } a.tile:hover { border-color: var(--po-tx); } .tile h3 { font-size: 18.5px; } .tile h3 i { color: var(--po-tx); font-size: 15px; margin-left: 8px; } .tile p { font-size: 15.5px; line-height: 1.8; color: var(--ink-soft); } .tile q { quotes: none; display: block; font-family: 'Amiri', serif; font-size: 19.5px; line-height: 1.8; color: var(--verse); } .lead { font-size: 17px; line-height: 1.9; color: var(--ink-soft); max-width: 860px; margin-bottom: 14px; }
+        .say { background: var(--paper); border: 1px solid var(--paper-bd); border-radius: 16px; padding: 13px 18px; margin: 10px 0; } .say q { quotes: none; font-family: 'Amiri', serif; font-weight: 700; font-size: 21px; line-height: 1.85; color: var(--verse); } .say .s { font-size: 14.5px !important; color: var(--ink-soft); font-weight: 600; } .tblw { overflow-x: auto; }
+        .tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 12px 0; } .tbl th, .tbl td { padding: 9px 12px; border-top: 1px solid var(--border); text-align: right; font-size: 16px; line-height: 1.75; vertical-align: top; } .tbl th { background: var(--surface-alt); font-weight: 800; }
+        .step { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin: 10px 0; } .step > b { width: 38px; height: 38px; border-radius: 50%; background: var(--po-bg); color: var(--po-tx); display: grid; place-items: center; font-size: 17px; } .step h3 { margin: 0 !important; }
+        .tl { position: relative; max-width: 860px; margin: 0 auto; padding-right: 26px; } .tl::before { content: ""; position: absolute; top: 6px; bottom: 6px; right: 7px; width: 2px; background: var(--po-bd); } .tl a { position: relative; display: block; padding: 9px 14px; border-radius: 12px; } .tl a:hover { background: var(--surface-alt); } .tl a::before { content: ""; position: absolute; right: -24px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--po-tx); } .tl a.w0::before { border-color: #8a7a5c; } .tl b { color: var(--po-tx); font-size: 15px; } .tl span { display: block; font-weight: 700; font-size: 17px; line-height: 1.7; } .tl small { font-size: 14.5px; color: var(--ink-soft); } .tl h2 { font-size: 18px; color: var(--gold); margin: 18px 0 4px; }
+        .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink-strong); color: #fff; padding: 10px 18px; border-radius: 12px; font-weight: 700; z-index: 90; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .bar, .steps { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <header id="hero" class="hero ar" lang="ar"></header>
+        <div id="tabs" class="tabs" role="navigation" aria-label="Speeches"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Literature · Speeches</footer>
+
+    <!-- الصفحة تفتح بالإعدادات والفهرس وحدهما. ونص الخطبة يُحمّل مع ملف رفها عند فتحها، أو عند البحث داخل النصوص -->
+    <script src="speeches-data.js"></script>
+    <script src="speeches-shelves.js"></script>
+    <script src="speeches-index.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const P = window.SPEECHES, SH = window.SPEECHES_SHELVES, $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u0640\u06d6-\u06ed]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ء/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+
+        /* ------------------------------ الفهرس ------------------------------ */
+
+        const ALL = window.SPEECHES_INDEX.map((r, i) => ({ i, id: r[0], k: r[1].split(':')[0], wk: r[1].split(':')[1] || '', t: r[2], by: r[3], ty: r[4], hj: r[5], dt: r[6], oc: r[7].split(' '), g: r[8], m: r[9] || 0, si: r[10] || 0, fi: r[11] || 0, why: r[12] || '', pk: r[13] || '', cp: r[14] || 0, ls: (r[15] || '').split(' '), tl: r[16] || '' }));
+        const BY = new Map(ALL.map(p => [p.id, p])), arab = (p) => SH[p.si].a === 1;
+        const hay = (p) => p.s || (p.s = ' ' + fold([p.t, p.by, p.why, p.pk, p.hj, p.dt, SH[p.si].ar, P.KINDS[p.k], ...p.oc.map(x => P.OCC[x][0]), p.txt || ''].join(' ')));
+        const noun = (n, one, two, some, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`, items = (n) => n ? noun(n, 'بطاقة واحدة', 'بطاقتان', 'بطاقات', 'بطاقة') : 'لا شيء';
+        const mins = (m) => !m ? 'ملخص' : m < .4 ? 'ربع دقيقة' : m < .7 ? 'نصف دقيقة' : m < 1.5 ? 'دقيقة' : m < 2.5 ? 'دقيقتان' : noun(Math.round(m), '', '', 'دقائق', 'دقيقة'), lenOf = (p) => p.m ? P.LENS.find(s => p.m <= s[2])[0] : '';
+        const grade = (g) => `<span class="grade" style="--k:${P.GRADES[g][1]}">${P.GRADES[g][0]}</span>`, when = (p) => [p.hj, p.dt].filter(Boolean).join(' / ');
+        const card = (p) => `<a class="pc" href="#${p.id}"><h3>${esc(p.t)}</h3><span class="by">${esc(p.by)}</span><p>${esc(p.why)}</p><span class="meta"><span>${P.OCC[p.oc[0]][0]}</span><span>${mins(p.m)}</span>${grade(p.g)}</span></a>`;
+
+        /* ------------------------------ التحميل والنص ------------------------------ */
+
+        const loaded = {}, script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        const full = async (p) => { const f = SH[p.si].files[p.fi]; await script(f); return window.SPEECHES_FILES[f].find(x => x.id === p.id); };
+        // النصوص كلها، للبحث داخلها. تُحمّل مرة عند أول كتابة في البحث
+        let deep = 0; const deepen = () => deep || (deep = Promise.all([...new Set(ALL.map(p => SH[p.si].files[p.fi]))].map(script)).then(() => { Object.values(window.SPEECHES_FILES).flat().forEach(b => { const p = BY.get(b.id); if (p) { p.txt = [b.who, b.pl, b.occ, ...b.t].join(' '); p.s = 0; } }); paintList.ready = 1; }).catch(() => { deep = 0; }));
+        const PATH = { btl: 'battles.html#', emp: 'empires.html#', rev: 'revolutions.html#', civ: 'civilizations.html#', sah: 'atlas.html#companions/', nabi: 'atlas.html#prophets/', in: 'in-depth.html#', cru: 'crusades.html#', rel: 'religions.html#', taj: 'taj.html#', book: 'books.html#', poem: 'poems.html#', poet: 'poems.html#poet/', pr: 'proverbs.html#', lin: 'lineages.html#', page: '', sp: '#', true: '#true/', art: '#art/' };
+        const ICON = { btl: 'fa-shield-halved', emp: 'fa-crown', rev: 'fa-fire', civ: 'fa-landmark', sah: 'fa-people-group', nabi: 'fa-mosque', in: 'fa-layer-group', cru: 'fa-chess-rook', rel: 'fa-place-of-worship', taj: 'fa-envelope', book: 'fa-book', poem: 'fa-feather-pointed', poet: 'fa-user-pen', pr: 'fa-comment-dots', lin: 'fa-sitemap', page: 'fa-file-lines', sp: 'fa-microphone-lines', true: 'fa-circle-question', art: 'fa-person-chalkboard' };
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => `<a class="lnk" href="${PATH[k] ?? '#'}${id}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/﴿[^﴾]*﴾/g, m => `<span class="aya">${m}</span>`);
+        const paras = (l) => [].concat(l || []).map(x => `<p>${rich(x)}</p>`).join(''), fail = '<p class="none">تعذر فتحها. تأكد من الاتصال ثم أعد المحاولة.<br><button class="btn" data-do="again" style="margin-top:12px">أعد المحاولة</button></p>';
+        const links = (l) => (l || []).map(([k, t]) => { const i = k.indexOf(':'), a = k.slice(0, i); return `<a class="pill" href="${PATH[a]}${k.slice(i + 1)}"><i class="fa-solid ${ICON[a]}" aria-hidden="true"></i>${esc(t)}</a>`; }).join('');
+        const toast = (t) => { document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast ar'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2200); };
+
+        /* ------------------------------ الرأس ------------------------------ */
+
+        const head = (tab, crumb, big = !crumb && tab === 'speeches') => {
+            const sep = '<i class="fa-solid fa-chevron-right sep" aria-hidden="true"></i>', T = P.TABS.find(t => t[0] === tab); reading(false);
+            $('breadcrumb').innerHTML = `<a href="index.html" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house"></i> Home</a>${sep}<a href="literature.html">Literature</a>${sep}${crumb || tab !== 'speeches' ? '<a href="#speeches">Speeches</a>' : '<span>Speeches</span>'}${tab !== 'speeches' ? sep + (crumb ? `<a href="#${tab}">${T[1]}</a>` : `<span>${T[1]}</span>`) : ''}${crumb ? `${sep}<span dir="auto">${esc(crumb)}</span>` : ''}`;
+            $('tabs').innerHTML = P.TABS.map(([id, name, icon]) => `<a href="#${id}"${id === tab ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i>${name}</a>`).join(''); const on = $('tabs').querySelector('[aria-current]'); if (on && $('tabs').scrollWidth > $('tabs').clientWidth) $('tabs').scrollLeft = on.offsetLeft - 60;
+            $('hero').hidden = !big;
+            if (big) { const c = (k) => ALL.filter(p => p.k === k).length, N = [[c('s'), 'خطبة', 'خطب'], [c('w'), 'وصية', 'وصايا'], [c('l'), 'كلمة أخيرة', 'كلمات أخيرة']]; $('hero').innerHTML = `<h1>الخطب والوصايا</h1><p>أجمل ما خُطب به وأُوصي به: نصه، ومناسبته، وما أحدثه بعده</p><div class="count">${N.filter(x => x[0]).map(([n, m, s]) => `<span><b>${n}</b> ${n % 100 >= 3 && n % 100 <= 10 ? s : m}</span>`).join('')}</div>`; }
+            document.title = `${crumb ? crumb + ' · ' : ''}الخطب والوصايا | hejaili.com`;
+        };
+
+        /* ------------------------------ القوائم ------------------------------ */
+
+        const blank = { q: '', shelf: '', oc: '', g: '', len: '', n: 24 };
+        let F = { ...blank }, TAB = 'speeches'; try { F = { ...blank, ...JSON.parse(sessionStorage.getItem('speeches_f') || '{}') }; } catch (e) { }
+        const keep = () => { try { sessionStorage.setItem('speeches_f', JSON.stringify(F)); } catch (e) { } }, active = () => Object.keys(blank).some(k => k !== 'n' && F[k]);
+        const pool = () => TAB === 'wills' ? ALL.filter(p => p.k === 'w') : TAB === 'last' ? ALL.filter(p => p.k === 'l') : F.q || F.shelf ? ALL : ALL.filter(p => p.k === 's');
+        const sift = () => { const w = fold(F.q).split(' ').filter(Boolean); return pool().filter(p => (!F.shelf || SH[p.si].id === F.shelf) && (!F.oc || p.oc.includes(F.oc)) && (!F.g || p.g === F.g) && (!F.len || lenOf(p) === F.len) && w.every(x => hay(p).includes(x))); };
+        const tally = (L, f) => { const n = {}; L.forEach(p => [].concat(f(p)).forEach(k => { n[k] = (n[k] || 0) + 1; })); return n; };
+        const choice = (key, label, list, n) => `<select class="in${F[key] ? ' on' : ''}" data-f="${key}" aria-label="${label}"><option value="">${label}</option>${list.filter(([k]) => n[k]).map(([k, name]) => `<option value="${k}"${F[key] === k ? ' selected' : ''}>${name} (${n[k]})</option>`).join('')}</select>`;
+        const filters = (L, hint) => `<div class="tools"><input class="in" id="q" type="search" value="${esc(F.q)}" placeholder="${hint}" aria-label="بحث" autocomplete="off" enterkeyhint="search">
+            <div class="f" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${choice('shelf', 'الرف', SH.map(s => [s.id, s.ar]), tally(L, p => SH[p.si].id))}${choice('oc', 'المناسبة', Object.entries(P.OCC).map(([k, v]) => [k, v[0]]), tally(L, p => p.oc))}${choice('g', 'درجة الثبوت', Object.entries(P.GRADES).map(([k, v]) => [k, v[0]]), tally(L, p => p.g))}${TAB === 'last' ? '' : choice('len', 'المدة', P.LENS, tally(L, lenOf))}</div></div>
+            <div class="row" style="justify-content:space-between"><p class="said" id="said" role="status"></p><button class="btn" id="clear" data-do="clear" hidden>إلغاء التصفية</button></div><div id="list"></div><div class="more" id="more"></div>`;
+        const today = () => { const L = ALL.filter(p => p.k !== 'l' && !p.cp && p.g !== 'fake'), d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Riyadh' })), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); let step = 61; while (L.length % step === 0) step += 2; return L[(n * step) % L.length]; };
+        const inPick = (k) => k === 'short' ? ALL.filter(p => p.m && p.m < 1 && p.k !== 'l') : ALL.filter(p => p.ls.includes(k));
+        const lastCard = (p) => `<a class="lw" href="#${p.id}"><q>${esc(p.pk)}</q><b>${esc(p.by)}</b><p>${esc(p.why)}</p><span class="meta"><span style="font-weight:600;color:var(--ink-soft)">${esc(when(p))}</span> ${grade(p.g)}</span></a>`;
+        const shelves = (L, draw = card) => SH.map((s, i) => { const own = L.filter(p => p.si === i); return own.length ? `<section class="shelf"><header><h2><a href="#shelf-${s.id}">${s.ar}</a></h2><span>${s.d}</span><a class="all" href="#shelf-${s.id}">${items(own.length)}</a></header><div class="rail">${own.slice(0, 10).map(draw).join('')}</div></section>` : ''; }).join('');
+        const paintList = () => {
+            const on = active(); $('clear').hidden = !on; keep(); $('more').innerHTML = '';
+            if (!on) {
+                const L = pool(); $('said').textContent = ''; $('list').className = '';
+                $('list').innerHTML = TAB === 'speeches' ? shelves(L) : TAB === 'wills' ? Object.entries(P.WILLS).map(([k, v]) => { const own = L.filter(p => p.wk === k); return own.length ? `<section class="shelf" style="contain-intrinsic-size:auto 900px"><header><h2>${v[0]}</h2><span>${v[2]}</span></header><div class="grid g3">${own.map(card).join('')}</div></section>` : ''; }).join('') : `<div class="grid">${L.map(lastCard).join('')}</div>`; return;
+            }
+            const r = sift(); $('said').textContent = items(r.length) + (F.q && !paintList.ready ? '… ويُبحث داخل النصوص' : ''); $('list').className = TAB === 'last' ? 'grid' : 'grid g3';
+            $('list').innerHTML = r.slice(0, F.n).map(TAB === 'last' ? lastCard : card).join('') || '<p class="none" style="grid-column:1/-1">لا شيء بهذه الشروط. خفّف التصفية.</p>';
+            $('more').innerHTML = r.length > F.n ? `<button class="btn" data-do="more">المزيد (${r.length - F.n})</button>` : ''; if (F.q && !paintList.ready) deepen().then(() => $('list') && F.q && paintList());
+        };
+        const listView = (tab) => {
+            TAB = tab; const s = tab === 'speeches' && F.shelf && SH.find(x => x.id === F.shelf); head(tab, s ? s.ar : ''); const d = tab === 'speeches' && !active() && today();
+            const top = tab === 'wills' ? '<p class="lead">الوصية كلام من يعرف أنه لن يقول غيره: أب يودّع، وخليفة يعهد، وقائد يرسل جيشًا إلى أرض لا يعرف أهلها. والمكتوب منها رسالةً في <a class="lnk" href="taj.html">تاج الرسائل</a>.</p>' : tab === 'last' ? '<p class="lead">أكثر ما يُروى من آخر الكلام موضوع، لأن الناس يحبون أن يموت كل رجل بجملة تليق به. فلا يدخل هنا إلا ما له أصل، ومعه درجته. وما لم يثبت في <a class="lnk" href="#true">True or Not?</a>.</p>' : s ? `<h1 style="font-size:30px">${s.ar}</h1><p class="said" style="font-size:17px">${s.d}</p>` : '';
+            view.innerHTML = `${top}${d ? `<section class="today"><small>${d.k === 'w' ? 'وصية اليوم' : 'خطبة اليوم'}</small><q>${esc(d.pk)}</q><p><strong>${esc(d.by)}</strong>. ${esc(d.why)}</p><div class="row"><a class="btn main" href="#${d.id}">اقرأها</a><button class="btn" data-do="open"><i class="fa-solid fa-shuffle" aria-hidden="true"></i>افتح غيرها</button></div></section>
+                <div class="scroll" role="navigation" aria-label="مختارات">${P.PICKS.filter(x => inPick(x[0]).length).map(x => `<a class="pill" href="#picks/${x[0]}"><i class="fa-solid ${x[2]}" aria-hidden="true"></i>${x[1]}</a>`).join('')}</div>` : ''}${filters(tab === 'speeches' ? ALL : pool(), 'ابحث عن قائل أو عبارة أو مناسبة')}`;
+            paintList(); if (F.q) deepen();
+        };
+        const picksView = (k) => { const v = P.PICKS.find(x => x[0] === k); if (!v) return listView('speeches'); head('speeches', v[1]); view.innerHTML = `<h1 style="font-size:28px">${v[1]}</h1><p class="said" style="font-size:16.5px">${v[3]}</p><div class="grid g3">${inPick(k).map(card).join('')}</div>`; };
+
+        /* ------------------------------ البطاقة ------------------------------ */
+
+        const sec = (id, icon, title, body, cls = 'txt') => body ? `<section class="sec" id="s-${id}"><h2><i class="fa-solid ${icon}" aria-hidden="true"></i>${title}</h2><div class="${cls}">${body}</div></section>` : '';
+        const zoom = () => store.get('speeches_z', 1), reading = (on) => { document.body.classList.toggle('reading', on); };
+        // الرسم بلا تشكيل، مع موضع كل حرف في الأصل: لوضع الغريب وأجمل عبارة في مكانهما من النص
+        const bare = (s) => { let k = '', m = []; for (let i = 0; i < s.length; i++) { const c = s[i].replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u08d3-\u08ffء]/g, '').replace(/[ٱأإآ]/, 'ا').replace(/[ىئ]/, 'ي').replace('ؤ', 'و').replace('ة', 'ه'); if (/[\u0621-\u064a0-9]/.test(c)) { k += c; m.push(i); } } return [k, m]; };
+        const sheet = (b) => {
+            const gone = new Set(), pk = bare(b.pk)[0];
+            return b.t.map((x, n) => {
+                if (x.startsWith('# ')) return `<h3>${rich(x.slice(2))}</h3>`; const [k, m] = bare(x), cut = []; const end = (i) => { let e = m[i] + 1; while (e < x.length && /[\u064b-\u0652\u0670ء]/.test(x[e])) e++; return e; };
+                (b.gl || []).forEach(([w], j) => { if (gone.has(j)) return; const q = bare(w)[0]; let i = k.indexOf(q); while (i >= 0 && m[i] > 1 && /[\u0621-\u0652]/.test(x[m[i] - 1]) && !/(^|[^\u0621-\u0652])[وفبلك]?(ال)?[\u064b-\u0652]?$/.test(x.slice(Math.max(0, m[i] - 5), m[i]))) i = k.indexOf(q, i + 1); if (i < 0) i = k.indexOf(q); if (i < 0) return; const a = m[i], e = end(i + q.length - 1); if (cut.some(c => a < c[1] && e > c[0])) return; gone.add(j); cut.push([a, e, `<button class="w" data-w="${j}" aria-expanded="false">`, '</button>']); });
+                const i = pk ? k.indexOf(pk) : -1, mark = i >= 0 ? [m[i], end(i + pk.length - 1)] : 0; let html = '', at = 0, open = false; const put = (s) => esc(s).replace(/\[…\]/g, '<span class="gap">[…]</span>').replace(/﴿[^﴾]*﴾( \([^)]+\))?/g, a => `<span class="aya">${a}</span>`);
+                const marks = [...cut.flatMap(c => [[c[0], 1, c[2]], [c[1], -1, c[3]]]), ...(mark ? [[mark[0], 0, '<mark>'], [mark[1], 0.5, '</mark>']] : [])].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+                marks.forEach(([p, , h]) => { html += put(x.slice(at, p)) + h; at = p; }); html += put(x.slice(at)); return `<p>${html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`;
+            }).join('');
+        };
+        const cardView = async (m) => {
+            const tab = m.k === 'w' ? 'wills' : m.k === 'l' ? 'last' : 'speeches'; head(tab, m.t, false); view.innerHTML = '<p class="none">تُفتح…</p>';
+            let b; try { b = await full(m); } catch (e) { view.innerHTML = fail; return; }
+            if (decodeURIComponent(location.hash.slice(1)) !== m.id) return;
+            const mates = ALL.filter(x => x.si === m.si), at = mates.indexOf(m), prev = mates[at - 1], next = mates[at + 1], g = P.GRADES[b.g], own = ALL.filter(x => x !== m && x.by === m.by), s = SH[m.si];
+            view.innerHTML = `<article class="sp"><header><p class="kind">${P.KINDS[b.k]}</p><h1>${esc(b.ar)}</h1><p class="by">${esc(b.by)}</p><p class="whom">${esc(b.who)}</p><p class="why">${rich(b.why)}</p>
+                <div class="facts">${when(m) ? `<span><i class="fa-solid fa-calendar" aria-hidden="true"></i>${esc(when(m))}</span>` : ''}${b.pl ? `<span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(b.pl)}</span>` : ''}${m.m && b.k !== 'l' ? `<span><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>إلقاؤها ${mins(m.m)} تقريبًا</span>` : ''}<span>${grade(b.g)}</span>${b.oc.map(x => `<span>${P.OCC[x][0]}</span>`).join('')}<a href="#shelf-${s.id}">${s.ar}</a></div></header>
+                ${sec('occ', 'fa-book-open', 'المناسبة', paras(b.occ))}
+                <section class="sec" id="s-text"><h2><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>${b.cp ? 'معناها' : arab(m) ? 'النص' : 'النص مترجمًا'}</h2><div class="bar"><button class="btn" data-do="read"><i class="fa-solid fa-expand" aria-hidden="true"></i>وضع القراءة</button><button class="btn" data-do="small" aria-label="تصغير الخط">أ−</button><button class="btn" data-do="big" aria-label="تكبير الخط">أ+</button><button class="btn" data-do="copy"><i class="fa-solid fa-copy" aria-hidden="true"></i>انسخ</button><button class="btn" data-do="link"><i class="fa-solid fa-link" aria-hidden="true"></i>الرابط</button></div>
+                    <div class="sheet${b.cp ? ' sum' : ''}" id="sheet" style="--z:${zoom()}">${b.cp ? '<p class="gap">النص محفوظ الحقوق، فهذا ملخصه بعبارتنا</p>' : ''}${sheet(b)}</div>${(b.gl || []).length ? '<p class="said" style="text-align:center;margin-top:9px">اضغط الكلمة التي تحتها خط لترى معناها.</p>' : ''}</section>
+                ${b.k === 'l' ? '' : sec('pk', 'fa-star', 'أجمل عبارة', `<div class="peak"><q>${esc(b.pk)}</q></div>`, '')}
+                ${b.orig ? sec('orig', 'fa-language', `بلغتها: ${P.LANGS[b.orig.l][0]}`, `<div class="orig" lang="${b.orig.l}" dir="${P.LANGS[b.orig.l][1]}">${esc(b.orig.t)}</div>`, '') : ''}
+                ${sec('fx', 'fa-bolt', 'ما أحدثته', paras(b.fx))}
+                ${sec('g', 'fa-scale-balanced', 'هل ثبتت؟', `<div class="gr">${grade(b.g)}<p>${rich(b.gw)}</p></div>`, '')}
+                ${b.ed ? sec('ed', 'fa-spell-check', 'في اللفظ', `<ul>${b.ed.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`) : ''}
+                ${b.see && b.see.length ? sec('see', 'fa-link', 'في الموقع', `<div class="row">${links(b.see)}</div>`, '') : ''}
+                ${sec('src', 'fa-box-archive', 'كتاب النص', `<p>${rich(b.src)}</p>${b.by_tr ? `<p>${rich(b.by_tr)}</p>` : ''}`)}
+                ${own.length ? sec('own', 'fa-user', `لـ${esc(m.by)} أيضًا`, `<div class="grid">${own.slice(0, 8).map(card).join('')}</div>`, '') : ''}
+                <div class="steps">${prev ? `<a class="btn" href="#${prev.id}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>${esc(prev.t)}</a>` : '<span></span>'}${next ? `<a class="btn" href="#${next.id}">${esc(next.t)}<i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>` : ''}</div></article>`;
+            view.b = b; view.m = m;
+        };
+
+        /* ------------------------------ صحّت أم لا؟ وفن الخطابة والخط الزمني ------------------------------ */
+
+        const block = (b) => typeof b === 'string' ? (b.startsWith('# ') ? `<h3>${rich(b.slice(2))}</h3>` : b.startsWith('- ') ? `<ul><li>${rich(b.slice(2))}</li></ul>` : `<p>${rich(b)}</p>`)
+            : b.table ? `<div class="tblw"><table class="tbl"><thead><tr>${b.table[0].map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map(x => `<td>${rich(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+            : b.step ? `<div class="step"><b>${b.step}</b><div><h3>${esc(b.ar)}</h3><p>${rich(b.d)}</p></div></div>`
+            : b.say ? `<div class="say"><q>${esc(b.say)}</q><p class="s">${rich(b.by)}</p></div>` : '';
+        const trueView = async (id) => {
+            head('true', id ? '…' : ''); view.innerHTML = '<p class="none">تُحمّل…</p>'; try { await script('speeches-true.js'); } catch (e) { view.innerHTML = fail; return; } const L = window.SPEECHES_TRUE, x = L.find(y => y.id === id); head('true', x ? x.ar : '', false);
+            if (!x) { view.innerHTML = `<p class="lead">خطب وعبارات يعرفها الناس كلهم، ولم تُقل، أو لم تُقل هكذا. ومعها أقدم كتاب ظهرت فيه، وما نقص أو زيد فيها.</p><div class="grid">${L.map(y => `<a class="tile" href="#true/${y.id}"><q>${esc(y.q)}</q><p>نُسبت إلى: ${esc(y.as)}</p><p style="color:var(--ink);font-weight:600">${esc(y.v)}</p>${grade(y.g)}</a>`).join('')}</div>`; return; }
+            view.innerHTML = `<article class="sp"><header><p class="kind" dir="ltr">True or Not?</p><h1>${esc(x.ar)}</h1><p class="whom">نُسبت إلى: ${esc(x.as)}</p></header><div class="peak" style="margin-top:14px"><q>${esc(x.q)}</q></div><div class="gr" style="margin-top:14px">${grade(x.g)}<p><strong>${rich(x.v)}</strong></p></div><div class="txt" style="margin-top:16px">${x.t.map(block).join('')}</div>${x.see ? sec('see', 'fa-link', 'في الموقع', `<div class="row">${links(x.see)}</div>`, '') : ''}<div class="more"><a class="btn" href="#true">كل ما في الباب</a></div></article>`;
+        };
+        const artView = async (id) => {
+            head('art', id ? '…' : ''); view.innerHTML = '<p class="none">تُحمّل…</p>'; try { await script('speeches-art.js'); } catch (e) { view.innerHTML = fail; return; } const C = window.SPEECHES_ART, c = C.find(x => x.id === id); head('art', c ? c.ar : '', false);
+            if (!c) { view.innerHTML = `<div class="grid g3">${C.map(c => `<a class="tile" href="#art/${c.id}"><h3><i class="fa-solid ${c.icon}" aria-hidden="true"></i>${c.ar}</h3><p>${esc(c.d)}</p></a>`).join('')}</div>`; return; }
+            view.innerHTML = `<article class="sp"><header><h1>${c.ar}</h1><p class="why">${esc(c.d)}</p></header><div class="txt" style="margin-top:14px">${c.body.map(block).join('')}</div><div class="row" style="margin-top:26px">${C.filter(x => x !== c).map(x => `<a class="pill" href="#art/${x.id}">${x.ar}</a>`).join('')}</div></article>`;
+        };
+        const timeView = () => {
+            head('timeline'); const E = [[-1e5, 'قبل الإسلام'], [610, 'صدر الإسلام'], [661, 'الأمويون والعباسيون'], [1258, 'بعد سقوط بغداد'], [1750, 'عصر الثورات'], [1900, 'القرن العشرون']], L = ALL.filter(p => p.tl).sort((a, b) => a.ty - b.ty); let e = -1;
+            view.innerHTML = `<div class="tl">${L.map(p => { let h = ''; const k = E.findLastIndex(x => p.ty >= x[0]); if (k !== e) { e = k; h = `<h2>${E[k][1]}</h2>`; } return `${h}<a href="#${p.id}"${arab(p) ? '' : ' class="w0"'}><b>${esc(when(p))}</b><span>${esc(p.tl)}</span><small>${esc(p.by)}</small></a>`; }).join('')}</div>`;
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const spots = {}; let now = null;
+        try { history.scrollRestoration = 'manual'; } catch (e) { }
+        const route = async (back) => {
+            const h = decodeURIComponent(location.hash.slice(1)), [a, b] = h.split('/'); if (now !== null) spots[now] = spots.last ?? 0; now = h; const k = BY.get(h);
+            if (k) await cardView(k); else if (a === 'true') await trueView(b); else if (a === 'art') await artView(b); else if (a === 'timeline') timeView(); else if (a === 'picks') picksView(b);
+            else if (a === 'wills' || a === 'last') { if (TAB !== a || F.shelf) F = { ...blank }; listView(a); }
+            else { if (TAB !== 'speeches') F = { ...blank }; if (a.startsWith('shelf-') && SH.some(s => s.id === a.slice(6))) { if (F.shelf !== a.slice(6)) F = { ...blank, shelf: a.slice(6) }; } else if (!F.q) F.shelf = ''; listView('speeches'); }
+            scrollTo({ top: back && spots[h] || 0, behavior: 'instant' });
+        };
+        addEventListener('scroll', () => { spots.last = scrollY; }, { passive: true });
+        let pressed = 0; addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) pressed = Date.now(); }, true);
+        addEventListener('hashchange', () => { const back = Date.now() - pressed > 800; pressed = 0; route(back); });
+        addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
+        const go = (h) => { pressed = Date.now(); location.hash = h; }, leave = () => { if (!document.body.classList.contains('reading')) return; reading(false); const b = view.querySelector('[data-do="read"]'); if (b) b.lastChild.textContent = 'وضع القراءة'; };
+        const copy = async (t, said) => { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } toast(said); };
+
+        view.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.w !== undefined) { const v = b.closest('p'), open = b.getAttribute('aria-expanded') === 'true'; view.querySelectorAll('.w').forEach(x => x.setAttribute('aria-expanded', 'false')); view.querySelectorAll('.gls').forEach(x => x.remove()); if (!open) { b.setAttribute('aria-expanded', 'true'); const g = view.b.gl[+d.w]; v.insertAdjacentHTML('afterend', `<p class="gls" role="status"><b>${esc(g[0])}:</b> ${rich(g[1])}</p>`); } return; }
+            if (d.do === 'open') { const L = ALL.filter(p => p.k !== 'l'); go(L[Math.floor(Math.random() * L.length)].id); }
+            else if (d.do === 'read') { const on = !document.body.classList.contains('reading'); reading(on); b.lastChild.textContent = on ? 'إغلاق' : 'وضع القراءة'; if (on) scrollTo({ top: 0, behavior: 'instant' }); }
+            else if (d.do === 'big' || d.do === 'small') { const z = Math.min(1.6, Math.max(.8, +(zoom() + (d.do === 'big' ? .1 : -.1)).toFixed(2))); store.set('speeches_z', z); $('sheet').style.setProperty('--z', z); }
+            else if (d.do === 'copy') { const x = view.b; copy(`${x.t.map(p => p.replace(/^# /, '').replace(/\*\*/g, '')).join('\n')}\n\n${x.by}${when(view.m) ? `، ${when(view.m)}` : ''}\n${x.src}`, 'نُسخ النص مع قائله'); }
+            else if (d.do === 'link') copy(location.href, 'نُسخ الرابط');
+            else if (d.do === 'more') { F.n += 24; paintList(); } else if (d.do === 'clear') { const s = F.shelf; F = { ...blank }; keep(); if (location.hash.startsWith('#shelf-')) go('speeches'); else listView(TAB); } else if (d.do === 'again') route();
+        });
+        view.addEventListener('input', (e) => { const t = e.target; if (t.id === 'q') { F.q = t.value; F.n = 24; clearTimeout(paintList.t); paintList.t = setTimeout(paintList, 120); } });
+        view.addEventListener('change', (e) => { const t = e.target, k = t.dataset.f; if (k) { F[k] = t.value; F.n = 24; t.classList.toggle('on', !!F[k]); paintList(); } });
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

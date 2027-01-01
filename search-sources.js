@@ -286,6 +286,14 @@
                 { files: ['proverbs-situations.js'], cards: (w) => w.PROVERBS_SIT.map(x => ({ id: 'situations/' + x.id, ar: `ماذا أقول حين ${x.q || x.ar}؟`, kind: 'موقف', sum: x.d, body: [x.d, ...x.of.map(y => y[1])] })) }
             ]; } },
 
+        // الخطب والوصايا: الخطبة باسم صاحبها ومناسبتها، ونصها يُحمّل ملف رفها وحده. والملف الجديد يدخل من speeches-shelves.js بلا تعديل هنا
+        { key: 'speeches', ar: 'الخطب والوصايا', en: 'Speeches', group: 'literature', page: 'speeches.html', kind: 'خطبة', late: true, files: ['speeches-data.js', 'speeches-shelves.js'],
+            units: (w) => { const bare = (t) => String(t || '').replace(/[\u064b-\u0652\u0670]/g, ''), flat = (L) => L.map(b => typeof b === 'string' ? b.replace(/^[#-] /, '') : b.table ? b.table.map(r => r.join(': ')) : b.say ? `${b.say} (${b.by})` : b.step ? `${b.ar}: ${b.d}` : ''), plain = (x) => JSON.parse(JSON.stringify(x).replace(/\[\[[a-z]+:[^\]|]+\|([^\]]*)\]\]/g, '$1').replace(/\*\*/g, '')); return [
+                ...w.SPEECHES_SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.SPEECHES_FILES[f].map(p => ({ id: p.id, ref: 'sp:' + p.id, ar: bare(p.ar), aka: [p.by], ...(p.k === 'w' ? { kind: 'وصية' } : p.k === 'l' ? { kind: 'كلمة أخيرة' } : {}), sum: `${p.by}. ${p.occ}`, refs: (p.see || []).map(x => x[0]).filter(x => /^(btl|emp|civ|rev|rel|pr|poem|poet|book):/.test(x)), body: { who: p.who, pl: p.pl, t: p.t.map(x => typeof x === 'string' ? bare(x) : ''), pk: bare(p.pk), gl: (p.gl || []).map(x => `${x[0]}: ${x[1]}`), fx: p.fx, why: p.why, gw: p.gw } })) }))),
+                { files: ['speeches-true.js'], cards: (w) => w.SPEECHES_TRUE.map(x => ({ id: 'true/' + x.id, ar: x.ar, kind: 'هل قيلت؟', sum: `نُسبت إلى: ${x.as}. ${x.v}`, body: [x.q, x.v, ...flat(plain(x.t))] })) },
+                { files: ['speeches-art.js'], cards: (w) => w.SPEECHES_ART.map(x => ({ id: 'art/' + x.id, ar: x.ar, kind: 'فن الخطابة', sum: x.d, body: flat(plain(x.body)) })) }
+            ]; } },
+
         { key: 'geography', ar: 'الجغرافيا', en: 'Geography', group: 'other', page: 'geography.html', kind: 'معلم', files: ['geography-map.js', 'geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'], deep: ['geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'],
             // ملف الخارطة كبير وليس فيه نص، فلا يُحمّل للبحث داخل النصوص، وتؤخذ أسماء الدول من الفهرس
             before: (w) => {
