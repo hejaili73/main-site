@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    تقرأ هذه الملفات: lineages.html، والبحث الشامل (search-sources.js).
 
-   لإضافة تبويب جديد (Tribes Today, Migrations, Arab World, World, Families):
+   لإضافة تبويب جديد:
      1. أنشئ ملف بياناته، مثل lineages-harb.js ، وأوله:   LINEAGES.add({ tab: 'harb', pages: [...], tribes: [...] });
      2. أضف سطره في TABS أدناه: { id: 'harb', en: 'Harb', ar: 'حرب', icon: 'fa-...', files: ['lineages-harb.js'] }
         ومنه يُحمّل الملف ويظهر التبويب. فلا يُضاف قبل أن تُكتب مادته. ولا يُعدّل lineages.html.
@@ -17,6 +17,7 @@
               lineages-juhaynah.js و lineages-juhaynah-(branches، history، men، africa، life).js  تبويب جهينة، ومعرّفه juhaynah-tab لأن juhaynah بطاقة القبيلة القديمة
 
               lineages-arab.js و lineages-arab-(pages، maghreb، iraq، sham، misr، sudan، yemen، gulf).js  تبويب الوطن العربي ، و lineages-world.js و lineages-world-(pages، asia، muslims، peoples، ancient، west).js ومعها lineages-map-world.js  تبويب الأمم. وأدواتهما مشروحة في أول الملف الأول من كل منهما
+              lineages-families.js و lineages-families-(qassim، najd، hijaz، madinah، east-south، rulers، world).js  تبويب الأسر، وقواعده وصيغة بطاقته أول الملف الأول
 
    الروابط:   lineages.html#about            تبويب
               lineages.html#about/dna        صفحة فيه
@@ -25,15 +26,15 @@
 
    LINEAGES.add({ tab, home, pages, tribes, men })
      tab      معرّف التبويب
-     home     صدر التبويب: { lead: [كتل], tribes: 1 لعرض بطاقات القبائل تحته }
+     home     صدر التبويب: { lead: [كتل], tribes: 1 لعرض بطاقات القبائل تحته, fields: [[المفتاح, العنوان, الرمز]] خانات بطاقاته إن خالفت خانات القبائل }
      pages    صفحاته بترتيبها: { id, ar, en, icon, sum وصف قصير, type, ... }
               بلا type: صفحة نص، وفيها body: [كتل]
               type 'tree'     الشجرة التفاعلية، وهي مكوّن عام: nodes مصفوفة مسطحة  [المعرّف, معرّف الأصل, الاسم, { خصائص }] ، والأصل قبل الفرع.
                               وخصائص العقدة اختيارية: s سطر عنها · t معرّف بطاقتها · k وصف قصير بجانب الاسم · g درجة الخلاف 3 أو 4 وwhy سببه · c لون الفرع كله · src مصادر · more كتل · aka أسماء للبحث
                               وللصفحة: open [المفتوح أول مرة] · hint · legend · top كتل فوقها · src مصدر عام
               type 'map'      tribes [[معرّف القبيلة, طول, عرض, رتبة 1 للأهم, سطر]] و places [[معرّف, الاسم القديم, طول, عرض, اليوم, سطر, مصادر]]
-                              ولها اختيارًا: center [طول, عرض] و zoom موضع الفتح · routes الدروب [{ ar, at: [[طول, عرض]], dash }] · kin مفتاح الألوان
-              type 'tribes' قائمة البطاقات · 'fate' جدول من القديم إلى اليوم · 'days' الأيام (days) · 'compare' المقارنة · 'men' الصحابة
+                              ولها اختيارًا: center [طول, عرض] و zoom موضع الفتح · routes الدروب [{ ar, at: [[طول, عرض]], dash }] · kin مفتاح الألوان · th عناوين جدول المواضع · pick نص اللوحة قبل الاختيار
+              type 'tribes' قائمة البطاقات · 'fate' جدول من القديم إلى اليوم · 'days' الأيام (days) · 'compare' المقارنة · 'men' الصحابة · 'find' البحث في كل التبويبات (try أمثلة، وfoot كتل تحته)
      tribes   بطاقات القبائل: { id, ar, short اسم الخارطة, en, aka, gr مجموعتها في GROUPS, root أصلها في ROOTS, node عقدتها إن خالفت id, sum, facts [[عنوان, نص]],
               line [سلسلة النسب من القبيلة إلى أعلى], lineG درجتها, lineS مصدرها ، ثم حقول البطاقة وكل واحد كتل:
               nasab name batn land rank idols days people islam hadith sahaba role tongue pride hija ، و fate: { st من FATE, t كتل } ، و links }
@@ -61,7 +62,8 @@
             {"id":"juhaynah-tab","en":"Juhaynah","ar":"جهينة","icon":"fa-anchor","files":["lineages-map.js","lineages-juhaynah.js","lineages-juhaynah-branches.js","lineages-juhaynah-history.js","lineages-juhaynah-men.js","lineages-juhaynah-africa.js","lineages-juhaynah-life.js"]},
             {"id":"today","en":"Tribes Today","ar":"القبائل اليوم","icon":"fa-people-group","files":["lineages-map.js","lineages-today.js","lineages-today-tree.js","lineages-today-north.js","lineages-today-hijaz.js"]},
             {"id":"arab","en":"Arab World","ar":"القبائل في الوطن العربي","icon":"fa-earth-africa","files":["lineages-map.js","lineages-today.js","lineages-map-wide.js","lineages-arab.js","lineages-arab-pages.js","lineages-arab-maghreb.js","lineages-arab-iraq.js","lineages-arab-sham.js","lineages-arab-misr.js","lineages-arab-sudan.js","lineages-arab-yemen.js","lineages-arab-gulf.js"]},
-            {"id":"world","en":"World","ar":"الأنساب عند الأمم","icon":"fa-globe","files":["lineages-world.js","lineages-world-pages.js","lineages-map-world.js","lineages-world-asia.js","lineages-world-muslims.js","lineages-world-peoples.js","lineages-world-ancient.js","lineages-world-west.js"]}
+            {"id":"world","en":"World","ar":"الأنساب عند الأمم","icon":"fa-globe","files":["lineages-world.js","lineages-world-pages.js","lineages-map-world.js","lineages-world-asia.js","lineages-world-muslims.js","lineages-world-peoples.js","lineages-world-ancient.js","lineages-world-west.js"]},
+            {"id":"families","en":"Families","ar":"الأسر المشهورة","icon":"fa-house-chimney-user","files":["lineages-map.js","lineages-map-wide.js","lineages-today.js","lineages-families.js","lineages-families-qassim.js","lineages-families-najd.js","lineages-families-hijaz.js","lineages-families-madinah.js","lineages-families-east-south.js","lineages-families-rulers.js","lineages-families-world.js"]}
         ],
         GRADES: { 1: ['متفق عليه', 'لم يُعرف فيه خلاف بين النسابين المعتمدين'], 2: ['قول الأكثر', 'قال به أكثرهم، وخالف بعضهم'], 3: ['مختلف فيه', 'فيه قولان فأكثر، ولكل قول من قال به ودليله'], 4: ['ضعيف', 'قول انفرد به من لا يُعتمد، أو خالف ما هو أثبت منه'] },
         ROOTS: { adnan: { ar: 'عدنان', c: 'var(--adnan)' }, qahtan: { ar: 'قحطان', c: 'var(--qahtan)' }, qudaa: { ar: 'قضاعة', c: 'var(--qudaa)' }, baida: { ar: 'البائدة', c: 'var(--baida)' } },
