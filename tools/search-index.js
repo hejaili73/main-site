@@ -39,7 +39,7 @@ const SKIP = {
     'hadith-search.js': 'محرك البحث في الحديث. والأحاديث تُبحث في hadith.html وحدها',
     'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'islamic.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',
-    'crusades-map.js': 'رسم الخارطة، ونصوصها في crusades-data.js', 'lineages-map.js': 'رسم الخارطة، ونصوصها في lineages-ancient.js', 'lineages-map-wide.js': 'رسم الخارطة الواسعة، ونصوصها في lineages-migrations.js',
+    'crusades-map.js': 'رسم الخارطة، ونصوصها في crusades-data.js', 'lineages-map.js': 'رسم الخارطة، ونصوصها في lineages-ancient.js', 'lineages-map-wide.js': 'رسم الخارطة الواسعة، ونصوصها في lineages-migrations.js', 'lineages-map-world.js': 'رسم خارطة العالم، ونصوصها في lineages-world-pages.js',
     'literature.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'entertainment.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'economy.html': 'صفحة تجمع الفروع، وفروعها في البحث', 'taj-map.js': 'رسم الخارطة، ومواضعها في ملفات الرسائل', 'taj-index.js': 'فهرس تولده tools/taj-index.js، ورسائله في البحث من ملفاتها', 'books-index.js': 'فهرس تولده tools/books-index.js، وكتبه في البحث من ملفاتها', 'poems-index.js': 'فهرس تولده tools/poems-index.js، وقصائده في البحث من ملفاتها', 'speeches-index.js': 'فهرس تولده tools/speeches-index.js، وخطبه في البحث من ملفاتها', 'proverbs-index.js': 'فهرس تولده tools/proverbs-index.js، وأمثاله في البحث من ملفاتها', 'wit-index.js': 'فهرس تولده tools/wit-index.js، ونوادره في البحث من ملفاتها',
     'brands-index.js': 'فهرس تولده tools/brands-index.js، وبطاقاته في البحث من ملفاتها',
     'screen-index.js': 'فهرس تولده tools/screen-index.js، وأعماله في البحث من ملفاتها',
