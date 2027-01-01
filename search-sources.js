@@ -294,6 +294,16 @@
                 { files: ['speeches-art.js'], cards: (w) => w.SPEECHES_ART.map(x => ({ id: 'art/' + x.id, ar: x.ar, kind: 'فن الخطابة', sum: x.d, body: flat(plain(x.body)) })) }
             ]; } },
 
+        // النوادر والمناظرات: القطعة بعنوانها، ونصها تُحمّل ملف رفها وحده. والرف الجديد يدخل من wit-shelves.js بلا تعديل هنا
+        { key: 'wit', ar: 'النوادر والمناظرات', en: 'Wit & Debates', group: 'literature', page: 'wit.html', kind: 'نادرة', late: true, files: ['wit-data.js', 'wit-shelves.js'],
+            units: (w) => { const bare = (t) => String(t).replace(/[\u064b-\u0652\u0670]/g, ''), cut = (t, n) => t.length > n ? t.slice(0, n - 2).replace(/\s\S*$/, '') + '…' : t; return [
+                ...w.WIT_SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.WIT_FILES[f].map(p => ({ id: p.id, ref: 'wit:' + p.id, ar: bare(p.ti), ...(s.k === 'n' ? {} : { kind: s.k === 'r' ? 'جواب مسكت' : 'مناظرة' }), sum: bare(p.m || `${p.a} ${p.b}`), body: [p.who, p.ctx, p.t, p.a, p.b, p.x, p.qn, p.pl, p.at, p.in, (p.dlg || []).map(x => x[1]), p.wit, p.use, p.best, p.cut, p.win, p.rep, p.other, p.aft, p.les, p.rul, p.note, p.o, (p.wd || []).map(x => `${x[0]}: ${x[1]}`)].filter(Boolean) })) }))),
+                { files: ['wit-people.js'], cards: (w) => w.WIT_PEOPLE.map(x => ({ id: 'characters/' + x.id, ar: x.ar, en: /^[a-z]/i.test(x.o || '') ? x.o : '', kind: 'من أصحاب النوادر', sum: x.sum, body: [x.real, x.fact, x.first, x.made] })) },
+                { files: ['wit-art.js'], cards: (w) => [...w.WIT_ART.parts.map(x => ({ id: 'art/' + x.id, ar: x.ti, kind: 'فن المناظرة', sum: x.d, body: x.body })), ...w.WIT_ART.fallacies.map(x => ({ id: 'art/f-' + x.id, ar: x.ti, en: x.en, kind: 'مغالطة', sum: x.d, body: [x.ex, x.how] }))] },
+                { files: ['wit-said.js'], cards: (w) => w.WIT_SAID.map(x => ({ id: 'said/' + x.id, ar: cut(bare(x.q), 70), en: x.o ? cut(x.o, 60) : '', kind: 'من قالها؟', sum: `نُسبت إلى: ${x.as}`, body: [x.q, x.as, x.o, ...x.t].filter(Boolean) })) },
+                { files: ['wit-same.js'], cards: (w) => w.WIT_SAME.map(x => ({ id: 'same/' + x.id, ar: x.ar, kind: 'نكتة عند أمم', sum: x.d, body: [x.steps.map(s => s.t), x.how] })) }
+            ]; } },
+
         { key: 'geography', ar: 'الجغرافيا', en: 'Geography', group: 'other', page: 'geography.html', kind: 'معلم', files: ['geography-map.js', 'geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'], deep: ['geography-water.js', 'geography-land.js', 'geography-us.js', 'geography-uk.js', 'geography-minerals.js', 'geography-languages.js', 'geography-names.js'],
             // ملف الخارطة كبير وليس فيه نص، فلا يُحمّل للبحث داخل النصوص، وتؤخذ أسماء الدول من الفهرس
             before: (w) => {

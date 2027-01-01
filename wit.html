@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>النوادر والمناظرات | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== النوادر والمناظرات ===== */
+        :root { --wt: #7D2550; --wt-bg: #F4E3EC; --wt-bd: #DFBBCD; --op: #155A66; --op-bg: #DDEDF0; --op-bd: #AFD2D9; --say: #2b1d27; }
+        html { color-scheme: light; scroll-padding-top: 70px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--wt); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main.wrap { flex: 1 0 auto; padding-top: 18px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; } h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; }
+        .hero { text-align: center; padding-top: 22px; margin-bottom: 16px; } .hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.25; } .hero p { color: var(--ink-soft); font-size: 18px; margin-top: 6px; line-height: 1.7; } .count { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 10px; font-weight: 700; font-size: 15px; color: var(--ink-soft); } .count b { color: var(--wt); font-size: 19px; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 14px; scrollbar-width: none; justify-content: center; } @media (max-width: 1000px) { .tabs { justify-content: flex-start; } .tabs a { padding: 0 11px !important; } }
+        .tabs a { color: var(--ink-soft); border: 0; border-bottom: 3px solid transparent; min-height: 44px; padding: 0 13px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { color: var(--wt); } .tabs a[aria-current="page"] { border-color: var(--wt); color: var(--wt); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 999px; padding: 0 18px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); white-space: nowrap; } .btn:hover { border-color: var(--wt); background: var(--surface-alt); } .btn.main { background: var(--wt); border-color: var(--wt); color: #fff; } .btn.main:hover { background: #631b3e; } .btn[aria-pressed="true"] { background: var(--wt-bg); border-color: var(--wt); color: var(--wt); } .btn i { font-size: 14px; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--wt); outline-offset: 2px; } .lnk { color: var(--wt); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--wt-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .in { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; } select.in.on { border-color: var(--wt); background: var(--wt-bg); color: var(--wt); }
+        .none { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; } .more { display: flex; justify-content: center; margin-top: 18px; } .said { color: var(--ink-soft); font-size: 15px; font-weight: 600; margin: 2px 2px 10px; } .lead { font-size: 17px; line-height: 1.85; color: var(--ink-soft); margin: 0 2px 16px; max-width: 760px; }
+        .tools { display: grid; gap: 9px; margin: 14px 0; } .tools .f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } @media (min-width: 760px) { .tools .f { grid-template-columns: repeat(4, minmax(0, 1fr)); } } @media (max-width: 759px) { .tools .f > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+        .grid { display: grid; gap: 12px; } @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1060px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        /* النادرة في القوائم: فقاعة كلام */
+        .pc { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 20px 20px 4px 20px; padding: 14px 18px 12px; min-width: 0; box-shadow: 0 1px 3px var(--shadow); } a.pc:hover { border-color: var(--wt); } .pc h3 { font-size: 18.5px; color: var(--say); } .pc p { font-size: 15.8px; line-height: 1.75; margin-top: 2px; flex: 1; } .pc .meta, .rt .meta { font-size: 13.5px; color: var(--ink-soft); margin-top: 7px; display: flex; flex-wrap: wrap; gap: 2px 12px; font-weight: 600; } .pc .meta .w { color: var(--wt); }
+        /* الجواب المسكت: فقاعتان متقابلتان */
+        .rt { display: flex; flex-direction: column; gap: 7px; min-width: 0; } .rt .a, .rt .b { border-radius: 18px; padding: 9px 16px; font-size: 16.5px; line-height: 1.75; max-width: 92%; overflow-wrap: anywhere; } .rt .a { background: var(--surface); border: 1px solid var(--border); border-bottom-right-radius: 4px; align-self: flex-start; } .rt .b { background: var(--wt-bg); border: 1px solid var(--wt-bd); border-bottom-left-radius: 4px; align-self: flex-end; color: #4f1532; font-weight: 700; } .rt .meta { margin: 0 6px; justify-content: flex-end; } a.rt:hover .b { border-color: var(--wt); }
+        /* المناظرة في القوائم: اسمان متقابلان */
+        .vs { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 3px var(--shadow); min-width: 0; } a.vs:hover { border-color: var(--wt); } .vs .n { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .vs .n b { padding: 10px 15px; font-size: 16px; line-height: 1.5; } .vs .n b:first-child { background: var(--wt-bg); color: var(--wt); } .vs .n b:last-child { background: var(--op-bg); color: var(--op); text-align: left; } .vs > div:last-child { padding: 11px 17px 13px; } .vs h3 { font-size: 18.5px; } .vs p { font-size: 15.8px; line-height: 1.75; } .vs .meta { font-size: 13.5px; color: var(--ink-soft); font-weight: 600; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+        .shelf { margin-top: 26px; content-visibility: auto; contain-intrinsic-size: auto 260px; } .shelf > header { display: flex; align-items: baseline; gap: 2px 12px; flex-wrap: wrap; margin-bottom: 9px; } .shelf h2 { font-size: 21px; } .shelf h2 a:hover { color: var(--wt); } .shelf header span { font-size: 15px; color: var(--ink-soft); } .shelf header .all { margin-right: auto; font-weight: 700; font-size: 15px; color: var(--wt); padding: 8px 0; }
+        .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 340px); gap: 12px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; } @media (max-width: 480px) { .rail { grid-auto-columns: 82vw; } }
+        .today { display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px 24px 6px 24px; padding: 20px 24px; margin-bottom: 14px; } .today small { color: var(--wt); font-weight: 800; font-size: 14px; } .today h2 { font-size: clamp(22px, 4vw, 30px); } .today p { font-size: 17.5px; line-height: 1.8; }
+        .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 2px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); font-weight: 700; font-size: 15px; } .pill:hover { border-color: var(--wt); } .pill i { color: var(--wt); font-size: 13px; }
+
+        /* صفحة البطاقة */
+        .one { max-width: 800px; margin: 0 auto; } .one > h1 { font-size: clamp(27px, 5.2vw, 40px); line-height: 1.4; text-wrap: balance; } .one > .by { font-weight: 700; color: var(--wt); font-size: 16.5px; line-height: 1.7; } .tale { margin-top: 16px; } .tale p { font-size: 20px; line-height: 2.05; color: var(--say); overflow-wrap: anywhere; } .tale.q p { font-family: 'Amiri', serif; font-size: 22.5px; line-height: 2; } .tale p + p { margin-top: 10px; } .tale .vrs { text-align: center; color: var(--wt); font-family: 'Amiri', serif; font-size: 21px; } .tale .vrs span { display: inline-block; margin: 0 14px; }
+        .orig { font-size: clamp(18px, 3vw, 22px); line-height: 1.8; color: var(--op); background: var(--surface-alt); border-radius: 14px; padding: 12px 18px; }
+        .one .rt { gap: 11px; margin-top: 18px; } .one .rt .a, .one .rt .b { font-size: 21px; line-height: 1.9; padding: 13px 20px; max-width: 86%; } .one .rt.q .a, .one .rt.q .b { font-family: 'Amiri', serif; font-size: 23px; }
+        .facts { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; } .facts > * { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; font-size: 14.5px; font-weight: 600; min-height: 34px; display: inline-flex; align-items: center; } .facts a:hover { border-color: var(--wt); }
+        .sec { margin-top: 24px; scroll-margin-top: 70px; } .sec > h2 { font-size: 19.5px; margin-bottom: 5px; display: flex; gap: 10px; align-items: center; } .sec > h2 i { color: var(--wt); font-size: 16px; width: 20px; text-align: center; } .txt p, .txt li { font-size: 17.3px; line-height: 1.98; overflow-wrap: anywhere; } .txt p + p { margin-top: 9px; } .txt ul, .txt ol { padding: 0 20px 0 0; } .aya { font-family: 'Amiri', serif; font-size: 1.14em; color: #17503a; }
+        .grade { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--k); } .grade::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--k); }
+        .src { border: 1px solid var(--border); background: var(--surface); border-radius: 16px; padding: 12px 18px; margin-top: 26px; } .src p { font-size: 16.3px; line-height: 1.85; } .src .s { color: var(--ink-soft); font-size: 15.5px; margin-top: 4px; }
+        .wds { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); } .wds div { display: grid; grid-template-columns: minmax(96px, 26%) 1fr; gap: 12px; padding: 8px 15px; font-size: 16.5px; line-height: 1.8; } .wds div + div { border-top: 1px solid var(--border); } .wds dt { font-family: 'Amiri', serif; font-weight: 700; color: var(--wt); font-size: 18px; }
+        .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 34px; } .steps a { max-width: 48%; min-width: 0; } .steps .btn { white-space: normal; padding: 8px 16px; line-height: 1.5; }
+
+        /* المناظرة: المجلس ثم الحوار */
+        .sides { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; } .sides > div { border-radius: 16px; padding: 12px 18px; } .sides b { display: block; font-size: 19px; } .sides p { font-size: 15.8px; line-height: 1.75; } .sides .s0 { background: var(--wt-bg); } .sides .s0 b { color: var(--wt); } .sides .s1 { background: var(--op-bg); } .sides .s1 b { color: var(--op); } @media (min-width: 680px) { .sides { grid-template-columns: 1fr 1fr; } }
+        .ask { font-size: 20px; font-weight: 800; line-height: 1.7; color: var(--ink-strong); margin-top: 18px; } .board { display: grid; gap: 2px 20px; font-size: 16px; line-height: 1.8; margin-top: 10px; } .board b { color: var(--ink-soft); } 
+        .dlg { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; } .dlg > div { max-width: 88%; border-radius: 18px; padding: 9px 17px; font-size: 17.3px; line-height: 1.95; overflow-wrap: anywhere; } .dlg small { display: block; font-weight: 800; font-size: 13.5px; line-height: 1.6; } .dlg .s0 { background: var(--wt-bg); align-self: flex-start; border-bottom-right-radius: 4px; } .dlg .s0 small { color: var(--wt); } .dlg .s1 { background: var(--op-bg); align-self: flex-end; border-bottom-left-radius: 4px; } .dlg .s1 small { color: var(--op); } .dlg .s2 { max-width: 100%; align-self: center; text-align: center; color: var(--ink-soft); font-size: 16.3px; padding: 2px 10px; } @media (max-width: 480px) { .dlg > div { max-width: 94%; } }
+        .best { display: grid; gap: 10px; } .best > div { border-right: 4px solid; padding: 2px 15px 4px; } .best .s0 { border-color: var(--wt); } .best .s1 { border-color: var(--op); } .best b { font-size: 15.5px; } .best p { font-size: 17px; line-height: 1.9; } @media (min-width: 680px) { .best { grid-template-columns: 1fr 1fr; } }
+        .flag { background: #fff6df; border: 1px solid #ecd59a; border-radius: 14px; padding: 9px 17px; font-size: 16px; line-height: 1.8; margin-top: 14px; color: #6d4c12; }
+
+        /* الأعلام وأبواب الفن والطريق */
+        .tile { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px 18px; box-shadow: 0 1px 3px var(--shadow); min-width: 0; } a.tile:hover { border-color: var(--wt); } .tile h3 { font-size: 18.5px; } .tile h3 i { color: var(--wt); font-size: 15px; margin-left: 8px; } .tile p { font-size: 15.8px; line-height: 1.8; color: var(--ink-soft); } .tile .s { font-weight: 700; color: var(--wt); font-size: 14.5px; }
+        .claim { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px; margin-top: 12px; scroll-margin-top: 80px; } .claim .x { font-weight: 800; font-size: 20px; line-height: 1.75; color: var(--say); } .claim .as { font-size: 15px; font-weight: 700; color: #9f2f2f; } .claim p { font-size: 16.8px; line-height: 1.95; margin-top: 4px; } .claim .sr { font-size: 14.8px; color: var(--ink-soft); } .claim:target { box-shadow: 0 0 0 2px var(--wt-bd); }
+        .way { list-style: none; padding: 0; margin-top: 14px; } .way li { position: relative; padding: 0 30px 20px 0; } .way li::before { content: ""; position: absolute; right: 5px; top: 9px; width: 13px; height: 13px; border-radius: 50%; background: var(--wt); } .way li:not(:last-child)::after { content: ""; position: absolute; right: 11px; top: 26px; bottom: -6px; width: 1px; background: var(--border-strong); } .way b { color: var(--wt); font-size: 16px; } .way p { font-size: 17.5px; line-height: 1.95; } .way .sr { font-size: 14.8px; color: var(--ink-soft); }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .steps { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <header id="hero" class="hero ar" lang="ar"></header>
+        <div id="tabs" class="tabs" role="navigation" aria-label="Wit &amp; Debates"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Literature · Wit &amp; Debates</footer>
+
+    <!-- الصفحة تفتح بالإعدادات والفهرس وحدهما. والبطاقات وبقية التبويبات تُحمّل عند فتحها -->
+    <script src="wit-data.js"></script>
+    <script src="wit-shelves.js"></script>
+    <script src="wit-index.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const W = window.WIT, SH = window.WIT_SHELVES, $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+        /* ------------------------------ الفهرس ------------------------------ */
+
+        const ALL = window.WIT_INDEX.map((r, i) => ({ i, id: r[0], ti: r[1], m: r[2], si: r[3], fi: r[4], na: r[5], th: r[6].split(' '), st: (r[7] || '').split(' ').filter(Boolean), len: r[8], g: r[9] || '', ch: (r[10] || '').split(' ').filter(Boolean), who: r[11] || '', name: r[12] || r[1], k: SH[r[3]].k }));
+        const BY = new Map(ALL.map(p => [p.id, p])), OF = { n: ALL.filter(p => p.k === 'n'), r: ALL.filter(p => p.k === 'r'), d: ALL.filter(p => p.k === 'd') }, FUN = ALL.filter(p => p.k !== 'd' && SH[p.si].id !== 'sunna');
+        const TAB = { n: 'anecdotes', r: 'retorts', d: 'debates' }, KIND = { anecdotes: 'n', retorts: 'r', debates: 'd' };
+        const hay = (p) => p.s || (p.s = ' ' + fold([p.ti, p.m, p.who, p.name, W.NATIONS[p.na][0], SH[p.si].ar, ...p.th.map(x => W.THEMES[x][0])].join(' ')));
+        const noun = (n, one, two, some, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`;
+        const NOUN = { n: ['نادرة واحدة', 'نادرتان', 'نوادر', 'نادرة'], r: ['جواب واحد', 'جوابان', 'أجوبة', 'جوابًا'], d: ['مناظرة واحدة', 'مناظرتان', 'مناظرات', 'مناظرة'] }, manyOf = (l) => { if (!l.length) return 'لا شيء'; if (l.every(p => SH[p.si].id === 'sunna')) return noun(l.length, 'حديث واحد', 'حديثان', 'أحاديث', 'حديثًا'); const k = new Set(l.map(p => p.k)); return k.size > 1 ? noun(l.length, 'قطعة واحدة', 'قطعتان', 'قطع', 'قطعة') : noun(l.length, ...NOUN[l[0].k]); };
+        const meta = (p) => `<span>${W.NATIONS[p.na][0]}</span><span>${W.THEMES[p.th[0]][0]}</span>${p.len === 1 && p.k === 'n' ? '<span class="w">في دقيقة</span>' : ''}`;
+        const card = (p) => p.k === 'r' ? `<a class="rt" href="#${p.id}"><span class="a">${rich(p.ti)}</span><span class="b">${rich(p.m)}</span><span class="meta"><span>${esc(p.who.split(/[.،]/)[0])}</span><span>${W.THEMES[p.th[0]][0]}</span></span></a>`
+            : p.k === 'd' ? `<a class="vs" href="#${p.id}"><div class="n">${p.who.split('|').map(x => `<b>${esc(x)}</b>`).join('')}</div><div><h3>${esc(p.ti)}</h3><p>${rich(p.m)}</p><div class="meta"><span>${W.THEMES[p.th[0]][0]}</span><span>${W.GRADES[p.g][0]}</span></div></div></a>`
+            : `<a class="pc" href="#${p.id}"><h3>${esc(p.ti)}</h3><p>${rich(p.m)}</p><span class="meta">${meta(p)}</span></a>`;
+
+        /* ------------------------------ التحميل والنص ------------------------------ */
+
+        const loaded = {}, script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        const full = async (p) => { const f = SH[p.si].files[p.fi]; await script(f); return window.WIT_FILES[f].find(x => x.id === p.id); };
+        const fonts = new Set(['Amiri', '']), font = (k) => { const f = (W.LANGS[k] || [])[2]; if (!fonts.has(f)) { fonts.add(f); const a = document.createElement('link'); a.rel = 'stylesheet'; a.href = `https://fonts.googleapis.com/css2?family=${f.replace(/ /g, '+')}&display=swap`; document.head.append(a); } return `font-family:${f ? `'${f}',` : ''}'Songti TC','Hiragino Mincho ProN',Georgia,serif`; };
+        const PATH = { btl: 'battles.html#', emp: 'empires.html#', city: 'cities.html#', ppl: 'peoples.html#', civ: 'civilizations.html#', trv: 'travelers.html#', in: 'in-depth.html#', atlas: 'atlas.html#', rel: 'religions.html#', taj: 'taj.html#', book: 'books.html#', poem: 'poems.html#', poet: 'poems.html#poet/', pr: 'proverbs.html#', prs: 'proverbs.html#said/', akh: 'akhlaq.html#', page: '', wit: '#', who: '#characters/', fal: '#art/f-', said: '#said/', same: '#same/' };
+        const ICON = { btl: 'fa-shield-halved', emp: 'fa-crown', city: 'fa-city', ppl: 'fa-users', civ: 'fa-scroll', trv: 'fa-route', in: 'fa-layer-group', atlas: 'fa-map', rel: 'fa-place-of-worship', taj: 'fa-envelope', book: 'fa-book', poem: 'fa-feather-pointed', poet: 'fa-user-pen', pr: 'fa-comment-dots', prs: 'fa-comment-dots', akh: 'fa-seedling', page: 'fa-file-lines', wit: 'fa-face-laugh-beam', who: 'fa-hat-wizard', fal: 'fa-chess-knight', said: 'fa-user-secret', same: 'fa-earth-africa' };
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'wit' && !BY.has(id) ? s : `<a class="lnk" href="${PATH[k] ?? '#'}${id}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/﴿[^﴾]*﴾/g, m => `<span class="aya">${m}</span>`);
+        const paras = (l) => [].concat(l || []).map(x => `<p>${rich(x)}</p>`).join(''), fail = '<p class="none">تعذر فتحها. تأكد من الاتصال ثم أعد المحاولة.<br><button class="btn" data-do="again" style="margin-top:12px">أعد المحاولة</button></p>';
+        const tale = (l) => l.map(x => x.startsWith('~ ') ? `<p class="vrs">${x.slice(2).split(' ... ').map(h => `<span>${rich(h)}</span>`).join('')}</p>` : `<p>${rich(x)}</p>`).join('');
+        const source = (s) => { const r = /^([a-z]{3}) #(\d+)$/.exec(s); if (r && W.BOOKS[r[1]]) return `${W.BOOKS[r[1]]}، رقم ${r[2]}`; const m = /^([a-z]{3})(?: (?:(\d+)\/)?(\d+))?$/.exec(s), b = m && W.BOOKS[m[1]]; return b ? `${b}${m[3] && m[3] !== '0' ? `، ${m[2] && +m[2] ? `ج${m[2]} ` : ''}ص${m[3]}` : ''}` : rich(s); }, sources = (l) => l.map(source).join('. ').replace(/\.?$/, '.');
+        const links = (l) => (l || []).map(([k, t]) => { const i = k.indexOf(':'), a = k.slice(0, i); return `<a class="pill" href="${PATH[a]}${k.slice(i + 1)}"><i class="fa-solid ${ICON[a]}" aria-hidden="true"></i>${esc(t)}</a>`; }).join('');
+        const day = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Riyadh' })); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+        const gcd = (a, b) => b ? gcd(b, a % b) : a, today = () => { const l = OF.n.filter(p => SH[p.si].id !== 'sunna'); let step = 89; while (gcd(l.length, step) > 1) step += 2; return l[(day() * step) % l.length]; };
+
+        /* ------------------------------ الرأس ------------------------------ */
+
+        const head = (tab, crumb, big = !crumb && tab === 'anecdotes') => {
+            const sep = '<i class="fa-solid fa-chevron-right sep" aria-hidden="true"></i>', T = W.TABS.find(t => t[0] === tab);
+            $('breadcrumb').innerHTML = `<a href="index.html" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house"></i> Home</a>${sep}<a href="literature.html">Literature</a>${sep}${crumb || tab !== 'anecdotes' ? '<a href="#anecdotes">Wit &amp; Debates</a>' : '<span>Wit &amp; Debates</span>'}${tab !== 'anecdotes' && T ? sep + (crumb ? `<a href="#${tab}">${T[1]}</a>` : `<span>${T[1]}</span>`) : ''}${crumb ? `${sep}<span dir="auto">${esc(crumb)}</span>` : ''}`;
+            $('tabs').innerHTML = W.TABS.map(([id, name, icon]) => `<a href="#${id}"${id === tab ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i>${name}</a>`).join(''); const on = $('tabs').querySelector('[aria-current]'), tb = $('tabs'); if (on) tb.scrollLeft += on.getBoundingClientRect().left - tb.getBoundingClientRect().left - (tb.clientWidth - on.offsetWidth) / 2;
+            $('hero').hidden = !big;
+            if (big) $('hero').innerHTML = `<h1>النوادر والمناظرات</h1><p>أذكى ما رد به الناس</p><div class="count">${[[OF.n.length, 'نادرة', 'نوادر', 'نادرة'], [OF.r.length, 'جواب', 'أجوبة', 'جوابًا'], [OF.d.length, 'مناظرة', 'مناظرات', 'مناظرة']].map(([n, h, s, m]) => `<span><b>${n}</b> ${n % 100 >= 3 && n % 100 <= 10 ? s : n % 100 > 10 ? m : h}</span>`).join('')}</div>`;
+            document.title = `${crumb ? crumb + ' · ' : ''}النوادر والمناظرات | hejaili.com`;
+        };
+
+        /* ------------------------------ القوائم ------------------------------ */
+
+        const blank = { q: '', sh: '', th: '', na: '', len: '', st: '', n: 30 };
+        let F = { ...blank }; try { F = { ...blank, ...JSON.parse(sessionStorage.getItem('wit_f') || '{}') }; } catch (e) { }
+        const keep = () => { try { sessionStorage.setItem('wit_f', JSON.stringify(F)); } catch (e) { } }, active = () => Object.keys(blank).some(k => k !== 'n' && F[k]);
+        const pool = () => F.all ? ALL : OF[KIND[F.tab] || 'n'];
+        const sift = () => { const w = fold(F.q).split(' ').filter(Boolean); return pool().filter(p => (!F.sh || SH[p.si].id === F.sh) && (!F.na || p.na === F.na) && (!F.th || p.th.includes(F.th)) && (!F.st || p.st.includes(F.st)) && (!F.len || p.len === +F.len) && w.every(x => hay(p).includes(x))); };
+        const tally = (l, f) => { const n = {}; l.forEach(p => [].concat(f(p)).forEach(k => { if (k) n[k] = (n[k] || 0) + 1; })); return n; };
+        const choice = (key, label, items, n) => { const l = items.filter(([k]) => n[k]); return l.length > 1 ? `<select class="in${F[key] ? ' on' : ''}" data-f="${key}" aria-label="${label}"><option value="">${label}</option>${l.map(([k, name]) => `<option value="${k}"${String(F[key]) === k ? ' selected' : ''}>${name} (${n[k]})</option>`).join('')}</select>` : ''; };
+        const paintList = () => {
+            const on = active(); $('clear').hidden = !on; keep();
+            if (!on) {
+                const by = SH.map(() => []); pool().forEach(p => by[p.si].push(p)); $('said').textContent = ''; const d = day();
+                $('list').className = ''; $('list').innerHTML = SH.map((s, i) => { const l = by[i]; if (!l.length) return ''; const at = l.length > 9 ? (d * 7) % l.length : 0, r = [...l.slice(at), ...l.slice(0, at)].slice(0, 9); return `<section class="shelf"><header><h2><a href="#shelf-${s.id}">${s.ar}</a></h2><span>${s.d}</span><a class="all" href="#shelf-${s.id}">${manyOf(l)}</a></header><div class="rail">${r.map(card).join('')}</div></section>`; }).join(''); $('more').innerHTML = ''; return;
+            }
+            const r = sift(); $('said').textContent = manyOf(r); $('list').className = `grid${F.tab === 'debates' ? '' : ' g3'}`;
+            $('list').innerHTML = r.slice(0, F.n).map(card).join('') || '<p class="none" style="grid-column:1/-1">لا شيء بهذه الشروط. خفّف التصفية.</p>';
+            $('more').innerHTML = r.length > F.n ? `<button class="btn" data-do="more">المزيد (${r.length - F.n})</button>` : '';
+        };
+        const LEAD = { retorts: 'قول، ثم رد في سطر. وأكثرها لم يُحضَّر له: سُئل فأجاب.', debates: 'كل مناظرة هنا حوار مرتب بالأدوار، ومعها أقوى حجة لكل طرف، ومن روى الخبر. وأكثر المناظرات رواها الغالب أو أنصاره، فاقرأ خانة «من روى الخبر؟».' };
+        const listView = (tab) => {
+            if (F.tab !== tab) F = { ...blank, tab }; const s = F.sh && SH.find(x => x.id === F.sh); head(tab, s ? s.ar : '');
+            const l = pool(), d = tab === 'anecdotes' && !s && l.length > 1 && today(), ab = (o) => Object.entries(o).map(([k, v]) => [k, v[0]]);
+            view.innerHTML = `${s ? `<h1 style="font-size:30px">${s.ar}</h1><p class="said" style="font-size:17px">${s.d}</p>` : ''}${d ? `<section class="today"><div><small>نادرة اليوم</small><h2>${esc(d.ti)}</h2><p>${rich(d.m)}</p></div><div class="row"><a class="btn main" href="#${d.id}">اقرأها</a><button class="btn" data-do="open"><i class="fa-solid fa-shuffle" aria-hidden="true"></i>نادرة عشوائية</button><a class="btn" href="#quick"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>في دقيقة</a><a class="btn" href="#when"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>متى أستشهد بها؟</a></div></section>` : ''}${LEAD[tab] && !s ? `<p class="lead">${LEAD[tab]}</p>` : ''}
+                <div class="tools"><input class="in" id="q" type="search" value="${esc(F.q)}" placeholder="${tab === 'debates' ? 'ابحث باسم أو سؤال' : 'ابحث باسم أو كلمة أو موضوع'}" aria-label="بحث" autocomplete="off" enterkeyhint="search">
+                    <div class="f">${choice('sh', 'الرف', SH.map(x => [x.id, x.ar]), tally(l, p => SH[p.si].id))}${choice('th', 'الموضوع', ab(W.THEMES), tally(l, p => p.th))}${choice('na', 'الأمة', ab(W.NATIONS), tally(l, p => p.na))}${choice('len', 'الطول', ab(W.LENS), tally(l, p => String(p.len)))}</div></div>
+                <div class="row" style="justify-content:space-between"><p class="said" id="said" role="status"></p><button class="btn" id="clear" data-do="clear" hidden>${s ? 'كل الرفوف' : 'إلغاء التصفية'}</button></div>
+                <div id="list"></div><div class="more" id="more"></div>`;
+            paintList();
+        };
+        const shuffled = (l, seed) => l.map((p, i) => [((i + 1) * 2654435761 + seed * 97) % 4294967296, p]).sort((a, b) => a[0] - b[0]).map(x => x[1]); let QN = 24;
+        const quickView = () => { head('anecdotes', 'في دقيقة'); const l = shuffled(FUN.filter(p => p.len === 1), day()); view.innerHTML = `<h1 style="font-size:28px">في دقيقة</h1><p class="lead">قصيرة كلها، وترتيبها يتغير كل يوم. ${manyOf(l)}.</p><div class="grid g3">${l.slice(0, QN).map(card).join('')}</div>${l.length > QN ? `<div class="more"><button class="btn" data-do="quick">المزيد (${l.length - QN})</button></div>` : ''}`; };
+        const whenView = (id) => {
+            const n = tally(ALL, p => p.st), s = W.SITS[id];
+            if (!s) { head('anecdotes', 'متى أستشهد بها؟'); view.innerHTML = `<h1 style="font-size:28px">متى أستشهد بها؟</h1><p class="lead">اختر الموقف، فتظهر النوادر والأجوبة والمناظرات التي تقال فيه.</p><div class="grid g3">${Object.entries(W.SITS).filter(([k]) => n[k]).map(([k, v]) => `<a class="tile" href="#when/${k}"><h3><i class="fa-solid ${v[1]}" aria-hidden="true"></i>حين ${v[0]}</h3><span class="s">${manyOf(ALL.filter(p => p.st.includes(k)))}</span></a>`).join('')}</div>`; return; }
+            const l = ALL.filter(p => p.st.includes(id)); head('anecdotes', 'حين ' + s[0]); view.innerHTML = `<h1 style="font-size:28px">حين ${s[0]}</h1><p class="lead">${manyOf(l)}</p><div class="grid g3">${l.map(card).join('')}</div><div class="row" style="margin-top:26px">${Object.entries(W.SITS).filter(([k]) => n[k] && k !== id).map(([k, v]) => `<a class="pill" href="#when/${k}"><i class="fa-solid ${v[1]}" aria-hidden="true"></i>${v[0]}</a>`).join('')}</div>`;
+        };
+
+        /* ------------------------------ البطاقة ------------------------------ */
+
+        const sec = (icon, title, body, cls = 'txt') => body ? `<section class="sec"><h2><i class="fa-solid ${icon}" aria-hidden="true"></i>${title}</h2><div class="${cls}">${body}</div></section>` : '';
+        const wds = (b) => b.wd ? sec('fa-spell-check', 'معنى الألفاظ', `<dl class="wds">${b.wd.map(([w, t]) => `<div><dt>${esc(w)}</dt><dd>${rich(t)}</dd></div>`).join('')}</dl>`, '') : '';
+        const orig = (b) => b.o ? sec('fa-language', `النص ب${W.LANGS[b.l][0].replace(/^ال/, 'ال')}`, `<div class="orig" lang="${b.l}" dir="${W.LANGS[b.l][1]}" style="${font(b.l)}">${esc(b.o).replace(/\n/g, '<br>')}</div>`, '') : '';
+        const proof = (b) => { const g = W.GRADES[b.g]; return `<div class="src">${g ? `<p><span class="grade" style="--k:${g[1]}">${g[0]}</span></p><p>${rich(b.gw)}</p>` : `<p><span class="grade" style="--k:#1f6b42">الحكم</span></p><p>${rich(b.hk)}</p>`}<p class="s"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> ${b.q ? 'بلفظ: ' : ''}${sources(b.src)}</p></div>`; };
+        const facts = (m, b) => `<div class="facts"><a href="#shelf-${SH[m.si].id}">${SH[m.si].ar}</a>${SH[m.si].na !== m.na ? `<span>${W.NATIONS[m.na][0]}</span>` : ''}${b.th.map(x => `<a href="#theme/${m.k}/${x}">${W.THEMES[x][0]}</a>`).join('')}</div>`;
+        const itemView = async (m) => {
+            const tab = TAB[m.k]; head(tab, m.name.length > 42 ? m.name.slice(0, 40) + '…' : m.name); view.innerHTML = '<p class="none">تُفتح البطاقة…</p>';
+            let b; try { [b] = await Promise.all([full(m), script('wit-people.js'), script('wit-same.js'), m.k === 'd' ? script('wit-art.js') : 0]); } catch (e) { view.innerHTML = fail; return; }
+            if (decodeURIComponent(location.hash.slice(1)) !== m.id) return;
+            const mates = ALL.filter(x => x.si === m.si), at = mates.indexOf(m), prev = mates[at - 1], next = mates[at + 1], who = (b.ch || []).map(x => window.WIT_PEOPLE.find(p => p.id === x)).filter(Boolean), same = window.WIT_SAME.filter(x => x.steps.some(s => s.id === m.id));
+            const like = ALL.filter(x => x !== m && x.k === m.k && x.th[0] === m.th[0]), pick = like.length > 3 ? [0, 1, 2].map(i => like[(m.i + i * 7) % like.length]).filter((x, i, a) => a.indexOf(x) === i) : like, name = (i) => esc(b.x[i][0]);
+            const top = m.k === 'n' ? `<h1>${esc(b.ti)}</h1><p class="by">${rich(b.who)}</p>${facts(m, b)}<div class="tale${b.q ? ' q' : ''}">${tale(b.t)}</div>`
+                : m.k === 'r' ? `<h1>${esc(b.ti)}</h1><p class="by">${rich(b.who)}</p>${facts(m, b)}${b.ctx ? `<div class="txt" style="margin-top:14px">${paras(b.ctx)}</div>` : ''}<div class="rt${b.q ? ' q' : ''}"><div class="a">${rich(b.a)}</div><div class="b">${rich(b.b)}</div></div>`
+                : `<h1>${esc(b.ti)}</h1>${facts(m, b)}${b.im ? '<p class="flag"><strong>هذه مناظرة متخيلة.</strong> كتبها أديب على لسان الطرفين، فهي أدب لا خبر.</p>' : ''}<div class="sides">${[0, 1].map(i => `<div class="s${i}"><b>${name(i)}</b><p>${rich(b.x[i][1])}</p></div>`).join('')}</div><p class="ask">${rich(b.qn)}</p><div class="board"><div><b>المكان:</b> ${rich(b.pl)}</div><div><b>التاريخ:</b> ${rich(b.dt)}</div>${b.at ? `<div><b>الحاضرون:</b> ${rich(b.at)}</div>` : ''}</div>${b.in ? `<div class="txt" style="margin-top:16px">${paras(b.in)}</div>` : ''}
+                    <div class="dlg">${b.dlg.map(([s, t]) => `<div class="s${s}">${s < 2 ? `<small>${name(s)}</small>` : ''}${rich(t)}</div>`).join('')}</div>`;
+            view.innerHTML = `<article class="one">${top}${orig(b)}${wds(b)}
+                ${m.k === 'd' ? `${sec('fa-ban', 'موضع الانقطاع', paras(b.cut))}${sec('fa-scale-balanced', 'أقوى حجة لكل طرف', [0, 1].map(i => `<div class="s${i}"><b>${name(i)}</b><p>${rich(b.best[i])}</p></div>`).join(''), 'best')}${b.rul ? sec('fa-mosque', 'قول أهل السنة في المسألة', paras(b.rul)) : ''}${sec('fa-trophy', 'من غلب؟ ومن قال ذلك؟', paras(b.win))}${sec('fa-pen-nib', 'من روى الخبر؟', paras(b.rep))}${sec('fa-right-left', 'رواية الطرف الآخر', paras(b.other))}${sec('fa-forward', 'ما بعدها', paras(b.aft))}${b.fal ? sec('fa-chess-knight', 'مغالطات ظهرت فيها', `<div class="row">${b.fal.map(x => window.WIT_ART.fallacies.find(y => y.id === x)).filter(Boolean).map(x => `<a class="pill" href="#art/f-${x.id}"><i class="fa-solid fa-chess-knight" aria-hidden="true"></i>${x.ti}</a>`).join('')}</div>`, '') : ''}${sec('fa-graduation-cap', 'الدرس', paras(b.les))}` : `${sec('fa-lightbulb', m.k === 'r' ? 'وجه الذكاء' : 'وجه الطرافة', paras(b.wit))}${sec('fa-seedling', 'الفائدة', paras(b.use))}`}
+                ${b.st ? sec('fa-bullhorn', 'متى يُستشهد بها؟', `<div class="row">${b.st.map(x => `<a class="pill" href="#when/${x}"><i class="fa-solid ${W.SITS[x][1]}" aria-hidden="true"></i>حين ${W.SITS[x][0]}</a>`).join('')}</div>`, '') : ''}
+                ${b.note ? sec('fa-circle-info', 'تنبيه', paras(b.note)) : ''}${proof(b)}
+                ${who.length || same.length || b.see ? `<div class="row" style="margin-top:16px">${who.map(x => `<a class="pill" href="#characters/${x.id}"><i class="fa-solid fa-hat-wizard" aria-hidden="true"></i>من هو ${x.ar}؟</a>`).join('')}${same.map(x => `<a class="pill" href="#same/${x.id}"><i class="fa-solid fa-earth-africa" aria-hidden="true"></i>النكتة نفسها عند أمم أخرى</a>`).join('')}${links(b.see)}</div>` : ''}
+                ${pick.length ? sec(W.THEMES[m.th[0]][1], `في ${W.THEMES[m.th[0]][0]} أيضًا`, `<div class="grid">${pick.map(card).join('')}</div>`, '') : ''}
+                <div class="steps">${prev ? `<a class="btn" href="#${prev.id}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>${esc(prev.name)}</a>` : '<span></span>'}${m.k === 'd' ? '' : '<button class="btn" data-do="open" aria-label="نادرة عشوائية"><i class="fa-solid fa-shuffle" aria-hidden="true"></i></button>'}${next ? `<a class="btn" href="#${next.id}">${esc(next.name)}<i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>` : '<span></span>'}</div></article>`;
+        };
+
+        /* ------------------------------ Characters وArt of Debate ------------------------------ */
+
+        const wait = async (tab, crumb, f) => { head(tab, crumb); view.innerHTML = '<p class="none">تُحمّل…</p>'; const h = location.hash; try { await script(f); } catch (e) { view.innerHTML = fail; return false; } return location.hash === h; };
+        const jump = (id) => { const e = id && $(id); if (e) { e.scrollIntoView({ block: 'start', behavior: 'instant' }); return true; } };
+        const nav = (l, x, tab) => { const at = l.indexOf(x), a = l[at - 1], z = l[at + 1]; return `<div class="steps">${a ? `<a class="btn" href="#${tab}/${a.id}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>${a.ar || a.ti}</a>` : '<span></span>'}${z ? `<a class="btn" href="#${tab}/${z.id}">${z.ar || z.ti}<i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>` : ''}</div>`; };
+        const peopleView = async (id) => {
+            if (!await wait('characters', id ? '…' : '', 'wit-people.js')) return; const L = window.WIT_PEOPLE, x = L.find(p => p.id === id), his = (p) => ALL.filter(c => c.ch.includes(p.id));
+            if (!x) { head('characters', ''); view.innerHTML = `<p class="lead">كل مشهور بالنوادر تُنسب إليه نوادر غيره. فلكل واحد هنا: هل وُجد حقًا؟ وما الثابت عنه؟ ومتى ظهر اسمه أول مرة في كتاب؟</p><div class="grid g3">${L.map(p => `<a class="tile" href="#characters/${p.id}"><h3>${p.ar}</h3><span class="s">${W.NATIONS[p.na][0]}، ${p.era}</span><p>${rich(p.sum)}</p></a>`).join('')}</div>`; return; }
+            head('characters', x.ar); const l = his(x); view.innerHTML = `<article class="one"><h1>${x.ar}</h1><p class="by">${W.NATIONS[x.na][0]}، ${x.era}</p>${x.o ? `<p style="color:var(--op);font-size:19px" dir="auto">${esc(x.o)}</p>` : ''}<div class="txt" style="margin-top:12px">${paras(x.sum)}</div>${sec('fa-person-circle-question', 'هل هو شخص حقيقي؟', paras(x.real))}${sec('fa-check', 'الثابت عنه', paras(x.fact))}${sec('fa-magnifying-glass', 'متى ظهر اسمه في الكتب؟', paras(x.first))}${sec('fa-masks-theater', 'ما نُسب إليه', paras(x.made))}<div class="src"><p class="s"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> ${sources(x.src)}</p></div>${x.see ? `<div class="row" style="margin-top:14px">${links(x.see)}</div>` : ''}${l.length ? sec('fa-face-laugh-beam', `من نوادره هنا (${l.length})`, `<div class="grid">${l.map(card).join('')}</div>`, '') : ''}${nav(L, x, 'characters')}</article>`;
+        };
+        const ex = (e) => `<p>${rich(e)}</p>`;
+        const artView = async (id) => {
+            if (!await wait('art', '', 'wit-art.js')) return; const A = window.WIT_ART, p = A.parts.find(x => x.id === id);
+            if (p) { head('art', p.ti); view.innerHTML = `<article class="one"><h1>${p.ti}</h1><div class="txt" style="margin-top:10px">${p.body.map(b => Array.isArray(b) ? `<ul>${b.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : b.startsWith('## ') ? `<h2 style="font-size:20px;margin-top:18px">${b.slice(3)}</h2>` : `<p>${rich(b)}</p>`).join('')}</div><div class="src"><p class="s"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> ${sources(p.src)}</p></div>${nav(A.parts, p, 'art')}</article>`; return; }
+            view.innerHTML = `<article class="one"><p class="lead">${rich(A.lead)}</p><div class="grid">${A.parts.map(x => `<a class="tile" href="#art/${x.id}"><h3><i class="fa-solid ${x.icon}" aria-hidden="true"></i>${x.ti}</h3><p>${rich(x.d)}</p></a>`).join('')}</div><h2 style="font-size:24px;margin-top:30px">المغالطات، وكيف تُرد</h2><p class="lead">المغالطة حجة تبدو صحيحة وليست كذلك. وكل مثال هنا من نادرة أو مناظرة في هذه الصفحة.</p><div class="scroll">${A.fallacies.map(x => `<a class="pill" href="#art/f-${x.id}">${x.ti}</a>`).join('')}</div>${A.fallacies.map(x => `<section class="claim" id="f-${x.id}"><h3 style="font-size:20px">${x.ti}</h3>${x.en ? `<p dir="ltr" style="text-align:right;color:var(--op);font-size:15px;margin:0">${x.en}</p>` : ''}${paras(x.d)}<p><strong>مثالها:</strong> ${rich(x.ex)}</p><p><strong>كيف تُرد:</strong> ${rich(x.how)}</p></section>`).join('')}</article>`; return jump(id);
+        };
+
+        /* ------------------------------ Who Said It وSame Joke ------------------------------ */
+
+        const SAID = { '': 'الكل', arab: 'عند العرب', west: 'عند الغرب', east: 'عند الشرق' }; let SK = '';
+        const saidView = async (id) => {
+            if (!await wait('said', '', 'wit-said.js')) return; if (id) SK = ''; const L = window.WIT_SAID, n = tally(L, x => x.k);
+            view.innerHTML = `<article class="one"><p class="lead">طرائف وردود يعرفها الناس، وينسبونها إلى أشهر من عرفوه. وعند كل واحدة أقدم ما وُجد من أصلها.</p><div class="scroll">${Object.entries(SAID).filter(([k]) => !k || n[k]).map(([k, t]) => `<button class="btn" data-sk="${k}" aria-pressed="${SK === k}">${t}</button>`).join('')}</div>${L.filter(x => !SK || x.k === SK).map(x => `<section class="claim" id="w-${x.id}"><p class="as">يُنسب إلى: ${esc(x.as)}</p><div class="x">${rich(x.q)}</div>${x.o ? `<div dir="ltr" style="text-align:left;color:var(--op);font-family:Georgia,serif;font-size:16.5px">${esc(x.o)}</div>` : ''}${paras(x.t)}<p><span class="grade" style="--k:${W.GRADES[x.g][1]}">نسبتها إليه: ${x.gt || W.GRADES[x.g][0]}</span></p><p class="sr">${sources(x.src)}</p></section>`).join('')}</article>`; return jump(id && 'w-' + id);
+        };
+        const sameView = async (id) => {
+            if (!await wait('same', id ? '…' : '', 'wit-same.js')) return; const L = window.WIT_SAME, x = L.find(g => g.id === id);
+            if (!x) { head('same', ''); view.innerHTML = `<p class="lead">نادرة واحدة ضحكت منها أمم لم تلتق، أو التقت ونسيت. افتحها لترى أقدم موضع وُجدت فيه، ثم كيف غيّر كل قوم أسماءها وأشياءها.</p><div class="grid g3">${L.map(g => `<a class="tile" href="#same/${g.id}"><h3>${g.ar}</h3><span class="s">${[...new Set(g.steps.map(s => W.NATIONS[s.na][0]))].join('، ثم ')}</span><p>${rich(g.d)}</p></a>`).join('')}</div>`; return; }
+            head('same', x.ar); view.innerHTML = `<article class="one"><h1>${x.ar}</h1><p class="lead">${rich(x.d)}</p><ol class="way">${x.steps.map(s => `<li><b>${W.NATIONS[s.na][0]}، ${s.y}</b><p>${rich(s.t)}</p><p class="sr">${s.src ? sources([].concat(s.src)) : ''}${s.id && BY.has(s.id) ? ` <a class="lnk" href="#${s.id}">البطاقة</a>` : ''}</p></li>`).join('')}</ol>${sec('fa-shuffle', 'كيف تغيرت؟', paras(x.how))}<div class="src"><p class="s"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> ${sources(x.src)}</p></div>${nav(L, x, 'same')}</article>`;
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const spots = {}; let now = null;
+        try { history.scrollRestoration = 'manual'; } catch (e) { }
+        const route = async (back) => {
+            const h = decodeURIComponent(location.hash.slice(1)), [a, b, c] = h.split('/'); if (now !== null) spots[now] = spots.last ?? 0; now = h; const k = BY.get(h); let put = false;
+            if (k) await itemView(k); else if (a === 'characters') await peopleView(b); else if (a === 'art') put = await artView(b); else if (a === 'said') put = await saidView(b); else if (a === 'same') await sameView(b); else if (a === 'when') whenView(b); else if (a === 'quick') quickView();
+            else if (a === 'theme' && W.THEMES[c]) { F = { ...blank, tab: TAB[b] || 'anecdotes', th: c }; listView(F.tab); }
+            else { const s = a.startsWith('shelf-') && SH.find(s => s.id === a.slice(6)); if (s) { if (F.sh !== s.id) F = { ...blank, tab: TAB[s.k], sh: s.id }; } else F.sh = ''; listView(s ? TAB[s.k] : KIND[a] ? a : 'anecdotes'); }
+            if (back || !put) scrollTo({ top: back && spots[h] || 0, behavior: 'instant' });
+        };
+        addEventListener('scroll', () => { spots.last = scrollY; }, { passive: true });
+        let pressed = 0; addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) pressed = Date.now(); }, true);
+        addEventListener('hashchange', () => { const back = Date.now() - pressed > 800; pressed = 0; route(back); });
+        const go = (h) => { pressed = Date.now(); location.hash = h; };
+
+        view.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.sk !== undefined) { SK = d.sk; saidView(); }
+            else if (d.do === 'open') go(FUN[Math.floor(Math.random() * FUN.length)].id); else if (d.do === 'more') { F.n += 30; paintList(); } else if (d.do === 'quick') { const y = scrollY; QN += 24; quickView(); scrollTo(0, y); }
+            else if (d.do === 'clear') { const s = F.sh, t = F.tab; F = { ...blank, tab: t }; keep(); if (s && location.hash.startsWith('#shelf-')) go(t); else listView(t); } else if (d.do === 'again') route();
+        });
+        view.addEventListener('input', (e) => { if (e.target.id === 'q') { F.q = e.target.value; F.n = 30; clearTimeout(paintList.t); paintList.t = setTimeout(paintList, 90); } });
+        view.addEventListener('change', (e) => { const t = e.target, k = t.dataset.f; if (k) { F[k] = t.value; F.n = 30; t.classList.toggle('on', !!F[k]); paintList(); } });
+        route();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
