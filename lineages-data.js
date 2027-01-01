@@ -16,7 +16,7 @@
               lineages-harb.js و lineages-harb-branches.js و lineages-harb-history.js و lineages-harb-life.js  تبويب حرب
               lineages-juhaynah.js و lineages-juhaynah-(branches، history، men، africa، life).js  تبويب جهينة، ومعرّفه juhaynah-tab لأن juhaynah بطاقة القبيلة القديمة
 
-              lineages-arab.js و lineages-arab-(maghreb، iraq).js  تبويب الوطن العربي ، و lineages-world.js و lineages-world-(asia، muslims).js  تبويب الأمم. وأدواتهما مشروحة في أول الملف الأول من كل منهما
+              lineages-arab.js و lineages-arab-(pages، maghreb، iraq، sham، misr، sudan، yemen، gulf).js  تبويب الوطن العربي ، و lineages-world.js و lineages-world-(asia، muslims).js  تبويب الأمم. وأدواتهما مشروحة في أول الملف الأول من كل منهما
 
    الروابط:   lineages.html#about            تبويب
               lineages.html#about/dna        صفحة فيه
@@ -60,7 +60,7 @@
             {"id":"harb","en":"Harb","ar":"حرب","icon":"fa-mountain-sun","files":["lineages-map.js","lineages-harb.js","lineages-harb-branches.js","lineages-harb-history.js","lineages-harb-life.js"]},
             {"id":"juhaynah-tab","en":"Juhaynah","ar":"جهينة","icon":"fa-anchor","files":["lineages-map.js","lineages-juhaynah.js","lineages-juhaynah-branches.js","lineages-juhaynah-history.js","lineages-juhaynah-men.js","lineages-juhaynah-africa.js","lineages-juhaynah-life.js"]},
             {"id":"today","en":"Tribes Today","ar":"القبائل اليوم","icon":"fa-people-group","files":["lineages-map.js","lineages-today.js","lineages-today-tree.js","lineages-today-north.js","lineages-today-hijaz.js"]},
-            {"id":"arab","en":"Arab World","ar":"القبائل في الوطن العربي","icon":"fa-earth-africa","files":["lineages-map.js","lineages-today.js","lineages-arab.js","lineages-arab-maghreb.js","lineages-arab-iraq.js"]},
+            {"id":"arab","en":"Arab World","ar":"القبائل في الوطن العربي","icon":"fa-earth-africa","files":["lineages-map.js","lineages-today.js","lineages-map-wide.js","lineages-arab.js","lineages-arab-pages.js","lineages-arab-maghreb.js","lineages-arab-iraq.js","lineages-arab-sham.js","lineages-arab-misr.js","lineages-arab-sudan.js","lineages-arab-yemen.js","lineages-arab-gulf.js"]},
             {"id":"world","en":"World","ar":"الأنساب عند الأمم","icon":"fa-globe","files":["lineages-world.js","lineages-world-asia.js","lineages-world-muslims.js"]}
         ],
         GRADES: { 1: ['متفق عليه', 'لم يُعرف فيه خلاف بين النسابين المعتمدين'], 2: ['قول الأكثر', 'قال به أكثرهم، وخالف بعضهم'], 3: ['مختلف فيه', 'فيه قولان فأكثر، ولكل قول من قال به ودليله'], 4: ['ضعيف', 'قول انفرد به من لا يُعتمد، أو خالف ما هو أثبت منه'] },
