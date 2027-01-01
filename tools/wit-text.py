@@ -128,7 +128,8 @@ def who(q):
         h = [(v, g, fold(x)) for x, v, g in entries(k) if R.search(fold(x))]
         if h: a = R.search(h[0][2]).start(); print(f'{B[k][0]}هـ  {k}  {B[k][3]}: {len(h)} موضع، أولها {h[0][0]}/{h[0][1]}: …{h[0][2][max(0,a-50):a+70]}…')
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-def tidy(x):
+def tidy(x, k=''):
+    if k == 'zir': x = re.sub(r'\{([^{}]*)\}(?=\s*\[\s*\d+\s*سورة)', r'«\1»', x); x = re.sub(r'\[\s*\d+\s*سورة[^\]]*\]', '', x); x = re.sub(r'\s*[{}]', '!', x)
     x = re.sub(r'\[ص: ?\d+\]|«\d+»|\(\d+\)|\[\d+\]|\(¬\d+\)|\^\d+|[¬@]', '', PG.sub('', x)); x = x.replace('%', '...').replace('((', '«').replace('))', '»'); x = re.sub(r'(?<!\.)\.\.(?!\.)', '.', x)
     x = x.replace('صلى الله عليه وسلم', 'ﷺ').replace('رضى الله', 'رضي الله'); x = re.sub(r'\s+([،؛:.؟!»])', r'\1', re.sub(r'\s+', ' ', x)); x = re.sub(r'«\s+', '«', x).replace('{', '«').replace('}', '»'); x = re.sub(r'(?<!ا)إعرابي\b|(?<=ال)إعرابي\b', 'أعرابي', x); x = re.sub(r'^\s*(?:\d+\s*[-.ـ–]\s*|[-–•]\s*)', '', x); return re.sub(r':(?=[^\s:])', ': ', x).replace(' ,', '،').replace(',', '،').strip()
 SAY = r'(?:و|ف)?(?:قال|قالت|قلت|قيل|قالوا|قلنا|قالا)'
@@ -156,8 +157,8 @@ def grab(ref, line=True):
     for seg in rest.split('||'):
         s, _, e = seg.partition('|'); p = seek(s, at)[0]; q = seek(e, p)[1] if e else None
         if q is None: q = w.find('\n', p) if line else seek(s, at)[1]; q = len(w) if q < 0 else q
-        part = [tidy(re.sub(r'^(### [\|$]*|#|~~)\s*', '', x)) for x in PG.sub('', w[p:q]).split('\n')]; part = [x for x in part if x and x not in '.،']
-        part = ['~ ' + re.sub(r'\s*\.\.\.\s*', ' ... ', re.sub(r'^\(|\)$', '', x)) if '...' in x and len(x.split()) < 24 and not re.search(SAY + '[ :]', x) else point(x) for x in part]; at = q
+        part = [tidy(re.sub(r'^(### [\|$]*|#|~~)\s*', '', x), k) for x in PG.sub('', w[p:q]).split('\n')]; part = [x for x in part if x and x not in '.،']
+        part = ['~ ' + re.sub(r'\s*\.\.\.\s*', ' ... ', re.sub(r'^\(|\)$', '', x)) if '...' in x and len(x.split()) < 24 and (x[0] == '(' or not re.search(SAY + '[ :]', x)) else point(x) for x in part]; at = q
         if out and part: part[0] = '… ' + part[0] if not part[0].startswith('~') else part[0]
         out += part
     return out
@@ -182,7 +183,7 @@ def add(path):
             return l
         if p:
             t = grab(p, kind[sh] != 'r'); ref = p.split('|')[0].strip(); c['q'] = 1; c.setdefault('src', []); c['src'] = [ref] + [x for x in c['src'] if x != ref]
-            if kind[sh] == 'r': j = [' '.join(t).strip(), ' '.join(grab(pb, False)).strip()] if pb else None; j = fix(j); c['a'], c['b'] = j
+            if kind[sh] == 'r': j = [' '.join(t).strip(), ' '.join(grab(pb, False)).strip()] if pb else None; j = [re.sub(r'[،؛:]\.?$', '.', x) for x in fix(j)]; c['a'], c['b'] = j
             else: c['t'] = fix(t)
         o = {k: c[k] for k in order if k in c}; o.update({k: v for k, v in c.items() if k not in o and k != 'cand'}); by.setdefault(last[sh], []).append(o); done.append(c['id'])
         body = ' '.join((c.get('t') or []) + [c.get('a') or '', c.get('b') or '']).strip(); print(f"— {c['id']} ({len(body.split())} كلمة): {body if os.environ.get('V') else body[:90]}")
