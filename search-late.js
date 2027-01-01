@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين الأقسام الكبيرة، وتُحمّل بعد أول نتيجة. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).late = "26c5f83bc159";
+(window.SEARCH_V = window.SEARCH_V || {}).late = "7004394eb849";
 window.SEARCH_LATE = {
 "in-depth":[
 ["words/lexicon=algebra","algebra","","الجبر|ألجبرا","كلمة في الكلمات المهاجرة"],
@@ -3605,7 +3605,29 @@ window.SEARCH_LATE = {
 ["bread-and-circuses/register=girls","لكل قوم عيد","Two girls on a feast day","","قصة في الخبز والسيرك","",1],
 ["bread-and-circuses/register=aisha","هذه بتلك","This one for that one","","قصة في الخبز والسيرك","",1],
 ["bread-and-circuses/register=salama","ألا من مسابق؟","Who will race me?","","قصة في الخبز والسيرك","",1],
-["bread-and-circuses/register=adba","الناقة التي لا تُسبق","The camel that was beaten","","قصة في الخبز والسيرك","",1]
+["bread-and-circuses/register=adba","الناقة التي لا تُسبق","The camel that was beaten","","قصة في الخبز والسيرك","",1],
+["shiism-spread/plans=export","تصدير الثورة سياسة رسمية","Exporting the revolution","","دعوى في التشيع في العصر الحديث","",1],
+["shiism-spread/plans=madhhab","المذهب الجعفري مذهب الدولة إلى الأبد","Article 12","","دعوى في التشيع في العصر الحديث","",1],
+["shiism-spread/plans=crescent","«الهلال الشيعي»","Shiite crescent","","دعوى في التشيع في العصر الحديث","",1],
+["shiism-spread/plans=capitals","«أربع عواصم عربية» في يد إيران","Four Arab capitals","","دعوى في التشيع في العصر الحديث","",1],
+["shiism-spread/plans=settling","توطين شيعة أجانب في سوريا لتغيير السكان","Demographic change in Syria","","دعوى في التشيع في العصر الحديث","",1],
+["shiism-spread/plans=fifty","«الخطة الخمسينية السرية»","The fifty-year plan","","دعوى في التشيع في العصر الحديث","",1],
+["shiism-spread/plans=iraqplan","تشييع العراق كان مخططًا له","Planned conversion of Iraq","","دعوى في التشيع في العصر الحديث","",1],
+["shiism-spread/plans=recruit","جامعة المصطفى تُستعمل للتجنيد","Al-Mustafa recruitment","","دعوى في التشيع في العصر الحديث","",1],
+["shiism-spread/result=iran","إيران","Iran","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=iraq","جنوب العراق","Southern Iraq","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=nigeria","نيجيريا","Nigeria","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=indonesia","إندونيسيا","Indonesia","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=tanzania","تنزانيا وكينيا","Tanzania and Kenya","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=senegal","السنغال","Senegal","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=malaysia","ماليزيا","Malaysia","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=syria","سوريا","Syria","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=egypt","مصر","Egypt","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=sudan","السودان","Sudan","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=morocco","المغرب","Morocco","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=awadh","أوده في الهند","Awadh","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=centralasia","آسيا الوسطى","Central Asia","","نشر التشيع في بلد في التشيع في العصر الحديث","",1],
+["shiism-spread/result=maghrebcentral","الجزائر وتونس","Algeria and Tunisia","","نشر التشيع في بلد في التشيع في العصر الحديث","",1]
 ],
 "taj":[
 ["pepi-harkhuf","الملك الطفل والقزم الراقص"],

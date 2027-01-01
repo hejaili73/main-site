@@ -388,6 +388,7 @@
         { no: 60, id: "perfume", file: "in-depth-perfume.js", cat: "culture", ar: "الطيب والعطور", en: "Perfume and Incense", icon: "fa-bottle-droplet", min: 61, hook: "كيف صنعته الأمم؟ ولماذا أحرقته في معابدها؟ وماذا يفعل في النفس؟ ومن يكرهه؟ وهل يستحق ثمنه؟" },
         { no: 61, id: "time", file: "in-depth-time.js", cat: "culture", ar: "تنظيم الوقت", en: "Time Management", icon: "fa-stopwatch", min: 56, hook: "الوقت لا يُدار، والملل أقدم من الهاتف. فأين يذهب يومك؟ وما الذي ينفع حقًا من مئات الكتب؟" },
         { no: 62, id: "bread-and-circuses", file: "in-depth-bread-and-circuses.js", cat: "culture", ar: "الخبز والسيرك", en: "Bread and Circuses", icon: "fa-masks-theater", min: 56, emp: ["roman", "byzantine"], hook: "هل الملاعب والحفلات تُلهي بها الحكومات الناس؟ أم لهو يطلبونه بأنفسهم؟ من روما ونيقا إلى دراسات اليوم" },
+        { no: 63, id: "shiism-spread", file: "in-depth-shiism-spread.js", cat: "history", ar: "التشيع في العصر الحديث", en: "Modern Spread of Shiism", icon: "fa-diagram-project", min: 62, emp: ["safavid", "ottoman"], hook: "متى بدأ نشره؟ وأين نجح وأين أخفق؟ وما الموثق من مخططاته وما المدّعى؟ ولماذا تحولت قبائل جنوب العراق ولم يتكرر ذلك؟" },
     ];
 
     // أسماء السور بترتيب المصحف، لمواضع الكلمات في القرآن. ويقرؤها البحث الشامل أيضًا
