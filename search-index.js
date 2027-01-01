@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "5be9087df401";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "aa53839ecfbd";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -2231,6 +2231,9 @@ window.SEARCH_INDEX = {
 ["occ-white-days","الأيام البيض"],
 ["occ-founding-day","يوم التأسيس"],
 ["occ-national-day","اليوم الوطني"]
+],
+"budget":[
+["budget.html","ميزانية الشهر","Budget","","","",1]
 ],
 "travel":[
 ["vietnam","فيتنام","Vietnam"],

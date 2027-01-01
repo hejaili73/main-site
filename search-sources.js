@@ -407,6 +407,10 @@
                 ...[['compare', 'مقارنة ناديين'], ['map', 'خارطة ملاعب كرة القدم'], ['oldest', 'أقدم أندية كرة القدم'], ['stadiums', 'أكبر ملاعب كرة القدم'], ['records', 'أكثر الأندية تتويجًا']].map(([id, ar]) => ({ id, ar, kind: 'أداة' }))
             ]; } },
 
+        // الميزانية: اسم الصفحة وحده. وما فيها من بنود ومبالغ في جهاز صاحبها وحسابه، فلا يُقرأ هنا
+        { key: 'budget', ar: 'ميزانية الشهر', en: 'Budget', group: 'other', page: 'budget.html', kind: 'أداة', files: [],
+            cards: () => [{ id: 'budget', u: 'budget.html', ar: 'ميزانية الشهر', en: 'Budget' }] },
+
         // الاقتصاد: لكل فرع سطره. والعملات: الأقسام والحالات والأدوات، وcheck يقف عند رقم مطلوب غير موجود أو رابط داخلي مكسور
         { key: 'currencies', ar: 'العملات', en: 'Currencies', group: 'other', page: 'currencies.html', kind: 'قسم في العملات', late: true, files: ['economy-numbers-currencies.js', 'currencies-data.js', 'currencies-collapse.js', 'currencies-more.js'],
             cards: (w) => { const C = w.CURRENCY, V = w.ECO_CUR.V; C.check(w.ECO_CUR); const said = (v) => typeof v === 'string' ? v.replace(/\{\{([^}]+)\}\}/g, (m, k) => V[k] ? V[k].v + (V[k].u || '') : '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).filter(x => typeof x !== 'number').map(said) : ''; return [

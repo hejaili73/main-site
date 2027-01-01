@@ -37,6 +37,7 @@ const LIMIT = { first: 250 * 1024, later: 400 * 1024 };
 const GOAL = 170 * 1024;
 const SKIP = {
     'fasting-rules.js': 'حساب الصوم والمشي، برنامج لا بيانات. وصفحته fasting.html في البحث، وما يُسجل فيها لا يدخله',
+    'budget-rules.js': 'حساب الميزانية، برنامج لا بيانات. وصفحته budget.html في البحث باسمها وحده، وما يُسجل فيها لا يدخله',
     'hadith-search.js': 'محرك البحث في الحديث. والأحاديث تُبحث في hadith.html وحدها',
     'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'islamic.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Budget | hejaili.com</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fdfbf6">
+
+    <!-- الوضع الداكن: كوضع الجهاز، إلا إن اختير غيره من زر الصفحة -->
+    <script>
+        (() => {
+            const mq = matchMedia('(prefers-color-scheme: dark)'), own = () => { try { return localStorage.getItem('budget_theme'); } catch (e) { return null; } };
+            const set = () => { const t = own() || (mq.matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#25211b' : '#fdfbf6'; };
+            set(); mq.addEventListener('change', set);
+            window.budgetTheme = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { if (t === (mq.matches ? 'dark' : 'light')) localStorage.removeItem('budget_theme'); else localStorage.setItem('budget_theme', t); } catch (e) { } set(); if (document.documentElement.dataset.theme !== t) document.documentElement.dataset.theme = t; };
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f4efe6; --surface: #fdfbf6; --alt: #f6f0e4; --field: #fff; --ink: #3f3a33; --strong: #2c2823; --soft: #645d53;
+            --border: #e7e0d3; --edge: #d8cfbe; --accent: #6e4608; --accent-bg: #f5e9cf; --accent-bd: #e5cf9f; --on: #fff;
+            /* ثلاثة ألوان للشريط، وبين كل قطعتين فاصل، ومع كل لون اسمه */
+            --paid: #b8561c; --hold: #5a5fb0; --left: #2f8a5b; --rail: #ebe3d3; --note: #f3ead8; --shadow: rgba(80, 60, 30, .1); --toast: #2c2823;
+        }
+        :root[data-theme=dark] {
+            color-scheme: dark;
+            --page: #1a1713; --surface: #26221c; --alt: #302b23; --field: #1f1b16; --ink: #ddd5c7; --strong: #f5eee1; --soft: #b3a998;
+            --border: #3a342a; --edge: #51493c; --accent: #e6bd72; --accent-bg: #40341d; --accent-bd: #65522d; --on: #17130e;
+            --paid: #d9763a; --hold: #8288d8; --left: #3f9d6c; --rail: #3a342a; --note: #332c20; --shadow: rgba(0, 0, 0, .35); --toast: #4a4234;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        [hidden] { display: none !important; }
+        html { -webkit-text-size-adjust: 100%; }
+        body { font: 500 17px/1.6 'Tajawal', 'Inter', sans-serif; background: var(--page); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+        button, input, textarea, select { font: inherit; color: inherit; }
+        button { cursor: pointer; background: none; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; text-align: inherit; }
+        a { color: inherit; } bdi { font-variant-numeric: tabular-nums; }
+        svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        nav.top { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px var(--shadow); }
+        nav.top > div { max-width: 1180px; margin: 0 auto; padding: 0 16px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+        .crumb { display: flex; align-items: center; gap: 7px; font: 600 14px 'Inter', sans-serif; color: var(--soft); white-space: nowrap; }
+        .crumb a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 700; } .crumb a:hover { color: var(--accent); } .crumb svg { width: 16px; height: 16px; } .crumb span:last-child { color: var(--strong); }
+        #sync { font-size: 12.5px; font-weight: 700; line-height: 1.25; text-decoration: none; min-width: 0; margin-inline-start: auto; }
+        [data-theme=dark] #sync { color: #f0b869 !important; } [data-theme=dark] #sync[data-state=ok] { color: #8fd3a8 !important; } [data-theme=dark] #sync[data-state=wait] { color: var(--soft) !important; }
+        .ib { width: 42px; height: 44px; display: grid; place-items: center; color: var(--soft); flex: none; } .ib:hover { color: var(--accent); } #theme { margin-inline-end: -10px; }
+        #theme .sun, [data-theme=dark] #theme .moon, #hide .off, [data-hide] #hide .on { display: none; } [data-theme=dark] #theme .sun, [data-hide] #hide .off { display: block; }
+
+        main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 12px 12px 120px; display: grid; gap: 12px; align-content: start; }
+        .side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+        h1 { font-size: 15px; font-weight: 700; color: var(--soft); line-height: 1.4; } h2 { font-size: 20px; font-weight: 800; color: var(--strong); line-height: 1.4; } h3 { font-size: 17px; font-weight: 800; color: var(--strong); }
+        .soft { color: var(--soft); } small { font-size: 14px; color: var(--soft); line-height: 1.5; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; min-width: 0; } .box { padding: 14px 16px; }
+        .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .link { min-height: 44px; padding: 0 4px; color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent-bd); display: inline-flex; align-items: center; gap: 6px; text-align: start; }
+
+        /* الأعلى */
+        .hero > .hd { padding: 10px 16px 0; align-items: flex-start; } .hero .mn { font-size: 19px; font-weight: 800; color: var(--strong); line-height: 1.35; }
+        .sum { display: block; width: 100%; padding: 6px 16px 14px; border-radius: 0 0 18px 18px; } .sum:hover .how { color: var(--accent); }
+        .sum .big { display: block; font-size: 50px; font-weight: 800; color: var(--strong); line-height: 1.15; letter-spacing: -1px; } .sum .big small { font-size: 18px; font-weight: 700; letter-spacing: 0; } .sum .big.long { font-size: 40px; }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 12px; } .stats span { background: var(--alt); border-radius: 12px; padding: 7px 12px; line-height: 1.35; font-size: 15px; color: var(--soft); font-weight: 700; } .stats b { display: block; font-size: 22px; color: var(--strong); font-weight: 800; }
+        .bar { display: flex; gap: 2px; height: 18px; border-radius: 5px; overflow: hidden; background: var(--rail); } .bar i { min-width: 0; flex: 0 0 auto; } .bar i.g { flex: 1 1 0; }
+        .c1 { background: var(--paid); } .c2 { background: var(--hold); } .c3 { background: var(--left); }
+        .keys { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2px 10px; margin-top: 8px; font-size: 14.5px; line-height: 1.35; color: var(--soft); font-weight: 700; } .keys b { display: block; color: var(--strong); font-size: 17px; } .keys span { display: block; } .keys i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-inline-end: 5px; }
+        .how { display: block; margin-top: 8px; font-size: 14.5px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--edge); }
+        .hint { background: var(--note); border-radius: 12px; padding: 8px 12px; font-size: 15px; line-height: 1.55; } .hero .hint { margin: 0 12px 12px; display: flex; width: calc(100% - 24px); align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; }
+
+        /* قائمة بصفوف: القادم والبنود والسجل */
+        .rows { display: grid; } .row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 7px 0; border-top: 1px solid var(--border); line-height: 1.4; } .rows > .row:first-child { border-top: 0; }
+        .row > .t { flex: 1; min-width: 0; font-weight: 700; color: var(--strong); overflow-wrap: anywhere; } .row > button.t { min-height: 44px; } .t small { display: block; font-weight: 500; } .row > .m { font-weight: 800; font-size: 18px; color: var(--strong); white-space: nowrap; } .row > .m.no { font-size: 14px; color: var(--accent); font-weight: 700; }
+        button.row:hover .t, .row > button.t:hover { color: var(--accent); }
+        .tag { display: inline-block; border: 1.5px solid var(--edge); border-radius: 7px; padding: 0 7px; font-size: 13.5px; font-weight: 700; line-height: 1.55; color: var(--ink); background: var(--alt); } .tag.now { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); } .tag.late { background: var(--strong); border-color: var(--strong); color: var(--surface); }
+        .pill { min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent-bg); color: var(--accent); font-weight: 800; white-space: nowrap; flex: none; } .pill:hover { box-shadow: inset 0 0 0 1.5px var(--accent-bd); }
+
+        /* التبويبات */
+        .tabs { display: flex; gap: 2px; padding: 5px; position: sticky; top: 49px; z-index: 10; } .tabs button { flex: 1 1 auto; min-height: 44px; padding: 0 4px; border-radius: 12px; font: 700 14.5px 'Inter', sans-serif; color: var(--soft); text-align: center; } .tabs button[aria-selected=true] { background: var(--accent); color: var(--on); }
+        #view { display: grid; gap: 12px; min-width: 0; }
+        .mhead { display: flex; align-items: center; gap: 4px; padding: 4px 6px; text-align: center; } .mhead > div { flex: 1; min-width: 0; line-height: 1.4; } .mhead small { display: block; }
+        .arrow { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); flex: none; } .arrow:hover { background: var(--accent-bg); } .arrow:disabled { opacity: .25; cursor: default; background: none; }
+        .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px 12px; } .three span { background: var(--alt); border-radius: 12px; padding: 6px 10px; font-size: 14px; color: var(--soft); font-weight: 700; line-height: 1.4; } .three b { display: block; font-size: 18px; color: var(--strong); }
+        .meter { height: 10px; border-radius: 4px; background: var(--rail); overflow: hidden; margin-top: 5px; } .meter i { display: block; height: 100%; background: var(--paid); border-radius: 0 0 0 0; border-end-end-radius: 4px; border-start-end-radius: 4px; }
+        .cat { display: block; width: 100%; padding: 8px 0; border-top: 1px solid var(--border); line-height: 1.4; } .cats > .cat:first-child { border-top: 0; } .cat > span { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; } .cat > span b { color: var(--strong); font-weight: 800; white-space: nowrap; } .cat small { display: block; } button.cat:hover { color: var(--accent); } .cat.all { border-top: 2px solid var(--edge); }
+        .find { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+        .dayh { display: flex; justify-content: space-between; gap: 10px; background: var(--alt); border-radius: 10px; padding: 4px 12px; margin-top: 8px; font-size: 15px; font-weight: 700; color: var(--soft); }
+        .chips { display: flex; flex-wrap: wrap; gap: 7px; } .chip { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--alt); font-weight: 700; font-size: 16px; line-height: 1.3; } .chip:hover { border-color: var(--accent); } .chip[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on); } .chip.dash { border-style: dashed; background: none; color: var(--accent); }
+
+        .wrap { overflow-x: auto; } table { width: 100%; border-collapse: collapse; line-height: 1.35; } th, td { padding: 9px 5px; border-top: 1px solid var(--border); text-align: start; font-variant-numeric: tabular-nums; } thead th { border: 0; font-size: 14px; color: var(--soft); padding-top: 2px; } tbody th, tfoot th { font-size: 16px; font-weight: 700; } td { font-weight: 800; color: var(--strong); white-space: nowrap; } tfoot td, tfoot th { border-top: 2px solid var(--edge); color: var(--strong); font-weight: 800; } td .meter { margin-top: 3px; min-width: 54px; height: 7px; } tr.on th { color: var(--accent); }
+
+        .acts { display: flex; flex-wrap: wrap; gap: 8px; } .btn { min-height: 50px; padding: 0 18px; border-radius: 13px; font-weight: 800; background: var(--alt); border: 1.5px solid var(--edge); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; text-align: center; line-height: 1.3; } .btn:hover { border-color: var(--accent); } .btn.go { background: var(--accent); border-color: var(--accent); color: var(--on); } .btn.wide { flex: 1 1 140px; }
+        .step { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--border); } .step.done { color: var(--soft); padding: 8px 0; } .step h3 { display: flex; gap: 9px; align-items: center; } .step h3 i { font: 800 15px 'Inter', sans-serif; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-bg); color: var(--accent); flex: none; } .in2 { display: flex; gap: 8px; } .in2 .inp { flex: 1; min-width: 0; }
+
+        /* زر التسجيل */
+        #add { position: fixed; z-index: 30; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); max-width: 480px; margin: 0 auto; min-height: 60px; border-radius: 18px; background: var(--accent); color: var(--on); font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 22px -8px rgba(40, 25, 5, .6); } #add svg { width: 24px; height: 24px; stroke-width: 2.6; }
+
+        /* النوافذ */
+        dialog { border: 0; background: var(--surface); color: var(--ink); width: 100%; max-width: 100%; max-height: 94dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; padding: 0; overflow: auto; overscroll-behavior: contain; box-shadow: 0 -10px 40px -10px rgba(20, 12, 2, .6); }
+        dialog::backdrop { background: rgba(30, 22, 10, .5); } dialog[open] { animation: up .16s ease; } @keyframes up { from { transform: translateY(40px); opacity: .4; } }
+        .sh { display: grid; gap: 11px; padding: 0 16px calc(14px + env(safe-area-inset-bottom)); } .sh > * { min-width: 0; } .sh > header { position: sticky; top: 0; z-index: 2; margin: 0 -16px; padding: 3px 16px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); } .sh > header .arrow { height: 46px; margin-inline-end: -12px; }
+        .foot { position: sticky; bottom: 0; background: var(--surface); padding: 6px 0 2px; display: flex; gap: 8px; z-index: 2; } .foot .btn { min-height: 54px; } .foot .go { flex: 1; font-size: 19px; }
+        .amt { display: flex; align-items: center; gap: 8px; border-bottom: 2.5px solid var(--accent); font-weight: 700; color: var(--soft); } .amt input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; font-size: 38px; line-height: 1.2; padding: 2px 0; font-weight: 800; color: var(--strong); outline: 0; direction: ltr; text-align: right; }
+        .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .pad button { min-height: 50px; border-radius: 12px; background: var(--alt); font: 700 23px 'Inter', sans-serif; display: grid; place-items: center; color: var(--strong); } .pad button:active { background: var(--accent-bg); }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; } .lab { display: block; font-size: 15px; font-weight: 700; color: var(--soft); margin-bottom: 3px; }
+        .inp { width: 100%; min-height: 50px; padding: 8px 12px; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--field); font-size: 17px; } textarea.inp { resize: vertical; line-height: 1.6; } input[type=date].inp { -webkit-appearance: none; appearance: none; }
+        .chk { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; font-weight: 700; line-height: 1.5; cursor: pointer; } .chk input { width: 24px; height: 24px; accent-color: var(--accent); flex: none; } .chk small { display: block; font-weight: 500; }
+        .bad { font-weight: 700; font-size: 15.5px; color: var(--strong); background: var(--note); border-inline-start: 4px solid var(--accent); border-radius: 8px; padding: 6px 12px; }
+        .calc { display: grid; } .calc p { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-weight: 700; } .calc p b { color: var(--strong); white-space: nowrap; font-weight: 800; } .calc p.sub { border: 0; padding: 1px 16px 1px 0; font-size: 15px; font-weight: 500; color: var(--soft); } .calc p.sub b { font-weight: 700; color: var(--soft); } .calc p.eq { border-top: 2.5px solid var(--edge); font-size: 19px; }
+        .ord { display: flex; align-items: center; } .ord .arrow { width: 40px; height: 44px; } .off .t { opacity: .6; }
+        [data-hide] .mny:not(:focus) { -webkit-text-security: disc; }
+
+        #toast { position: fixed; z-index: 60; inset: auto 12px calc(82px + env(safe-area-inset-bottom)); max-width: 480px; margin: 0 auto; background: var(--toast); color: #fff; border-radius: 14px; padding: 6px 16px; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .6); line-height: 1.4; }
+        #toast button { min-height: 44px; padding: 0 16px; border-radius: 10px; background: rgba(255, 255, 255, .18); font-weight: 800; flex: none; }
+        footer { border-top: 1px solid var(--border); padding: 18px 20px 96px; text-align: center; font: 500 14px 'Inter', sans-serif; color: var(--soft); background: var(--surface); }
+
+        @media (min-width: 620px) { main { padding: 18px 16px 120px; gap: 16px; } dialog { width: 500px; margin: auto; border-radius: 20px; } .tabs button { font-size: 15.5px; } }
+        @media (min-width: 980px) { main.two-col { grid-template-columns: 400px minmax(0, 1fr); align-items: start; gap: 16px; } .side.now { position: sticky; top: 64px; } #add { max-width: 400px; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+        @media (forced-colors: active) { .bar i, .keys i, .meter i { forced-color-adjust: none; } }
+    </style>
+
+    <!-- (2) حارس الدخول -->
+    <script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+    <svg hidden aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol><symbol id="i-del" viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9.500l5 5M17 9.500l-5 5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eyex" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 5.300A10 10 0 0 1 12 5c6.500 0 10 7 10 7a17 17 0 0 1-3 3.700M6 7.500A17 17 0 0 0 2 12s3.500 7 10 7a10 10 0 0 0 4-.8M10 10a3 3 0 0 0 4 4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z"/></symbol></svg>
+
+    <nav class="top">
+        <div dir="ltr">
+            <div class="crumb" lang="en"><a href="index.html" title="العودة للمستودع الرئيسي" aria-label="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a><span aria-hidden="true">›</span><a href="economy.html">Economy</a><span aria-hidden="true">›</span><span>Budget</span></div>
+            <a id="sync" role="status" dir="rtl"></a>
+            <button id="hide" class="ib" aria-label="إخفاء المبالغ" title="إخفاء المبالغ"><svg class="on" aria-hidden="true"><use href="#i-eye"/></svg><svg class="off" aria-hidden="true"><use href="#i-eyex"/></svg></button>
+            <button id="theme" class="ib" aria-label="الوضع الفاتح أو الداكن" title="الوضع الفاتح أو الداكن"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        </div>
+    </nav>
+
+    <!-- بلا data-notebook: لا يُحفظ من هذه الصفحة شيء في «قُطوف» -->
+    <main dir="rtl" lang="ar" id="main">
+        <div class="side now">
+            <section class="card hero" id="top" aria-label="ميزانية الشهر"></section>
+            <section class="card box" id="ask" aria-label="سؤال" hidden></section>
+            <section class="card box" id="next" aria-label="القادم" hidden></section>
+        </div>
+        <div class="side" id="body">
+            <div class="card tabs" role="tablist" dir="ltr" lang="en" id="tabs"><button role="tab" data-tab="month">Month</button><button role="tab" data-tab="bills">Bills</button><button role="tab" data-tab="cars">Cars</button><button role="tab" data-tab="year">Year</button><button role="tab" data-tab="settings">Settings</button></div>
+            <div id="view"></div>
+        </div>
+    </main>
+    <footer>© <span id="yr"></span> hejaili.com | Budget</footer>
+
+    <button id="add" dir="rtl" lang="ar" data-do="add" hidden><svg aria-hidden="true"><use href="#i-plus"/></svg>سجّل مصروفًا</button>
+    <dialog id="sheet" dir="rtl" lang="ar"></dialog>
+    <div id="toast" role="status" dir="rtl" lang="ar" hidden></div>
+
+    <script src="budget-rules.js"></script>
+    <script>
+    (() => {
+        'use strict';
+        const B = window.BUDGET, { num, iso, idx, key } = B, KEY = 'budget_v1', AT = 'budget_at', META = 'sync_budget', yKey = (y) => `budget_${y}_v1`, yMeta = (y) => `${META}-${y}`, yAt = (y) => `budget_${y}_at`;
+        const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+        const icon = (n) => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+        const own = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } } };
+        // BUDGET_TODAY للتجربة وحدها
+        const todayNum = () => { if (window.BUDGET_TODAY) return num(window.BUDGET_TODAY); const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+        const TOUCH = matchMedia('(pointer: coarse)').matches;
+        $('#yr').textContent = new Date().getFullYear();
+
+        /* ------------------------------ البيانات: في الجهاز أولًا، ثم الحساب ------------------------------ */
+        // ما تلف كله أو بعضه يُقرأ ما صلح منه، وتُنسى معه آخر نسخة اتفق عليها الجهاز والسحابة، فلا يُظن ما سقط محذوفًا فيُمحى منها
+        const read1 = (k, meta, fn, none) => {
+            const raw = own.get(k); if (!raw) return none(); let d = null; try { d = JSON.parse(raw); } catch (e) { }
+            if (!B.intact(d, fn)) { own.set(k + '_bad', raw); own.set(meta, null); } return fn(d);
+        };
+        const load = () => {
+            const s = { conf: read1(KEY, META, B.clean, B.blank), years: {} }, ys = new Set([...Object.keys(s.conf.ys), iso(todayNum()).slice(0, 4)]);
+            try { for (let i = 0; i < localStorage.length; i++) { const m = localStorage.key(i).match(/^budget_(20\d\d)_v1$/); if (m) ys.add(m[1]); } } catch (e) { }
+            ys.forEach(y => { s.years[y] = read1(yKey(y), yMeta(y), B.cleanYear, B.blankYear); }); return s;
+        };
+        let S = load(), today = todayNum(), kept = true, X = null; const link = {};
+        const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return kept = true; } catch (e) { if (kept) { kept = false; toast('تعذر الحفظ في هذا الجهاز. قد تكون مساحة المتصفح ممتلئة أو معطلة.'); } return false; } };
+        const calc = () => { const recs = B.live(S.years), now = B.monthOf(S.conf, today), months = B.run(S.conf, recs, now); X = { recs, now, months, m: months[months.length - 1], on: Object.keys(S.conf.pay).length > 0 }; };
+        // كل تعديل يمر من هنا. والتراجع يعيد ما تغير وحده، فلا يمحو ما وصل من جهاز آخر
+        const SEC = Object.keys(B.blank()), LIVE = ['cars', 'bills'];
+        const commit = (fn, say) => {
+            if (kept) S = load();                                 // قد تكون نافذة أخرى سجّلت شيئًا
+            const was = S, got = fn(B.copy(S)); if (!got) return false;
+            const next = { conf: B.clean(got.conf), years: Object.fromEntries(Object.entries(got.years).map(([y, d]) => [y, B.cleanYear(d)])) };
+            if (!save(was, next)) return false; const now = B.copy(next);
+            if (say) toast(say, () => {
+                const d = kept ? load() : B.copy(S), from = B.copy(d), back = (to, a, b, mark) => new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => { if (B.eq(a?.[k] ?? null, b?.[k] ?? null)) return; if (a?.[k] === undefined) { if (mark) to[k] = { x: 1 }; else delete to[k]; } else to[k] = a[k]; });
+                SEC.filter(k => k !== 'ys').forEach(k => back(d.conf[k], was.conf[k], now.conf[k], LIVE.includes(k)));
+                Object.keys(now.years).forEach(y => { d.years[y] = d.years[y] || B.blankYear(); back(d.years[y].e, was.years[y]?.e, now.years[y].e, true); });
+                save(from, d); toast('أُعيد كما كان');
+            });
+            return true;
+        };
+        const save = (was, next) => {
+            const c = !B.eq(was.conf, next.conf), ys = Object.keys(next.years).filter(y => !B.eq(was.years[y] || null, next.years[y])); if (!c && !ys.length) return false;
+            S = next; if (c && put(KEY, S.conf)) own.set(AT, String(Date.now())); ys.forEach(y => { if (put(yKey(y), S.years[y])) own.set(yAt(y), String(Date.now())); });
+            render(); join(); if (c) link.conf?.changed(); ys.forEach(y => link[y]?.changed()); return true;
+        };
+        const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+        const setRec = (s, id, r) => { const y = B.at(r).slice(0, 4); for (const q in s.years) if (q !== y && s.years[q].e[id] && !s.years[q].e[id].x) s.years[q].e[id] = { x: 1 }; (s.years[y] = s.years[y] || B.blankYear()).e[id] = r; s.conf.ys[y] = 1; return s; };
+        const delRec = (s, id) => { for (const q in s.years) if (s.years[q].e[id]) s.years[q].e[id] = { x: 1 }; return s; };
+        const setConf = (fn, say) => commit(s => { const c = fn(s.conf); return c ? { ...s, conf: c } : null; }, say);
+
+        /* ------------------------------ الكلام والأرقام ------------------------------ */
+        const hidden = () => own.get('budget_hide') === '1';
+        const bare = (v) => hidden() ? '•••' : B.fmt(v), $m = (v) => `<bdi dir="ltr">${bare(v)}</bdi>`, rs = (v) => `${$m(v)} ريال`;
+        const many = (n, one, two, few, more, lot) => n === 1 ? one : n === 2 ? two : n % 100 > 2 && n % 100 < 11 ? `${n} ${few}` : n % 100 > 10 ? `${n} ${more}` : `${n} ${lot}`;
+        const days = (n) => many(n, 'يوم واحد', 'يومان', 'أيام', 'يومًا', 'يوم'), ins = (n) => many(n, 'يوم', 'يومين', 'أيام', 'يومًا', 'يوم');
+        const WEEK = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const date = (n, y) => { const [a, b, c] = iso(n).split('-').map(Number); return `${c} ${B.MONTHS[b - 1]}${y || a !== +iso(today).slice(0, 4) ? ' ' + a : ''}`; }, wday = (n) => WEEK[(((n + 4) % 7) + 7) % 7];
+        const mName = (i) => `${B.MONTHS[i % 12]} ${Math.floor(i / 12)}`, span = (a, b) => `من ${iso(a).slice(0, 4) !== iso(b).slice(0, 4) ? date(a, 1) : date(a).replace(/ \d{4}$/, '')} إلى ${date(b, 1)}`;
+        const range = (i) => span(...B.range(S.conf, i));
+        const every = (n) => ({ 0: 'مرة واحدة', 1: 'كل شهر', 2: 'كل شهرين', 12: 'كل سنة', 24: 'كل سنتين' })[n] || (n % 12 === 0 ? `كل ${many(n / 12, '', '', 'سنوات', 'سنة', 'سنة')}` : `كل ${many(n, '', '', 'أشهر', 'شهرًا', 'شهر')}`);
+        const km = (n) => `<bdi dir="ltr">${n.toLocaleString('en-US')}</bdi> كم`;
+        const norm = (s) => String(s || '').replace(/[\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+        const carName = (id) => S.conf.cars[id]?.n || 'سيارة محذوفة', bName = (id) => { const b = S.conf.bills[id]; return !b?.n ? 'بند محذوف' : b.car ? `${b.n}: ${carName(b.car)}` : b.g === 'lic' ? `رخصة القيادة: ${b.n}` : b.n; };
+        const byName = (a, b) => a.localeCompare(b, 'ar', { numeric: true });
+        const now = (b) => B.ver(b, X.now), alive = () => Object.entries(S.conf.bills).filter(([, b]) => !b.x && now(b) && !now(b).z).map(([id, b]) => ({ id, ...b, v: now(b) })).sort((a, b) => (a.v.d || 99) - (b.v.d || 99) || byName(a.n, b.n));
+        const fund = (id) => X.m.funds.find(f => f.b === id);
+
+        /* ------------------------------ الأعلى ------------------------------ */
+        const drawTop = () => {
+            const T = $('#top'), m = X.m; $('#add').hidden = !X.on; $('#body').hidden = !X.on; $('#main').classList.toggle('two-col', X.on);
+            T.className = 'card ' + (X.on && m.budget !== null ? 'hero' : 'box');
+            if (!X.on || m.budget === null) {
+                const first = !B.eq(S.conf.bud, {}) ? 0 : 1;
+                T.innerHTML = `<h1>ميزانية الشهر</h1>${first ? `<h2>ثلاث خطوات للبدء</h2>
+                    <div class="step ${X.on ? 'done' : ''}"><h3><i>1</i>يوم الراتب${X.on ? ': ' + B.eff(S.conf.pay, key(X.now), true).d : ''}</h3>${X.on ? '' : `<div class="in2"><select class="inp" id="s-d" aria-label="يوم الراتب من كل شهر"><option value="">يوم كم من الشهر؟</option>${opts(31)}</select><button class="btn go" data-do="first">حفظ</button></div><small>يبدأ الشهر من يوم الراتب، وينتهي قبل الراتب الذي بعده بيوم.</small>`}</div>` : ''}
+                    <div class="step"><h3><i>${first ? 2 : '؟'}</i>ميزانية ${X.on ? 'شهر ' + mName(X.now) : 'الشهر'}</h3>${X.on ? `<small>${range(X.now)}</small><div class="in2"><input class="inp mny" id="s-b" inputmode="decimal" autocomplete="off" placeholder="المبلغ بالريال" aria-label="ميزانية الشهر بالريال"><button class="btn go" data-do="bud0">حفظ</button></div>${first ? '<small>إن بدأت وسط الشهر وصرفت قبل اليوم، فسجّل ما صرفته مصروفًا واحدًا.</small>' : ''}` : ''}</div>
+                    ${first ? `<div class="step"><h3><i>3</i>البنود الثابتة</h3></div><p class="soft" style="margin:6px 0 8px;font-weight:700">أو أدخل كل شيء مرة واحدة:</p><div class="acts"><button class="btn wide" data-do="paste">لصق نص الإعداد</button><button class="btn wide" data-do="open">استيراد نسخة</button></div>` : ''}`;
+                return;
+            }
+            const d = B.daily(m, today), over = m.left < 0, base = Math.max(m.hold + m.own, m.total, 1), w = (v) => `${Math.max(0, v) / base * 100}%`, L = [...new Set(m.lack.map(x => x.b))].length, big = over ? -m.left : m.left;
+            T.innerHTML = `<div class="hd"><div><h1>ميزانية الشهر</h1><p class="mn">${mName(m.i)}</p><small>${range(m.i)}</small></div><button class="link" data-do="bud">${icon('pen')}الميزانية</button></div>
+                <button class="sum" data-do="calc" aria-label="كيف حُسب المتبقي؟"><span class="soft" style="font-weight:700">${over ? 'الزيادة على الميزانية' : 'المتبقي'}</span><span class="big ${!hidden() && B.fmt(big).length > 9 ? 'long' : ''}">${$m(big)} <small>ريال</small></span>
+                    <span class="stats"><span>تصرف في اليوم<b>${$m(d.a >= 1000 ? Math.floor(d.a / 100) * 100 : d.a)}</b></span><span>الأيام الباقية<b>${d.days}</b></span></span>
+                    <span class="bar" aria-hidden="true">${m.own > 0 ? `<i class="c1" style="width:${w(m.own)}"></i>` : ''}${m.hold > 0 ? `<i class="c2" style="width:${w(m.hold)}"></i>` : ''}${m.left > 0 ? '<i class="c3 g"></i>' : ''}</span>
+                    <span class="keys"><span><i class="c1"></i>المدفوع<b>${$m(m.own)}</b></span><span><i class="c2"></i>المحجوز<b>${$m(m.hold)}</b></span><span><i class="c3"></i>المتبقي<b>${$m(m.left)}</b></span></span><span class="how">كيف حُسب الرقم؟</span></button>
+                ${L ? `<button class="hint" data-do="lack"><span>${many(L, 'بند واحد ناقص', 'بندان ناقصان', 'بنود ناقصة', 'بندًا ناقصًا', 'بند ناقص')}: لم يُحسب ما ينقصه المبلغ</span>${icon('l')}</button>` : ''}`;
+        };
+        const opts = (n, v) => Array.from({ length: n }, (_, i) => `<option ${v === i + 1 ? 'selected' : ''} value="${i + 1}">${i + 1}</option>`).join('');
+        const KIND8 = ['maid', 'mobile', 'net', 'elec', 'water', 'rent', 'sub', 'bill'];
+        const drawAsk = () => {
+            const A = $('#ask'), prev = X.months.find(m => m.i === X.now - 1); let h = '';
+            if (X.on && prev && prev.left !== null && X.m.budget !== null && B.eff(S.conf.roll, key(X.now)) === undefined)
+                h = `<h2>${prev.left < 0 ? 'زاد مصروف' : 'بقي من'} ${B.MONTHS[prev.i % 12]} ${rs(Math.abs(prev.left))}</h2><p>هل يُرحّل ما بقي إلى الشهر الذي بعده؟ وإن زاد المصروف خُصمت الزيادة. الجواب لكل الشهور، وتغييره من Settings.</p><div class="acts" style="margin-top:10px"><button class="btn go wide" data-do="roll" data-v="1">نعم، يُرحّل</button><button class="btn wide" data-do="roll" data-v="0">لا، يبدأ كل شهر جديدًا</button></div>`;
+            else if (X.on && X.m.budget !== null && !alive().length && own.get('budget_start') !== '1')
+                h = `<h2>الخطوة الأخيرة: البنود الثابتة</h2><p class="soft" style="margin-bottom:8px">اضغط ما عندك منها، أو الصق نص الإعداد.</p>${templates()}<div class="acts" style="margin-top:10px"><button class="btn wide" data-do="paste">لصق نص الإعداد</button><button class="btn wide" data-do="started">لاحقًا</button></div>`;
+            A.hidden = !h; A.innerHTML = h;
+        };
+        const templates = () => `<div class="chips">${KIND8.map(g => `<button class="chip dash" data-do="newbill" data-g="${g}">+ ${B.KINDS[g].t}</button>`).join('')}</div>`;
+
+        /* ------------------------------ القادم ------------------------------ */
+        const RENEW = ['ins', 'reg', 'insp', 'lic'], AHEAD = 31; let wide = false;
+        const when = (u) => {
+            if (u.undated) return '<span class="tag">ينقصه الموعد</span>'; const r = RENEW.includes(u.bill.g), d = u.days, s = u.bill.g === 'season';
+            if (d < 0) return `<span class="tag late">${r ? 'انتهى قبل' : s ? 'حلّ موعده قبل' : 'متأخر'} ${r || s ? ins(-d) : days(-d)}</span> ${date(u.o)}`;
+            return `<span class="tag ${d <= 7 ? 'now' : ''}">${r ? 'ينتهي ' : ''}${d === 0 ? 'اليوم' : d === 1 ? 'غدًا' : 'بعد ' + ins(d)}${r && d > 1 && d <= 7 ? '، خلال أسبوع' : ''}</span> ${date(u.o)}`;
+        };
+        const nextList = () => {
+            const svc = B.service(S.conf, X.recs, today).filter(s => (s.days !== null && s.days <= AHEAD) || (s.km !== null && s.km <= 1000)).map(s => ({ svc: s, o: s.days !== null && s.days <= AHEAD ? s.next : today, days: s.days ?? 0 }));
+            // الشهري يظهر إلى آخر الشهر، وما بعده قبل موعده بأسبوع. والتجديد والمتباعد قبل موعده بشهر
+            const near = B.upcoming(S.conf, X.recs, today, today + AHEAD).filter(u => u.v.n !== 1 || u.o <= X.m.b || u.days <= 7);
+            return [...near, ...svc].sort((a, b) => (a.undated ? 1 : 0) - (b.undated ? 1 : 0) || a.o - b.o || byName(a.bill?.n || '', b.bill?.n || ''));
+        };
+        let U = [];
+        const drawNext = () => {
+            const N = $('#next'); U = X.on ? nextList() : []; N.hidden = !X.on || (!U.length && !alive().length); if (N.hidden) return;
+            const late = U.filter(u => u.days < 0 && !u.undated).length, show = wide ? U : U.slice(0, Math.max(5, Math.min(late, 8)));
+            N.innerHTML = `<div class="hd"><h2>القادم</h2><small>${late ? `<b style="color:var(--strong)">المتأخر: ${late}</b>` : ''}</small></div><div class="rows">${show.map((u, i) => {
+                if (u.svc) { const s = u.svc; return `<div class="row"><button class="t" data-do="add" data-k="svc" data-car="${s.car}">الصيانة الدورية: ${esc(carName(s.car))}<small>${s.days !== null && s.days <= AHEAD ? `<span class="tag ${s.days < 0 ? 'late' : s.days <= 7 ? 'now' : ''}">${s.days < 0 ? 'متأخرة ' + days(-s.days) : s.days === 0 ? 'اليوم' : 'بعد ' + ins(s.days)}</span> ${date(s.next)}` : ''} ${s.km !== null && s.km <= 1000 ? `<span class="tag ${s.km <= 0 ? 'late' : 'now'}">${s.km <= 0 ? `تجاوز العداد موعدها بـ${km(-s.km)}` : `بقي ${km(s.km)}`}</span>` : ''}</small></button><button class="pill" data-do="add" data-k="svc" data-car="${s.car}">سجّلها</button></div>`; }
+                const season = u.bill.g === 'season';
+                return `<div class="row"><button class="t" data-do="pay" data-i="${i}">${esc(bName(u.b))}<small>${when(u)}</small></button><span class="m ${u.a ? '' : 'no'}">${u.a ? $m(u.a) : 'ينقصه المبلغ'}</span>${season && u.days > 0 ? '' : `<button class="pill" data-do="${season ? 'pay' : 'paid'}" data-i="${i}" aria-label="${season ? 'انتهى' : 'دُفع'}: ${esc(bName(u.b))}">${season ? 'انتهى' : 'دُفع'}</button>`}</div>`;
+            }).join('') || '<p class="soft">لا شيء مستحق الآن.</p>'}</div>${U.length > show.length || wide && U.length > 5 ? `<button class="link" data-do="wide">${wide ? 'أقل' : `الكل (${U.length})`}</button>` : ''}`;
+        };
+
+        /* ------------------------------ Month ------------------------------ */
+        const TABS = ['month', 'bills', 'cars', 'year', 'settings']; let tab = 'month', seen = null, Y = null, q = '', only = '';
+        const view = () => X.months.find(m => m.i === seen) || X.m;
+        const arrows = (h, sub, p, n) => `<div class="mhead"><button class="arrow" data-do="${p[0]}" data-v="-1" ${p[1] ? '' : 'disabled'} aria-label="السابق">${icon('r')}</button><div><h2>${h}</h2><small>${sub}</small></div><button class="arrow" data-do="${p[0]}" data-v="1" ${n ? '' : 'disabled'} aria-label="التالي">${icon('l')}</button></div>`;
+        const meter = (v, max) => `<span class="meter" aria-hidden="true"><i style="width:${Math.min(100, v / max * 100)}%"></i></span>`;
+        const OTHER = '~bills', CARS = '~cars', groupOf = (r) => B.isCarCat(S.conf, r.k) ? CARS : B.KINDS[r.k] ? OTHER : r.k;
+        const drawMonth = () => {
+            const m = view(), sum = B.sums(m.list, groupOf), cats = B.catList(S.conf, '', true).filter(c => sum[c.id] || (!c.h && B.limit(S.conf, c.id, m.i)) || c.id === 'groc' && !c.h);
+            const one = (id, n, v) => { const L = B.limit(S.conf, id, m.i); return `<button class="cat" data-do="only" data-k="${id}"><span>${esc(n)}<b>${$m(v || 0)}${L ? ` <small style="display:inline">من ${$m(L)}</small>` : ''}</b></span>${L ? meter(v || 0, L) + `<small>${(v || 0) > L ? `زاد على الحد ${$m(v - L)}` : `بقي من الحد ${$m(L - (v || 0))}`}</small>` : ''}</button>`; };
+            const grocL = B.limit(S.conf, 'groc', m.i);
+            return `<section class="card">${arrows(mName(m.i), range(m.i), ['month', m.i > X.months[0].i], m.i < X.now)}
+                    <div style="text-align:center;margin-top:-6px"><button class="link" data-do="start" data-i="${m.i}">تقدم الراتب أو تأخر؟</button></div>
+                    ${m.i !== X.now ? `<div class="three"><span>الميزانية<b>${m.budget === null ? '—' : $m(m.budget + m.carry)}</b></span><span>المصروف<b>${$m(m.spent)}</b></span><span>الباقي<b>${m.left === null ? '—' : $m(m.left)}</b></span></div>` : ''}</section>
+                <section class="card box"><div class="hd"><h2>الفئات</h2><button class="link" data-do="tab" data-v="settings" data-to="cats">تعديلها</button></div><div class="cats">${cats.map(c => one(c.id, c.n, sum[c.id]) + (c.id === 'groc' && !grocL && m.i === X.now ? '<button class="link" data-do="cat" data-k="groc" style="margin-top:-8px">ضع للمقاضي حدًا شهريًا</button>' : '')).join('')}${sum[OTHER] ? one(OTHER, 'الالتزامات المدفوعة', sum[OTHER]) : ''}${sum[CARS] ? one(CARS, 'السيارات', sum[CARS]) : ''}<div class="cat all"><span>مصروف الشهر<b>${rs(m.spent)}</b></span></div></div></section>
+                <section class="card box" id="log"><h2>السجل</h2><div class="find"><input class="inp" id="q" type="search" placeholder="بحث" aria-label="بحث في سجل الشهر" value="${esc(q)}"><select class="inp" id="only" aria-label="الفئة"></select></div><div id="list"></div></section>`;
+        };
+        const drawLog = () => {
+            if (!$('#list')) return; const m = view(), has = [...new Set(m.list.flatMap(r => [groupOf(r), r.k]))].filter(k => !B.KINDS[k] || B.isCarCat(S.conf, k));
+            const name = (k) => k === OTHER ? 'الالتزامات' : k === CARS ? 'السيارات' : B.catName(S.conf, k); if (only && !has.includes(only)) has.push(only);
+            $('#only').innerHTML = `<option value="">كل الفئات</option>${has.map(k => `<option value="${esc(k)}" ${k === only ? 'selected' : ''}>${esc(name(k))}</option>`).join('')}`;
+            const w = norm(q).split(/\s+/).filter(Boolean), hit = (r) => (!only || r.k === only || groupOf(r) === only) && w.every(x => norm([B.catName(S.conf, r.k), r.b && bName(r.b), r.car && carName(r.car), r.n, hidden() ? '' : B.fmt(r.a) + ' ' + r.a / 100].join(' ')).includes(x));
+            const list = m.list.filter(hit).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : a.id < b.id ? 1 : -1), day = {}; list.forEach(r => (day[r.d] = day[r.d] || []).push(r));
+            $('#list').innerHTML = (q || only) && list.length ? `<p class="soft" style="font-weight:700">${many(list.length, 'مصروف واحد', 'مصروفان', 'مصاريف', 'مصروفًا', 'مصروف')}، ${rs(list.reduce((s, r) => s + r.a, 0))}</p>` : '';
+            $('#list').innerHTML += Object.entries(day).map(([d, rs_]) => `<div class="dayh"><span>${num(d) === today ? 'اليوم' : num(d) === today - 1 ? 'أمس' : wday(num(d))} ${date(num(d))}</span><span>${$m(rs_.reduce((s, r) => s + r.a, 0))}</span></div><div class="rows">${rs_.map(r => `<button class="row" data-do="edit" data-id="${r.id}"><span class="t">${esc(r.b && !S.conf.bills[r.b]?.x && S.conf.bills[r.b]?.g !== 'season' || r.sk ? bName(r.b) : B.catName(S.conf, r.k))}<small>${[r.sk && 'تُخطّي هذه المرة', r.b && S.conf.bills[r.b]?.g === 'season' && !r.sk && 'من حجز ' + esc(bName(r.b)), r.car && !(r.b && S.conf.bills[r.b]?.car) && esc(carName(r.car)), r.c && `موعده ${date(num(r.o))}، ويُحسب على شهره`, r.od && km(r.od), r.n && esc(r.n)].filter(Boolean).join(' · ')}</small></span><span class="m">${r.sk ? '' : $m(r.a)}</span></button>`).join('')}</div>`).join('') || `<p class="soft" style="padding:8px 0">${m.list.length ? 'لا نتيجة.' : 'لم يُسجل شيء في هذا الشهر.'}</p>`;
+        };
+
+        /* ------------------------------ Bills ------------------------------ */
+        const lacks = (b) => [!b.v.a && 'ينقصه المبلغ', (b.v.n === 1 ? !b.v.d : !b.v.at) && 'ينقصه الموعد'].filter(Boolean);
+        const billRow = (b, label) => {
+            const f = b.v.n !== 1 && fund(b.id), occ = X.m.occ.filter(o => o.b === b.id), paid = occ.length && occ.every(o => o.paid), L = lacks(b), sub = [b.v.n === 1 ? b.v.d && `يوم ${b.v.d} من كل شهر` : f?.open ? `${date(f.due, 1)}${b.v.n ? '، ' + every(b.v.n) : ''}` : b.g === 'season' && b.v.at ? 'انتهى. ضع له موعدًا جديدًا' : every(b.v.n), b.v.e && 'تقديري', paid && (occ[0].paid.sk ? 'تُخطّي هذا الشهر' : 'دُفع هذا الشهر'), f && b.v.rv && b.v.a && f.open && `المحجوز حتى الآن ${$m(f.acc)}، وقسط الشهر ${$m(f.share)}`].filter(Boolean);
+            return `<button class="row ${b.v.p ? 'off' : ''}" data-do="bill" data-id="${b.id}"><span class="t">${esc(label || bName(b.id))}<small>${sub.join(' · ')}</small>${b.v.p ? '<span class="tag">موقوف مؤقتًا</span> ' : ''}${L.map(t => `<span class="tag now">${t}</span> `).join('')}</span><span class="m">${b.v.a ? $m(b.v.a) : '—'}</span></button>`;
+        };
+        const part = (h, list, side = '', after = '') => list.length || after ? `<section class="card box"><div class="hd"><h2>${h}</h2><b>${side}</b></div><div class="rows">${list.map(b => billRow(b)).join('')}</div>${after}</section>` : '';
+        const drawBills = () => {
+            const all = alive().filter(b => KIND8.includes(b.g)), on = (l) => l.filter(b => !b.v.p).reduce((s, b) => s + (b.v.a || 0), 0), mob = all.filter(b => b.g === 'mobile'), mon = all.filter(b => b.g !== 'mobile' && b.v.n === 1), far = all.filter(b => b.g !== 'mobile' && b.v.n !== 1), sumOf = (l) => { l = l.filter(b => b.v.n === 1 && !b.v.p); const t = on(l), no = l.filter(b => !b.v.a).length; return !l.length ? '' : `${t ? rs(t) : ''}${no ? `<small>${t ? ' · ' : ''}ينقص مبلغ ${many(no, 'بند واحد', 'بندين', 'بنود', 'بندًا', 'بند')}</small>` : ''}`; };
+            return `<section class="card box"><div class="hd"><h2>الالتزامات الثابتة</h2><b>${sumOf(all)}</b></div><p class="soft" style="margin-bottom:10px">${all.length ? 'مجموع الشهري منها. تُحجز من أول الشهر، وعند الدفع يحل المبلغ الفعلي محل المحجوز.' : 'أضف ما يتكرر عليك، ليُحجز مبلغه من أول الشهر.'}</p>${templates()}</section>
+                ${part('باقات الجوالات', mob, sumOf(mob), mob.length ? '<button class="link" data-do="newbill" data-g="mobile">+ باقة أخرى</button>' : '')}${part('الشهرية', mon, sumOf(mon))}${part('كل عدة أشهر أو كل سنة', far)}`;
+        };
+
+        /* ------------------------------ Cars ------------------------------ */
+        const drawCars = () => {
+            const C = B.cars(S.conf), y = Math.floor(X.now / 12), yr = B.year(X.months, y, X.now), bills = alive(), cats = B.catList(S.conf, 'car', true), sv = B.service(S.conf, X.recs, today);
+            const mine = (id, list) => B.sums(list.filter(r => r.car === id), r => r.k), lic = bills.filter(b => b.g === 'lic');
+            const loose = [...new Set(yr.recs.filter(r => r.car && !C.some(c => c.id === r.car)).map(r => r.car))].map(id => ({ id, n: carName(id) }));
+            const card = (c) => {
+                const M = mine(c.id, X.m.list), A = mine(c.id, yr.recs), s = sv.find(x => x.car === c.id), used = cats.filter(k => A[k.id]), extra = Object.keys(A).filter(k => !cats.some(q => q.id === k));
+                return `<section class="card box"><div class="hd"><h2>${esc(c.n)}</h2><button class="link" data-do="car" data-id="${c.id}">${icon('pen')}تعديل</button></div>
+                    <div class="three" style="padding:4px 0 10px;grid-template-columns:1fr 1fr"><span>هذا الشهر<b>${$m(B.total(M))}</b></span><span>سنة ${y}<b>${$m(B.total(A))}</b></span></div>
+                    <div class="rows">${RENEW.slice(0, 3).map(g => { const list = bills.filter(b => b.g === g && b.car === c.id); return list.map(b => billRow(b, b.n)).join('') || `<div class="row"><span class="t">${B.KINDS[g].t}</span><button class="link" data-do="newbill" data-g="${g}" data-car="${c.id}">أضف موعده</button></div>`; }).join('')}
+                    <div class="row"><span class="t">الصيانة الدورية<small>${s.last ? `آخرها ${date(num(s.last.d), 1)}${s.last.od ? ' عند ' + km(s.last.od) : ''}${s.next ? `. القادمة ${date(s.next, 1)}` : ''}${s.no ? `${s.next ? ' أو' : '. القادمة'} عند ${km(s.no)}` : ''}` : 'لم تُسجل بعد'}${s.od ? `. العداد ${km(s.od)}` : ''}</small></span><button class="link" data-do="add" data-k="svc" data-car="${c.id}">سجّلها</button></div></div>
+                    ${used.length || extra.length ? `<div class="wrap"><table style="margin-top:8px"><thead><tr><th>الفئة</th><th>الشهر</th><th>السنة</th></tr></thead><tbody>${[...used.map(k => [k.id, k.n]), ...extra.map(k => [k, B.catName(S.conf, k)])].map(([k, n]) => `<tr><th scope="row">${esc(n)}</th><td>${$m(M[k] || 0)}</td><td>${$m(A[k])}</td></tr>`).join('')}</tbody></table></div>` : ''}
+                    <button class="btn" style="width:100%;margin-top:10px" data-do="add" data-k="fuel" data-car="${c.id}">سجّل مصروفًا لها</button></section>`;
+            };
+            const cols = [...C, ...loose], rows = cats.filter(k => yr.recs.some(r => r.car && r.k === k.id)), max = Math.max(1, ...cols.map(c => yr.cars[c.id] || 0));
+            return `<section class="card box"><div class="hd"><h2>السيارات</h2><button class="pill" data-do="car">+ سيارة</button></div>${C.length ? '' : '<p class="soft">أضف سيارة لتسجيل مصاريفها ومواعيد تجديدها وصيانتها.</p>'}</section>${C.map(card).join('')}
+                ${cols.length > 1 ? `<section class="card box"><h2>مقارنة في سنة ${y}</h2><div class="wrap"><table><thead><tr><th></th>${cols.map(c => `<th scope="col">${esc(c.n)}</th>`).join('')}</tr></thead><tbody>${rows.map(k => `<tr><th scope="row">${esc(k.n)}</th>${cols.map(c => `<td>${$m(B.total(B.sums(yr.recs.filter(r => r.car === c.id && r.k === k.id), () => 'a')))}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">المجموع</th>${cols.map(c => `<td>${$m(yr.cars[c.id] || 0)}${meter(yr.cars[c.id] || 0, max)}</td>`).join('')}</tr></tfoot></table></div></section>` : ''}
+                <section class="card box"><div class="hd"><h2>رخص القيادة</h2><button class="pill" data-do="newbill" data-g="lic">+ سائق</button></div><div class="rows">${lic.map(b => billRow(b, b.n)).join('') || '<p class="soft">الرخصة للسائق لا للسيارة. أضف كل سائق وتاريخ انتهاء رخصته.</p>'}</div></section>`;
+        };
+
+        /* ------------------------------ Year ------------------------------ */
+        const drawYear = () => {
+            const cy = Math.floor(X.now / 12), y = Y = Math.max(Math.floor(X.months[0].i / 12), Math.min(Y ?? cy, cy)), yr = B.year(X.months, y, X.now), list = yr.list.filter(m => m.budget !== null || m.spent), max = Math.max(1, ...list.map(m => m.spent)), cats = Object.entries(yr.cats).filter(([, v]) => v).sort((a, b) => b[1] - a[1]), top = Math.max(1, cats[0]?.[1] || 0), c = B.compare(X.months, X.now, today), seasons = alive().filter(b => b.g === 'season');
+            const cmp = [['هذا الشهر حتى اليوم', c.now], ['الشهر الماضي حتى مثل هذا اليوم', c.same], ['الشهر الماضي كاملًا', c.prev], [c.count > 1 ? `متوسط ${many(c.count, '', 'الشهرين', 'شهور', 'شهرًا', 'شهر')} قبله` : '', c.count > 1 ? c.avg : null]].filter(x => x[1] !== null), cm = Math.max(1, ...cmp.map(x => x[1]));
+            const row = ([k, v]) => `<div class="cat"><span>${esc(B.catName(S.conf, k))}<b>${$m(v)}</b></span>${meter(v, top)}</div>`, carsY = Object.entries(yr.cars).sort((a, b) => b[1] - a[1]);
+            return `<section class="card box">${arrows(y, 'اثنا عشر شهرًا من شهور الميزانية', ['year', y > Math.floor(X.months[0].i / 12)], y < cy)}<div class="wrap"><table><thead><tr><th>الشهر</th><th>الميزانية</th><th>المصروف</th><th>الباقي</th></tr></thead><tbody>${list.map(m => `<tr class="${m.i === X.now ? 'on' : ''}"><th scope="row"><button class="link" data-do="goto" data-i="${m.i}">${B.MONTHS[m.i % 12]}</button></th><td>${m.budget === null ? '—' : $m(m.budget)}</td><td>${$m(m.spent)}${meter(m.spent, max)}</td><td>${m.left === null ? '—' : $m(m.left)}</td></tr>`).join('') || '<tr><td colspan="4">لا شيء بعد</td></tr>'}</tbody><tfoot><tr><th scope="row">السنة</th><td>${$m(yr.budget)}</td><td>${$m(yr.spent)}</td><td></td></tr></tfoot></table></div><small>الباقي بعد المحجوز والمرحّل، فقد لا يساوي الفرق بين العمودين.</small></section>
+                ${y === cy && cmp.length > 1 ? `<section class="card box"><h2>هذا الشهر وما قبله</h2><div class="cats">${cmp.map(([t, v]) => `<div class="cat"><span>${t}<b>${$m(v)}</b></span>${meter(v, cm)}</div>`).join('')}</div></section>` : ''}
+                ${cats.length ? `<section class="card box"><h2>أعلى الفئات</h2><div class="cats">${cats.slice(0, 5).map(row).join('')}</div>${cats.length > 5 ? `<details><summary class="link" style="cursor:pointer">بقية الفئات</summary><div class="cats">${cats.slice(5).map(row).join('')}</div></details>` : ''}<div class="cat all"><span>مجموع السنة<b>${rs(yr.spent)}</b></span></div></section>` : ''}
+                ${carsY.length ? `<section class="card box"><h2>السيارات في السنة</h2><div class="cats">${carsY.map(([id, v]) => `<div class="cat"><span>${esc(carName(id))}<b>${$m(v)}</b></span>${meter(v, carsY[0][1])}</div>`).join('')}</div></section>` : ''}
+                <section class="card box"><h2>المواسم</h2><p class="soft" style="margin-bottom:8px">ضع للموسم تاريخًا ومبلغًا، فيُقسم على الشهور التي قبله. وما تصرفه فيه يُؤخذ من حجزه.</p><div class="rows">${seasons.map(b => billRow(b)).join('')}</div><div class="chips" style="margin-top:8px">${['رمضان', 'عيد الفطر', 'عيد الأضحى', 'المدارس', 'السفر'].filter(n => !seasons.some(b => b.n === n)).map(n => `<button class="chip dash" data-do="newbill" data-g="season" data-n="${n}">+ ${n}</button>`).join('')}<button class="chip dash" data-do="newbill" data-g="season" data-n="">+ موسم آخر</button></div></section>`;
+        };
+
+        /* ------------------------------ Settings ------------------------------ */
+        const drawSettings = () => {
+            const p = B.eff(S.conf.pay, key(X.now), true), nx = B.eff(S.conf.pay, key(X.now + 1), true), roll = B.eff(S.conf.roll, key(X.now)), line = (t, sub, v, act) => `<button class="row" ${act}><span class="t">${t}<small>${sub}</small></span><span class="m" style="font-size:17px">${v}</span>${icon('l')}</button>`;
+            const cats = (z, h, id) => { const l = B.catList(S.conf, z, true); return `<section class="card box" id="${id}"><div class="hd"><h2>${h}</h2><button class="pill" data-do="cat" data-z="${z}">+ فئة</button></div><div class="rows">${l.map((c, i) => { const L = B.limit(S.conf, c.id, X.now); return `<div class="row ${c.h ? 'off' : ''}"><button class="t" data-do="cat" data-k="${c.id}">${esc(c.n)}<small>${[c.h && 'مخفية', L && `الحد ${$m(L)}`].filter(Boolean).join(' · ')}</small></button><span class="ord"><button class="arrow" data-do="order" data-k="${c.id}" data-v="-1" ${i ? '' : 'disabled'} aria-label="ارفع ${esc(c.n)}">${icon('up')}</button><button class="arrow" data-do="order" data-k="${c.id}" data-v="1" ${i < l.length - 1 ? '' : 'disabled'} aria-label="أنزل ${esc(c.n)}">${icon('dn')}</button></span></div>`; }).join('')}</div></section>`; };
+            return `<section class="card box"><h2>الميزانية</h2><div class="rows">${line('يوم الراتب', nx.d !== p.d ? `من الشهر القادم: يوم ${nx.d}` : 'أول يوم في شهر الميزانية', p.d, 'data-do="payday"')}${line('ميزانية الشهر', 'لهذا الشهر وما بعده، أو له وحده', X.m.budget === null ? '—' : $m(X.m.budget), 'data-do="bud"')}${line('بداية هذا الشهر والذي بعده', range(X.now), '', `data-do="start" data-i="${X.now}"`)}${line('ترحيل الباقي', 'ما يبقى آخر الشهر ينتقل إلى ما بعده', roll === undefined ? 'لم يُحدد' : roll ? 'نعم' : 'لا', 'data-do="rollset"')}${line('البنود الثابتة', 'في Bills', alive().filter(b => KIND8.includes(b.g)).length, 'data-do="tab" data-v="bills"')}${line('السيارات ورخص القيادة', 'في Cars', B.cars(S.conf).length, 'data-do="tab" data-v="cars"')}</div></section>
+                <section class="card box"><h2>الخصوصية</h2><label class="chk"><input type="checkbox" id="hideBox" ${hidden() ? 'checked' : ''}><span>إخفاء المبالغ<small>يستر الأرقام على الشاشة في هذا الجهاز. وهو زر العين في الأعلى.</small></span></label></section>
+                ${cats('', 'فئات المصاريف', 'cats')}${cats('car', 'فئات السيارات', 'carcats')}
+                <section class="card box"><h2>البيانات</h2><p class="soft" style="margin-bottom:10px">محفوظة في جهازك وحسابك وحدهما.</p><div class="acts"><button class="btn wide" data-do="paste">لصق نص الإعداد</button><button class="btn wide" data-do="export">تصدير نسخة احتياطية</button><button class="btn wide" data-do="open">استيراد نسخة</button><button class="btn wide" data-do="csv">تصدير CSV إلى Excel</button></div></section>`;
+        };
+
+        const DRAW = { month: drawMonth, bills: drawBills, cars: drawCars, year: drawYear, settings: drawSettings };
+        const render = () => {
+            calc(); if (seen !== null && (seen > X.now || seen < X.months[0].i)) seen = null; document.documentElement.toggleAttribute('data-hide', hidden()); $('#hide').setAttribute('aria-pressed', hidden());
+            const at = document.activeElement, back = at?.dataset?.do && !D.open ? Object.entries(at.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '', pos = at?.id === 'q' ? at.selectionStart : null;
+            drawTop(); drawAsk(); drawNext(); $$('#tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+            $('#view').innerHTML = X.on ? DRAW[tab]() : ''; drawLog();
+            if (back && !at.isConnected) $(back)?.focus({ preventScroll: true }); if (pos !== null) { $('#q')?.focus({ preventScroll: true }); $('#q')?.setSelectionRange(pos, pos); }
+        };
+        const open = (t, to) => { tab = t; history.replaceState(null, '', '#' + t); render(); (to && $('#' + to) || $('#body')).scrollIntoView({ block: 'start' }); if (!to) scrollBy(0, -56); else scrollBy(0, -110); };
+
+        /* ------------------------------ النوافذ ------------------------------ */
+        const D = $('#sheet'); let stale = false, ready = null;
+        // form: عنوان، ومحتوى، وما يُفعل عند الحفظ (يعيد نص الخطأ أو لا شيء)
+        const sheet = (title, html, go, foot) => {
+            D.innerHTML = `<form class="sh" novalidate><header><h2>${title}</h2><button type="button" class="arrow" data-x aria-label="إغلاق">${icon('x')}</button></header>${html}<p class="bad" id="bad" role="alert" hidden></p>${foot ?? '<div class="foot"><button class="btn go">حفظ</button></div>'}</form>`;
+            ready = go || null; D.onchange = D.oninput = null; if (!D.open) D.showModal(); D.scrollTop = 0;
+            $('form', D).onsubmit = (e) => { e.preventDefault(); if (!ready) return D.close(); const bad = ready(e.submitter?.dataset.v); if (bad) { $('#bad').textContent = bad; $('#bad').hidden = false; $('#bad').scrollIntoView({ block: 'nearest' }); } else D.close(); };
+            $('[data-x]', D).onclick = () => D.close();
+        };
+        D.addEventListener('click', (e) => { if (e.target === D) D.close(); });
+        D.addEventListener('close', () => { D.innerHTML = ''; ready = null; if (stale) { stale = false; S = load(); } today = todayNum(); render(); });
+        const V = (id) => $('#f-' + id, D)?.value ?? '', on = (id) => !!$('#f-' + id, D)?.checked;
+        const field = (id, lab, v = '', x = '') => `<div><label class="lab" for="f-${id}">${lab}</label><input class="inp" id="f-${id}" autocomplete="off" value="${esc(v)}" ${x}></div>`;
+        const fMoney = (id, lab, v, ph = '') => `<div><label class="lab" for="f-${id}">${lab}</label><input class="inp mny" id="f-${id}" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${v ? B.fmt(v) : ''}"></div>`;
+        const fDate = (id, lab, v = '', x = '') => `<div><label class="lab" for="f-${id}">${lab}</label><input class="inp" type="date" id="f-${id}" value="${v}" ${x}></div>`;
+        const BADM = 'اكتب المبلغ رقمًا، مثل 250 أو 250.50';
+        const amount = (v) => `<div class="amt"><input id="f-a" class="mny" inputmode="${TOUCH ? 'none' : 'decimal'}" autocomplete="off" placeholder="0" aria-label="المبلغ بالريال" maxlength="14" value="${v ? B.fmt(v) : ''}"><span>ريال</span></div>`;
+        const pad = () => TOUCH ? `<div class="pad" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '.', 0, 'x'].map(k => `<button type="button" data-k="${k}" aria-label="${k === 'x' ? 'امسح' : k === '.' ? 'فاصلة' : k}">${k === 'x' ? icon('del') : k}</button>`).join('')}</div>` : '';
+        const padOn = () => {
+            const a = $('#f-a', D); let whole = !!a.value; a.focus({ preventScroll: true }); if (whole) a.select(); a.addEventListener('input', () => { whole = false; });
+            $('.pad', D)?.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+            $('.pad', D)?.addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (!k) return; let v = a.value; if (k === 'x') v = whole ? '' : v.slice(0, -1); else { if (whole) v = ''; if (k === '.' && v.includes('.') || /\.\d\d$/.test(v) || v.length > 12) return; v = (v === '0' && k !== '.' ? '' : v) + (k === '.' && !v ? '0.' : k); } whole = false; a.value = v; $('#bad').hidden = true; });
+        };
+        const mstr = (v) => `${bare(v)} ريال`;
+
+        // تسجيل مصروف أو تعديله
+        const openRec = (id, pre = {}) => {
+            const r = id ? X.recs.find(x => x.id === id) : null; if (id && !r) return; const C = B.cars(S.conf), bill = r?.b && S.conf.bills[r.b], fixed = r && r.b && bill?.g !== 'season', edit = !!r;
+            let k = r?.k || pre.k || '', car = r?.car || pre.car || '', all = false, from = r?.b && !fixed ? r.b : ''; const last = own.get('budget_car');
+            if (r?.sk) return sheet(esc(bName(r.b)), `<p>تُخطّي موعد ${date(num(r.o), 1)}، فلم يُخصم له شيء.</p>`, () => { commit(s => delRec(s, id), 'عاد إلى القادم'); }, '<div class="foot"><button class="btn go">إلغاء التخطي</button></div>');
+            const cats = [...B.catList(S.conf), ...(C.length ? B.catList(S.conf, 'car') : [])], rank = B.usual(X.recs, cats, today), seasons = X.m.funds.filter(f => f.v.n === 0 && f.open && f.v.rv && !f.v.p);
+            if (k && !rank.some(c => c.id === k) && !fixed) rank.unshift({ id: k, n: B.catName(S.conf, k) });
+            sheet(fixed ? esc(bName(r.b)) : edit ? 'تعديل المصروف' : 'مصروف جديد', `${amount(r?.a)}${fixed ? '' : '<div class="chips" id="c-k" role="group" aria-label="الفئة"></div>'}<div class="chips" id="c-c" role="group" aria-label="السيارة" hidden></div><div class="two" id="c-s" hidden></div>
+                ${pad()}<details id="more" ${edit ? 'open' : ''}><summary class="link" style="cursor:pointer" id="c-sum"></summary><div style="display:grid;gap:10px"><div class="two">${fDate('d', 'التاريخ', r?.d || iso(today), `max="${iso(today)}" min="2020-01-01"`)}${field('n', 'ملاحظة', r?.n || '', 'maxlength="200" placeholder="اختيارية"')}</div>${seasons.length && !fixed ? `<div><span class="lab">من حجز موسم</span><div class="chips" id="c-b">${seasons.map(f => `<button type="button" class="chip" data-b="${f.b}">${esc(bName(f.b))}</button>`).join('')}</div></div>` : ''}</div></details>`, () => {
+                const a = B.money(V('a')), d = V('d') || iso(today), od = B.whole(V('od'), 5e6), no = B.whole(V('no'), 5e6), zero = ['svc', 'insp'].includes(k);
+                if (a === null) return BADM; if (!a && !(zero && V('a').trim() !== '')) return 'اكتب المبلغ'; if (!k) return 'اختر الفئة'; if (!B.isDate(d) || num(d) > today) return 'التاريخ لا يكون بعد اليوم'; if (B.isCarCat(S.conf, k) && !car) return 'اختر السيارة'; if (od === null || no === null) return 'العداد رقم صحيح';
+                const isCar = B.isCarCat(S.conf, k) || fixed && car, o = { a, d, k, n: V('n') }; if (isCar) { o.car = car; if (!fixed) own.set('budget_car', car); if (od) o.od = od; if (k === 'svc' && !fixed) { if (no) o.no = no; if (V('nd')) o.nd = V('nd'); } else if (r?.no || r?.nd) { if (r.no) o.no = r.no; if (r.nd) o.nd = r.nd; } }
+                if (fixed) { o.b = r.b; o.o = r.o; if (r.nx) o.nx = r.nx; const c = B.charge(S.conf, B.ver(bill || { v: {} }, B.monthOf(S.conf, num(r.o))), r.o, d); if (c) o.c = c; }
+                else if (from) { const f = seasons.find(x => x.b === from); o.b = from; o.o = r?.b === from ? r.o : iso(f.due); }
+                commit(s => setRec(s, id || newId(), o), edit ? 'حُفظ التعديل' : `سُجّل ${mstr(a)}: ${B.catName(S.conf, k)}${isCar ? '، ' + carName(car) : ''}`);
+            }, `<div class="foot">${edit ? '<button type="button" class="btn" id="del">حذف</button>' : ''}<button class="btn go">حفظ</button></div>`);
+            const paint = () => {
+                const isCar = B.isCarCat(S.conf, k) && !fixed; if (isCar && !car) car = C.find(c => c.id === last)?.id || C[0]?.id || '';
+                if (!fixed) { const top = all || rank.length < 10 ? rank : rank.slice(0, 8); if (k && !top.some(c => c.id === k)) top.splice(top.length - 1, 1, rank.find(c => c.id === k)); $('#c-k').innerHTML = top.map(c => `<button type="button" class="chip" data-k="${c.id}" aria-pressed="${c.id === k}">${esc(c.n)}</button>`).join('') + (top.length < rank.length ? '<button type="button" class="chip dash" data-k="*">كل الفئات</button>' : ''); }
+                $('#c-c').hidden = !isCar; $('#c-c').innerHTML = isCar ? [...C, ...(car && !C.some(c => c.id === car) ? [{ id: car, n: carName(car) }] : [])].map(c => `<button type="button" class="chip" data-c="${c.id}" aria-pressed="${c.id === car}">${esc(c.n)}</button>`).join('') : '';
+                const svc = k === 'svc' && !fixed, want = svc ? 'svc' : isCar ? 'od' : '', box = $('#c-s'); if (box.dataset.w !== want) { box.dataset.w = want; box.hidden = !want; box.innerHTML = want ? field('od', 'قراءة العداد (كم)', r?.od || '', 'inputmode="numeric" placeholder="اختيارية"') + (svc ? field('no', 'القادمة عند (كم)', r?.no || '', 'inputmode="numeric" placeholder="اختيارية"') + fDate('nd', 'أو القادمة بتاريخ', r?.nd || '') : '') : ''; if (want === 'od') $('#more').querySelector('div').append(box); else if (svc) $('#more').before(box); }
+                $$('#c-b .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === from)); const d = V('d'); $('#c-sum').textContent = `${!d || num(d) === today ? 'اليوم' : date(num(d))}${V('n') ? '، ' + V('n').slice(0, 24) : ''}${from ? '، من حجز ' + bName(from) : ''} · تغيير التاريخ أو إضافة ملاحظة`;
+            };
+            D.onchange = (e) => { if (/f-(d|n)/.test(e.target.id)) paint(); };
+            $('form', D).addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; const x = b.dataset; if (x.k === '*') all = true; else if (x.k) k = x.k; if (x.c) car = x.c; if ('b' in x) from = from === x.b ? '' : x.b; $('#bad').hidden = true; paint(); });
+            if (edit) $('#del').onclick = () => { D.close(); commit(s => delRec(s, id), `حُذف ${mstr(r.a)}`); };
+            paint(); padOn();
+        };
+
+        // دفع بند: بضغطة إن كان مبلغه ثابتًا، وبنافذة إن كان متغيرًا أو له موعد بعده
+        const payRec = (u, a, d, x = {}) => { const o = iso(u.o), c = B.charge(S.conf, u.v, o, d); return { a, d, k: u.bill.g, b: u.b, o, ...(u.bill.car ? { car: u.bill.car } : {}), ...(c ? { c } : {}), ...x }; };
+        const paid = (i) => { const u = U[i]; if (u.v.n === 1 && u.a && !u.v.e) commit(s => setRec(s, newId(), payRec(u, u.a, iso(today))), `دُفع: ${bName(u.b)}، ${mstr(u.a)}`); else openPay(i); };
+        const openPay = (i) => {
+            const u = U[i], season = u.bill.g === 'season', far = u.v.n > 1, nx = far ? iso(B.addMonths(u.o, u.v.n)) : '', f = u.fund, name = esc(bName(u.b)), skip = (say) => { D.close(); commit(s => setRec(s, newId(), payRec(u, 0, iso(today), { sk: 1 })), say); };
+            const head = `<p class="soft">${u.undated ? 'بلا موعد محدد' : `${RENEW.includes(u.bill.g) ? 'ينتهي' : 'موعده'} ${wday(u.o)} ${date(u.o, 1)}`}${u.v.e && u.a ? `. المقدّر ${rs(u.a)}` : ''}${f && u.v.rv && u.a ? `. المحجوز له ${rs(f.acc)}` : ''}</p>`;
+            if (season) {
+                sheet(name, `${head}<p>صُرف من حجزه حتى الآن ${rs(f.z)}. وإذا انتهى الموسم عاد ما بقي من حجزه إلى ميزانية الشهر.</p>`, null, `<div class="foot"><button type="button" class="btn" id="p-bill">تعديل الموسم</button><button type="button" class="btn go" id="p-end">انتهى الموسم</button></div>`);
+                $('#p-end').onclick = () => skip('انتهى الموسم'); $('#p-bill').onclick = () => openBill(u.b); return;
+            }
+            sheet(`دفع ${name}`, `${head}${amount(u.a)}${pad()}<div class="two">${fDate('d', 'تاريخ الدفع', iso(today), `max="${iso(today)}" min="2020-01-01"`)}${far ? fDate('nx', RENEW.includes(u.bill.g) ? 'ينتهي الجديد في' : 'الموعد الذي بعده', nx) : field('n', 'ملاحظة', '', 'maxlength="200" placeholder="اختيارية"')}</div>${u.v.rv && far ? '<small>يُؤخذ المبلغ من المحجوز له أولًا، والزائد وحده يُخصم من الشهر.</small>' : ''}<div class="acts"><button type="button" class="link" id="p-skip">لن يُدفع هذه المرة</button><button type="button" class="link" id="p-bill">تعديل البند</button></div>`, () => {
+                const a = B.money(V('a')), d = V('d') || iso(today), x = V('nx'); if (a === null) return BADM; if (!a && u.bill.g !== 'insp') return 'اكتب المبلغ'; if (num(d) > today) return 'التاريخ لا يكون بعد اليوم'; if (far && x && num(x) <= u.o) return 'الموعد الجديد يكون بعد الموعد الحالي';
+                commit(s => setRec(s, newId(), payRec(u, a, d, { ...(x && x !== nx ? { nx: x } : {}), n: V('n') })), `دُفع: ${bName(u.b)}، ${mstr(a)}`);
+            }, '<div class="foot"><button class="btn go">دُفع</button></div>');
+            $('#p-skip').onclick = () => skip('تُخطّي هذه المرة'); $('#p-bill').onclick = () => openBill(u.b); padOn();
+        };
+
+        // بند: إضافة أو تعديل
+        const openBill = (id, pre = {}) => {
+            const old = id && S.conf.bills[id], g = old ? old.g : pre.g, K = B.KINDS[g], v = old ? { ...now(old) } : { n: K.n, e: K.e, rv: 1 }, f = old && fund(id), C = B.cars(S.conf); let car = old?.car || pre.car || C[0]?.id;
+            const isCar = !!K.car, season = g === 'season', renew = RENEW.includes(g), list = season ? [] : renew ? [12, 24, 36, 60, 120] : [1, 2, 3, 4, 6, 12], at = f?.open ? iso(f.due) : season ? '' : v.at || ''; if (!list.includes(v.n) && !season) list.push(v.n);
+            const num_ = !season && !renew ? `<option value="x">كل عدة أشهر، وأكتب العدد</option>` : '';
+            sheet(old ? 'تعديل البند' : `${season ? 'موسم جديد' : g === 'lic' ? 'سائق جديد' : K.t}`, `${isCar ? `<p class="soft">${K.t}: ${esc(carName(car))}</p>` : field('name', g === 'lic' ? 'اسم السائق' : g === 'mobile' ? 'اسم صاحب الباقة أو وصفها' : 'الاسم', old ? old.n : pre.n ?? (g === 'mobile' || g === 'lic' ? '' : K.t), 'maxlength="60"')}
+                ${fMoney('a', `<span id="l-a"></span>`, v.a, 'يمكن تركه الآن')}
+                ${season || renew ? '' : `<label class="chk"><input type="checkbox" id="f-e" ${v.e ? 'checked' : ''}><span>المبلغ يتغير كل مرة<small>يُحجز التقدير، ثم تكتب الفعلي عند الدفع</small></span></label>`}
+                <div class="two">${season ? '' : `<div><label class="lab" for="f-every">${renew ? 'مدة التجديد' : 'التكرار'}</label><select class="inp" id="f-every">${list.map(n => `<option value="${n}" ${n === v.n ? 'selected' : ''}>${every(n)}</option>`).join('')}${num_}</select></div>`}
+                <div id="w-d"><label class="lab" for="f-day">يوم الاستحقاق</label><select class="inp" id="f-day"><option value="">غير محدد</option>${opts(31, v.d)}</select></div><div id="w-at">${fDate('at', renew ? 'تاريخ الانتهاء' : season ? 'تاريخ الموسم' : 'الموعد القادم', at)}</div></div><div id="w-x" hidden>${field('x', 'كل كم شهر؟', '', 'inputmode="numeric" maxlength="3"')}</div>
+                <label class="chk" id="w-rv"><input type="checkbox" id="f-rv" ${v.rv ? 'checked' : ''}><span>احجز له قسطًا كل شهر<small id="t-rv"></small></span></label>
+                ${old ? `<label class="chk"><input type="checkbox" id="f-p" ${v.p ? 'checked' : ''}><span>إيقاف مؤقت<small>لا يُحجز له ولا يظهر في القادم حتى تعيده</small></span></label><small>يسري التعديل من شهر ${mName(X.now)} وما بعده، وما قبله لا يتغير.</small>` : ''}`, () => {
+                const a = B.money(V('a')), name = isCar ? K.t : V('name').trim(), n = season ? 0 : V('every') === 'x' ? B.whole(V('x'), 120) : +V('every'); if (!name) return g === 'mobile' ? 'اكتب اسم صاحب الباقة أو وصفها' : 'اكتب الاسم'; if (a === null) return BADM; if (V('every') === 'x' && !n) return 'اكتب عدد الأشهر، من 1 إلى 120';
+                commit(s => ({ ...s, conf: B.setBill(s.conf, id || newId(), { g, n: name, ...(isCar ? { car } : {}) }, { a, n, e: on('e') ? 1 : 0, d: +V('day') || 0, at: V('at') || undefined, rv: on('rv') ? 1 : 0, p: on('p') ? 1 : 0 }, X.now) }), old ? 'حُفظ التعديل' : 'أُضيف');
+            }, `<div class="foot">${old ? '<button type="button" class="btn" id="del">حذف</button>' : ''}<button class="btn go">حفظ</button></div>`);
+            const paint = () => {
+                const n = season ? 0 : V('every') === 'x' ? 2 : +V('every'), one = n === 1; $('#w-d').hidden = !one; $('#w-at').hidden = one; $('#w-x').hidden = V('every') !== 'x'; $('#w-rv').hidden = one; $('#l-a').textContent = on('e') ? 'المبلغ التقديري' : 'المبلغ';
+                const a = B.money(V('a')), t = V('at'), D_ = t && B.monthOf(S.conf, num(t)), left = D_ ? D_ - X.now + 1 : 0, got = f?.acc - (f?.share || 0) || 0; $('#t-rv').textContent = !on('rv') ? (season ? 'بلا حجز: تذكير بالموعد والمبلغ وحده' : 'بلا حجز: يُخصم كله في شهر موعده') : a && left > 0 ? `نحو ${bare(Math.floor(Math.max(0, a - got) / left))} ريال في الشهر، حتى ${date(num(t), 1)}` : 'يُقسم المبلغ على الشهور الباقية حتى موعده';
+            };
+            D.onchange = D.oninput = () => { if (D.open && $('#w-d')) paint(); }; paint();
+            if (old) $('#del').onclick = () => { const used = X.recs.some(r => r.b === id); D.close(); setConf(c => B.endBill(c, id, X.now, used), `حُذف ${bName(id)}. وما مضى منه باق في شهوره`); };
+        };
+
+        const openCalc = () => {
+            const m = X.m, d = B.daily(m, today), p = (t, v, c = '') => `<p class="${c}"><span>${t}</span><b>${v}</b></p>`, minus = (v) => v ? $m(-v) : $m(0), pend = [...m.occ.filter(o => !o.paid && o.a).map(o => [o.b, o.a]), ...m.funds.filter(f => f.pend).map(f => [f.b, f.pend])], sh = m.funds.filter(f => f.share), bills = m.list.filter(r => r.b && !r.sk && S.conf.bills[r.b]?.g !== 'season').reduce((s, r) => s + r.a, 0), L = [...new Set(m.lack.map(x => x.b))];
+            sheet('كيف حُسب الرقم؟', `<div class="calc">${p(`ميزانية ${mName(m.i)}`, $m(m.budget))}${m.carry ? p('مرحّل من الشهر الماضي', $m(m.carry)) : ''}${m.back ? p('عاد من حجز سابق', $m(m.back)) : ''}
+                ${p('التزامات لم تُدفع بعد', minus(m.pend))}${pend.map(([b, a]) => p(esc(bName(b)), $m(a), 'sub')).join('')}
+                ${p('قسط هذا الشهر من السنوي والمتباعد', minus(m.share))}${sh.map(f => p(`${esc(bName(f.b))}، المحجوز له ${$m(f.acc)}`, $m(f.share), 'sub')).join('')}
+                ${p('المصروف الفعلي', minus(m.own))}${m.list.length ? p('التزامات مدفوعة', $m(bills), 'sub') + p('بقية المصاريف', $m(m.spent - bills), 'sub') : ''}${m.used ? p('غطاها حجز الشهور السابقة', $m(-m.used), 'sub') : ''}
+                ${p('المتبقي', $m(m.left), 'eq')}${p(`على ${days(d.days)} مع اليوم`, `${$m(d.a)} في اليوم`)}</div>${L.length ? `<p class="hint">لم يُحسب: ${L.map(b => `${esc(bName(b))} (${[m.lack.some(x => x.b === b && x.a) && 'ينقصه المبلغ', m.lack.some(x => x.b === b && x.d) && 'ينقصه الموعد'].filter(Boolean).join('، و')})`).join('، ')}. والبند الشهري الذي له مبلغ وينقصه الموعد محسوب.</p>` : ''}`, null, '');
+        };
+        const openBudget = () => sheet('ميزانية الشهر', `<p class="soft">${mName(X.now)}، ${range(X.now)}</p>${fMoney('b', 'الميزانية بالريال', X.m.budget)}<label class="chk"><input type="radio" name="w" checked><span>من هذا الشهر وما بعده</span></label><label class="chk"><input type="radio" name="w" id="f-only"><span>هذا الشهر وحده</span></label>`, () => { const a = B.money(V('b')); if (a === null) return BADM; if (!a) return 'اكتب المبلغ'; setConf(c => B.setBudget(c, X.now, a, on('only')), 'حُفظت الميزانية'); });
+        const openStart = (i) => {
+            const now_ = i === X.now, a = iso(B.start(S.conf, i)), b = iso(B.start(S.conf, i + 1)), box = (id, v) => fDate(id, id === 'p' ? `بداية ${mName(i)}` : `بداية ${mName(i + 1)}`, v);
+            sheet('بداية الشهر', `<p class="soft">إن تقدم الراتب أو تأخر فاكتب يوم نزوله. وما قبله وما بعده يتبعه بلا فجوة.</p>${box('p', a)}${box('q', b)}${now_ ? `<button type="button" class="btn" id="s-now">نزل الراتب اليوم: ابدأ ${mName(i + 1)}</button>` : ''}`, () => {
+                let c = S.conf, bad = ''; [['p', i, a], ['q', i + 1, b]].forEach(([id, k, was]) => { const v = V(id); if (!v || v === was || bad) return; const n = B.isDate(v) && B.setStart(c, k, num(v)); if (!n) bad = `بداية ${mName(k)} تكون بعد ${date(B.start(c, k - 1), 1)} وقبل ${date(B.start(c, k + 1), 1)}`; else c = n; });
+                if (bad) return bad; setConf(() => c, 'حُفظت بداية الشهر');
+            });
+            if (now_) $('#s-now').onclick = () => { if (today <= B.start(S.conf, i)) return; $('#f-q', D).value = iso(today); $('form', D).requestSubmit(); };
+        };
+        const openPayday = () => {
+            const fresh = X.months.every(m => m.i === X.now || !m.spent && m.budget === null) && Object.keys(S.conf.pay).length === 1, d = B.eff(S.conf.pay, key(X.now + 1), true).d;
+            sheet('يوم الراتب', `<div><label class="lab" for="f-d">يوم كم من الشهر؟</label><select class="inp" id="f-d">${opts(31, d)}</select></div><p class="hint" id="s-say"></p>`, () => { setConf(c => B.setPay(c, +V('d'), today, fresh), 'حُفظ يوم الراتب'); });
+            const say = () => { const c = B.setPay(S.conf, +V('d'), today, fresh), i = B.monthOf(c, today); $('#s-say').innerHTML = `${mName(i)}: ${span(...B.range(c, i))}<br>${mName(i + 1)}: ${span(...B.range(c, i + 1))}${fresh ? '' : '<br>الشهور الماضية لا تتغير.'}`; }; D.onchange = () => { if ($('#s-say')) say(); }; say();
+        };
+        const openRoll = () => { const r = B.eff(S.conf.roll, key(X.now)); sheet('ترحيل الباقي', `<p>ما يبقى آخر الشهر يُضاف إلى الذي بعده، وما زاد يُخصم منه. ويسري الاختيار من هذا الشهر.</p>`, (v) => { setConf(c => B.setRoll(c, X.now, v === '1'), 'حُفظ'); }, `<div class="foot"><button class="btn ${r === 1 ? 'go' : 'wide'}" data-v="1">نعم، يُرحّل</button><button class="btn ${r === 0 ? 'go' : 'wide'}" data-v="0">لا</button></div>`); };
+        const openCar = (id) => {
+            const c = id && S.conf.cars[id]; sheet(c ? 'تعديل السيارة' : 'سيارة جديدة', field('name', 'اسم السيارة', c?.n || '', 'maxlength="40"'), () => { const n = V('name').trim(); if (!n) return 'اكتب الاسم'; if (B.cars(S.conf).some(x => x.id !== id && norm(x.n) === norm(n))) return 'هذا الاسم لسيارة أخرى'; setConf(q => { q.cars[id || newId()] = { n, i: c?.i ?? Math.max(0, ...B.cars(q).map(x => x.i || 0)) + 1 }; return q; }, c ? 'حُفظ التعديل' : 'أُضيفت السيارة'); }, `<div class="foot">${c ? '<button type="button" class="btn" id="del">حذف</button>' : ''}<button class="btn go">حفظ</button></div>`);
+            if (c) $('#del').onclick = () => { D.close(); setConf(q => { alive().filter(b => b.car === id).forEach(b => { q = B.endBill(q, b.id, X.now, X.recs.some(r => r.b === b.id)); }); q.cars[id] = X.recs.some(r => r.car === id) ? { n: q.cars[id].n, i: 900 } : { x: 1 }; if (!q.cars[id].x) { toastLater('لها مصاريف مسجلة، فبقيت. احذف مصاريفها أولًا إن أردت حذفها.'); return null; } return q; }, 'حُذفت السيارة'); };
+        };
+        const openCat = (k, z) => {
+            const c = k ? B.catList(S.conf, B.isCarCat(S.conf, k) ? 'car' : '', true).find(x => x.id === k) : null; sheet(c ? 'تعديل الفئة' : 'فئة جديدة', `${field('name', 'الاسم', c?.n || '', 'maxlength="40"')}${fMoney('lim', 'الحد الشهري', k ? B.limit(S.conf, k, X.now) : 0, 'اختياري')}${c ? `<label class="chk"><input type="checkbox" id="f-h" ${c.h ? 'checked' : ''}><span>إخفاء الفئة<small>لا تظهر عند التسجيل، ويبقى ما سُجل فيها ويُحسب</small></span></label>` : ''}`, () => {
+                const n = V('name').trim(), a = B.money(V('lim')); if (!n) return 'اكتب الاسم'; if (a === null) return BADM; if (B.catList(S.conf, c ? c.z : z, true).some(x => x.id !== k && norm(x.n) === norm(n))) return 'هذا الاسم موجود';
+                setConf(q => { const id = k || newId(), o = { ...q.cats[id] }; if (!c) { o.i = Math.max(...B.catList(q, z, true).map(x => x.i)) + 10; if (z) o.z = z; } if (n !== c?.n) o.n = n; if (on('h')) o.h = 1; else delete o.h; q.cats[id] = o; return a !== B.limit(q, id, X.now) ? B.setLimit(q, id, X.now, a) : q; }, c ? 'حُفظ التعديل' : 'أُضيفت الفئة');
+            });
+        };
+        const openPaste = () => {
+            sheet('لصق نص الإعداد', `<p class="soft">يضيف السيارات والبنود والفئات دفعة واحدة، ولا يكرر الموجود.</p><textarea class="inp" id="f-t" rows="9" aria-label="نص الإعداد" placeholder="يوم الراتب: …&#10;سيارة: …&#10;جوال: …"></textarea>`, () => {
+                const t = V('t'); if (!t.trim()) return 'الصق النص أولًا'; const r = B.setup(S.conf, t, today), names = (l) => l.map(([a, b]) => esc(b && b !== a ? `${a}: ${b}` : a)).join('، '); if (!r.add.length && !r.same.length) return 'لم يُفهم شيء من هذا النص';
+                setTimeout(() => sheet('ما سيُضاف', `${r.add.length ? `<p><b>يُضاف (${r.add.length}):</b> ${names(r.add)}.</p>` : '<p>لا جديد: كل ما في النص موجود عندك.</p>'}${r.same.length ? `<p class="soft">موجود فلا يُكرر (${r.same.length}): ${names(r.same)}.</p>` : ''}${r.bad.length ? `<p class="hint">لم يُفهم: ${r.bad.map(esc).join('، ')}</p>` : ''}`, () => { if (r.add.length) setConf(c => B.setup(c, t, today).conf, 'أُضيف الإعداد'); }, `<div class="foot"><button class="btn go">${r.add.length ? 'أضف' : 'تم'}</button></div>`), 0);
+            }, '<div class="foot"><button class="btn go">عرض ما سيُضاف</button></div>');
+        };
+
+        /* ------------------------------ رسالة قصيرة وتراجع ------------------------------ */
+        let clock = 0;
+        function toast(t, undo) { const T = $('#toast'); clearTimeout(clock); T.innerHTML = `<span>${esc(t)}</span>${undo ? '<button>تراجع</button>' : ''}`; T.hidden = false; if (undo) $('button', T).onclick = () => { T.hidden = true; undo(); }; clock = setTimeout(() => { T.hidden = true; }, undo ? 9000 : 4500); }
+        const toastLater = (t) => setTimeout(() => toast(t), 50);
+
+        /* ------------------------------ التصدير والاستيراد ------------------------------ */
+        const give = (body, type, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+        const pick = () => {
+            $('#file')?.remove(); const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.id = 'file'; f.hidden = true; document.body.append(f);
+            f.onchange = async () => {
+                let x = null; try { x = B.unpack(await f.files[0].text()); } catch (e) { } f.remove(); if (!x) return toast('هذا الملف ليس نسخة من هذه الصفحة');
+                const n = B.join(S, x, false).n, w = B.join(S, x, true).n, new_ = (q) => [[q.exp, 'المصاريف'], [q.bills, 'البنود'], [q.cars, 'السيارات'], [q.cats, 'تعديلات الفئات']].filter(t => t[0]).map(t => `${t[1]}: ${t[0]}`).concat(q.set ? ['يوم الراتب والميزانية'] : []);
+                sheet('استيراد نسخة', `<p><b>سيُضاف:</b> ${new_(n).join('، ') || 'لا شيء، فكل ما فيها موجود'}.</p>${n.same ? `<p class="soft">موجود فلا يُكرر: ${n.same}. ويبقى كما هو عندك.</p>` : ''}${x.bad ? `<p class="soft">في الملف ما لا يصلح، فتُرك: ${x.bad}.</p>` : ''}${n.gone ? `<label class="chk"><input type="checkbox" id="f-rev"><span>أعد أيضًا ما حذفته بعد هذه النسخة (${n.gone})</span></label>` : ''}`, () => { const rev = on('rev'); if (!commit(s => B.join(s, x, rev).state, 'أُضيفت النسخة')) toastLater('لا جديد في هذه النسخة'); }, `<div class="foot"><button class="btn go">${new_(w).length ? 'أضف' : 'تم'}</button></div>`);
+            };
+            f.click();
+        };
+
+        /* ------------------------------ الضغط ------------------------------ */
+        const acts = {
+            add: (e) => openRec(null, { k: e.k, car: e.car }), edit: (e) => openRec(e.id), pay: (e) => openPay(+e.i), paid: (e) => paid(+e.i), wide: () => { wide = !wide; render(); }, calc: openCalc, bud: openBudget, start: (e) => openStart(+e.i), payday: openPayday, rollset: openRoll, car: (e) => openCar(e.id), cat: (e) => openCat(e.k, e.z || ''), bill: (e) => openBill(e.id), paste: openPaste, open: pick,
+            newbill: (e) => openBill(null, { g: e.g, car: e.car, n: e.n }), started: () => { own.set('budget_start', '1'); render(); }, roll: (e) => setConf(c => B.setRoll(c, X.now, e.v === '1'), 'حُفظ الاختيار'),
+            first: () => { const d = +$('#s-d').value; if (!d) return toast('اختر يوم الراتب'); setConf(c => B.setPay(c, d, today)); $('#s-b')?.focus(); },
+            bud0: () => { const a = B.money($('#s-b').value); if (!a) return toast(a === null ? BADM : 'اكتب المبلغ'); setConf(c => B.setBudget(c, X.now, a), 'حُفظت الميزانية'); },
+            lack: () => { const l = [...new Set(X.m.lack.map(x => x.b))].map(b => S.conf.bills[b].g); open(l.some(g => KIND8.includes(g)) ? 'bills' : l.includes('season') ? 'year' : 'cars'); },
+            tab: (e) => open(e.v, e.to), month: (e) => { seen = view().i + +e.v; q = only = ''; render(); }, goto: (e) => { seen = +e.i; q = only = ''; open('month'); }, year: (e) => { Y += +e.v; render(); }, only: (e) => { only = only === e.k ? '' : e.k; q = ''; render(); $('#log').scrollIntoView({ block: 'start' }); scrollBy(0, -110); },
+            order: (e) => setConf(c => { const l = B.catList(c, B.isCarCat(c, e.k) ? 'car' : '', true), i = l.findIndex(x => x.id === e.k), j = i + +e.v; if (!l[j]) return null; [l[i], l[j]] = [l[j], l[i]]; l.forEach((x, n) => { if (x.i !== (n + 1) * 10) c.cats[x.id] = { ...c.cats[x.id], i: (n + 1) * 10 }; }); return c; }),
+            export: () => give(B.pack(S, new Date().toISOString()), 'application/json', `budget-backup-${iso(todayNum())}.json`), csv: () => give(B.csv(S.conf, X.recs), 'text/csv;charset=utf-8', `budget-${iso(todayNum())}.csv`)
+        };
+        document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b && !b.disabled) return void acts[b.dataset.do](b.dataset); const t = e.target.closest('[data-tab]'); if (t) { seen = null; q = only = ''; open(t.dataset.tab); } });
+        document.addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value; drawLog(); } });
+        document.addEventListener('change', (e) => { if (e.target.id === 'only') { only = e.target.value; drawLog(); } if (e.target.id === 'hideBox') setHide(e.target.checked); });
+        const setHide = (v) => { own.set('budget_hide', v ? '1' : null); $('#toast').hidden = true; render(); };
+        $('#hide').onclick = () => setHide(!hidden()); $('#theme').onclick = () => window.budgetTheme();
+
+        /* ------------------------------ البداية، والمزامنة ------------------------------ */
+        const tick = () => { const n = todayNum(); if (n !== today && !D.open) { today = n; render(); } };
+        const route = () => { const h = location.hash.slice(1); if (TABS.includes(h)) tab = h; render(); };
+        addEventListener('hashchange', route); route(); setInterval(() => { if (!document.hidden) tick(); }, 30000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+        addEventListener('storage', (e) => { if (!/^budget_(20\d\d_)?v1$/.test(e.key || '')) return; if (D.open) stale = true; else { S = load(); render(); } });
+
+        // الإعداد في مستند، وكل سنة في مستند. ولكل منها حاله، ويظهر أسوؤها
+        const pills = {}, LEVEL = ['ok', 'wait', 'off', 'login'], P = $('#sync');
+        const showSync = () => { const w = Object.values(pills).sort((a, b) => LEVEL.indexOf(b.dataset.state) - LEVEL.indexOf(a.dataset.state))[0]; if (!w?.dataset.state) return; P.dataset.state = w.dataset.state; P.textContent = w.textContent.split(' · ')[0]; P.title = w.title; P.style.color = w.style.color; if (w.hasAttribute('href')) P.setAttribute('href', w.getAttribute('href')); else P.removeAttribute('href'); };
+        let startSync = null, tries = 0; const busy = () => D.open || document.activeElement?.matches?.('#q,#s-b,#s-d');
+        const join = () => {
+            if (!startSync) return; const one = (k, o) => { if (link[k]) return; const el = pills[k] = document.createElement('a'); new MutationObserver(showSync).observe(el, { attributes: true }); link[k] = {}; link[k] = startSync({ ...o, busy, status: el }); };
+            one('conf', { id: 'budget', localKey: KEY, metaKey: META, defaults: B.blank(), savedAt: +own.get(AT) || 0, read: () => S.conf, write: (d) => { S.conf = B.clean(d); put(KEY, S.conf); Object.keys(S.conf.ys).forEach(y => { S.years[y] = S.years[y] || B.blankYear(); }); render(); join(); } });
+            Object.keys(S.years).forEach(y => one(y, { id: 'budget-' + y, localKey: yKey(y), metaKey: yMeta(y), defaults: B.blankYear(), savedAt: +own.get(yAt(y)) || 0, read: () => S.years[y] || B.blankYear(), write: (d) => { S.years[y] = B.cleanYear(d); put(yKey(y), S.years[y]); render(); } }));
+        };
+        const connect = async () => {
+            if (startSync) return;
+            try { ({ startSync } = await import('./site-sync.js' + (tries ? '?r=' + tries : ''))); join(); }
+            catch (e) { tries++; P.dataset.state = 'off'; P.textContent = 'غير متزامن'; P.title = 'محفوظ في هذا الجهاز فقط'; P.style.color = '#b45309'; }
+        };
+        connect(); addEventListener('online', connect);
+    })();
+    </script>
+</body>
+</html>
