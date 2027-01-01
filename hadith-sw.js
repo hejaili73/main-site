@@ -1,13 +1,13 @@
 // الحديث دون إنترنت. الصفحة ومحرك البحث تُعرض نسختهما المحفوظة فورًا ثم تُحدَّث في الخلفية.
 // وملفات الأحاديث لا تتغير إلا بعد بناء جديد، ولكل بناء رقم في hadith-books.json يُلحق بروابطها، فلا يُغيّر هنا شيء عند إضافة كتاب.
 // وبعد تعديل hadith.html أو hadith-search.js أو الملفات المشتركة غيّر رقم النسخة، ليصل التعديل من أول فتح.
-const VERSION = 'hadith-1', DATA = 'hadith-data', FONTS = 'hadith-fonts';
+const VERSION = 'hadith-2', DATA = 'hadith-data', FONTS = 'hadith-fonts';
 const FILES = ['hadith.html', 'hadith-search.js', 'notebook-clip.js', 'site-sync.js', 'search-button.js', 'to-top.js'], LIST = 'hadith-books.json';
 self.addEventListener('install', e => e.waitUntil((async () => {
   await (await caches.open(VERSION)).addAll(FILES.map(f => new Request(f, { cache: 'reload' })));
   // ملفات البحث تُحفظ من أول مرة، ونصوص العرض تحفظها الصفحة بعدها
   const c = await caches.open(DATA), r = await fetch(LIST, { cache: 'no-cache' }); if (!r.ok) throw new Error(LIST); const m = await r.clone().json(); await c.put(LIST, r);
-  for (const f of [...m.books.flatMap(b => b.find), m.groups, 'hadith-famous.json', 'hadith-day.json']) { const u = f + '?v=' + m.v; if (!(await c.match(u))) await c.add(u); }
+  for (const f of [...m.books.flatMap(b => b.find), m.groups, 'hadith-weak.json', 'hadith-famous.json', 'hadith-day.json']) { const u = f + '?v=' + m.v; if (!(await c.match(u))) await c.add(u); }
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => /^hadith-\d/.test(x) && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));

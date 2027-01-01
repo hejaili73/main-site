@@ -9,6 +9,11 @@
      E.groups(نص hadith-groups.txt)        الروايات المجموعة
      E.names([{ n: [أسماء], id }])         الأحاديث المشهورة بأسمائها
      E.search('كلمات', { book, who, good, agreed, limit })
+       وبـ split تُفصل الأحاديث الضعيفة عن الصحيح: الصحيح في hits، والضعيف في bad وعدده nBad.
+
+   ومحرك ثان بالطريقة نفسها لما لا يصح وحده: بطاقات hadith-weak.json والكتب التي علامتها weak. فلا يختلط بالأول:
+     const X = HADITH.create(); HADITH.weak(X, hadith-weak.json, hadith-books.json)
+     HADITH.first(نتيجة الأول, نتيجة الثاني)   هل ما كُتب حديث مشهور لا يصح؟ فيُعرض حكمه أولًا
 
    كيف تُطابق الكلمة؟ لكل كلمة مكتوبة قائمة بكلمات المتون التي توافقها ووزن كل منها:
      1 هي نفسها · 0.95 بأل أو بحرف قبلها · 0.88 بضمير في آخرها · 0.8 جمعًا أو تأنيثًا · 0.72 بتغير حرف المضارعة
@@ -223,15 +228,16 @@
             // الطبقة: الكلمات كلها متقاربة، ثم كلها متباعدة أو أكثرها، ثم بعضها
             const lv = full && cov > .74 && (phrase || near > .3 || own.length < 2 || inT) ? 3 : cov > .6 && (need.length < 2 || span < 30 + need.length * 8) ? 2 : 1;
             let miss = 0; for (let i = 0; i < n; i++) if (X[i].idf > 3.2 && w[i] < .5 && !(inW(i) && byWho) && !(bw[i].get(D.bab) > .6)) miss = 1;
-            return { d, sc, lv, cov, miss, from: run > .5 ? runAt : s0, to: run > .5 ? runEnd : e0, line, at: own.map(i => at[i]) };
+            const st = 1000 * cov + 380 * run + 110 * Math.sqrt(near) + (phrase ? 60 + (tight ? 60 : 0) : 0) + 90 * Math.min(1, n / T.length);
+            return { d, sc, st, lv, cov, miss, from: run > .5 ? runAt : s0, to: run > .5 ? runEnd : e0, line, at: own.map(i => at[i]) };
         };
         const exactAt = (T, e) => { const L = e.map(w => ids.get(w)), c = core(e[0]); for (let j = 0; j + e.length <= T.length; j++) { let ok = T[j] === L[0] || words[T[j]].replace(/^[وفبل]/, '') === e[0] || core(words[T[j]]) === c; for (let i = 1; ok && i < e.length; i++) ok = T[j + i] === L[i]; if (ok) return j; } return -1; };
 
         const weak = (d) => docs[d].k === 3;
         // روايات الحديث الواحد نتيجة واحدة، وتُعرض أقربها إلى المكتوب
-        const fuse = (hits) => {
+        const fuse = (hits, split) => {
             const by = new Map(); for (const h of hits) { const g = group.get(docs[h.d].id), k = g || h.d; let x = by.get(k); if (!x) by.set(k, x = { g, L: [] }); x.L.push(h); }
-            const out = []; for (const x of by.values()) { x.L.sort((a, b) => b.sc - a.sc); let r = x.L[0]; const t = x.L.find(h => !weak(h.d) && h.sc > r.sc - 60); if (weak(r.d) && t) r = t; const s = x.L.find(h => docs[h.d].k === 1 && BK[docs[h.d].b].sahih && h.sc > r.sc - 45 && h.lv >= r.lv); if (s && !BK[docs[r.d].b].sahih) r = { ...s, sc: Math.max(s.sc, r.sc - 5) }; out.push({ ...r, g: x.g, weak: weak(r.d) && !(x.g && x.g.best < 3) }); } return out;
+            const out = []; for (const x of by.values()) { x.L.sort((a, b) => b.sc - a.sc); let r = x.L[0]; const t = x.L.find(h => !weak(h.d) && h.sc > r.sc - 60); if (weak(r.d) && t) r = t; if (split && weak(r.d)) { const y = x.L.find(h => !weak(h.d)); if (y) r = { ...y, sc: r.sc, st: y.st }; } const s = x.L.find(h => docs[h.d].k === 1 && BK[docs[h.d].b].sahih && h.sc > r.sc - 45 && h.lv >= r.lv); if (s && !BK[docs[r.d].b].sahih) r = { ...s, sc: Math.max(s.sc, r.sc - 5) }; out.push({ ...r, g: x.g, weak: weak(r.d) && !(x.g && x.g.best < 3) }); } return out;
         };
         const order = (a, b) => b.lv - a.lv || a.weak - b.weak || b.sc - a.sc;
         const show = (h, extra) => { const D = docs[h.d], g = h.g || group.get(D.id), ids = g ? g.ids.filter(x => x !== D.id) : []; return { id: D.id, b: D.b, o: D.o, who: D.who, comp: D.comp, k: D.k, weak: !!h.weak, agreed: !!(g && g.agreed), also: ids, bab: babs[D.bab].t, kit: kits[D.kit].t, text: [...D.T].map(i => words[i]).join(' '), pos: marks(h), from: Math.max(0, h.from || 0), to: h.to || 0, ...extra }; };
@@ -258,14 +264,15 @@
             if (P.num) { const L = P.num.k === '*' ? META.books.map(b => b.k) : [P.num.k]; for (const k of L) { const id = k + P.num.n; if (P.num.v > 1) pin(id + '.' + P.num.v, { num: 1 }); pin(id, { num: 1 }); for (let v = 2; v < 12 && P.num.k !== '*'; v++) pin(id + '.' + v, { num: 1 }); } if (lead.length) return { ...R, hits: lead, n: lead.length, num: 1 }; }
             if (!P.t.length) return R;
             const nm = P.exact.length ? [] : named(P); for (const [r, f] of nm) if (r >= .8 || (r >= .66 && P.t.length > 1)) pin(f.id, { name: f.n[0] });
-            let hits = fuse(run(P, o, false)).sort(order); if (P.exact.length && !hits.length) { P.exact = []; R.loose = true; hits = fuse(run(P, o, false)).sort(order); }
+            let hits = fuse(run(P, o, false), o.split).sort(order); if (P.exact.length && !hits.length) { P.exact = []; R.loose = true; hits = fuse(run(P, o, false), o.split).sort(order); }
             // نقصت كلمة أو لم يُوجد شيء قوي: يُعاد البحث مع احتمال الخطأ الإملائي
-            if (!P.exact.length && (!hits.length || hits[0].lv < 3 || hits[0].cov < .8)) { const more = fuse(run(P, o, true)).sort(order); if (more.length && (!hits.length || more[0].sc > hits[0].sc + 40)) hits = more; }
+            if (!P.exact.length && (!hits.length || hits[0].lv < 3 || hits[0].cov < .8)) { const more = fuse(run(P, o, true), o.split).sort(order); if (more.length && (!hits.length || more[0].sc > hits[0].sc + 40)) hits = more; }
             if (o.sort !== 'all') { const top = hits[0] ? hits[0].cov : 0; R.near = !lead.length && (R.loose || top < .5 || (hits[0] && hits[0].miss && P.t.length < 7)); hits = R.near ? hits.slice(0, 5) : hits.filter(h => h.cov > top * .55 && h.cov > .3); }
+            if (o.split) { const bad = hits.filter(h => h.weak); if (bad.length) { hits = hits.filter(h => !h.weak); R.nBad = bad.length; R.bad = bad.slice(0, o.bad || 6).map(h => show(h, { lv: h.lv, cov: h.cov, sc: h.sc, st: h.st })); } }
             // المثبت باسمه تُلوّن فيه كلمات البحث أيضًا
             for (const x of lead) { const d = byId.get(x.id), h = hits.find(y => y.d === d); if (h) { x.pos = marks(h); x.from = Math.max(0, h.from || 0); } else { const c = new Set(P.t.filter(w => !LOW.has(w)).map(core)); x.pos = []; docs[d].T.forEach((w, i) => { if (c.has(core(words[w]))) x.pos.push(i); }); x.from = x.pos[0] || 0; } }
             hits = hits.filter(h => !done.has(h.g || docs[h.d].id)); R.n = hits.length + lead.length; R.topics = P.exact.length ? [] : topics(P);
-            R.hits = [...lead, ...hits.slice(o.from || 0, (o.from || 0) + lim - ((o.from || 0) ? 0 : lead.length)).map(h => show(h, { lv: h.lv, cov: h.cov, sc: h.sc }))]; if (o.from) R.hits = R.hits.slice(lead.length);
+            R.hits = [...lead, ...hits.slice(o.from || 0, (o.from || 0) + lim - ((o.from || 0) ? 0 : lead.length)).map(h => show(h, { lv: h.lv, cov: h.cov, sc: h.sc, st: h.st }))]; if (o.from) R.hits = R.hits.slice(lead.length);
             return R;
         };
 
@@ -279,13 +286,29 @@
         return { books: setBooks, add, groups: setGroups, names: setNames, search, resolve, tree, list, around, folk, stats, parse, doc: (id) => { const d = byId.get(resolve(id)); return d === undefined ? null : docs[d]; }, groupOf: (id) => (group.get(resolve(id)) || {}).ids || [resolve(id)], words: () => words };
     };
 
-    const API = { spread, root3, fold, index, title, core, stem, skel, create };
+    /* ------------------------------ ما لا يصح ------------------------------ */
+    // بطاقات hadith-weak.json كتابٌ في محرك مستقل، حرفه x. ولكل بطاقة لفظها المشهور، وألفاظه الأخرى، وكلمات يكتبها الناس
+    const weak = (E, D, M) => {
+        const bad = M.books.filter(b => b.weak); E.books({ books: [{ k: 'x', ar: 'المشهور الذي لا يصح', full: 'أحاديث مشهورة لا تصح', a: [] }, ...bad], people: M.people });
+        const by = D.topics.map(() => []); D.cards.forEach(c => by[c.tp].push(c)); const out = [], g = [];
+        D.topics.forEach((t, i) => { if (!by[i].length) return; out.push('=' + t); for (const c of by[i]) { const n = c.i.slice(1), T = [c.t, ...(c.a || [])].map((x, z) => [z ? '.' + (z + 1) : '', x]); if (c.k) T.push(['.9', c.k]); T.forEach(([z, x]) => out.push(`${n}${z}\t\t${c.p ? 0 : 3}\t${index(x)}`)); if (T.length > 1) g.push(T.map(([z]) => c.i + z).join(' ')); } });
+        E.add('x', out.join('\n')); return g.join('\n');
+    };
+    // أيعرض حكم ما لا يصح قبل الصحيح؟ نعم إن كان المكتوب أقرب إليه بوضوح
+    const first = (good, bad) => {
+        const a = good && good.hits[0], b = bad && bad.hits[0]; if (!b || bad.num || !(b.cov > .62) || b.lv < 2) return false; if (!a || good.num) return !a;
+        // «نصف كلماته أو أكثر»: من كتب المشهور بلفظه، لا كلمة وردت فيه. وكلمات البحث المخفية (.9) لا تسبق صحيحًا وافق المكتوب
+        const q = index(good.q).split(' ').filter(Boolean).length, whole = b.b === 'x' && !/\.9$/.test(b.id) && b.cov > .95 && q / b.text.split(' ').length >= (a.name ? .95 : .7);
+        if (a.name || a.lv === 3 && a.cov > .84) return whole && b.k === 3 && (a.name || b.st >= (a.st || 0)); return b.st > (a.st || 0) + 70;
+    };
+
+    const API = { weak, first, spread, root3, fold, index, title, core, stem, skel, create };
     if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.HADITH = API;
 
     /* ------------------------------ عاملًا في الخلفية ------------------------------ */
     if (typeof WorkerGlobalScope !== 'undefined' && root instanceof WorkerGlobalScope) {
-        const E = create(); root.onmessage = async (e) => {
-            const { n, f, a = [] } = e.data; try { let r; if (f === 'load') { const x = await fetch(a[1]); if (!x.ok) throw new Error(a[1]); const t = await x.text(); a[0] === '*' ? E.groups(t) : E.add(a[0], t); r = E.stats(); } else r = E[f](...a); root.postMessage({ n, r: r === undefined ? null : r }); } catch (x) { root.postMessage({ n, x: String(x && x.message || x) }); }
+        const main = create(), side = create(); root.onmessage = async (e) => {
+            const { n, f, a = [], w } = e.data, E = w ? side : main; try { let r; if (f === 'load') { const x = await fetch(a[1]); if (!x.ok) throw new Error(a[1]); const t = await x.text(); a[0] === '*' ? E.groups(t) : E.add(a[0], t); r = E.stats(); } else r = f === 'weak' ? weak(side, ...a) : E[f](...a); root.postMessage({ n, r: r === undefined ? null : r }); } catch (x) { root.postMessage({ n, x: String(x && x.message || x) }); }
         };
     }
 })(typeof self !== 'undefined' ? self : globalThis);

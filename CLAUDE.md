@@ -77,6 +77,8 @@
 - **بحث لم يُصب:** أضفه إلى `tools/hadith-tests.json`، ثم اضبط `hadith-search.js`. وللتجربة: `node tools/hadith-check.js --q "كلمات"`.
 - **بعد تعديل `hadith.html` أو `hadith-search.js` أو `notebook-clip.js` أو `to-top.js` أو `search-button.js`** غيّر `VERSION` في `hadith-sw.js`.
 - الصفحة بلا `auth-guard.js` كي تعمل دون إنترنت، ولا بيانات شخصية فيها. والأحاديث لا تدخل البحث الشامل، وفيه سطر يفتحها هنا.
+- **حديث مشهور لا يصح:** بطاقة في `tools/hadith-weak.txt` تحت موضوعها، وصيغتها أول `tools/hadith-weak.js`. ثم `node tools/hadith-weak.js <مجلد الكتب>`، فهو يقابل كل حكم بكتابه ويكتب `hadith-weak.json`، ثم `--names` وما بعده. والكتب تُنزل مرة بـ`node tools/hadith-weak.js fetch <مجلد>`.
+- **لا حكم من الذاكرة:** كل بطاقة معها من حكم وكتابه وموضعه. وما صححه إمام معتبر فحكمه «مختلف فيه» ومعه الفريقان. والضعيف له محرك بحث وحده، ولا يظهر بين الصحيح.
 
 ## محاسن الأخلاق (`akhlaq.html`)
 
