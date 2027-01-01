@@ -559,6 +559,18 @@
                     ...K.weak.map(x => ({ id: 'weak/' + x.id, ar: x.ar, kind: 'لا يصح', sum: x.v, body: said(x.x) }))];
             } },
 
+        // المذاهب الأربعة: المسألة والإمام والقسم كلها بطاقات. والملف الجديد يُضاف هنا وفي madhahib.html
+        { key: 'madhahib', ar: 'المذاهب الأربعة', en: 'Four Schools', group: 'islamic', page: 'madhahib.html', kind: 'المذاهب الأربعة', late: true, files: ['madhahib-data.js', 'madhahib-origins.js', 'madhahib-imams.js'],
+            cards: (w) => {
+                const M = w.MADHAHIB, said = (v) => typeof v === 'string' ? (/^[a-z]+:\S+$/.test(v) ? '' : v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾').replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, '$1')) : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).map(said) : v;   // الآيات يجدها قسم القرآن
+                const list = (tab, kind, l) => (l || []).flatMap(s => [{ id: `${tab}/${s.id}`, ar: s.ar, kind, body: said(s.b.filter(x => !x.card)) }, ...s.b.filter(x => x.card && x.id).map(x => ({ id: `${tab}/${x.id}`, ar: x.card, kind: s.ar, sum: x.sub, body: said(x.b) }))]);
+                return [{ u: 'madhahib.html', id: 'madhahib-page', ar: 'المذاهب الأربعة', en: 'Four Schools', kind: 'مرجع', aka: ['الحنفي', 'المالكي', 'الشافعي', 'الحنبلي', 'الأئمة الأربعة'], sum: 'الأئمة والأصول والمسائل والانتشار، ومصدر كل قول تحته' },
+                    ...M.imams.map(i => ({ id: 'imams/' + i.id, ar: i.ar, en: i.en, kind: 'إمام', aka: [i.full], sum: i.one, body: said([i.facts.map(f => f[1]), i.b]) })),
+                    ...(M.masail || []).map(x => ({ id: 'masail/' + x.id, ar: x.ar, kind: 'مسألة خلافية', aka: x.aka, sum: M.schools.map(s => `${s.pl}: ${x.say[s.id].r}`).join('. '), body: said([x.say, x.d, x.why, x.agree, x.fat]) })),
+                    ...list('origins', 'نشأة المذاهب', M.origins), ...list('usul', 'أصول المذاهب', M.usul), ...list('masail', 'أسباب الاختلاف', M.asbab), ...list('spread', 'انتشار المذاهب', M.spread), ...list('follow', 'اتباع المذهب', M.follow), ...list('sayings', 'ما قيل في الفقه والاختلاف', M.sayings),
+                    ...(M.countries || []).map(c => ({ id: 'spread/' + c.id, ar: 'مذهب ' + c.ar, kind: 'مذهب البلد', sum: c.r, body: said([c.law, c.x]) }))];
+            } },
+
         { key: 'saah', ar: 'ساعة مع الرحمن', en: 'Saah', group: 'islamic', page: 'saah.html', kind: 'محطة', html: 'saah.html',
             read: (html) => ({ dhikr: literal(html, 'const DHIKR = ', '\n};'), stations: literal(html, 'const STATIONS = ', '\n];') }),
             cards: (w) => w.stations.map(s => ({ id: 'station-' + s.id, ar: s.name, ...(w.dhikr[s.id] ? { sum: `${w.dhikr[s.id].length} من الأذكار والأدعية` } : {}), items: (w.dhikr[s.id] || []).map((x, i) => ({ id: `station-${s.id}-${i + 1}`, text: [x.t, x.s].filter(Boolean).join(JOIN) })) })) },

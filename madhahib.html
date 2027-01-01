@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Four Schools | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+
+        .bg-white { background-color: var(--surface) !important; }
+        .bg-slate-50 { background-color: var(--surface-alt) !important; }
+        .bg-white\/90, .bg-white\/80 { background-color: var(--surface) !important; }
+        .bg-white\/50 { background-color: var(--inner) !important; }
+        .text-slate-800 { color: var(--ink) !important; }
+        .text-slate-700 { color: var(--ink) !important; }
+        .text-slate-600, .text-slate-500 { color: var(--ink-soft) !important; }
+        .text-slate-400, .text-slate-300 { color: var(--ink-soft) !important; }
+        .border-slate-200 { border-color: var(--border) !important; }
+        .border-slate-100 { border-color: var(--border) !important; }
+
+        .bg-rose-50\/80, .bg-amber-50\/80, .bg-indigo-50\/80, .bg-emerald-50\/80,
+        .bg-fuchsia-50\/80, .bg-sky-50\/80, .bg-purple-50\/80, .bg-slate-50\/80,
+        .bg-orange-50\/80, .bg-violet-50\/80, .bg-teal-50\/80 { background-color: var(--surface) !important; }
+        
+        .border-rose-100 { border-color: var(--bd-rose) !important; }
+        .border-amber-100 { border-color: var(--bd-amber) !important; }
+        .border-indigo-100 { border-color: var(--bd-indigo) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+        .border-fuchsia-100 { border-color: var(--bd-fuchsia) !important; }
+        .border-sky-100 { border-color: var(--bd-sky) !important; }
+        .border-purple-100 { border-color: var(--bd-purple) !important; }
+        .border-orange-100 { border-color: var(--bd-orange) !important; }
+        .border-violet-100 { border-color: var(--bd-violet) !important; }
+        .border-teal-100 { border-color: var(--bd-teal) !important; }
+
+        .text-rose-900 { color: var(--tx-rose) !important; }
+        .text-amber-900 { color: var(--tx-amber) !important; }
+        .text-indigo-900 { color: var(--tx-indigo) !important; }
+        .text-emerald-900 { color: var(--tx-emerald) !important; }
+        .text-fuchsia-900 { color: var(--tx-fuchsia) !important; }
+        .text-sky-900 { color: var(--tx-sky) !important; }
+        .text-purple-900 { color: var(--tx-purple) !important; }
+        .text-orange-900 { color: var(--tx-orange) !important; }
+        .text-violet-900 { color: var(--tx-violet) !important; }
+        .text-teal-900 { color: var(--tx-teal) !important; }
+
+        .bg-blue-50 { background-color: var(--panel-blue) !important; }
+        .bg-emerald-50 { background-color: var(--panel-emerald) !important; }
+        .bg-indigo-50 { background-color: var(--panel-indigo) !important; }
+        .bg-amber-50 { background-color: var(--panel-amber) !important; }
+        .bg-rose-50 { background-color: var(--panel-rose) !important; }
+        .border-blue-100 { border-color: var(--bd-blue) !important; }
+        .border-emerald-100 { border-color: var(--bd-emerald) !important; }
+
+        .bg-slate-100 { background-color: var(--surface-alt) !important; }
+        .hover\:bg-slate-200:hover { background-color: var(--border) !important; }
+        .text-slate-900 { color: var(--ink-strong) !important; }
+        .bg-slate-900 { background-color: var(--ink-strong) !important; }
+        .bg-slate-900.text-white, .bg-slate-900 { color: var(--page-bg) !important; }
+        .hover\:bg-slate-800:hover { background-color: var(--ink) !important; }
+        .text-slate-900.opacity-5 { color: var(--ink) !important; }
+        .text-blue-800 { color: var(--tx-sky) !important; }
+        .text-emerald-800 { color: var(--tx-emerald) !important; }
+        .border-blue-200 { border-color: var(--bd-blue) !important; }
+        .border-emerald-200 { border-color: var(--bd-emerald) !important; }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px var(--shadow);
+            border-color: var(--border-strong);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+        .timeline-hide-scroll::-webkit-scrollbar { display: none; }
+        .timeline-hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .visited-card {
+            background-color: var(--surface) !important;
+            border-color: var(--visited-bd) !important;
+        }
+        .visited-card .flag-img { box-shadow: 0 0 0 2px var(--visited-bd); }
+        .ar, main { font-family: 'Tajawal', 'Inter', sans-serif; }
+        .en { font-family: 'Inter', 'Tajawal', sans-serif; }
+        [hidden] { display: none !important; }
+        :root { --rz: #2F4A8A; --rz-soft: #E4E9F6; --rz-bd: #C6D0EA; --aya: #14523b; }
+        .d-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
+        .chip { display: inline-flex; max-width: 100%; align-items: center; gap: 7px; min-height: 42px; padding: 6px 15px; line-height: 1.6; border-radius: 21px; background: var(--surface); border: 1px solid var(--border-strong); font-weight: 700; font-size: 15px; color: var(--ink); }
+        .chip:hover { border-color: var(--rz); }
+        .chip[aria-pressed=true], .chip[aria-current=true] { background: var(--rz); border-color: var(--rz); color: #fff; }
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; color: var(--aya); font-size: 1.1em; line-height: 2; }
+        .txt { font-family: 'Noto Naskh Arabic', 'Amiri', serif; font-weight: 500; font-size: 23px; line-height: 1.95; color: var(--ink-strong); text-wrap: pretty; }
+        .txt .aya { font-size: 1.04em; line-height: 2.15; }
+        .source { color: var(--ink-soft); font-size: 15px; line-height: 1.8; }
+        .find { width: 100%; min-height: 54px; border-radius: 18px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 52px 0 18px; font-weight: 500; font-size: 17px; }
+        .sec-h { font-weight: 800; font-size: 25px; color: var(--ink-strong); scroll-margin-top: 84px; }
+        .lbl { font-weight: 800; font-size: 19px; color: var(--ink-strong); margin-top: 30px; display: flex; align-items: center; gap: 10px; }
+        .lbl i { color: var(--rz); font-size: 18px; width: 22px; text-align: center; }
+        .ev { padding-inline-start: 14px; border-inline-start: 3px solid var(--rz-bd); margin-top: 12px; }
+        .ev .who { font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
+        .more { margin-top: 10px; display: grid; gap: 7px; font-size: 17.5px; line-height: 1.85; padding-inline-start: 22px; list-style: disc; } .more li::marker { color: var(--rz); }
+        .mean { margin-top: 10px; font-size: 17.5px; line-height: 1.9; }
+        .warnbox { background: #FBF1DC; border: 1px solid #EBD6A6; border-radius: 16px; padding: 12px 16px; margin-top: 22px; font-size: 17px; line-height: 1.85; }
+        .keybox { background: #EAF4EC; border: 1px solid #BFDDC6; border-radius: 20px; padding: 18px 20px; margin-top: 30px; } .keybox .lbl { margin-top: 0; } .keybox .lbl i, .keybox .more li::marker { color: #1F6B45; }
+        .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--border); }
+        .acts button { min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 700; font-size: 15px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 7px; }
+        .acts button:hover { background: var(--surface-alt); color: var(--rz); }
+        details.fold { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; scroll-margin-top: 84px; }
+        details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 13px; min-height: 64px; padding: 12px 18px; font-weight: 800; font-size: 19px; color: var(--ink-strong); border-radius: 20px; }
+        details.fold > summary::-webkit-details-marker { display: none; }
+        details.fold > summary > .ic { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--rz-soft); color: var(--rz); font-size: 17px; }
+        details.fold > summary > .fa-chevron-down { margin-inline-start: auto; font-size: 14px; color: var(--ink-soft); transition: transform .2s; }
+        details.fold[open] > summary > .fa-chevron-down { transform: rotate(180deg); }
+        details.fold > .in { padding: 0 20px 22px; } details.fold .in > :first-child { margin-top: 0; }
+        details.fold.sm { border-radius: 16px; margin-top: 14px; background: var(--surface-alt); } details.fold.sm > summary { min-height: 52px; font-size: 17px; padding: 8px 16px; }
+        .in p { font-size: 17.5px; line-height: 1.9; margin-top: 12px; } .in h3 { font-weight: 800; font-size: 18px; color: var(--ink-strong); margin-top: 24px; }
+        .verse { margin-top: 14px; } .verse .bayt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 26px; font-family: 'Noto Naskh Arabic', serif; font-size: 20px; line-height: 2.05; color: var(--ink-strong); }
+        .said { margin-top: 14px; padding-inline-start: 14px; border-inline-start: 3px solid var(--rz-bd); font-size: 17.5px; line-height: 1.9; } .said .source { display: block; }
+        .weak { padding: 16px 0; border-top: 1px solid var(--border); scroll-margin-top: 84px; } .weak:first-child { border-top: 0; padding-top: 4px; } .weak h3 { margin-top: 0; font-size: 18px; line-height: 1.8; }
+        .weak .v { display: inline-block; background: #F6DEDC; color: #8c1d1d; font-weight: 700; font-size: 15px; border-radius: 9px; padding: 2px 10px; margin-top: 5px; } .weak.dis .v { background: #FBF1DC; color: #7a5410; } .weak p { margin-top: 6px; }
+        .weak.is-at { background: #EEF1FA; box-shadow: 0 0 0 11px #EEF1FA; border-radius: 6px; border-color: transparent; }
+
+        #toast { position: fixed; inset-inline: 0; bottom: 28px; display: flex; justify-content: center; pointer-events: none; z-index: 60; }
+        #toast p { background: var(--ink-strong); color: #fff; padding: 11px 20px; border-radius: 16px; font-weight: 700; font-size: 16px; }
+        :focus-visible { outline: 3px solid var(--rz); outline-offset: 2px; }
+
+        :root { --rz: #3D4F7C; --rz-soft: #E7EBF5; --rz-bd: #C9D2E8; --gold: #B98B45; }
+        .tinted { --rz: var(--c); --rz-soft: color-mix(in srgb, var(--c) 11%, #fff); --rz-bd: color-mix(in srgb, var(--c) 34%, #fff); }
+        .txt { font-size: 22px; }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px 26px 26px; margin-top: 14px; scroll-margin-top: 112px; }
+        .panel > h2 { font-weight: 800; font-size: 23px; line-height: 1.5; color: var(--ink-strong); display: flex; align-items: center; gap: 12px; } .panel > h2 i { color: var(--rz); font-size: 19px; width: 24px; text-align: center; }
+        .body > p, .body p.pp { font-size: 17.5px; line-height: 1.95; margin-top: 12px; text-wrap: pretty; } .body h3 { font-weight: 800; font-size: 18.5px; color: var(--ink-strong); margin-top: 26px; } .body a:not(.chip):not(.source) { color: var(--rz); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--rz-bd); font-weight: 700; }
+        .qt { margin-top: 14px; padding: 2px 16px 4px; border-inline-start: 4px solid var(--rz-bd); } .qt .txt { font-size: 21px; line-height: 1.95; } .qt .source b { color: var(--ink); }
+        .ref { display: block; color: var(--ink-soft); font-size: 15px; line-height: 1.75; margin-top: 4px; } .ref i { font-size: 12px; margin-inline-end: 6px; color: var(--rz); }
+        .ol { counter-reset: s; margin-top: 12px; display: grid; gap: 9px; } .ol > li { counter-increment: s; position: relative; padding-inline-start: 44px; font-size: 17.5px; line-height: 1.85; min-height: 32px; } .ol > li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 1px; width: 31px; height: 31px; border-radius: 11px; background: var(--rz-soft); color: var(--rz); font-weight: 800; display: grid; place-items: center; font-size: 15.5px; }
+        .tbl { margin-top: 14px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .tbl table { width: 100%; border-collapse: collapse; }
+        .tbl th { text-align: right; font-weight: 800; font-size: 16px; padding: 10px 14px; background: var(--rz-soft); color: var(--ink-strong); } .tbl td { padding: 11px 14px; border-top: 1px solid var(--border); vertical-align: top; line-height: 1.8; font-size: 16.5px; } .tbl tr > td:first-child { font-weight: 700; color: var(--ink-strong); } .tbl.even tr > td:first-child { font-weight: 400; color: var(--ink); }
+        @media (max-width: 720px) { .tbl.wide thead { display: none; } .tbl.wide tr { display: block; padding: 9px 0; border-top: 1px solid var(--border); } .tbl.wide tbody tr:first-child { border-top: 0; } .tbl.wide td { display: block; border: 0; padding: 3px 14px; } .tbl.wide td::before { content: attr(data-h) ": "; font-weight: 800; color: var(--rz); } .tbl.wide td:first-child { font-size: 17.5px; } .tbl.wide td:first-child::before, .tbl.wide td[data-h=""]::before { content: ""; } .tbl.wide td:empty { display: none; } }
+        .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; } .tabs .chip { flex: none; }
+        .toc { position: sticky; top: 52px; z-index: 20; display: flex; gap: 7px; overflow-x: auto; padding: 10px 0; margin-top: 6px; background: var(--surface-alt); scrollbar-width: none; } .toc::-webkit-scrollbar { display: none; } .toc a { flex: none; min-height: 40px; padding: 4px 13px; line-height: 30px; border-radius: 20px; font-weight: 700; font-size: 15px; background: var(--surface); border: 1px solid var(--border-strong); } .toc a:hover { border-color: var(--rz); }
+
+        /* ---------- الواجهة ---------- */
+        .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } .four a { position: relative; display: block; border-radius: 20px; padding: 18px 18px 16px; color: #fff; background: var(--c); overflow: hidden; transition: transform .2s, box-shadow .2s; } .four a:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -12px var(--shadow); }
+        .four a::after { content: ''; position: absolute; width: 150px; height: 150px; left: -46px; bottom: -58px; border: 2px solid #ffffff40; transform: rotate(45deg); } .four a::before { content: ''; position: absolute; width: 150px; height: 150px; left: -46px; bottom: -58px; border: 2px solid #ffffff40; }
+        .four b { display: block; font-weight: 800; font-size: 24px; line-height: 1.5; } .four span { display: block; font-size: 15.5px; line-height: 1.7; } .four .sch { font-weight: 700; color: #FBE9BD; } @media (max-width: 860px) { .four { grid-template-columns: repeat(2, 1fr); } .four b { font-size: 21px; } .four a { padding: 14px 14px 13px; } }
+        .gate { display: flex; gap: 15px; align-items: center; padding: 17px 19px; min-height: 92px; } .gate .ic { flex: none; width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 20px; background: var(--rz-soft); border: 1px solid var(--rz-bd); color: var(--rz); } .gate b { display: block; font-weight: 800; font-size: 19px; color: var(--ink-strong); } .gate .en { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+
+        /* ---------- الخط الزمني ---------- */
+        .tl { margin-top: 16px; display: grid; gap: 7px; } .tl .row { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: center; font-size: 16px; } .tl .row > b { font-weight: 700; line-height: 1.4; } .tl .lane { position: relative; height: 34px; background: repeating-linear-gradient(to left, transparent 0 calc(10.526% - 1px), var(--border) calc(10.526% - 1px) 10.526%); }
+        .tl .bar { position: absolute; top: 3px; bottom: 3px; border-radius: 9px; background: var(--c); color: #fff; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; white-space: nowrap; font-variant-numeric: tabular-nums; } .tl .bar.thin { top: 9px; bottom: 9px; background: #CFC6B4; color: #4b4337; font-size: 13px; } .tl .ax { position: relative; height: 22px; font-size: 13.5px; color: var(--ink-soft); } .tl .ax span { position: absolute; transform: translateX(50%); }
+        @media (max-width: 560px) { .tl .row { grid-template-columns: 92px 1fr; font-size: 14.5px; gap: 8px; } .tl .bar { font-size: 12.5px; padding: 0 6px; } .tl .ax span:nth-child(even) { display: none; } }
+
+        /* ---------- الإمام ---------- */
+        .lead { border-radius: 24px; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 86%, #fff), var(--c)); color: #fff; padding: 26px 28px; } .lead h1 { font-weight: 800; font-size: 38px; line-height: 1.35; } .lead .full { font-size: 17px; line-height: 1.8; color: #FBE9BD; font-weight: 500; } .lead .one { font-size: 18.5px; line-height: 1.9; margin-top: 10px; max-width: 62ch; } .lead .yrs { margin-top: 12px; font-weight: 700; font-size: 17px; }
+        .facts { display: grid; gap: 0; margin-top: 4px; } .facts > div { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid var(--border); } .facts > div:first-child { border-top: 0; } .facts dt { font-weight: 800; color: var(--rz); font-size: 16.5px; } .facts dd { font-size: 17px; line-height: 1.8; }
+        .map { position: relative; width: 100%; margin-top: 14px; border-radius: 18px; overflow: hidden; background: #DCE8EA; border: 1px solid var(--border); } .map svg { display: block; width: 100%; height: auto; } .map .pin { position: absolute; transform: translate(50%, -50%); width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; font-size: 14px; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; } .map .nm { position: absolute; transform: translate(0, -50%); margin-right: 17px; font-weight: 800; font-size: 15px; color: #2c2823; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; white-space: nowrap; } .map .nm.l { transform: translate(100%, -50%); margin-right: -17px; }
+        details.cardx { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 18px; margin-top: 10px; scroll-margin-top: 112px; } details.cardx > summary { list-style: none; cursor: pointer; padding: 13px 18px; display: flex; align-items: center; gap: 12px; min-height: 58px; } details.cardx > summary::-webkit-details-marker { display: none; } details.cardx > summary b { font-weight: 800; font-size: 19px; color: var(--ink-strong); } details.cardx > summary span { color: var(--ink-soft); font-size: 15.5px; } details.cardx > summary i { margin-inline-start: auto; font-size: 13px; color: var(--ink-soft); transition: transform .2s; } details.cardx[open] > summary i { transform: rotate(180deg); } details.cardx > .body { padding: 0 20px 20px; }
+        .nope { padding: 16px 0; border-top: 1px solid var(--border); } .nope:first-of-type { border-top: 0; padding-top: 6px; } .nope h3 { margin-top: 0 !important; line-height: 1.8; } .nope .v { display: inline-block; background: #F6DEDC; color: #8c1d1d; font-weight: 700; font-size: 15px; border-radius: 9px; padding: 2px 10px; margin-top: 5px; } .nope.dis .v { background: #FBF1DC; color: #7a5410; }
+
+        /* ---------- المسألة ---------- */
+        .say4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; } .say4 > section { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--c); border-radius: 18px; padding: 15px 18px 18px; --rz: var(--c); --rz-bd: color-mix(in srgb, var(--c) 34%, #fff); } .say4 h2 { font-weight: 800; font-size: 17px; color: var(--c); } .say4 .r { font-weight: 700; font-size: 19px; line-height: 1.75; color: var(--ink-strong); margin-top: 3px; } .say4 .lb { font-weight: 800; font-size: 15px; color: var(--c); margin-top: 13px; } .say4 p.e { font-size: 16.5px; line-height: 1.85; } .say4 .qt { padding-inline: 13px 0; margin-top: 5px; } .say4 .qt .txt { font-size: 19px; line-height: 1.9; }
+        @media (max-width: 760px) { .say4 { grid-template-columns: 1fr; } }
+        .mrow { display: block; padding: 15px 18px; } .mrow b { display: block; font-weight: 800; font-size: 18px; line-height: 1.6; color: var(--ink-strong); } .mrow .ln { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 9px; } .mrow .ln span { font-size: 15px; line-height: 1.6; border-top: 4px solid var(--c); padding-top: 5px; } @media (max-width: 760px) { .mrow .ln { grid-template-columns: 1fr; gap: 4px; } .mrow .ln span { border-top: 0; border-inline-start: 4px solid var(--c); padding: 0 10px 0 0; padding-inline-start: 9px; } }
+        .mark { background: #FBEFC9; }
+        @media (max-width: 640px) { .panel { padding: 18px 16px 20px; border-radius: 18px; } .lead { padding: 20px 18px; } .lead h1 { font-size: 31px; } .facts > div { grid-template-columns: 92px 1fr; } .qt .txt { font-size: 20px; } .qt { padding-inline: 12px 2px; } }
+        @media (max-width: 480px) { .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; } .acts button { flex-direction: column; justify-content: center; gap: 3px; padding: 6px 0; font-size: 14px; min-height: 54px; } .acts i { font-size: 18px; } }
+        @media (prefers-reduced-motion: reduce) { .fade-in, .card-hover { animation: none; } .card-hover, .four a, details.cardx > summary i { transition: none; } }
+        @media print { @page { margin: 13mm; } html, body, .bg-slate-50 { background: #fff !important; } body { display: block; } nav, footer, #dynamic-bg, #toast, .noprint { display: none !important; } main { max-width: none !important; padding: 0 !important; } .panel, .say4 > section { border: 0; background: #fff !important; padding: 6px 0; } .lead { background: #fff; color: #000; } .qt .txt { font-size: 13pt; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="dynamic-bg"></div>
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div id="breadcrumb" class="text-sm font-semibold text-slate-600 flex items-center gap-2 overflow-x-auto whitespace-nowrap"></div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" id="app-content"></main>
+    <div id="toast" role="status" dir="rtl"></div>
+
+    <footer class="bg-white/80 border-t border-slate-200 py-6 mt-auto backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium tracking-wide">© <span id="currentYear"></span> hejaili.com | Four Schools</p>
+        </div>
+    </footer>
+
+    <!-- البنية والكتب في madhahib-data.js، وفي أوله شرح الحقول. والتبويب يظهر إذا وُجدت بياناته -->
+    <script src="madhahib-data.js"></script>
+    <script src="madhahib-origins.js"></script>
+    <script src="madhahib-imams.js"></script>
+    <script>
+        'use strict';
+        {
+            const M = window.MADHAHIB, $ = (s) => document.querySelector(s), app = $('#app-content'), S4 = M.schools, sch = Object.fromEntries(S4.map(s => [s.id, s]));
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            /* ---------- النصوص ---------- */
+            const SURAHS = "الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس".split('،');
+            const TOKEN = /\{\{(\d+):(\d+)(?:-(\d+))?\|([^}]*)\}\}/g, sura = (s, a, b) => `${SURAHS[s - 1].length < 2 ? 'سورة ' : ''}${SURAHS[s - 1]}: ${a}${b ? '–' + b : ''}`;
+            const html = (t) => esc(t).replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '<a href="$1">$2</a>').replace(TOKEN, (m, s, a, b, v) => `<span class="aya">﴿${v.replace(/^۞ ?/, '')}﴾</span> <a class="source underline underline-offset-4 whitespace-nowrap" href="saah.html#surah-${s}-${a}">${sura(s, a, b)}</a>`);
+            const plain = (t) => String(t ?? '').replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, '$1').replace(TOKEN, (m, s, a, b, v) => `﴿${v.replace(/^۞ ?/, '')}﴾ (${sura(s, a, b)})`);
+            const fold = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08f0-\u08f3\u0640\u200a-\u200f\u2060]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/[ىیئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').replace(/ء/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim();
+            const count = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`;
+            // المرجع: «الرمز:الجزء/الصفحة» أو «=نص كما هو»
+            const ref = (r) => { if (!r) return ''; if (r[0] === '=') return esc(r.slice(1)); const [k, at] = r.split(':'), b = M.BOOKS[k]; if (!b) return esc(r); if (!at) return esc(b[0]); const [v, p] = at.split('/'); return `${esc(b[0])}، ${/^رقم/.test(p) ? p.replace('-', ' ') : b[1] ? 'ص ' + p : v === '0' ? p : v + '/' + p}`; };
+            const refs = (s) => s ? `<span class="ref"><i class="fa-solid fa-book" aria-hidden="true"></i>${join([].concat(s))}</span>` : '';
+            // المواضع المتعددة من كتاب واحد لا يُعاد معها اسمه
+            const join = (l) => { const g = new Map(); l.forEach(r => { const k = r[0] === '=' ? r : r.split(':')[0]; g.set(k, [...(g.get(k) || []), r]); }); return [...g.values()].map(x => x.map((r, i) => i ? ref(r).split('، ').pop() : ref(r)).join(' و')).join('، و'); };
+            let tt = 0; const toast = (m) => { $('#toast').innerHTML = `<p>${esc(m)}</p>`; clearTimeout(tt); tt = setTimeout(() => { $('#toast').innerHTML = ''; }, 2300); };
+
+            /* ---------- القطع: شرحها في أول madhahib-data.js ---------- */
+            const quote = ([t, r, who]) => `<blockquote class="qt"><p class="txt">${/^\{\{/.test(t) ? html(t) : `«${html(t)}»`}</p>${/^\{\{/.test(t) ? '' : `<p class="source">${who ? `<b>${esc(who)}</b>. ` : ''}${ref(r)}</p>`}</blockquote>`;
+            const hadith = (x) => `<blockquote class="qt">${x.p || x.n ? `<p class="source">${x.p ? esc(x.p) + (x.n ? '، ' : '') : ''}${x.n ? 'عن ' + esc(x.n) : ''}</p>` : ''}<p class="txt">«${esc(x.h)}»</p><p class="source"><b>${esc(x.src)}</b>${x.gr ? '. ' + esc(x.gr) : ''}</p>${x.w ? `<p class="pp">${html(x.w)}</p>` : ''}</blockquote>`;
+            const cell = (c) => Array.isArray(c) ? `${html(c[0])}${refs(c[1])}` : html(c);
+            const table = (t, s) => `<div class="tbl ${t.h.length > 2 ? 'wide' : 'even'}"><table><thead><tr>${t.h.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r => `<tr>${r.map((c, i) => `<td data-h="${esc(t.h[i])}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${refs(s)}`;
+            const chips = (l) => `<div class="flex flex-wrap gap-2 mt-4 noprint">${l.map(([h, t]) => `<a class="chip" href="${esc(h)}">${esc(t)}<i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i></a>`).join('')}</div>`;
+            const part = (x) => {
+                if (typeof x === 'string') return `<p>${html(x)}</p>`;
+                if (Array.isArray(x)) return quote(x.slice(1));
+                if (x.t) return `<h3>${esc(x.t)}</h3>`;
+                if (x.p && !x.h) return `<p>${html(x.p)}</p>${refs(x.s)}`;
+                if (x.ul) return `<ul class="more">${x.ul.map(i => `<li>${html(i)}</li>`).join('')}</ul>${refs(x.s)}`;
+                if (x.ol) return `<ol class="ol">${x.ol.map(i => `<li>${html(i)}</li>`).join('')}</ol>${refs(x.s)}`;
+                if (x.tb) return table(x.tb, x.s);
+                if (x.h) return hadith(x);
+                if (x.card) return `<details class="cardx"${x.id ? ` id="c-${x.id}"` : ''}><summary><b>${esc(x.card)}</b><span>${esc(x.sub || '')}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="body">${x.b.map(part).join('')}</div></details>`;
+                if (x.no) return `<div class="nope ${x.dis ? 'dis' : ''}"><h3>${html(x.no)}</h3><span class="v">${esc(x.v)}</span>${x.x ? `<p class="pp">${html(x.x)}</p>` : ''}${x.q ? quote(x.q) : ''}${refs(x.s)}</div>`;
+                if (x.l) return chips(x.l);
+                if (x.note) return `<div class="warnbox">${html(x.note)}</div>`;
+                return refs(x.s);
+            };
+            const body = (b) => `<div class="body">${b.map(part).join('')}</div>`;
+            const panel = (s, pre) => `<section class="panel" id="s-${s.id}"><h2><i class="fa-solid ${s.icon || 'fa-bookmark'}" aria-hidden="true"></i>${esc(s.ar)}</h2>${pre || ''}${body(s.b)}</section>`;
+            const toc = (base, l) => `<nav class="toc noprint" style="border:0;box-shadow:none" aria-label="أقسام الصفحة">${l.map(s => `<a href="#${base}/${s.id}">${esc(s.sh || s.ar)}</a>`).join('')}</nav>`;
+
+            /* ---------- الإطار ---------- */
+            const HAS = { origins: M.origins, imams: M.imams, usul: M.usul, masail: M.masail, spread: M.spread, follow: M.follow, sayings: M.sayings }, TABS = M.tabs.filter(t => HAS[t.id]);
+            const crumb = (l = []) => { const a = [['index.html', 'Home'], ['islamic.html', 'Islamic'], ['#', 'Four Schools'], ...l]; $('#breadcrumb').innerHTML = a.map(([h, t], i) => i === a.length - 1 ? `<span class="text-slate-800">${esc(t)}</span>` : `<a class="hover:text-emerald-600 transition font-bold" href="${h}">${i ? esc(t) : '<i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">Home</span>'}</a>`).join('<i class="fa-solid fa-chevron-right text-[10px] text-slate-400" aria-hidden="true"></i>'); };
+            const tabs = (on) => `<nav class="tabs en noprint mb-4" style="background:none;border:0;box-shadow:none;position:static" dir="ltr" aria-label="Sections"><a class="chip" href="#"${on ? '' : ' aria-current="true"'}><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>Overview</a>${TABS.map(t => `<a class="chip" href="#${t.id}"${on === t.id ? ' aria-current="true"' : ''}><i class="fa-solid ${t.icon}" aria-hidden="true"></i>${t.en}</a>`).join('')}</nav>`;
+            const wrap = (on, x) => { app.innerHTML = `<div class="fade-in" dir="rtl" lang="ar">${tabs(on)}${x}</div>`; const c = $('.tabs [aria-current]'); if (c) c.parentNode.scrollLeft = c.offsetLeft - c.parentNode.clientWidth / 2 + c.offsetWidth / 2; };
+            const title = (t, note = '') => `<header class="max-w-3xl mx-auto mb-2"><h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-snug">${esc(t)}</h1>${note ? `<p class="text-[17.5px] leading-loose mt-2">${html(note)}</p>` : ''}</header>`;
+            const tabOf = (id) => M.tabs.find(t => t.id === id);
+
+            /* ---------- الأقسام المكتوبة ---------- */
+            const article = (id) => { const t = tabOf(id), l = HAS[id]; crumb([['', t.en]]); wrap(id, `${title(t.ar, M.leads && M.leads[id])}<div class="max-w-3xl mx-auto">${toc(id, l)}${l.map(s => panel(s, EXTRA[id + '/' + s.id] && EXTRA[id + '/' + s.id]())).join('')}</div>`); };
+            const EXTRA = {};
+
+            /* ---------- الأئمة ---------- */
+            const T0 = 60, T1 = 250, pos = (y) => (y - T0) / (T1 - T0) * 100;
+            const timeline = () => `<div class="tl" role="img" aria-label="خط زمني لأعمار الأئمة الأربعة بالسنة الهجرية">${M.time.map(t => `<div class="row"><b>${t.id ? `<a href="#imams/${t.id}" style="color:${sch[t.s].c}">${esc(t.ar)}</a>` : `<span class="source">${esc(t.ar)}</span>`}</b><div class="lane"><span class="bar ${t.s ? '' : 'thin'}" style="--c:${t.s ? sch[t.s].c : '#aaa'};right:${pos(t.from)}%;width:${pos(t.to) - pos(t.from)}%"><span>${t.soft ? '' : t.from}</span><span>${t.to}</span></span></div></div>`).join('')}<div class="row"><b></b><div class="ax">${[80, 100, 120, 140, 160, 180, 200, 220, 240].map(y => `<span style="right:${pos(y)}%">${y}هـ</span>`).join('')}</div></div></div><p class="source mt-3">الأرقام سنوات هجرية. والأشرطة الرمادية رجال وصلوا بين الأئمة.</p>`;
+            const imams = () => {
+                crumb([['', 'Imams']]);
+                wrap('imams', `${title('الأئمة الأربعة')}<div class="four mt-5">${M.imams.map(four).join('')}</div><div class="max-w-3xl mx-auto">
+                    <section class="panel" id="s-time"><h2><i class="fa-solid fa-timeline" aria-hidden="true"></i>خط زمني يجمع الأربعة</h2>${timeline()}</section>
+                    <section class="panel" id="s-meet"><h2><i class="fa-solid fa-handshake" aria-hidden="true"></i>من أدرك من؟</h2><div class="body">${M.meet.map(m => `<h3>${esc(m[0])}</h3><p>${html(m[1])}</p>${m[2] ? quote(m[2]) : ''}`).join('')}</div></section></div>`);
+            };
+            const four = (i) => `<a href="#imams/${i.id}" style="--c:${sch[i.s].c}"><span class="sch">المذهب ${sch[i.s].ar}</span><b>${esc(i.ar)}</b><span>${i.born} – ${i.died}</span><span>${i.bg} – ${i.dg}</span></a>`;
+            let W = null; const world = () => W ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lineages-map-world.js'; s.onload = () => ok(window.LINEAGES_WORLD); s.onerror = () => { W = null; no(); }; document.head.append(s); });
+            const drawMap = async (i) => {
+                const el = $('#trip'); if (!el) return; let w; try { w = await world(); } catch (e) { el.outerHTML = '<p class="source mt-3">تعذر تحميل الخارطة. ومواضعها في القائمة.</p>'; return; } if (!el.isConnected) return;
+                const [a, b, c, d] = i.trips.box, q = [[a, b], [a, d], [c, b], [c, d]].map(p => w.at(...p)), x0 = Math.min(...q.map(p => p[0])), x1 = Math.max(...q.map(p => p[0])), y0 = Math.min(...q.map(p => p[1])), y1 = Math.max(...q.map(p => p[1])), P = i.trips.pts.map(p => w.at(p[0], p[1])), X = (p) => (p[0] - x0) / (x1 - x0) * 100, Y = (p) => (p[1] - y0) / (y1 - y0) * 100, col = sch[i.s].c, seen = new Set();
+                // كل سفرة قوس خفيف، فلا يغطي الذهاب الإياب
+                const arcs = i.trips.path.slice(1).map((t, k) => [i.trips.path[k], t]).map(([f, t]) => { const key = f + '-' + t; if (seen.has(key)) return ''; seen.add(key); const A = P[f], B = P[t], mx = (A[0] + B[0]) / 2 + (B[1] - A[1]) * .13, my = (A[1] + B[1]) / 2 - (B[0] - A[0]) * .13; return `<path d="M${A}Q${mx},${my} ${B}" fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`; }).join('');
+                el.innerHTML = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" aria-hidden="true"><path d="${w.land}" fill="#F3ECDC" stroke="#BDB39C" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="${w.rivers}" fill="none" stroke="#9CC0C9" stroke-width="1.2" vector-effect="non-scaling-stroke"/>${arcs}</svg>${i.trips.pts.map((p, k) => { const x = X(P[k]), y = Y(P[k]), left = x < 24; return `<span class="pin" style="right:${100 - x}%;top:${y}%">${k + 1}</span><span class="nm ${left ? 'l' : ''}" style="right:${100 - x}%;top:${y}%">${esc(p[2])}</span>`; }).join('')}`;
+            };
+            const imam = (i, at) => {
+                const s = sch[i.s], n = M.imams.indexOf(i), L = [{ id: 'bitaqa', ar: 'البطاقة' }, { id: 'rihla', ar: 'رحلاته' }, ...i.b], nx = M.imams[(n + 1) % 4], pv = M.imams[(n + 3) % 4];
+                crumb([['#imams', 'Imams'], ['', i.en]]);
+                wrap('imams', `<article class="max-w-3xl mx-auto tinted" style="--c:${s.c}"><header class="lead"><span class="full">${esc(i.full)}</span><h1>${esc(i.ar)}</h1><p class="one">${esc(i.one)}</p><p class="yrs">${i.born} – ${i.died} (${i.bg} – ${i.dg})</p></header>${toc('imams/' + i.id, L)}
+                    <section class="panel" id="s-bitaqa"><h2><i class="fa-solid fa-id-card" aria-hidden="true"></i>البطاقة</h2><dl class="facts mt-3">${i.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}${refs(f[2])}</dd></div>`).join('')}</dl></section>
+                    <section class="panel" id="s-rihla"><h2><i class="fa-solid fa-route" aria-hidden="true"></i>رحلاته</h2><div id="trip" class="map" dir="ltr" role="img" aria-label="خارطة المواضع التي نزلها ${esc(i.ar)}، وهي مشروحة في القائمة بعدها"></div><ol class="ol">${i.trips.pts.map(p => `<li><b>${esc(p[2])}:</b> ${esc(p[3])}.</li>`).join('')}</ol>${refs(i.trips.s)}<p class="source mt-2">الخطوط تصل بين المواضع، ولا تدل على الطريق الذي سلكه.</p>${M.atlas ? chips([['atlas.html#madhahib/' + i.id, 'رحلاته في الأطلس']]) : ''}</section>
+                    ${i.b.map(x => panel(x)).join('')}
+                    <section class="panel noprint">${chips([...(M.usul ? [['#usul/' + i.s, 'أصول المذهب ' + s.ar]] : []), ['religions.html#' + { h: 'hanafi', m: 'maliki', s: 'shafii', b: 'hanbali' }[i.s], 'المذهب ' + s.ar + ' في Religions'], ['#imams/time', 'من أدرك من؟']])}${acts('#imams/' + i.id)}</section>
+                    <nav class="flex flex-wrap justify-between gap-2 mt-6 noprint" style="background:none;border:0;box-shadow:none;position:static" aria-label="التنقل بين الأئمة"><a class="chip" href="#imams/${pv.id}"><i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>${esc(pv.ar)}</a><a class="chip" href="#imams/${nx.id}">${esc(nx.ar)}<i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></a></nav></article>`);
+                drawMap(i);
+            };
+            const acts = (h) => `<div class="acts" data-notebook-skip><button data-link="${h}"><i class="fa-solid fa-link"></i>الرابط</button><button data-share="${h}"><i class="fa-solid fa-share-nodes"></i>مشاركة</button><button data-print><i class="fa-solid fa-print"></i>طباعة</button></div>`;
+
+/*<MASAIL>*/
+            /* ---------- المسائل ---------- */
+            const masail = () => {};
+/*</MASAIL>*/
+
+            /* ---------- الواجهة والبحث ---------- */
+            const deep = (v) => typeof v === 'string' ? plain(v) : Array.isArray(v) ? v.map(deep).join(' ') : v && typeof v === 'object' ? Object.values(v).map(deep).join(' ') : '';
+            let INDEX = null;
+            const index = () => INDEX ||= [
+                ...(M.masail || []).map(x => ({ h: 'masail/' + x.id, t: x.ar, k: 'مسألة', i: 'fa-scale-balanced', a: fold(x.ar + ' ' + (x.aka || []).join(' ')), b: fold(deep(x)) })),
+                ...(M.imams || []).flatMap(x => [{ h: 'imams/' + x.id, t: x.ar, k: 'إمام', i: 'fa-user-graduate', a: fold(x.ar + ' ' + x.full), b: fold(deep(x.facts)) }, ...x.b.map(s => ({ h: `imams/${x.id}/${s.id}`, t: `${x.ar}: ${s.ar}`, k: 'إمام', i: s.icon, a: fold(x.ar + ' ' + s.ar), b: fold(deep(s.b)) }))]),
+                ...['origins', 'usul', 'spread', 'follow', 'sayings', 'asbab'].flatMap(t => (M[t] || []).map(s => ({ h: `${t === 'asbab' ? 'masail' : t}/${s.id}`, t: s.ar, k: tabOf(t === 'asbab' ? 'masail' : t).ar, i: s.icon, a: fold(s.ar), b: fold(deep(s.b)) })))];
+            const search = (q) => { const w = fold(q).split(' ').filter(Boolean); if (!w.length) return null; const bare = (t) => t.replace(/^ال(?=..)/, ''); return index().map(r => { let s = 0; for (const x of w) { const y = bare(x); if (new RegExp(`(^| )(ال|وال|بال|لل|و|ب|ل)?${y}( |$)`).test(r.a)) s += 6; else if (r.a.includes(y)) s += 3; else if (r.b.includes(y)) s += 1; else return null; } return [s, r]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1]); };
+            const onFind = () => { const r = search($('#find').value); $('#rest').hidden = !!r; $('#hits').hidden = !r; if (!r) return; $('#hits').innerHTML = r.length ? `<p class="source mt-5 mb-3">${count(r.length, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة')}</p><div class="grid gap-3 sm:grid-cols-2">${r.slice(0, 60).map(x => `<a class="d-card card-hover gate" href="#${x.h}"><span class="ic"><i class="fa-solid ${x.i || 'fa-bookmark'}" aria-hidden="true"></i></span><span><span class="source">${esc(x.k)}</span><b>${esc(x.t)}</b></span></a>`).join('')}</div>` : '<p class="d-card p-6 mt-5 text-lg">لا نتائج. جرّب كلمة أقصر، مثل: البسملة، أو الزكاة، أو الليث.</p>'; };
+            const home = () => {
+                crumb(); wrap('', `<header class="text-center mb-6"><h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-snug">المذاهب الأربعة</h1><p class="txt mt-3" style="font-size:25px">${html(M.verse)}</p></header>
+                    <div class="relative mb-6"><i class="fa-solid fa-magnifying-glass absolute right-5 top-[19px] text-slate-400" aria-hidden="true"></i><input id="find" class="find" type="search" autocomplete="off" placeholder="ابحث: البسملة، الليث، الاستحسان" aria-label="ابحث في المذاهب الأربعة"></div>
+                    <div id="hits" aria-live="polite" hidden></div>
+                    <div id="rest"><div class="four">${M.imams.map(four).join('')}</div>
+                    <div class="warnbox">${html(M.notice)}</div>
+                    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mt-6">${TABS.map(t => `<a class="d-card card-hover gate" href="#${t.id}"><span class="ic"><i class="fa-solid ${t.icon}" aria-hidden="true"></i></span><span><span class="en" dir="ltr">${t.en}</span><b>${esc(t.ar)}</b><span class="block text-[16px] leading-relaxed">${esc(t.sum)}</span></span></a>`).join('')}${M.atlas ? `<a class="d-card card-hover gate" href="atlas.html#madhahib"><span class="ic"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span><span><span class="en" dir="ltr">Atlas</span><b>انتشار المذاهب على الخارطة</b><span class="block text-[16px] leading-relaxed">مساحاتها في قرون متتالية، ورحلات الأئمة، والمدارس</span></span></a>` : ''}</div>
+                    <details class="cardx mt-8" id="c-books"><summary><b>الكتب وطبعاتها</b><span>${Object.keys(M.BOOKS).length} كتابًا، وصفحاتها بترقيم هذه الطبعات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="body"><ul class="more">${Object.values(M.BOOKS).map(b => `<li>${esc(b[0])}${b[2] ? ` <span class="source">${esc(b[2])}</span>` : ''}</li>`).join('')}</ul><p class="source">النصوص من نسخ المكتبة الشاملة في مستودع OpenITI العام، وهي بلا تشكيل في الغالب.</p></div></details></div>`);
+                $('#find').addEventListener('input', onFind);
+            };
+
+            /* ---------- التنقل ---------- */
+            const land = (el) => { if (el.tagName === 'DETAILS') el.open = true; let on = true; const off = () => { on = false; }, go = () => { if (on && el.isConnected) el.scrollIntoView({ block: 'start' }); }; ['wheel', 'touchmove', 'keydown'].forEach(n => addEventListener(n, off, { once: true, passive: true })); go(); document.fonts?.ready.then(go); setTimeout(go, 350); setTimeout(() => { go(); off(); }, 900); };
+            let shown = null;
+            const route = () => {
+                let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { }
+                const [a, b, c] = h.split('/'), I = a === 'imams' && M.imams.find(i => i.id === b), Q = a === 'masail' && (M.masail || []).find(x => x.id === b), view = I || Q ? a + '/' + b : HAS[a] ? a : '';
+                if (view !== shown) { I ? imam(I) : Q ? masala(Q) : a === 'imams' ? imams() : a === 'masail' && M.masail ? masail() : HAS[a] ? article(a) : home(); shown = view; }
+                const at = I ? c : Q ? c : b, el = at && (document.getElementById('s-' + at) || document.getElementById('c-' + at));
+                const k = a === 'books' ? document.getElementById('c-books') : el;
+                k ? land(k) : window.scrollTo(0, 0);
+            };
+            const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } x.remove(); return ok; } };
+            document.addEventListener('click', async (e) => {
+                const k = e.target.closest('.toc a'); if (k && k.getAttribute('href') === location.hash) { e.preventDefault(); return route(); }
+                const b = e.target.closest('button'); if (!b) return; const s = b.dataset, url = new URL('madhahib.html' + (s.link || s.share || ''), location.href).href;
+                if ('print' in s) return window.print();
+                if (s.link) toast(await copy(url) ? 'نُسخ الرابط' : 'تعذر النسخ');
+                else if (s.copy) toast(await copy(textOf(s.copy)) ? 'نُسخت المسألة' : 'تعذر النسخ');
+                else if (s.share) { if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch (x) { } } else toast(await copy(url) ? 'نُسخ الرابط للمشاركة' : 'تعذرت المشاركة'); }
+            });
+            addEventListener('hashchange', route); route();
+        }
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>
