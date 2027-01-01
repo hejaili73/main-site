@@ -126,7 +126,7 @@ def quran(sura,n,a,z):
 def tidy(s):
     s=re.sub(r'(?<=[\u0621-\u064a]) ص(?=[\s،.:\]]|$)',' ﷺ',s); s=re.sub(r'\[رضي الله عنه\]','',s)
     s=re.sub(r'[\[\]{}|*%#"”“\u00b6]','',s); s=re.sub(r'\(\s*\)','',s); s=re.sub(r'\s+([،؛؟!.:»)])',r'\1',s); s=re.sub(r'([«(])\s+',r'\1',s); s=re.sub(r'([،؛.:])(?=[\u0621-\u064a])',r'\1 ',s); s=re.sub(r'رض[ىي] الله عنهما','رضي الله عنهما',s); s=re.sub(r'رض[ىي] الله عنه(?=[\s،.ا])','رضي الله عنه',s); s=s.replace('‎','').replace('‏',''); s=re.sub(r'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ|صل[ىي] الله عليه وآله وسلم|صل[ىي] الله عليه وسلم|صل[ىي] الله عليه وآله|صل[ىي] الله عليه','ﷺ',s); s=s.replace(',','،').replace(';','؛').replace('?','؟')
-    s=re.sub(r'(?<![\u0621-\u0652])([فو])ان(?![\u0621-\u0652])',r'\1إن',s); s=re.sub(r' - | – |- (?=[\u0621-\u064a])| -(?=[\u0621-\u064a])','، ',s); s=re.sub(r'،\s*،','،',s); return re.sub(r'\s+',' ',s).strip(' -،')
+    s=re.sub(r'(?<![\u0621-\u0652])([فو])ان(?![\u0621-\u0652])',r'\1إن',s); s=re.sub(r'(?<![\u0621-\u0652])([فو]?)ا(نه|نها|نهم|نكم|نك|ني|ذا)(?![\u0621-\u0652])',lambda m:m.group(1)+'إ'+m.group(2),s); s=s.replace('الاسلام','الإسلام'); s=re.sub(r' - | – |- (?=[\u0621-\u064a])| -(?=[\u0621-\u064a])','، ',s); s=re.sub(r'،\s*،','،',s); return re.sub(r'\s+',' ',s).strip(' -،')
 def pair(s):
     """علامات التنصيص التي قُطع أحد طرفيها تُحذف"""
     o=[];op=[]
@@ -150,7 +150,7 @@ def piece(T,who):
     j+=len(e); a=M[i]; z=M[j-1]+1
     while z<len(s) and (MARK.match(s[z]) or s[z] in '.؟!»ء'): z+=1
     x=s[a:z]; src=src or cite(T['b'],a,z)
-    if 'h' not in T: x=re.sub(r'\n\u00b6[^\n]*','\n',x)
+    if 'h' not in T: x=re.sub(r'\n\u00b6 \[ص: \d+\]\n',' ',x); x=re.sub(r'\n\u00b6[^\n]*','\n',x)
     def span(f,t,why):
         K2,M2=keymap(x); i=K2.find(key(f)); j=K2.find(key(t),i)
         if i<0 or j<0: raise SystemExit(f'{who}: {why}: «{f} … {t}» لم يوجد')
