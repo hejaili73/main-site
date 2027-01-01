@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>العلامات التجارية | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== العلامات التجارية ===== */
+        :root { --ac: #553A7A; --ac-bg: #EAE3F2; --ac-bd: #CFC2E0; --bf: #553A7A; --kt: #0f7b6c; --ib: #b8620b; }
+        html { color-scheme: light; scroll-padding-top: 76px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--ac); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main.wrap { flex: 1 0 auto; padding-top: 22px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; } .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; text-wrap: balance; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 18px; scrollbar-width: none; justify-content: safe center; } .tabs::-webkit-scrollbar, .scroll::-webkit-scrollbar { display: none; }
+        .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--ac-bg); border-color: var(--ac-bd); color: var(--ac); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); line-height: 1.5; white-space: nowrap; }
+        .btn:hover { border-color: var(--ac); background: var(--surface-alt); } .btn[aria-pressed="true"] { background: var(--ac-bg); border-color: var(--ac); color: var(--ac); } .btn i { font-size: 14px; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+        .lnk { color: var(--ac); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ac-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .panel { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); padding: 18px 20px; } .in { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; }
+        .none, .wait { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; } .soft { color: var(--ink-soft); font-size: 16px; line-height: 1.85; }
+        .head { margin: 6px 0 20px; max-width: 46em; } .head h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.3; } .head p { font-size: 18px; line-height: 1.9; margin-top: 6px; } .bit { margin-top: 40px; scroll-margin-top: 76px; } .bit > h2 { font-size: 24px; margin-bottom: 10px; }
+
+        /* الأول: ثلاثة أرقام يخلط الناس بينها */
+        .three { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; } .three > div { background: var(--surface); padding: 15px 18px; } .three h3 { font-size: 18px; color: var(--ac); } .three p { font-size: 16.5px; line-height: 1.85; } @media (min-width: 820px) { .three { grid-template-columns: repeat(3, 1fr); } }
+        .ex { margin-top: 12px; }
+
+        /* البطاقة المعلقة: لون العلامة واسمها بخط الموقع */
+        .rail { position: relative; display: flex; gap: 14px; overflow-x: auto; padding: 30px 6px 16px; scrollbar-width: thin; } .rail::before { content: ""; position: absolute; top: 9px; right: 0; width: max(100%, var(--rw, 100%)); height: 3px; border-radius: 3px; background: var(--border-strong); }
+        .tagc { --fg: #fff; position: relative; flex: none; width: 148px; min-height: 176px; padding: 34px 13px 13px; display: flex; flex-direction: column; background: var(--c); color: var(--fg); clip-path: polygon(22% 0, 78% 0, 100% 13%, 100% 100%, 0 100%, 0 13%); border-radius: 0 0 12px 12px; transition: transform .2s; transform-origin: 50% -18px; }
+        .tagw { position: relative; flex: none; } .tagw::before { content: ""; position: absolute; top: -20px; left: 50%; width: 2px; height: 34px; background: var(--ink-soft); opacity: .55; z-index: 1; } .tagc::before { content: ""; position: absolute; top: 9px; left: 50%; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--page-bg); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+        .tagw:hover .tagc, .tagw:focus-visible .tagc { transform: rotate(-2.5deg); } .tagc b { font: 800 19px/1.25 'Inter', sans-serif; direction: ltr; text-align: center; overflow-wrap: anywhere; } .tagc.lg b { font-size: 16px; } .tagc.xl b { font-size: 14px; } .tagc span { text-align: center; font-size: 16px; font-weight: 700; margin-top: 5px; line-height: 1.5; } .tagc small { margin-top: auto; text-align: center; font-size: 13.5px; font-weight: 700; opacity: .88; }
+        .shelf { margin-top: 24px; } .shelf > header { display: flex; align-items: baseline; gap: 2px 12px; flex-wrap: wrap; } .shelf h2 { font-size: 22px; } .shelf h2 i { color: var(--ac); font-size: 17px; margin-left: 8px; } .shelf header span { color: var(--ink-soft); font-size: 16px; } .shelf header a { margin-right: auto; font-weight: 700; color: var(--ac); font-size: 15px; padding: 8px 0; }
+        .tools { display: grid; gap: 9px; margin: 22px 0 4px; } .list { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-top: 14px; } @media (min-width: 800px) { .list { grid-template-columns: 1fr 1fr; } .list > a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+        .list a { background: var(--surface); padding: 13px 16px; display: flex; gap: 14px; align-items: flex-start; } .list a:hover { background: #fffdf7; } .list .sw { width: 14px; align-self: stretch; border-radius: 5px; background: var(--c); flex: none; } .list h3 { font-size: 18.5px; } .list h3 .en { font-size: 14px; color: var(--ink-soft); font-weight: 600; } .list p { font-size: 16px; line-height: 1.75; color: var(--ink-soft); }
+
+        /* صفحة العلامة */
+        .one { max-width: 820px; margin: 0 auto; } .sign { background: var(--c); color: var(--fg); border-radius: 20px; padding: 26px 24px 22px; } .sign .en { display: block; font-weight: 800; font-size: clamp(32px, 8.5vw, 60px); line-height: 1.12; letter-spacing: -.02em; text-align: right; overflow-wrap: anywhere; } .sign h1 { color: inherit; font-size: clamp(22px, 5vw, 30px); margin-top: 8px; } .sign p { font-size: 18px; line-height: 1.8; margin-top: 2px; opacity: .94; }
+        .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 14px; } .facts > div { background: var(--surface); padding: 10px 15px; } .facts .w { grid-column: 1 / -1; } .facts dt { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); } .facts dd { font-size: 17px; line-height: 1.75; font-weight: 600; color: var(--ink-strong); overflow-wrap: anywhere; }
+        .txt > * + * { margin-top: 12px; } .txt p, .txt li { font-size: 18px; line-height: 2; overflow-wrap: anywhere; } .txt h2 { font-size: 23px; margin-top: 32px; } .txt h2 i { font-size: 17px; color: var(--ac); margin-left: 9px; } .txt strong { color: var(--ink-strong); }
+        ul.pts { list-style: none; padding: 0; } ul.pts li { position: relative; padding-right: 20px; } ul.pts li + li { margin-top: 5px; } ul.pts li::before { content: ""; position: absolute; right: 2px; top: .86em; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); }
+        .gr { display: inline-flex; gap: 7px; align-items: center; font-size: 15px; font-weight: 700; color: var(--k); } .pair { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .pair > div { background: var(--surface); padding: 13px 17px; } .pair h3 { font-size: 16px; color: var(--ink-soft); } @media (min-width: 700px) { .pair { grid-template-columns: 1fr 1fr; } }
+        .tl { border-right: 2px solid var(--ac-bd); padding-right: 20px; margin-right: 7px; } .tl > div { position: relative; padding: 5px 0 9px; } .tl > div::before { content: ""; position: absolute; right: -27px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--ac); border: 2px solid var(--page-bg); } .tl b { display: block; font-size: 15.5px; color: var(--ink-soft); } .tl span { font-size: 17.5px; line-height: 1.8; }
+        .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 34px; } .steps .btn { max-width: 49%; white-space: normal; padding: 8px 14px; }
+
+        /* القيم والرسوم */
+        .vals { display: grid; gap: 9px; } .vals > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: center; } .vals .by { font: 700 14.5px/1.35 'Inter', 'Tajawal', sans-serif; } .vals .by small { display: block; font-weight: 600; color: var(--ink-soft); font-size: 13px; font-family: 'Tajawal', sans-serif; } .vals .b { display: flex; align-items: center; gap: 9px; min-width: 0; } .vals .b i { height: 22px; border-radius: 4px; background: var(--k); flex: none; min-width: 3px; } .vals .b span { font-weight: 800; white-space: nowrap; font-size: 16px; } .vals .b small { color: var(--ink-soft); font-weight: 600; font-size: 14px; }
+        .tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); } table { width: 100%; border-collapse: collapse; } th, td { padding: 9px 13px; text-align: right; font-size: 16px; line-height: 1.7; border-top: 1px solid var(--border); vertical-align: top; font-variant-numeric: tabular-nums; } thead th { border-top: 0; background: var(--surface-alt); font-size: 14.5px; color: var(--ink-soft); font-weight: 700; } tbody th { font-weight: 700; color: var(--ink-strong); } td small, th small { color: var(--ink-soft); font-weight: 600; font-size: 13.5px; } td.z { color: var(--ink-soft); opacity: .7; }
+        .tri { display: grid; gap: 14px; } @media (min-width: 860px) { .tri { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .rk { background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--k); border-radius: 16px; padding: 12px 14px; } .rk h3 { font: 800 17px 'Inter', sans-serif; color: var(--k); direction: ltr; text-align: right; } .rk .q { font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--ink-strong); } .rk p { font-size: 16px; line-height: 1.85; margin-top: 4px; }
+        .rk ol { list-style: none; padding: 0; margin-top: 8px; } .rk li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--border); font-size: 16px; font-weight: 700; } .rk li > :first-child { color: var(--ink-soft); font-size: 14px; } .rk li > :last-child { font-variant-numeric: tabular-nums; }
+        .seg { display: none; } @media (max-width: 859px) { .seg { display: flex; margin-bottom: 10px; } .tri.pick > .rk:not(.on) { display: none; } }
+        .years td, .years th { padding: 7px 10px; font-size: 15px; white-space: nowrap; } .chip { display: inline-flex; gap: 7px; align-items: center; } .chip::before { content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--c, #b9b0a0); flex: none; }
+
+        /* من يملك من */
+        .own { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; } .own + .own { margin-top: 9px; } .own summary { cursor: pointer; list-style: none; min-height: 58px; padding: 8px 17px; display: flex; gap: 12px; align-items: center; } .own summary::-webkit-details-marker { display: none; } .own summary b { font-size: 18px; color: var(--ink-strong); } .own summary small { color: var(--ink-soft); font-weight: 600; font-size: 14px; } .own summary i { margin-right: auto; color: var(--ac); transition: transform .2s; } .own[open] summary i { transform: rotate(180deg); } .own .n { font-size: 14.5px; font-weight: 700; color: var(--ac); white-space: nowrap; }
+        .tree { list-style: none; padding: 0 26px 16px 16px; margin: 0; } .tree li { position: relative; padding: 5px 24px 5px 0; font-size: 17px; line-height: 1.6; font-weight: 600; } .tree li::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; border-right: 2px solid var(--ac-bd); } .tree li:last-child::before { bottom: auto; height: 1.15em; } .tree li::after { content: ""; position: absolute; right: 0; top: 1.15em; width: 15px; border-top: 2px solid var(--ac-bd); } .tree .en { color: var(--ink-soft); font-size: 14px; }
+
+        /* التي سقطت */
+        .fl { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; scroll-margin-top: 76px; } .fl + .fl { margin-top: 12px; } .fl summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 15px; padding: 14px 17px; align-items: center; } .fl summary::-webkit-details-marker { display: none; } .fl summary > u { align-self: stretch; border-radius: 5px; background: var(--c); } .fl summary h2 { font-size: 21px; } .fl summary h2 .en { font-size: 15px; color: var(--ink-soft); font-weight: 600; } .fl summary p { font-size: 16px; color: var(--ink-soft); line-height: 1.7; } .fl summary > i { color: var(--ac); transition: transform .2s; } .fl[open] summary > i { transform: rotate(180deg); } .fl .in2 { padding: 2px 20px 20px; } .fl .facts { margin-top: 0; }
+        .pill { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 15px; color: var(--k); border: 1px solid var(--k); border-radius: 999px; padding: 2px 13px; line-height: 1.8; }
+        .ls { padding: 22px 0; border-top: 1px solid var(--border); display: grid; gap: 14px; } .ls:first-child { border-top: 0; padding-top: 4px; } .ls h2 { font-size: 23px; } .ls h2 i { color: var(--ac); font-size: 18px; width: 30px; } .ls > div > p { font-size: 18px; line-height: 1.95; } @media (min-width: 860px) { .ls { grid-template-columns: 5fr 6fr; gap: 34px; } } .evs { display: grid; gap: 9px; align-content: start; } .evs a { background: var(--surface); border: 1px solid var(--border); border-right: 7px solid var(--c); border-radius: 13px; padding: 10px 15px; } .evs a:hover { border-color: var(--ac-bd); border-right-color: var(--c); } .evs b { font-size: 16.5px; color: var(--ink-strong); } .evs p { font-size: 16.5px; line-height: 1.8; }
+        .qz { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px 19px; } .qz + .qz { margin-top: 11px; } .qz > p { font-size: 18.5px; line-height: 1.85; font-weight: 700; color: var(--ink-strong); } .qz .row { margin-top: 10px; } .qz .a { margin-top: 10px; } .qz .a p { font-size: 17px; line-height: 1.9; margin-top: 7px; } .score { position: sticky; top: 52px; z-index: 5; background: var(--ac-bg); border: 1px solid var(--ac-bd); color: var(--ac); border-radius: 12px; padding: 8px 15px; font-weight: 800; margin-bottom: 13px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+        @media (max-width: 480px) { .vals > div { grid-template-columns: 98px minmax(0, 1fr); } .sign { padding: 20px 18px 18px; } .tagc { width: 136px; } th, td { padding: 8px 9px; font-size: 15px; } .tree { padding-left: 8px; } }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .steps, .tools { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <div id="tabs" class="tabs" role="navigation" aria-label="Brands"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Economy · Brands</footer>
+
+    <!-- الأرقام والفهرس والتبويبات أولًا. وبطاقة العلامة تُحمّل من ملف رفها عند فتحها -->
+    <script src="economy-numbers-brands.js"></script>
+    <script src="brands-shelves.js"></script>
+    <script src="brands-data.js"></script>
+    <script src="brands-index.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const B = window.BRANDS, N = window.ECO_BR, SH = window.BRANDS_SHELVES, NAMES = window.BRANDS_INDEX.NAMES, $ = (id) => document.getElementById(id), view = $('view');
+        const ALL = window.BRANDS_INDEX.CARDS.map(r => ({ id: r[0], ar: r[1], en: r[2], y: r[3], c: r[4], si: r[5], fi: r[6], line: r[7], city: r[8] })), BY = new Map(ALL.map(b => [b.id, b]));
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const few = (n, one, two, some, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`, brandsN = (n) => few(n, 'علامة واحدة', 'علامتان', 'علامات', 'علامة');
+        const LAND = { us: 'أمريكا', sa: 'السعودية', de: 'ألمانيا', fr: 'فرنسا', jp: 'اليابان', kr: 'كوريا الجنوبية', cn: 'الصين', gb: 'بريطانيا', ch: 'سويسرا', it: 'إيطاليا', es: 'إسبانيا', se: 'السويد', dk: 'الدنمارك', nl: 'هولندا', ca: 'كندا', au: 'أستراليا', in: 'الهند', id: 'إندونيسيا', ae: 'الإمارات', qa: 'قطر', kw: 'الكويت', tr: 'تركيا', tw: 'تايوان', ar: 'الأرجنتين', at: 'النمسا', mx: 'المكسيك' };
+        // لون الكتابة على لون العلامة: الأوضح من الأبيض والداكن
+        const lum = (h) => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+        const fg = (h) => 1.05 / (lum(h) + .05) >= 3.6 ? '#ffffff' : '#211d18', paint = (c) => `--c:${c};--fg:${fg(c)}`;
+        const num = (n) => (+n).toLocaleString('en-US', { maximumFractionDigits: n >= 100 ? 0 : n >= 10 ? 1 : 2 }), money = (n) => n >= 1000 ? `${num((n / 1000).toFixed(2))} تريليون` : `${num(n)} مليار`;
+
+        /* ------------------------------ الأرقام ------------------------------ */
+
+        const rows = (k) => N[k].trim().split('\n').map(l => { const r = l.split('|'); return { no: +r[0] || 0, id: r[1], v: +r[2], d: r[3] === undefined || r[3] === '' ? null : +r[3] }; });
+        const T = { bf: rows('BF'), kt: rows('KT'), ib: rows('IB'), ib5: rows('IB5'), bfsa: rows('BFSA'), ktsa: rows('KTSA') }, AT = Object.fromEntries(Object.entries(T).map(([k, l]) => [k, new Map(l.map(r => [r.id, r]))]));
+        const REV = new Map(N.REV.trim().split('\n').map(l => l.split('|')).map(r => [r[0], { v: +r[1], s: N.REVBY[r[2]], of: r[3] }])), KC = { bf: 'var(--bf)', kt: 'var(--kt)', ib: 'var(--ib)', ib5: 'var(--ib)', bfsa: 'var(--bf)', ktsa: 'var(--kt)' };
+        const nm = (id) => NAMES[id] || (id === 'nokia' ? ['نوكيا', 'Nokia', 'fi'] : [id, id, '']), who = (id) => BY.has(id) ? `<a class="lnk" href="#${id}">${esc(nm(id)[0])}</a>` : esc(nm(id)[0]);
+        const marksOf = (id) => ['bf', 'kt', 'ib', 'ib5', 'bfsa', 'ktsa'].filter(k => AT[k].has(id) && !(k === 'bfsa' && AT.bf.has(id))).map(k => ({ k, ...AT[k].get(id) }));
+        const vals = (list) => { const top = Math.max(...list.map(x => x.v)); return `<div class="vals">${list.map(x => `<div style="--k:${x.k2 || KC[x.k]}"><span class="by">${esc(x.by || N.SETS[x.k].ar)}<small>${esc(x.when || N.SETS[x.k].when)}</small></span><span class="b"><i style="width:${(x.v / top * 46).toFixed(1)}%"></i><span>${money(x.v)}</span>${x.no ? `<small>الـ${x.no}</small>` : ''}</span></div>`).join('')}</div>`; };
+
+        /* ------------------------------ النص والتحميل ------------------------------ */
+
+        const PATH = { b: '#', fall: '#fallen/', tab: '#', in: 'in-depth.html#', book: 'books.html#', page: '' };
+        const rich = (t) => esc(t).replace(/\[\[([a-z]+):([^\]|]+)\|([^\]]*)\]\]/g, (m, k, id, s) => k === 'b' && !BY.has(id) ? s : `<a class="lnk" href="${PATH[k]}${id}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        const pts = (l) => `<ul class="pts">${l.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`, loaded = {};
+        const script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        const full = async (b) => { const f = SH[b.si].files[b.fi]; await script(f); return window.BRANDS_FILES[f].find(x => x.id === b.id); };
+
+        const head = (tab, crumb) => {
+            const sep = '<i class="fa-solid fa-chevron-right sep" aria-hidden="true"></i>';
+            $('breadcrumb').innerHTML = `<a href="index.html" title="العودة للمستودع الرئيسي"><i class="fa-solid fa-house"></i> Home</a>${sep}<a href="economy.html">Economy</a>${sep}${crumb ? `<a href="#brands">Brands</a>${sep}<span dir="auto">${esc(crumb)}</span>` : '<span>Brands</span>'}`;
+            $('tabs').innerHTML = B.TABS.map(([id, name, icon]) => `<a href="#${id}"${id === tab ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i>${name}</a>`).join('');
+            const cur = $('tabs').querySelector('[aria-current]'); if (cur) $('tabs').scrollLeft += cur.getBoundingClientRect().left - $('tabs').getBoundingClientRect().left - 16;
+            document.title = `${crumb ? crumb + ' · ' : ''}العلامات التجارية | hejaili.com`;
+        };
+
+        /* ------------------------------ Brands ------------------------------ */
+
+        const tagc = (b) => { const w = Math.max(...b.en.split(/[\s-]/).map(x => x.length)); return `<a class="tagw" href="#${b.id}" title="${esc(b.line)}"><span class="tagc${w > 11 ? ' xl' : w > 9 ? ' lg' : ''}" style="${paint(b.c)}"><b>${esc(b.en)}</b><span>${esc(b.ar)}</span><small>${b.y}م</small></span></a>`; };
+        const item = (b) => `<a href="#${b.id}" style="--c:${b.c}"><span class="sw"></span><span><h3>${esc(b.ar)} <span class="en">${esc(b.en)}</span></h3><p>${esc(b.line)}</p></span></a>`;
+        const hay = (b) => b.h || (b.h = fold([b.ar, b.en, b.line, b.city, b.y, SH[b.si].ar].join(' ')));
+        const LIVE = SH.map((s, i) => ({ ...s, n: ALL.filter(b => b.si === i) })).filter(s => s.n.length);
+        let q = '';
+        const shelves = () => { const w = fold(q).split(' ').filter(Boolean); if (w.length) { const hit = ALL.filter(b => w.every(x => hay(b).includes(x))); return hit.length ? `<p class="soft" style="margin-top:12px">${brandsN(hit.length)}</p><div class="list">${hit.map(item).join('')}</div>` : `<p class="none">لا علامة بهذا الاسم بين البطاقات. جرّب بلدها أو رفها، أو ابحث عنها في <a class="lnk" href="#rankings">التصنيفات</a>.</p>`; } return LIVE.map(s => `<section class="shelf"><header><h2><i class="fa-solid ${s.i}" aria-hidden="true"></i>${esc(s.ar)}</h2><span>${esc(s.x)}</span><a href="#shelf/${s.id}">${brandsN(s.n.length)}</a></header><div class="rail">${s.n.map(tagc).join('')}</div></section>`).join(''); };
+        const rails = () => document.querySelectorAll('.rail').forEach(r => r.style.setProperty('--rw', r.scrollWidth + 'px'));
+        const home = () => {
+            head('brands'); const ex = N.EX.rows.split(',').map(r => r.split(' '));
+            view.innerHTML = `<header class="head"><h1>العلامات التجارية</h1><p>${rich(B.INTRO)}</p></header>
+                <div class="three">${B.THREE.map(t => `<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div>
+                <div class="tw ex"><table><thead><tr><th>بمليارات الدولارات</th><th>قيمة العلامة</th><th>القيمة السوقية</th><th>الإيراد</th></tr></thead><tbody>${ex.map(([id, mv]) => `<tr><th scope="row">${who(id)}</th><td>${num(AT.bf.get(id).v)}</td><td>${num(mv)}</td><td>${num(REV.get(id).v)}</td></tr>`).join('')}</tbody></table></div>
+                <p class="soft" style="margin-top:8px">قيمة العلامة تقدير ${N.SETS.bf.ar} (${N.SETS.bf.when}). والقيمة السوقية والإيراد من ${N.EX.by} (${N.EX.y}).</p>
+                <div class="tools"><input class="in" id="q" type="search" placeholder="ابحث باسم العلامة أو مدينتها أو سنتها" aria-label="بحث في العلامات" value="${esc(q)}"></div><div id="sh">${shelves()}</div>`; rails();
+        };
+        const shelf = (id) => { const s = LIVE.find(x => x.id === id); if (!s) return home(); head('brands', s.ar); view.innerHTML = `<header class="head"><h1>${esc(s.ar)}</h1><p>${esc(s.x)}. ${brandsN(s.n.length)}.</p></header><div class="scroll">${LIVE.map(x => `<a class="btn" href="#shelf/${x.id}" aria-pressed="${x.id === id}"><i class="fa-solid ${x.i}"></i>${esc(x.ar)}</a>`).join('')}</div><div class="list">${s.n.map(item).join('')}</div>`; };
+
+        /* ------------------------------ البطاقة ------------------------------ */
+
+        const revOf = (b, x) => { const r = REV.get(b.id); return r ? `${num(r.v)} ${r.s.u}${r.of ? `، وهو إيراد ${r.of.replace(/ المالكة$/, '')}` : ''}. ${r.s.y}، رقم ${r.s.k} من ${r.s.by}` : x.norev; };
+        const brand = async (b) => {
+            head('brands', b.ar); view.innerHTML = '<p class="wait">…</p>'; let x; try { x = await full(b); } catch (e) { view.innerHTML = '<p class="none">تعذر التحميل. تحقق من الاتصال ثم أعد المحاولة.</p><div class="row" style="justify-content:center"><button class="btn" data-do="again">إعادة المحاولة</button></div>'; return; }
+            if (now() !== b.id) return; const m = marksOf(b.id), g = B.GRADE[x.sg], l = LIVE.find(s => s.id === SH[b.si].id).n, i = l.indexOf(b), pv = l[i - 1], nx = l[i + 1], h = (ic, t) => `<h2><i class="fa-solid ${ic}" aria-hidden="true"></i>${t}</h2>`;
+            view.innerHTML = `<article class="one"><header class="sign" style="${paint(b.c)}"><span class="en">${esc(b.en)}</span><h1>${esc(b.ar)}</h1><p>${esc(b.line)}</p></header>
+                <dl class="facts"><div><dt>البداية</dt><dd>${b.y}م، ${esc(b.city)}</dd></div><div><dt>المؤسس</dt><dd>${rich(x.who)}</dd></div><div><dt>المنتج الأول</dt><dd>${rich(x.first)}</dd></div><div><dt>من يملكها اليوم؟</dt><dd>${rich(x.own)}</dd></div><div class="w"><dt>الاسم</dt><dd>${rich(x.name)}</dd></div><div class="w"><dt>الإيراد السنوي</dt><dd>${rich(revOf(b, x))}</dd></div></dl>
+                <div class="txt">${h('fa-ranking-star', 'قيمة العلامة في التصنيفات')}${m.length ? vals(m) + `<p class="soft">بالدولار، وكلها تقديرات. ${m.length > 1 ? 'ولماذا تختلف؟ ' : ''}<a class="lnk" href="#rankings">اقرأ طريقة كل تصنيف</a>.</p>` : '<p>لم نجدها في القوائم التي راجعناها. وهذا لا يعني ضعفها: فالقوائم تحتاج حسابات منشورة، وكثير من الشركات العائلية لا تنشرها.</p>'}
+                ${h('fa-seedling', 'كيف بدأت؟')}${x.story.map(p => `<p>${rich(p)}</p>`).join('')}<span class="gr" style="--k:${g[2]}"><i class="fa-solid ${g[0]}"></i>القصة ${g[1]}</span>
+                ${h('fa-bolt', 'سر القوة')}${pts(x.str)}
+                ${h('fa-wrench', 'أكبر خطأ')}<div class="pair"><div><h3>ماذا حدث؟</h3><p>${rich(x.err[0])}</p></div><div><h3>كيف عولج؟</h3><p>${rich(x.err[1])}</p></div></div>
+                ${h('fa-shapes', 'الشعار')}<p>${rich(x.logo)}</p>
+                ${h('fa-gavel', 'نقد وقضايا')}${pts(x.crit)}
+                ${h('fa-face-smile', 'طرفة')}<p>${rich(x.fun)}</p>
+                ${h('fa-location-dot', b.si === 0 ? 'حضورها في البلد' : 'في السعودية')}<p>${rich(x.sa)}</p>
+                ${h('fa-timeline', 'خط الزمن')}<div class="tl">${x.tl.map(t => `<div><b>${esc(t[0])}</b><span>${rich(t[1])}</span></div>`).join('')}</div>
+                ${x.see ? `<p class="soft">اقرأ أيضًا: ${x.see.map(s => rich(`[[${s[0]}|${s[1]}]]`)).join('، ')}</p>` : ''}</div>
+                <div class="steps">${pv ? `<a class="btn" href="#${pv.id}"><i class="fa-solid fa-arrow-right"></i>${esc(pv.ar)}</a>` : '<span></span>'}${nx ? `<a class="btn" href="#${nx.id}">${esc(nx.ar)}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ Rankings ------------------------------ */
+
+        let pick = 'google', lst = 'bf', fq = '', more = false;
+        const ids3 = [...new Set(['bf', 'kt', 'ib'].flatMap(k => T[k].map(r => r.id)))], sum3 = (id) => ['bf', 'kt', 'ib'].reduce((s, k) => s + (AT[k].has(id) ? 101 - AT[k].get(id).no : 0), 0); ids3.sort((a, b) => sum3(b) - sum3(a));
+        const big = () => { const w = fold(fq), l = ids3.filter(id => !w || fold(nm(id).join(' ') + ' ' + (LAND[nm(id)[2]] || '')).includes(w)), cut = w || more ? l : l.slice(0, 30), cell = (k, id) => AT[k].has(id) ? `<td><b>${AT[k].get(id).no}</b> <small>${num(AT[k].get(id).v)}</small></td>` : '<td class="z">—</td>'; return `<div class="tw"><table><thead><tr><th>العلامة</th><th>Brand Finance</th><th>Kantar</th><th>Interbrand</th></tr></thead><tbody>${cut.map(id => `<tr><th scope="row">${who(id)}<br><small>${LAND[nm(id)[2]] || ''}${nm(id)[3] ? '، خمر أو تبغ' : ''}</small></th>${['bf', 'kt', 'ib'].map(k => cell(k, id)).join('')}</tr>`).join('')}</tbody></table></div>${cut.length ? '' : '<p class="none">لا علامة بهذا الاسم في القوائم الثلاث.</p>'}${cut.length < l.length ? `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-do="more">أظهر القائمة كلها (${l.length})</button></div>` : ''}`; };
+        const cmp = () => { const m = marksOf(pick); return m.length ? vals(m) + (m.filter(x => ['bf', 'kt', 'ib'].includes(x.k)).length > 1 ? (() => { const v = m.filter(x => ['bf', 'kt', 'ib'].includes(x.k)).map(x => x.v), r = Math.max(...v) / Math.min(...v); return `<p class="soft" style="margin-top:10px">أعلى تقدير يبلغ <b>${r.toFixed(1)}</b> ضعف أدناها.</p>`; })() : '') : ''; };
+        const rankings = () => {
+            head('rankings', 'Rankings'); const three = ids3.filter(id => ['bf', 'kt', 'ib'].every(k => AT[k].has(id))), gap = three.map(id => { const v = ['bf', 'kt', 'ib'].map(k => [k, AT[k].get(id).v, AT[k].get(id).no]).sort((a, b) => b[1] - a[1]); return { id, v, r: v[0][1] / v[2][1] }; }).sort((a, b) => b.r - a.r).slice(0, 6), old = N.OLD.rows.split(',').map(r => r.split(' ')), ten = N.TEN.rows.split(',').map(r => r.split(' ')), cl = (id) => BY.has(id) ? BY.get(id).c : '#b9b0a0';
+            view.innerHTML = `<header class="head"><h1>التصنيفات الثلاثة</h1><p>ثلاث جهات تقدّر قيمة العلامات كل سنة، ولا تتفق. هذه أوائلها جنبًا إلى جنب، ثم طريقة كل منها، ولماذا تختلف.</p></header>
+                <div class="row seg">${['bf', 'kt', 'ib'].map(k => `<button class="btn" data-l="${k}" aria-pressed="${k === lst}">${N.SETS[k].ar}</button>`).join('')}</div>
+                <div class="tri pick">${['bf', 'kt', 'ib'].map(k => `<section class="rk${k === lst ? ' on' : ''}" data-k="${k}" style="--k:${KC[k]}"><h3>${N.SETS[k].full}</h3><p class="soft" style="margin:0">${N.SETS[k].when}، بمليارات الدولارات، ${N.SETS[k].k}</p><ol>${T[k].slice(0, 15).map(r => `<li><span>${r.no}</span><span>${who(r.id)}</span><span>${num(r.v)}</span></li>`).join('')}</ol></section>`).join('')}</div>
+                <section class="bit"><h2>كيف تحسب كل جهة؟</h2><div class="tri">${B.METHODS.map(m => `<section class="rk" style="--k:${KC[m.k]}"><h3>${m.ar}</h3><p class="q">${m.q}</p><p>${m.x}</p></section>`).join('')}</div></section>
+                <section class="bit"><h2>لماذا تختلف؟</h2><div class="three" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr))">${B.WHY.map(w => `<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('')}</div>
+                    <h3 style="margin:22px 0 8px;font-size:19px">قارن علامة بين القوائم</h3><div class="panel"><select class="in" id="pick" aria-label="اختر علامة">${ids3.filter(id => marksOf(id).length > 1).sort((a, b) => nm(a)[0].localeCompare(nm(b)[0], 'ar')).map(id => `<option value="${id}"${id === pick ? ' selected' : ''}>${esc(nm(id)[0])}</option>`).join('')}</select><div id="cmp" style="margin-top:14px">${cmp()}</div></div>
+                    <h3 style="margin:22px 0 8px;font-size:19px">أكثر ما اختلفت فيه</h3><div class="tw"><table><thead><tr><th>العلامة</th><th>الأعلى</th><th>الأدنى</th><th>الفرق</th></tr></thead><tbody>${gap.map(g => `<tr><th scope="row">${who(g.id)}</th><td>${num(g.v[0][1])} <small>${N.SETS[g.v[0][0]].ar}</small></td><td>${num(g.v[2][1])} <small>${N.SETS[g.v[2][0]].ar}</small></td><td>${num(g.r.toFixed(1))} ضعف</td></tr>`).join('')}</tbody></table></div></section>
+                <section class="bit" id="saudi"><h2>${B.SAUDI[0]}</h2><p class="soft" style="color:var(--ink);font-size:18px;line-height:1.95;max-width:46em">${B.SAUDI[1]}</p><div class="tri" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">${['bfsa', 'ktsa'].map(k => `<section class="rk" style="--k:${KC[k]}"><h3>${N.SETS[k].full}</h3><p class="soft" style="margin:0">${N.SETS[k].when}، بمليارات الدولارات</p><ol>${T[k].map(r => `<li><span>${r.no || ''}</span><span>${who(r.id)}</span><span>${num(r.v)}${r.d === null ? '' : ` <small style="color:${r.d < 0 ? '#a02c2c' : '#1f6b42'};direction:ltr;unicode-bidi:isolate">${r.d > 0 ? '+' : ''}${r.d}%</small>`}</span></li>`).join('')}</ol></section>`).join('')}</div><p class="soft" style="margin-top:8px">ما لا رتبة أمامه في القائمة الأولى ذُكرت قيمته في إعلانها ولم تُذكر رتبته.</p></section>
+                <section class="bit"><h2>أوائل Kantar في عشرين سنة</h2><p class="soft">أول خمس علامات كل سنة. لاحظ خروج جنرال إلكتريك والمشروبات والاتصالات، ودخول الشرائح.</p><div class="tw" style="margin-top:8px"><table class="years"><thead><tr><th>السنة</th>${[1, 2, 3, 4, 5].map(i => `<th>${i}</th>`).join('')}</tr></thead><tbody>${Object.entries(N.LEAD).reverse().map(([y, v]) => `<tr><th scope="row">${y}</th>${v.split(' ').map(id => `<td><span class="chip" style="--c:${cl(id)}">${who(id)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+                <section class="bit"><h2>أين ذهبت علامات سنة ${N.OLD.y}م؟</h2><p class="soft">أول عشر في أول قائمة كبيرة لـInterbrand، ومكانها في قائمة ${N.SETS.ib.y}م.</p><div class="tw" style="margin-top:8px"><table><thead><tr><th>سنة ${N.OLD.y}م</th><th>القيمة</th><th>سنة ${N.SETS.ib.y}م</th></tr></thead><tbody>${old.slice(0, 10).map((r, i) => { const n = AT.ib.get(r[0]), p = AT.ib5.get(r[0]); return `<tr><th scope="row">${i + 1}. ${r[0] === 'nokia' ? '<a class="lnk" href="#fallen/nokia">نوكيا</a>' : who(r[0])}</th><td>${num((r[1] / 1000).toFixed(1))}</td><td>${n ? `الـ${n.no} <small>${num(n.v)}</small>` : p ? `خارج الخمسين الأولى <small>(الـ${p.no} سنة 2025م)</small>` : r[0] === 'ge' ? 'انقسمت ثلاث شركات' : 'خارج الخمسين الأولى'}</td></tr>`; }).join('')}</tbody></table></div></section>
+                <section class="bit"><h2>عشر سنوات عند Brand Finance</h2><p class="soft">أول عشرين سنة ${N.TEN.y}م، وأين صارت.</p><div class="tw" style="margin-top:8px"><table><thead><tr><th>العلامة</th><th>${N.TEN.y}م</th><th>${N.SETS.bf.y}م</th><th>تغيّر الرتبة</th></tr></thead><tbody>${ten.slice(0, 20).map(r => { const n = AT.bf.get(r[1]), d = n ? r[0] - n.no : 0; return `<tr><th scope="row">${who(r[1])}</th><td>الـ${r[0]} <small>${num(r[2])}</small></td><td>${n ? `الـ${n.no} <small>${num(n.v)}</small>` : '—'}</td><td style="color:${d > 0 ? '#1f6b42' : d < 0 ? '#a02c2c' : 'inherit'}">${d > 0 ? `صعدت ${d}` : d < 0 ? `نزلت ${-d}` : 'ثابتة'}</td></tr>`; }).join('')}</tbody></table></div></section>
+                <section class="bit"><h2>القوائم كاملة</h2><p class="soft">الرتبة، وبجانبها القيمة بمليارات الدولارات. وقائمة Interbrand هنا أولها خمسون.</p><div class="tools" style="margin-top:8px"><input class="in" id="fq" type="search" placeholder="اسم العلامة أو بلدها" aria-label="بحث في القوائم" value="${esc(fq)}"></div><div id="big" style="margin-top:10px">${big()}</div></section>`;
+        };
+
+        /* ------------------------------ بقية التبويبات ------------------------------ */
+
+        let oq = '';
+        const groups = () => { const w = fold(oq), L = B.OWNERS.map((g, i) => ({ g, i, hit: !w || fold([g.ar, g.en, ...g.subs.flat()].join(' ')).includes(w) })).filter(x => x.hit); let k = ''; return L.map(({ g }) => `${g.k !== k ? (k = g.k, `<h2 style="font-size:20px;margin:22px 0 9px">${g.k}</h2>`) : ''}<details class="own"${w ? ' open' : ''}><summary><span><b>${esc(g.ar)}</b> <small><span class="en">${esc(g.en)}</span>، ${LAND[g.cc] || ''}</small></span><span class="n" style="margin-right:auto">${brandsN(g.subs.length)}</span><i class="fa-solid fa-chevron-down" style="margin-right:0"></i></summary><ul class="tree">${g.subs.map(s => `<li>${BY.has(s[2]) ? `<a class="lnk" href="#${s[2]}">${esc(s[0])}</a>` : esc(s[0])} <span class="en">${esc(s[1])}</span></li>`).join('')}</ul></details>`).join('') || '<p class="none">ليست في المجموعات المكتوبة.</p>'; };
+        const owners = () => { head('owners', 'Who Owns Whom'); view.innerHTML = `<div class="one"><header class="head"><h1>من يملك من؟</h1><p>أسماء تتنافس على الرف، وصاحبها واحد. اضغط على المجموعة لتفتح شجرتها.</p></header><input class="in" id="oq" type="search" placeholder="اكتب علامة لتعرف صاحبها" aria-label="بحث في المجموعات" value="${esc(oq)}"><div id="gr">${groups()}</div><p class="soft" style="margin-top:12px">${B.OWNERS_NOTE}</p>
+            <section class="bit"><h2>يظنها الناس من بلد، وهي من آخر</h2><div class="tw"><table><thead><tr><th>العلامة</th><th>يُظن أنها</th><th>الحقيقة</th></tr></thead><tbody>${B.FOREIGN.map(f => `<tr><th scope="row">${esc(f[0])}</th><td>${esc(f[1])}</td><td>${rich(f[2])}</td></tr>`).join('')}</tbody></table></div></section></div>`; };
+        const fallen = (id) => { head('fallen', 'The Fallen'); view.innerHTML = `<div class="one"><header class="head"><h1>علامات سقطت</h1><p>متى كانت القمة؟ وما القرار الخطأ؟ وهل سقطت بسببه وحده كما يُروى؟</p></header>${B.FALLEN.map(f => { const v = B.VERDICT[f.v]; return `<details class="fl" id="f-${f.id}" style="--c:${f.c}"${f.id === id ? ' open' : ''}><summary><u></u><span><h2>${f.ar} <span class="en">${f.en}</span></h2><p>${rich(f.end)}</p></span><i class="fa-solid fa-chevron-down"></i></summary><div class="in2 txt"><dl class="facts"><div><dt>البداية</dt><dd>${f.born}</dd></div><div><dt>القمة</dt><dd>${f.peak}</dd></div></dl><h2 style="margin-top:18px;font-size:20px">القرار الخطأ</h2><p>${rich(f.wrong)}</p><h2 style="margin-top:18px;font-size:20px">هل سقطت بسببه وحده؟</h2><p>${rich(f.told)}</p><p>${rich(f.only)}</p><span class="pill" style="--k:${v[1]}">${v[0]}</span><h2 style="margin-top:18px;font-size:20px">أين هي اليوم؟</h2><p>${rich(f.now)}</p></div></details>`; }).join('')}</div>`; if (id && $('f-' + id)) requestAnimationFrame(() => $('f-' + id).scrollIntoView()); };
+        const lessons = () => { head('lessons', 'Lessons'); view.innerHTML = `<header class="head"><h1>كيف تُبنى العلامة؟</h1><p>سبعة دروس، ولكل درس شاهدان من البطاقات.</p></header>${B.LESSONS.map(l => `<section class="ls"><div><h2><i class="fa-solid ${l.i}" aria-hidden="true"></i>${l.ar}</h2><p>${rich(l.x)}</p></div><div class="evs">${l.ev.map(([id, t]) => { const b = BY.get(id); return `<a href="#${id}" style="--c:${b.c}"><b>${esc(b.ar)}</b><p>${esc(t)}</p></a>`; }).join('')}</div></section>`).join('')}`; };
+        let said = {};
+        const score = () => { const k = Object.keys(said), ok = k.filter(i => said[i] === B.TRUE[i][1]).length; return `<span>${k.length ? `أصبت ${ok} من ${k.length}` : 'احكم قبل أن تقرأ'}</span>${k.length ? '<button class="btn" data-do="reset" style="min-height:36px">من جديد</button>' : ''}`; };
+        const claim = (t, i) => { const s = said[i], m = B.MARKS[t[1]]; return `<p>${esc(t[0])}</p>${s ? `<div class="a"><span class="pill" style="--k:${m[1]}">${m[0]}</span> <span class="soft">${s === t[1] ? 'أصبت' : `قلت: ${B.MARKS[s][0]}`}</span><p>${rich(t[2])}</p></div>` : `<div class="row">${['t', 'p', 'f'].map(k => `<button class="btn" data-q="${i}" data-a="${k}">${B.MARKS[k][0]}</button>`).join('')}</div>`}`; };
+        const truth = () => { head('true', 'True or Not?'); view.innerHTML = `<div class="one"><header class="head"><h1>صحيحة أم لا؟</h1><p>قصص مشهورة عن العلامات، تتكرر في الكتب والمقاطع. منها ما صح، ومنها ما زيد فيه، ومنها ما لا أصل له.</p></header><div class="score" id="sc">${score()}</div>${B.TRUE.map((t, i) => `<section class="qz" id="t-${i}">${claim(t, i)}</section>`).join('')}</div>`; };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const now = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+        const go = () => {
+            const h = now(), [a, b] = h.split('/'); window.scrollTo(0, 0);
+            if (BY.has(h)) return brand(BY.get(h)); if (a === 'shelf') return shelf(b); if (a === 'rankings') { rankings(); if (b && $(b)) $(b).scrollIntoView(); return; } if (a === 'owners') return owners(); if (a === 'fallen') return fallen(b); if (a === 'lessons') return lessons(); if (a === 'true') return truth(); home();
+        };
+        view.addEventListener('input', (e) => { const t = e.target; if (t.id === 'q') { q = t.value; $('sh').innerHTML = shelves(); rails(); } else if (t.id === 'fq') { fq = t.value; $('big').innerHTML = big(); } else if (t.id === 'oq') { oq = t.value; $('gr').innerHTML = groups(); } else if (t.id === 'pick') { pick = t.value; $('cmp').innerHTML = cmp(); } });
+        view.addEventListener('click', (e) => {
+            const t = e.target.closest('button'); if (!t) return;
+            if (t.dataset.l) { lst = t.dataset.l; view.querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', x === t)); view.querySelectorAll('.tri.pick > .rk').forEach(x => x.classList.toggle('on', x.dataset.k === lst)); }
+            else if (t.dataset.q) { const i = +t.dataset.q; said[i] = t.dataset.a; $('t-' + i).innerHTML = claim(B.TRUE[i], i); $('sc').innerHTML = score(); }
+            else if (t.dataset.do === 'more') { more = true; $('big').innerHTML = big(); } else if (t.dataset.do === 'again') go(); else if (t.dataset.do === 'reset') { said = {}; truth(); window.scrollTo(0, 0); }
+        });
+        addEventListener('hashchange', go); addEventListener('resize', rails); go();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

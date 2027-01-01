@@ -419,6 +419,19 @@
                 ...[['map', 'خارطة المنظمات الاقتصادية', 'اختر منظمة فترى أعضاءها، أو دولة فترى منظماتها'], ['versus', 'مقارنة منظمتين', 'المشترك والمنفرد من الأعضاء']].map(([id, ar, sum]) => ({ id, ar, kind: 'أداة', sum }))
             ]; } },
 
+        // العلامات التجارية: البطاقات من ملفات رفوفها، ومعها التي سقطت والتبويبات. والرف الجديد يدخل من brands-shelves.js بلا تعديل هنا
+        { key: 'brands', ar: 'العلامات التجارية', en: 'Brands', group: 'other', page: 'brands.html', kind: 'علامة تجارية', late: true, files: ['economy-numbers-brands.js', 'brands-shelves.js', 'brands-data.js', 'brands-index.js'],
+            units: (w) => { const B = w.BRANDS, done = new Set(w.BRANDS_INDEX.CARDS.map(r => `${r[5]}/${r[6]}`)); return [
+                ...w.BRANDS_SHELVES.flatMap((s, si) => s.files.filter((f, fi) => done.has(`${si}/${fi}`)).map(f => ({ files: [f], cards: (w) => w.BRANDS_FILES[f].map(b => ({ id: b.id, ar: b.ar, en: b.en, sum: b.line, years: [[b.y, `بداية ${b.ar}`], ...b.tl.filter(t => /^\d{4}م$/.test(t[0])).map(t => [t[0], `${b.ar}: ${t[1]}`])], body: { city: b.city, line: b.line, name: b.name, who: b.who, first: b.first, own: b.own, story: b.story, str: b.str, err: b.err, logo: b.logo, crit: b.crit, fun: b.fun, sa: b.sa, tl: b.tl } })) }))),
+                { files: [], cards: () => [
+                    ...B.FALLEN.map(f => ({ id: 'fallen/' + f.id, ar: 'سقوط ' + f.ar, en: f.en, aka: [f.ar], kind: 'علامة سقطت', sum: f.end, body: [f.born, f.peak, f.end, f.wrong, f.told, f.only, f.now] })),
+                    { id: 'rankings', ar: 'تصنيفات العلامات التجارية', en: 'Brand Rankings', kind: 'باب', sum: 'Brand Finance وKantar وInterbrand جنبًا إلى جنب، ولماذا تختلف', body: [B.METHODS, B.WHY, B.SAUDI] },
+                    { id: 'owners', ar: 'من يملك من؟', en: 'Who Owns Whom', kind: 'باب', sum: 'المجموعات الكبرى وعلاماتها، وعلامات يظنها الناس من بلد وهي من آخر', body: [B.OWNERS.map(g => [g.ar, g.en, g.subs.map(s => [s[0], s[1]])]), B.FOREIGN] },
+                    { id: 'lessons', ar: 'كيف تُبنى العلامة التجارية؟', kind: 'باب', sum: 'الاسم والشعار والثقة والتجربة والأزمات، ولكل درس شاهدان', body: B.LESSONS.map(l => [l.ar, l.x, l.ev.map(e => e[1])]) },
+                    { id: 'true', ar: 'قصص العلامات: صحيحة أم لا؟', en: 'True or Not?', kind: 'أداة', sum: 'قصص مشهورة عن العلامات: ما صح، وما بولغ فيه، وما لا أصل له', body: B.TRUE.map(t => [t[0], t[2]]) }
+                ] }
+            ]; } },
+
         // الأفلام والمسلسلات والوثائقيات: في الفهرس العنوان والسطر والمخرج. وبطاقة العمل تُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في screen-data.js بلا تعديل هنا
         { key: 'screen', ar: 'الأفلام والمسلسلات والوثائقيات', en: 'Movies & Series', group: 'other', page: 'screen.html', kind: 'فيلم', late: true, files: ['screen-data.js'],
             units: (w) => { const S = w.SCREEN; return [
