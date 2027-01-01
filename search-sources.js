@@ -450,6 +450,14 @@
                 ...[['grow', 'كيف يتراكم الدين؟ (محاكاة)', 'غيّر الدين والعجز والفائدة والنمو والتضخم وانظر إلى ثلاثين سنة'], ['map', 'خارطة الديون', 'الدول ملونة بالدين إلى الناتج'], ['compare', 'مقارنة ديون دولتين', 'كل رقم بجانب نظيره منذ سنة 2000م'], ['table', 'جدول ديون الدول', 'الدين إلى الناتج والمبلغ ونصيب الفرد والفائدة']].map(([id, ar, sum]) => ({ id: 'tool/' + id, ar, kind: 'أداة', sum }))
             ]; } },
 
+        // الأزمات: الأقسام والبطاقات والأدوات، وcheck يقف عند رقم مطلوب غير موجود أو رابط داخلي مكسور
+        { key: 'crises', ar: 'الأزمات الاقتصادية', en: 'Crises', group: 'other', page: 'crises.html', kind: 'أزمة اقتصادية', late: true, files: ['economy-numbers-crises.js', 'crises-data.js', 'crises-cases.js', 'crises-modern.js', 'crises-more.js'],
+            cards: (w) => { const C = w.CRISES, V = w.ECO_CRI.V; C.check(w.ECO_CRI); const said = (v) => typeof v === 'string' ? v.replace(/\{\{([^}]+)\}\}/g, (m, k) => V[k] ? V[k].v + (V[k].u || '') : '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).filter(x => typeof x !== 'number').map(said) : ''; return [
+                ...C.cases.map(c => ({ id: 'case/' + c.id, ar: c.ar, en: c.en, sum: said(c.line), years: [[c.y, c.ar]], names: c.tale ? [[c.tale[0], 'قصة في الأزمات']] : [], body: said([c.h, c.facts, c.before, c.spark, c.worst || '', c.lost, c.won, c.end, c.after, c.two || '', c.tale || '', (c.myth || []).map(m => m.slice(0, 2))]) })),
+                ...C.chapters.map(c => ({ id: c.id, ar: c.ar, kind: 'قسم في الأزمات', sum: c.one, years: c.body.flatMap(b => b.time || []).map(t => [t[0], t[1]]), names: c.body.filter(b => b.story).map(b => [b.story[0], 'قصة في الأزمات']), body: said(c.body) })),
+                ...[['drops', 'كم هبط؟ وكم احتاج ليعود؟', 'هبوط الأسواق وعودتها بمقياس واحد'], ['compare', 'مقارنة أزمتين', 'ما اشتركتا فيه وما افترقتا'], ['back', 'حساب العودة بعد الهبوط', 'كم يجب أن يرتفع الثمن ليعود؟']].map(([id, ar, sum]) => ({ id: 'tool/' + id, ar, kind: 'أداة', sum }))
+            ]; } },
+
         // الأفلام والمسلسلات والوثائقيات: في الفهرس العنوان والسطر والمخرج. وبطاقة العمل تُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في screen-data.js بلا تعديل هنا
         { key: 'screen', ar: 'الأفلام والمسلسلات والوثائقيات', en: 'Movies & Series', group: 'other', page: 'screen.html', kind: 'فيلم', late: true, files: ['screen-data.js'],
             units: (w) => { const S = w.SCREEN; return [
