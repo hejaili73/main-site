@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>الديون | hejaili.com</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Warm, low-glare reading palette (light) ===== */
+        :root {
+            --page-bg: #f4efe6;
+            --surface: #fdfbf6;
+            --surface-alt: #f9f5ec;
+            --ink: #3f3a33;
+            --ink-strong: #2c2823;
+            --ink-soft: #6b645a;
+            --border: #e7e0d3;
+            --border-strong: #d8cfbe;
+            --shadow: rgba(80, 60, 30, 0.12);
+            --bg-wash: 0.55;
+
+            /* Category panels — colored borders & headings (surface is unified) */
+            --panel-rose: #fbe1e1;    --bd-rose: #f3cccc;    --tx-rose: #9f1239;
+            --panel-amber: #f9eccf;   --bd-amber: #efdcb0;   --tx-amber: #92400e;
+            --panel-indigo: #e4e4f6;  --bd-indigo: #cdcdee;  --tx-indigo: #3730a3;
+            --panel-emerald: #d9efe2; --bd-emerald: #bfe3cf; --tx-emerald: #065f46;
+            --panel-fuchsia: #f7e2f4; --bd-fuchsia: #eecbe9; --tx-fuchsia: #86198f;
+            --panel-sky: #ddeefb;     --bd-sky: #c3dff5;     --tx-sky: #075985;
+            --panel-purple: #eee2f8;  --bd-purple: #ddc9f0;  --tx-purple: #6b21a8;
+            --panel-slate: #efe9db;   --bd-slate: #ddd5c6;   --tx-slate: #334155;
+            --panel-blue: #e6f1fb;    --bd-blue: #cfe2f5;
+            --panel-orange: #fbe8d5;  --bd-orange: #f3d3ac;  --tx-orange: #9a3412;
+            --panel-violet: #e9e5fa;  --bd-violet: #d4ccf3;  --tx-violet: #5b21b6;
+            --panel-teal: #d4eeea;    --bd-teal: #b3e0d9;    --tx-teal: #115e59;
+            --inner: rgba(255,255,255,0.5);
+
+            /* Visited country highlight */
+            --visited-bg: #dcefe0;     --visited-bd: #57b27a;   --visited-tx: #1f6b42;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000');
+        }
+        #dynamic-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--page-bg);
+            opacity: var(--bg-wash);
+            mix-blend-mode: multiply;
+        }
+        /* ===== الديون ===== */
+        :root { --ac: #8C3422; --ac-bg: #F6E1DC; --ac-bd: #E6BFB5; --aya: #1f5b43; --k1: #3f51c4; --k2: #b87a00; --k3: #1787a8; --k4: #d0562f; --k5: #14865a; }
+        html { color-scheme: light; scroll-padding-top: 76px; }
+        * { box-sizing: border-box; margin: 0; } button, input, select { font: inherit; color: inherit; } a { color: inherit; text-decoration: none; } [hidden] { display: none !important; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+        nav { background: rgba(253, 251, 246, .95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px var(--shadow); } nav > .wrap { padding-top: 12px; padding-bottom: 12px; }
+        #breadcrumb { font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } #breadcrumb a:hover { color: var(--ac); } #breadcrumb i.sep { font-size: 10px; opacity: .6; }
+        main.wrap { flex: 1 0 auto; padding-top: 22px; padding-bottom: 60px; } footer { background: var(--surface); border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+        .ar { direction: rtl; text-align: right; font-family: 'Tajawal', 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink-strong); line-height: 1.5; font-weight: 800; text-wrap: balance; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 18px; scrollbar-width: none; justify-content: safe center; } .tabs::-webkit-scrollbar, .scroll::-webkit-scrollbar { display: none; }
+        .tabs a { color: var(--ink-soft); border: 1px solid transparent; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; } .tabs a:hover { background: var(--surface-alt); } .tabs a[aria-current="page"] { background: var(--ac-bg); border-color: var(--ac-bd); color: var(--ac); }
+        .btn { background: var(--surface); border: 1px solid var(--border-strong); min-height: 44px; border-radius: 12px; padding: 0 15px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: 'Tajawal', 'Inter', sans-serif; color: var(--ink); line-height: 1.5; }
+        .btn:hover { border-color: var(--ac); background: var(--surface-alt); } .btn[aria-pressed="true"], .btn[aria-current] { background: var(--ac-bg); border-color: var(--ac); color: var(--ac); } .btn i { font-size: 14px; } .btn.full { background: var(--ac); border-color: var(--ac); color: #fffaf0; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; } .scroll > * { flex: none; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, path:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+        .lnk { color: var(--ac); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ac-bd); } .lnk:hover { text-decoration-color: currentColor; }
+        .panel { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); padding: 18px 20px; box-shadow: 0 1px 3px var(--shadow); }
+        .in { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 13px; font: 600 16px 'Tajawal', 'Inter', sans-serif; }
+        label.f { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); } label.f .in { margin-top: 5px; color: var(--ink-strong); font-size: 18px; }
+        .none, .wait { text-align: center; padding: 34px 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; }
+
+        /* الواجهة: مربع لناتج السنة، والدين يملؤه أو يفيض عنه */
+        .hero { display: grid; gap: 22px; align-items: end; padding: 14px 0 26px; } .hero h1 { font-size: clamp(38px, 8vw, 62px); line-height: 1.2; } .hero p { font-size: 18px; line-height: 1.9; color: var(--ink); margin-top: 8px; max-width: 34em; }
+        .cubes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; } .cubes a { text-align: center; padding: 6px 2px; border-radius: 12px; } .cubes a:hover { background: var(--surface-alt); } .cubes svg { display: block; width: 100%; max-width: 104px; height: auto; margin: 0 auto 6px; } .cubes b { display: block; font-size: 17px; color: var(--ink-strong); font-variant-numeric: tabular-nums; } .cubes span { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; display: block; }
+        .cap, .hero p.cap { font-size: 15px; line-height: 1.8; color: var(--ink-soft); margin-top: 8px; } @media (min-width: 920px) { .hero { grid-template-columns: 5fr 6fr; gap: 44px; padding-bottom: 34px; } }
+        .grp { margin-top: 26px; } .grp h2 { font-size: 20px; margin-bottom: 10px; } .chs { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; } @media (min-width: 760px) { .chs { grid-template-columns: 1fr 1fr; } .chs > a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+        .chs a { background: var(--surface); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; } .chs a:hover { background: #fffdf7; } .chs .ic { width: 42px; height: 42px; border-radius: 50%; background: var(--ac-bg); border: 1px solid var(--ac-bd); color: var(--ac); display: grid; place-items: center; font-size: 16px; flex: none; margin-top: 2px; } .chs h3 { font-size: 18.5px; line-height: 1.5; } .chs p { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); } .chs a > div { min-width: 0; } .chs small { color: var(--ac); font-weight: 700; font-size: 13.5px; }
+
+        /* القراءة */
+        .one { max-width: 800px; margin: 0 auto; } .one.wide { max-width: 1060px; } .top h1 { font-size: clamp(29px, 6vw, 42px); line-height: 1.35; } .top p { font-size: 18px; line-height: 1.85; color: var(--ink-soft); margin-top: 4px; } .top .mt { font-size: 14.5px; font-weight: 700; color: var(--ac); margin-top: 6px; } .jump { margin: 16px 0 6px; } .jump button { font-size: 14.5px; min-height: 40px; padding: 0 13px; white-space: nowrap; }
+        .txt > * + * { margin-top: 14px; } .txt p, .txt li { font-size: 18px; line-height: 2; overflow-wrap: anywhere; } .txt h2 { font-size: 24px; margin-top: 38px; scroll-margin-top: 76px; } .txt strong { color: var(--ink-strong); font-weight: 800; }
+        ul.pts { list-style: none; padding: 0; } ul.pts li { position: relative; padding-right: 20px; } ul.pts li + li { margin-top: 6px; } ul.pts li::before { content: ""; position: absolute; right: 2px; top: .86em; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); }
+        ol.stp { list-style: none; padding: 0; counter-reset: s; } ol.stp li { counter-increment: s; position: relative; padding: 0 46px 18px 0; } ol.stp li:last-child { padding-bottom: 0; } ol.stp li::before { content: counter(s); position: absolute; right: 0; top: 3px; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ac-bd); color: var(--ac); font: 800 15px/26px 'Inter', sans-serif; text-align: center; } ol.stp li:not(:last-child)::after { content: ""; position: absolute; right: 14px; top: 38px; bottom: -1px; width: 2px; background: var(--ac-bd); } ol.stp b { display: block; color: var(--ink-strong); font-size: 18px; line-height: 1.8; } ol.stp span { display: block; }
+        .tale { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px 18px; } .tale h3 { font-size: 20px; color: var(--ac); } .tale .g { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); display: block; margin-top: 8px; } .tale .g i { margin-left: 6px; }
+        .note { background: var(--surface-alt); border: 1px dashed var(--border-strong); border-radius: 14px; padding: 12px 16px; } .txt .note p { font-size: 16.5px; line-height: 1.9; }
+        .say { padding: 4px 22px 4px 0; border-right: 3px solid var(--ac-bd); } .txt .say p { font-size: 20px; line-height: 2; color: var(--ink-strong); font-weight: 500; } .say cite { font-style: normal; font-size: 15px; color: var(--ink-soft); font-weight: 600; display: block; margin-top: 2px; }
+        .aya { font-family: 'Amiri Quran', 'Amiri', serif; color: var(--aya); font-size: 1.1em; line-height: 2.1; } .vers { text-align: center; padding: 8px 4px; } .vers .aya { font-size: 25px; line-height: 2.3; display: block; } .vers cite, .hdt cite { font-style: normal; font-size: 14.5px; color: var(--ink-soft); font-weight: 600; display: block; line-height: 1.8; } .hdt { text-align: center; padding: 6px 4px; } .txt .hdt p { font-family: 'Amiri', serif; font-size: 24px; line-height: 2; color: var(--ink-strong); }
+        .poem { text-align: center; font-family: 'Amiri', serif; } .poem div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; font-size: 22px; line-height: 2.1; color: var(--ink-strong); } .poem div span:first-child { text-align: left; } .poem div span:last-child { text-align: right; } .poem cite { font: 600 14.5px 'Tajawal', sans-serif; color: var(--ink-soft); } @media (max-width: 620px) { .poem div { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; } .poem div span:first-child { text-align: right; } .poem div span:last-child { text-align: left; } }
+        .two { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; } .two > div { background: var(--surface); padding: 14px 18px 16px; } .two h3 { font-size: 18px; margin-bottom: 4px; } .txt .two li { font-size: 17px; line-height: 1.9; } @media (min-width: 720px) { .two { grid-template-columns: 1fr 1fr; } }
+
+        /* الجداول والرسوم */
+        .tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); } table { width: 100%; border-collapse: collapse; } th, td { padding: 10px 14px; text-align: right; font-size: 16.5px; line-height: 1.75; border-top: 1px solid var(--border); vertical-align: top; } thead th { border-top: 0; background: var(--surface-alt); font-size: 14.5px; color: var(--ink-soft); font-weight: 700; } tbody th { font-weight: 700; color: var(--ink-strong); min-width: 92px; } .tt { font-size: 17px; font-weight: 800; color: var(--ink-strong); margin-bottom: 7px; } @media (max-width: 620px) { .tw.m4 table { min-width: 620px; } th, td { padding: 9px 11px; } }
+        .bars { display: grid; gap: 7px; } .bars > div { display: grid; grid-template-columns: minmax(74px, auto) minmax(0, 1fr); gap: 10px; align-items: center; font-size: 15.5px; font-weight: 700; } .bars .b { display: flex; align-items: center; gap: 9px; min-width: 0; } .bars .b i { height: 20px; border-radius: 4px; background: var(--ac); display: block; min-width: 3px; flex: none; } .bars .b span { white-space: nowrap; font-variant-numeric: tabular-nums; } .bars small { font-weight: 500; color: var(--ink-soft); font-size: 14px; } .bars.r > div { grid-template-columns: minmax(116px, 176px) minmax(0, 1fr); }
+        .plot svg { direction: ltr; display: block; width: 100%; height: auto; overflow: visible; } .plot text { font: 700 13px 'Tajawal', 'Inter', sans-serif; fill: var(--ink-soft); } .plot .ln { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } .plot .gr { stroke: var(--border); stroke-width: 1; } .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; font-weight: 700; margin-bottom: 8px; } .key i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-left: 7px; vertical-align: middle; } .plot .tip { font-size: 15px; min-height: 26px; color: var(--ink); font-weight: 600; text-align: center; margin-top: 4px; }
+
+        /* جدول الدول */
+        .more { margin-top: 10px; } .reg .fl { font-size: 13px; color: var(--ac); font-weight: 700; display: block; line-height: 1.5; } .sim { display: grid; gap: 12px 18px; } .sl { display: grid; gap: 4px; } .sl span { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 15.5px; font-weight: 700; } .sl .in { width: 92px; min-height: 44px; text-align: center; font-size: 17px; direction: ltr; } .sl input[type=range] { width: 100%; accent-color: var(--ac); height: 30px; } .sl small { color: var(--ink-soft); font-size: 14px; line-height: 1.6; } @media (min-width: 720px) { .sim { grid-template-columns: 1fr 1fr; } }
+        .ck { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700; font-size: 16px; cursor: pointer; } .ck input { width: 22px; height: 22px; accent-color: var(--ac); flex: none; } .leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; font-weight: 700; margin-top: 10px; } .leg i { display: inline-block; width: 20px; height: 14px; border-radius: 4px; margin-left: 6px; vertical-align: -2px; }
+        @media (max-width: 620px) { .tw.m4 table { min-width: 500px; table-layout: fixed; } .tw.m4 th:first-child { width: 128px; } .cubes b { font-size: 15px; } .reg td.nil { display: none; } .sl small { margin-top: -6px; } }
+        /* السجل */
+        .tools { display: grid; gap: 9px; margin-bottom: 12px; grid-template-columns: 1fr 1fr; } .tools .in:first-child { grid-column: 1 / -1; } @media (min-width: 720px) { .tools { grid-template-columns: 2fr 1.3fr 1.3fr; } .tools .in:first-child { grid-column: auto; } } .said { color: var(--ink-soft); font-size: 15px; font-weight: 600; line-height: 1.8; }
+        .reg th button { background: none; border: 0; cursor: pointer; font: inherit; color: inherit; padding: 4px 0; display: inline-flex; gap: 6px; align-items: center; text-align: right; } .reg th[aria-sort] button { color: var(--ac); } .reg td { font-variant-numeric: tabular-nums; } .reg .nm { font-weight: 800; color: var(--ink-strong); } .reg .lv { display: block; height: 5px; border-radius: 3px; background: var(--ac-bd); margin-top: 5px; } .reg .lv i { display: block; height: 100%; border-radius: 3px; background: var(--ac); } .reg small { display: block; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+        @media (max-width: 860px) { .reg thead { display: none; } .reg, .reg tbody, .reg tr, .reg td { display: block; } .reg tr { border-top: 1px solid var(--border); padding: 12px 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; } .reg tbody tr:first-child { border-top: 0; } .reg td { border: 0; padding: 0; font-size: 16px; } .reg td[data-l]::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); } .reg .w { grid-column: 1 / -1; } .reg .nm { font-size: 18.5px; } }
+        .cg { display: grid; gap: 10px; } @media (min-width: 640px) { .cg { grid-template-columns: 1fr 1fr; } } .cc { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 17px; display: block; } .cc:hover { border-color: var(--ac-bd); box-shadow: 0 10px 22px -12px var(--shadow); } .cc h3 { font-size: 19px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; } .cc h3 small { font-size: 14px; color: var(--ink-soft); font-weight: 600; } .txt .cc p { font-size: 16px; line-height: 1.8; } .cc .pk { font-size: 15px; font-weight: 700; color: var(--ac); }
+        .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 16px; } .facts > div { background: var(--surface); padding: 10px 15px; } .facts dt { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); } .facts dd { font-size: 17px; line-height: 1.7; font-weight: 600; margin: 0; overflow-wrap: anywhere; color: var(--ink-strong); } .facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .tl { border-right: 2px solid var(--ac-bd); padding-right: 20px; margin-right: 7px; } .tl > div { position: relative; padding: 6px 0 10px; } .tl > div::before { content: ""; position: absolute; right: -27px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--ac)); border: 2px solid var(--page-bg); } .tl b { display: block; font-size: 15.5px; color: var(--ink-soft); line-height: 1.6; } .tl span { font-size: 17.5px; line-height: 1.85; }
+        .steps { display: flex; justify-content: space-between; gap: 10px; margin-top: 36px; } .steps .btn { padding: 8px 14px; max-width: 49%; }
+
+        /* الأدوات */
+        .tg { display: grid; gap: 12px; } @media (min-width: 720px) { .tg { grid-template-columns: 1fr 1fr; } } .tg .cc { display: flex; gap: 15px; } .tg .cc i { font-size: 24px; color: var(--ac); width: 34px; text-align: center; padding-top: 5px; } .tg .cc p { font-size: 16px; line-height: 1.8; }
+        .inp { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; } .inp > :first-child { grid-column: 1 / -1; } @media (min-width: 640px) { .inp { grid-template-columns: repeat(3, 1fr); } .inp > :first-child { grid-column: auto; } } .out { margin-top: 16px; } .res .big { font-size: clamp(25px, 6vw, 36px); font-weight: 800; color: var(--ac); line-height: 1.4; display: block; } .out p { font-size: 17px; line-height: 1.9; } .res { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .res > div { background: var(--surface); padding: 13px 17px; } .res span { font-size: 15px; font-weight: 700; color: var(--ink-soft); } @media (min-width: 640px) { .res { grid-template-columns: 1fr 1fr; } .res > .w { grid-column: 1 / -1; } }
+        .gs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; } .gs div { font-size: 15px; font-weight: 700; } .gs .v { float: left; font-variant-numeric: tabular-nums; } .gs .m { clear: both; height: 9px; border-radius: 5px; background: var(--border); margin-top: 5px; overflow: hidden; } .gs .m i { display: block; height: 100%; background: var(--k5); border-radius: 5px; transition: width .4s; } .gs .bad i { background: #b23b2c; } .gs .mid i { background: var(--k2); } @media (min-width: 640px) { .gs { grid-template-columns: repeat(3, 1fr); } }
+        .ev h2 { font-size: 23px; } .ev p { font-size: 18px; line-height: 1.95; } .ch { display: grid; gap: 8px; margin-top: 14px; } .ch .btn { justify-content: flex-start; text-align: right; padding: 10px 16px; min-height: 52px; font-size: 16.5px; } .log { margin-top: 14px; display: grid; gap: 6px; font-size: 15.5px; line-height: 1.8; } .log b { color: var(--ink-strong); }
+        .map { position: relative; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: #e3ecef; } .map svg { display: block; width: 100%; height: auto; aspect-ratio: 1830 / 850; max-height: 74vh; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .map svg.in2 { touch-action: none; } .map path { stroke: #fdfbf6; stroke-width: .6; vector-effect: non-scaling-stroke; } .map path[data-c] { cursor: pointer; } .map path.on { stroke: #2c2823; stroke-width: 2.2; } .zoom { position: absolute; bottom: 12px; left: 12px; display: grid; gap: 6px; } .zoom button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; } .kinds { display: grid; gap: 8px; margin-top: 12px; } .kinds details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; } .kinds summary { padding: 11px 16px; cursor: pointer; font-weight: 800; font-size: 17px; list-style: none; display: flex; gap: 11px; align-items: center; } .kinds summary::-webkit-details-marker { display: none; } .kinds summary i { width: 17px; height: 17px; border-radius: 5px; flex: none; } .kinds summary small { margin-right: auto; color: var(--ink-soft); font-size: 15px; } .kinds p { padding: 0 16px 13px; font-size: 16px; line-height: 1.95; }
+        @media (max-width: 480px) { .inp.p2 { grid-template-columns: 1fr !important; } }
+        @media (max-width: 620px) { .map svg { aspect-ratio: 5 / 4; } .plot text { font-size: 14px; } }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } } @media print { nav, footer, .tabs, .steps, .jump, .tools, .zoom { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <nav><div class="wrap"><div id="breadcrumb"></div></div></nav>
+
+    <main class="wrap">
+        <div id="tabs" class="tabs" role="navigation" aria-label="Debt"></div>
+        <div id="view" class="ar" lang="ar"></div>
+    </main>
+
+    <footer>© <span id="currentYear"></span> hejaili.com | Economy · Debt</footer>
+
+    <!-- الأرقام المتغيرة أولًا، ثم النصوص. والخارطة تُحمّل عند فتحها -->
+    <script src="economy-numbers-debt.js"></script>
+    <script src="debt-data.js"></script>
+    <script src="debt-more.js"></script>
+    <script src="debt-end.js"></script>
+    <script src="debt-cases.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const C = window.DEBT, N = window.ECO_DEBT, $ = (id) => document.getElementById(id), view = $('view');
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fold = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').trim();
+        const few = (n, one, two, some, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? some : many}`;
+        const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        const ym = (d) => { if (!d) return ''; const [y, m] = d.split('-').map(Number); return `${MONTHS[m - 1]} ${y}م`; };
+
+        /* ------------------------------ الأرقام ------------------------------ */
+
+        const SCALE = [[1e33, 'ديسيليون'], [1e30, 'نونيليون'], [1e27, 'أوكتيليون'], [1e24, 'سبتيليون'], [1e21, 'سكستيليون'], [1e18, 'كوينتليون'], [1e15, 'كوادريليون'], [1e12, 'تريليون'], [1e9, 'مليار'], [1e6, 'مليون']];
+        const plainNum = (n, d) => n.toLocaleString('en-US', { maximumFractionDigits: d });
+        // الرقم مقروءًا: الصغير بكسوره، والكبير باسمه، وما جاوز الأسماء بالأسّ
+        const num = (n) => {
+            if (!Number.isFinite(n)) return 'أكبر من أن يُكتب'; const a = Math.abs(n); if (a === 0) return '0';
+            if (a >= 1e36) { const e = Math.floor(Math.log10(a)); return `${(n / 10 ** e).toFixed(1)} وبعدها ${e} خانة`; }
+            const s = SCALE.find(x => a >= x[0]); if (s) return `${plainNum(n / s[0], a / s[0] < 100 ? 2 : 0)} ${s[1]}`;
+            if (a < 1e-6) return 'أقل من جزء من مليون'; return plainNum(n, a >= 1000 ? 0 : a >= 100 ? 0 : a >= 1 ? 2 : Math.min(6, 2 - Math.floor(Math.log10(a))));
+        };
+
+        /* ------------------------------ الدول ------------------------------ */
+
+        const AR = N.NAMES;
+        const val = (x) => x === '' || x === undefined ? null : +x;
+        const LANDS = N.C.trim().split('\n').map(l => { const [id, g, n, u, p, i, r, b, y, act] = l.split('|'); return { id, ar: AR[id], g: val(g), n: val(n), u: val(u), p: val(p), i: val(i), r: val(r), b: val(b), y: +y, act: val(act) }; }), LAND = Object.fromEntries(LANDS.map(c => [c.id, c]));
+        const PAST = Object.fromEntries(N.HIST.trim().split('\n').map(l => { const [id, from, s] = l.split('|'); return [id, s.split(' ').map((v, k) => v === '' ? null : [+from + k, +v]).filter(Boolean)]; }));
+        const IN = Object.fromEntries(Object.entries(N.KIND).map(([k, v]) => [k, new Set(v.split(' '))])), WAR = new Set(N.WARN.war.split(' ')), GULF = new Set(N.WARN.gulf.split(' '));
+        const pct = (v) => v === null ? 'لا رقم' : plainNum(v, 1) + '%';
+        const money = (v) => v === null ? 'لا رقم' : (v >= 1000 ? `${plainNum(v / 1000, 1)} تريليون` : v >= 1 ? `${plainNum(v, v < 10 ? 1 : 0)} مليار` : v > 0 ? `${plainNum(v * 1000, 0)} مليون` : 'صفر') + (v > 0 ? ' دولار' : '');
+        const sum = (c) => c.u === 0 && c.g > 0 ? 'دون 50 مليون دولار' : money(c.u);
+        const each = (v) => v === null ? 'لا رقم' : plainNum(v, 0) + ' دولار';
+        const token = (k) => {
+            const m = k.match(/^([gnupirb]):(\w\w)$/); if (m) { const v = LAND[m[2]][m[1]]; return m[1] === 'u' ? money(v) : m[1] === 'p' ? each(v) : pct(v); }
+            const y = k.endsWith('.y'), v = N.V[y ? k.slice(0, -2) : k]; if (!v) throw new Error('رقم غير موجود: ' + k);
+            return y ? `${v.y}، ${v.k}` : typeof v.v === 'number' ? plainNum(v.v, 2) + (v.u || '') : v.v;
+        };
+
+        /* ------------------------------ النص والروابط ------------------------------ */
+
+        const PATH = { d: '#', case: '#case/', t: '#tool/', cur: 'currencies.html#', org: 'organizations.html#org/', in: 'in-depth.html#', prv: 'proverbs.html#', page: '' };
+        const href = (l) => { const i = l.indexOf(':'); return PATH[l.slice(0, i)] + l.slice(i + 1); };
+        const rich = (t) => esc(t).replace(/\{\{([^}]+)\}\}/g, (m, k) => token(k)).replace(/﴿([^﴾]*)﴾/g, '<span class="aya">﴿$1﴾</span>').replace(/\[\[([a-z]+:[^\]|]+)\|([^\]]*)\]\]/g, (m, l, s) => `<a class="lnk" href="${href(l)}">${s}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        const GRADE = { sure: ['fa-circle-check', 'ثابتة'], told: ['fa-book', 'مروية في كتاب من زمنها أو قريب منه'], fame: ['fa-comment-dots', 'مشهورة، ولم نقف على أصلها'] };
+        const table = (t) => `<div>${t.title ? `<div class="tt">${esc(t.title)}</div>` : ''}<div class="tw${t.head.length > 3 ? ' m4' : ''}"><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${rich(c)}</td>` : `<th scope="row">${rich(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+        const bars = (b, cls = '') => { const top = Math.max(...b.rows.map(r => r[1])); return `<div><div class="tt">${esc(b.title)}${b.unit ? ` <small style="font-weight:600;color:var(--ink-soft)">(${esc(b.unit)})</small>` : ''}</div><div class="bars ${cls}">${b.rows.map(r => `<div><span>${esc(r[0])}</span><span class="b"><i style="width:${(r[1] / top * 68).toFixed(2)}%"></i><span>${num(r[1])}${r[2] ? ` <small>${esc(r[2])}</small>` : ''}</span></span></div>`).join('')}</div></div>`; };
+        const pts = (l) => `<ul class="pts">${l.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`;
+        const slug = (i) => 'h' + i;
+
+        // رسم خطي: السنوات من اليسار إلى اليمين، واللمس يقرأ القيم
+        let plots = [];
+        const line = (o) => {
+            const slim = innerWidth < 620, W = slim ? 400 : 720, H = slim ? 260 : 300, L = 44, R = slim ? 62 : 96, T = 14, B = 30, all = o.series.flatMap(s => s.pts), x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0])), top = o.top || Math.max(...all.map(p => p[1])) * 1.05 || 1;
+            const X = (x) => L + (x - x0) / ((x1 - x0) || 1) * (W - L - R), Y = (y) => H - B - y / top * (H - T - B), step = ((x1 - x0) > 60 ? 20 : (x1 - x0) > 25 ? 5 : (x1 - x0) > 12 ? 3 : (x1 - x0) > 6 ? 2 : 1) * (slim && x1 - x0 > 12 ? 2 : 1), ticks = []; for (let x = x0; x <= x1 - step * .6; x += step) ticks.push(x); ticks.push(x1);
+            // الأسماء المتقاربة في آخر الرسم تُباعد حتى تُقرأ
+            const lab = new Map(); o.series.map(s => [s, Y(s.pts[s.pts.length - 1][1])]).sort((a, b) => a[1] - b[1]).reduce((p, [s, y]) => { const v = Math.max(y, p + 17); lab.set(s, v); return v; }, -99);
+            const id = plots.push({ o, X, x0, x1, W }) - 1;
+            return `<div class="plot" data-plot="${id}">${o.title ? `<div class="tt">${esc(o.title)}</div>` : ''}${o.series.length > 1 ? `<div class="key">${o.series.map(s => `<span><i style="background:${s.c}"></i>${esc(s.ar)}</span>`).join('')}</div>` : ''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title || o.label || 'رسم')}">${[0, .25, .5, .75, 1].map(f => `<line class="gr" x1="${L}" x2="${W - R}" y1="${Y(top * f)}" y2="${Y(top * f)}"/><text x="${L - 7}" y="${Y(top * f) + 4}" text-anchor="end">${num(Math.round(top * f))}</text>`).join('')}${ticks.map(x => `<text x="${X(x)}" y="${H - 8}" text-anchor="middle">${x}</text>`).join('')}${o.series.map(s => { const e = s.pts[s.pts.length - 1]; const d = (l) => l.length > 1 ? 'M' + l.map(p => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('L') : ''; return `<path class="ln" stroke="${s.c}" d="${d(s.pts.filter(p => !o.cut || p[0] <= o.cut))}"/>${o.cut ? `<path class="ln" stroke="${s.c}" stroke-dasharray="2 8" d="${d(s.pts.filter(p => p[0] >= o.cut))}"/>` : ''}<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="5" fill="${s.c}"/><text x="${X(e[0]) + 10}" y="${lab.get(s) + 5}" style="fill:${s.c};font-size:15px" direction="ltr">${num(e[1])}${o.unit || ''}</text>`; }).join('')}<line class="cur" y1="${T}" y2="${H - B}" stroke="#2c2823" stroke-width="1" visibility="hidden"/></svg><div class="tip" aria-live="polite">${o.note ? '<span class="cap">' + rich(o.note) + '</span>' : ''}</div></div>`;
+        };
+        document.addEventListener('pointermove', (e) => {
+            const box = e.target.closest && e.target.closest('.plot svg'); if (!box) return; const p = plots[box.parentNode.dataset.plot], r = box.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * p.W, xs = [...new Set(p.o.series.flatMap(s => s.pts.map(q => q[0])))], x = xs.reduce((a, b) => Math.abs(p.X(b) - px) < Math.abs(p.X(a) - px) ? b : a);
+            const cur = box.querySelector('.cur'); cur.setAttribute('x1', p.X(x)); cur.setAttribute('x2', p.X(x)); cur.setAttribute('visibility', 'visible');
+            box.parentNode.querySelector('.tip').textContent = `${p.o.year || ''}${x}${p.o.year ? '' : 'م'}: ` + p.o.series.map(s => { const q = s.pts.find(q => q[0] === x); return q ? `${s.ar} ${num(q[1])}${p.o.unit || ''}` : ''; }).filter(Boolean).join(' · ');
+        });
+
+
+        const TYPE = { birth: ['#b87a00', 'نشأة وأفكار'], war: ['#5b5147', 'حروب وأوبئة'], fall: ['#c0452c', 'تعثر'], out: ['#14865a', 'خروج'], power: ['#3f51c4', 'نفوذ'], islam: ['#1787a8', 'المسلمون'], saudi: ['#8a3f9e', 'السعودية'] };
+        const block = (b, i) => {
+            if (typeof b === 'string') return `<p>${rich(b)}</p>`;
+            if (b.h) return `<h2 id="${slug(i)}">${rich(b.h)}</h2>`;
+            if (b.list) return pts(b.list);
+            if (b.steps) return `<ol class="stp">${b.steps.map(s => `<li><b>${rich(s[0])}</b><span>${rich(s[1])}</span></li>`).join('')}</ol>`;
+            if (b.story) return `<div class="tale"><h3>${esc(b.story[0])}</h3><p>${rich(b.story[1])}</p><span class="g"><i class="fa-solid ${GRADE[b.story[2]][0]}"></i>${GRADE[b.story[2]][1]}</span></div>`;
+            if (b.note) return `<div class="note"><p>${rich(b.note)}</p></div>`;
+            if (b.table) return table({ ...b.table, rows: b.table.rows.map(r => r.map(x => x)) }); if (b.bars) return bars(b.bars, 'r');
+            if (b.quote) return `<blockquote class="say" style="margin-right:0"><p>«${rich(b.quote[0])}»</p><cite>${esc(b.quote[1])}، ${esc(b.quote[2])}</cite></blockquote>`;
+            if (b.aya) return `<div class="vers"><span class="aya">﴿${b.aya[0]}﴾</span><cite>${esc(b.aya[1])}</cite></div>`;
+            if (b.hadith) return `<div class="hdt"><p>«${esc(b.hadith[0])}»</p><cite>${esc(b.hadith[1])}</cite></div>`;
+            if (b.verse) return `<div class="poem">${b.verse.map(v => `<div><span>${v[0]}</span><span>${v[1]}</span></div>`).join('')}<cite>${esc(b.by)}</cite></div>`;
+            if (b.two) return `<div class="two">${b.two.map(t => `<div><h3>${esc(t[0])}</h3>${pts(t[1])}</div>`).join('')}</div>`;
+            if (b.sim) return `<div><a class="btn" href="#tool/grow/${b.sim}"><i class="fa-solid fa-sliders"></i>${esc(b.text)}</a></div>`;
+            if (b.top) return bars({ title: b.title, unit: b.unit, rows: LANDS.filter(c => c[b.top] !== null && c.y === 2026).sort((x, y) => (y[b.top] - x[b.top]) * (b.low ? -1 : 1)).slice(0, b.n).map(c => [c.ar, c[b.top]]) }, 'r');
+            if (b.world) return '<div id="wt"></div>';
+            if (b.arab) return `<div class="tw">${landTable(LANDS.filter(c => IN.arab.has(c.id)).sort((x, y) => (y.g ?? y.n ?? -1) - (x.g ?? x.n ?? -1)))}</div><p class="cap">الصومال بلا رقم عند الصندوق. ورقم اليمن للصافي وحده، ورقم سوريا من سنة 2010م.</p>`;
+            if (b.trend) return line({ title: 'دين الحكومات إلى الناتج', unit: '%', cut: 2025, series: [['a', 'الدول المتقدمة', '#3f51c4'], ['w', 'العالم', '#8C3422'], ['e', 'الناشئة والنامية', '#14865a']].map(([k, ar, c]) => ({ ar, c, pts: N.WORLD[k][1].map((v, j) => [N.WORLD[k][0] + j, v]) })) }) + '<p class="cap">المنقط توقع صندوق النقد. والقفزة في 2020م هي الوباء.</p>';
+            if (b.long) return line({ title: 'ثلاث دول منذ 1880م: الدين إلى الناتج', unit: '%', series: [['gb', 'بريطانيا', '#3f51c4'], ['us', 'أمريكا', '#14865a'], ['jp', 'اليابان', '#d0562f']].map(([k, ar, c]) => ({ ar, c, pts: N.LONG[k] })) }) + '<p class="cap">قمتان للحربين في بريطانيا، وقمة للثانية في أمريكا. وهبطت اليابان بعد الحرب بتضخم محا دينها. والقمة الأخيرة بلا حرب.</p>';
+            if (b.dcount) return line({ title: 'عدد الحكومات المتعثرة في السنة', unit: '', series: [{ ar: 'حكومة', c: '#8C3422', pts: N.DEF.map(d => [d[0], d[1]]) }] }) + '<p class="cap">من 215 حكومة، ومنها أقاليم تحكم نفسها. ورقم 2025م أولي.</p>';
+            if (b.dnow) return bars({ title: 'المتعثر من الديون في 2025م', unit: 'مليار دولار', rows: N.DEF_NOW.map(d => [AR[d[0]], d[1] * 1e9 / 1e9]) }, 'r') + '<p class="cap">من عليه 800 مليون دولار أو أكثر. والأرقام أولية، وبعضها تقدير.</p>';
+            if (b.cases) return `<div class="cg">${C.cases.filter(c => b.cases === 'fall' ? c.k === 'fall' : c.k !== 'fall').map(caseCard).join('')}</div>`;
+            if (b.time) return `<div class="key">${Object.values(TYPE).map(t => `<span><i style="background:${t[0]};height:11px;width:11px;border-radius:50%"></i>${t[1]}</span>`).join('')}</div><div class="tl">${b.time.map(t => `<div style="--c:${TYPE[t[2]][0]}"><b>${esc(t[0])}</b><span>${rich(t[1])}</span></div>`).join('')}</div>`;
+            return '';
+        };
+        const words = (v) => typeof v === 'string' ? v.split(/\s+/).length : v && typeof v === 'object' ? Object.values(v).reduce((n, x) => n + words(x), 0) : 0;
+        const minutes = (c) => Math.max(1, Math.round((words(c.body) + (c.id === 'people' ? words(C.cases) : 0)) / 190));
+
+        /* ------------------------------ جدول الدول ------------------------------ */
+
+        const ui = { q: '', kind: '', lvl: '', by: 'g', dir: -1, all: 0, a: 'sa', b: 'jp', s: { d: '60', p: '1', i: '3', g: '2', f: '2', n: '30', x: false }, pre: 'calm', see: 'g' };
+        const COLS = [['ar', 'الدولة'], ['g', 'الدين إلى الناتج'], ['u', 'المبلغ'], ['p', 'نصيب الفرد'], ['i', 'الفائدة من الإيرادات'], ['n', 'الصافي']];
+        const landTable = (rows, sort) => `<table class="reg"><thead><tr>${COLS.map(([k, t]) => sort ? `<th${ui.by === k ? ` aria-sort="${ui.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button data-by="${k}" data-flip="1">${t}${ui.by === k ? `<i class="fa-solid fa-caret-${ui.dir > 0 ? 'up' : 'down'}"></i>` : ''}</button></th>` : `<th>${t}</th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr><td class="w"><span class="nm">${esc(c.ar)}</span>${c.y !== 2026 ? `<span class="fl">آخر رقم: ${c.y}م${c.id === 've' ? '، من حكومتها' : ''}</span>` : ''}${WAR.has(c.id) ? '<span class="fl"><i class="fa-solid fa-circle-exclamation"></i> تقدير: حرب أو حسابات غير منشورة</span>' : ''}</td><td data-l="الدين إلى الناتج">${pct(c.g)}<span class="lv"><i style="width:${c.g === null ? 0 : Math.min(100, c.g / 2).toFixed(1)}%"></i></span></td><td data-l="المبلغ">${sum(c)}</td><td data-l="نصيب الفرد">${each(c.p)}</td><td data-l="الفائدة من الإيرادات">${pct(c.i)}</td><td data-l="الصافي"${c.n === null ? ' class="nil"' : ''}>${pct(c.n)}</td></tr>`).join('')}</tbody></table>`;
+        const KINDS = { arab: 'الدول العربية', asia: 'آسيا', africa: 'أفريقيا', europe: 'أوروبا', america: 'الأمريكتان', oceania: 'أوقيانوسيا' }, LVL = { hi: ['فوق 100%', c => c.g > 100], up: ['60 – 100%', c => c.g >= 60 && c.g <= 100], mid: ['30 – 60%', c => c.g >= 30 && c.g < 60], low: ['دون 30%', c => c.g !== null && c.g < 30], int: ['الفائدة فوق ربع الإيرادات', c => c.i > 25] };
+        const drawWorld = (all) => {
+            const box = $('wt'); if (!box) return;
+            if (all) box.innerHTML = `<div class="tools"><input class="in" id="wq" type="search" placeholder="اسم دولة" value="${esc(ui.q)}" aria-label="بحث عن دولة"><select class="in" id="wk" aria-label="المنطقة"><option value="">كل المناطق</option>${Object.entries(KINDS).map(([k, t]) => `<option value="${k}"${ui.kind === k ? ' selected' : ''}>${t}</option>`).join('')}</select><select class="in" id="wl" aria-label="المستوى"><option value="">كل المستويات</option>${Object.entries(LVL).map(([k, t]) => `<option value="${k}"${ui.lvl === k ? ' selected' : ''}>${t[0]}</option>`).join('')}</select></div><div class="scroll" role="group" aria-label="الترتيب">${COLS.map(([k, t]) => `<button class="btn" data-by="${k}">${k === 'ar' ? 'الاسم' : t}</button>`).join('')}</div><p class="said" id="wn" style="margin:6px 0 8px" aria-live="polite"></p><div class="tw" id="wb"></div><div class="row more" id="wm"></div>`;
+            const q = fold(ui.q), rows = LANDS.filter(c => (!ui.kind || IN[ui.kind].has(c.id)) && (!ui.lvl || LVL[ui.lvl][1](c)) && (!q || fold(c.ar).includes(q)));
+            rows.sort((a, b) => { if (ui.by === 'ar') return a.ar.localeCompare(b.ar, 'ar') * ui.dir; const x = a[ui.by], y = b[ui.by]; return x === null ? (y === null ? 0 : 1) : y === null ? -1 : (x - y) * ui.dir; });
+            document.querySelectorAll('#wt .scroll [data-by]').forEach(b => b.setAttribute('aria-pressed', b.dataset.by === ui.by));
+            const show = ui.all || rows.length <= 30 ? rows : rows.slice(0, 25);
+            $('wn').textContent = rows.length ? `${few(rows.length, 'دولة واحدة', 'دولتان', 'دول', 'دولة')} من ${LANDS.length}، ${ui.by === 'ar' ? 'بالحروف' : `بترتيب «${COLS.find(c => c[0] === ui.by)[1]}» ${ui.dir < 0 ? 'من الأعلى' : 'من الأدنى'}`}. والأرقام توقع سنة 2026م ما لم يُكتب غيرها.` : '';
+            $('wb').innerHTML = rows.length ? landTable(show, 1) : '<p class="none">لا دولة بهذا الوصف. غيّر البحث أو المنطقة.</p>';
+            $('wm').innerHTML = show.length < rows.length ? `<button class="btn" data-all="1">أظهر الدول كلها (${rows.length})</button>` : ui.all && rows.length > 30 ? '<button class="btn" data-all="0">أظهر أول 25 فقط</button>' : '';
+        };
+
+        /* ------------------------------ القصص ------------------------------ */
+
+        const caseCard = (c) => `<a class="cc" href="#case/${c.id}"><h3>${esc(c.ar)}<small>${esc(c.y)}</small></h3><p>${rich(c.line)}</p></a>`;
+        const viewCase = (id) => {
+            const i = C.cases.findIndex(c => c.id === id), c = C.cases[i], P = C.cases[i - 1], X = C.cases[i + 1];
+            view.innerHTML = `<article class="one"><header class="top"><p class="mt"><a class="lnk" href="#people">ماذا يحدث للناس؟</a></p><h1>${esc(c.ar)} <small style="font-size:.55em;color:var(--ink-soft);font-weight:700">${esc(c.y)}</small></h1><p>${rich(c.line)}</p></header><dl class="facts">${c.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${rich(f[1])}</dd></div>`).join('')}</dl>
+                <div class="txt"><h2>لماذا؟</h2>${block({ steps: c.why })}<h2>كيف جرى؟</h2><div class="tl">${c.how.map(h => `<div><b>${esc(h[0])}</b><span>${rich(h[1])}</span></div>`).join('')}</div><h2>${c.id === 'germany' ? 'ما في الاتفاق' : 'كيف عاش الناس؟'}</h2>${c.life.map(p => `<p>${rich(p)}</p>`).join('')}<h2>إلى أين وصلت؟</h2>${c.end.map(p => `<p>${rich(p)}</p>`).join('')}<div class="row">${c.see.map(s => `<a class="btn" href="${href(s[0])}"><i class="fa-solid fa-link"></i>${esc(s[1])}</a>`).join('')}</div></div>
+                <div class="steps">${P ? `<a class="btn" href="#case/${P.id}"><i class="fa-solid fa-arrow-right"></i>${P.ar}</a>` : '<span></span>'}${X ? `<a class="btn" href="#case/${X.id}">${X.ar}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+        };
+
+        /* ------------------------------ الصفحات ------------------------------ */
+
+        // مربع ضلعه ناتج سنة كاملة، والدين يملؤه من أسفل، وما زاد فاض فوقه
+        const cube = (g) => { const h = g, top = 212 - h; return `<svg viewBox="0 0 104 216" aria-hidden="true"><rect x="2" y="${Math.max(112, top)}" width="100" height="${Math.min(100, h)}" fill="#C96E56"/>${h > 100 ? `<rect x="2" y="${top}" width="100" height="${h - 100}" fill="#8C3422"/>` : ''}<rect x="2" y="112" width="100" height="100" fill="none" stroke="#2c2823" stroke-width="2.5"/></svg>`; };
+        const viewHome = () => {
+            const W = ['sa', 'de', 'us', 'it', 'jp'], total = C.chapters.reduce((n, c) => n + minutes(c), 0);
+            view.innerHTML = `<header class="hero"><div><h1>الديون</h1><p>كيف تتراكم على الدول؟ ولماذا تسقط دولة بدين قليل وتعيش أخرى بدين ضخم؟ وكيف خرج منها من خرج؟</p><div class="row" style="margin-top:16px"><a class="btn full" href="#borrow">ابدأ القراءة</a><a class="btn" href="#tool/grow">المحاكاة</a></div></div>
+                <div><div class="cubes">${W.map(k => `<a href="#tool/compare/${k}" aria-label="${AR[k]}: ${pct(LAND[k].g)}. افتح المقارنة">${cube(LAND[k].g)}<b>${pct(LAND[k].g)}</b><span>${k === 'us' ? 'أمريكا' : AR[k]}</span></a>`).join('')}</div><p class="cap">المربع ناتج البلد في سنة كاملة، واللون دين حكومته. وما فوق المربع أكثر من سنة. توقع 2026م.</p></div></header>
+                ${C.GROUPS.map(g => `<section class="grp"><h2>${g.ar}</h2><div class="chs">${g.of.map(id => { const c = C.chapters.find(x => x.id === id); return `<a href="#${id}"><span class="ic"><i class="fa-solid ${c.icon}"></i></span><div><h3>${C.chapters.indexOf(c) + 1}. ${c.ar}</h3><p>${c.one}</p><small>${few(minutes(c), 'دقيقة', 'دقيقتان', 'دقائق', 'دقيقة')}</small></div></a>`; }).join('')}</div></section>`).join('')}
+                <section class="grp"><h2>القصص</h2><div class="cg">${C.cases.map(caseCard).join('')}</div></section>
+                <section class="grp"><h2>أدوات</h2>${toolCards()}</section><p class="cap" style="margin-top:22px">مجموع القراءة نحو ${total} دقيقة. والأرقام من جداول ${N.edition}، وآخر مراجعة ${N.day}. والقسم للمعرفة، وليس فيه نصيحة ببيع ولا شراء ولا استثمار.</p>`;
+        };
+        const viewChapter = (c) => {
+            const i = C.chapters.indexOf(c), P = C.chapters[i - 1], X = C.chapters[i + 1], hs = c.body.map((b, k) => b.h ? [k, b.h] : null).filter(Boolean);
+            view.innerHTML = `<article class="one${c.id === 'world' ? ' wide' : ''}"><header class="top"><h1>${c.ar}</h1><p>${c.one}</p><p class="mt">القسم ${i + 1} من ${C.chapters.length} · ${few(minutes(c), 'دقيقة', 'دقيقتان', 'دقائق', 'دقيقة')}${c.id === 'people' ? '، مع القصص' : ''}</p></header>${hs.length > 2 ? `<div class="jump scroll">${hs.map(h => `<button class="btn" data-go="${slug(h[0])}">${esc(h[1].replace(/\*\*/g, ''))}</button>`).join('')}</div>` : ''}<div class="txt" style="margin-top:18px">${c.body.map(block).join('')}</div>
+                <div class="steps">${P ? `<a class="btn" href="#${P.id}"><i class="fa-solid fa-arrow-right"></i>${P.ar}</a>` : '<span></span>'}${X ? `<a class="btn" href="#${X.id}">${X.ar}<i class="fa-solid fa-arrow-left"></i></a>` : ''}</div></article>`;
+            drawWorld(1);
+        };
+
+        /* ------------------------------ الأدوات ------------------------------ */
+
+        const TOOLS = [['grow', 'fa-chart-line', 'كيف يتراكم الدين؟', 'خمسة أرقام تغيرها، ومسار ثلاثين سنة. ومعها أمثلة جاهزة.'], ['map', 'fa-earth-africa', 'خارطة الديون', 'العالم ملونًا بالدين إلى الناتج، أو بما تأكله الفائدة.'], ['compare', 'fa-scale-balanced', 'مقارنة دولتين', 'كل رقم بجانب نظيره، ومسار الاثنتين منذ سنة 2000م.'], ['table', 'fa-table-list', 'جدول الدول', 'كل دول العالم، يُرتب ويُصفى.']];
+        const toolCards = () => `<div class="tg">${TOOLS.map(t => `<a class="cc" href="${t[0] === 'table' ? '#world' : '#tool/' + t[0]}"><i class="fa-solid ${t[1]}"></i><div><h3>${t[2]}</h3><p>${t[3]}</p></div></a>`).join('')}</div>`;
+        const head = (t, p) => `<header class="top"><h1>${t}</h1><p>${p}</p></header>`;
+        // يقبل الأرقام العربية والفواصل والمسافات وعلامة النسبة. وما لا يُقرأ يعود null
+        const read = (s) => { const t = String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/٫/g, '.').replace(/[٬,،\s%٪]/g, '').replace(/^[−–]/, '-'); return /^-?(\d+\.?\d*|\.\d+)(e\d{1,2})?$/i.test(t) ? +t : null; };
+
+
+        /* المحاكاة. كل النسب من ناتج السنة:
+             الدين = دين السنة السابقة × (1 + الفائدة) ÷ ((1 + النمو) × (1 + التضخم)) + العجز قبل الفوائد
+           والأزمة الاختيارية في السنة العاشرة: ينكمش الناتج 5% بدل أن ينمو، ويزيد العجز 6 نقاط.
+           والدين لا ينزل تحت الصفر: من سدد كله صار فائضه مدخرات. */
+        const grow = ({ d, p, i, g, f, n, x }) => {
+            const out = [{ t: 0, d, int: 0, amt: d, gdp: 100 }]; let gdp = 100;
+            for (let t = 1; t <= n; t++) {
+                const bad = x && t === 10, G = (1 + (bad ? -5 : g) / 100) * (1 + f / 100), was = out[t - 1].d, int = was * i / 100 / G, now = Math.max(0, was * (1 + i / 100) / G + p + (bad ? 6 : 0)); gdp *= G;
+                out.push({ t, d: now, int, amt: now * gdp / 100, gdp });
+            }
+            return out;
+        };
+        // الفائض قبل الفوائد الذي يبقي النسبة في مكانها. وبالسالب عجز محتمل
+        const hold = ({ d, i, g, f }) => { const G = (1 + g / 100) * (1 + f / 100); return d * ((1 + i / 100) / G - 1); };
+        const doubles = (r, k) => { const y = r.find(z => z.t && z[k] >= r[0][k] * 2); return y && r[0][k] > 0 ? y.t : null; };
+        const FIELDS = [['d', 'الدين الآن', '% من الناتج', 0, 300, 1, 1000], ['p', 'العجز قبل الفوائد', '% من الناتج. والسالب فائض', -10, 15, .1, 50], ['i', 'الفائدة على الدين', '% في السنة', 0, 25, .1, 200], ['g', 'النمو الحقيقي', '% في السنة', -5, 12, .1, 30], ['f', 'التضخم', '% في السنة', -3, 30, .1, 500]];
+        const viewGrow = (pre) => {
+            const P = N.PRE.find(r => r[0] === pre); if (P) { ui.pre = P[0]; ['d', 'p', 'i', 'g', 'f', 'n'].forEach((k, j) => ui.s[k] = String(P[j + 2])); ui.s.x = false; }
+            view.innerHTML = `<div class="one">${head('كيف يتراكم الدين؟', 'غيّر أي رقم وانظر إلى المسار. والأرقام تبقى كما وضعتها كل سنة.')}<div class="scroll" style="margin:14px 0 4px" role="group" aria-label="أمثلة جاهزة">${N.PRE.map(r => `<button class="btn" data-pre="${r[0]}" aria-pressed="${ui.pre === r[0]}">${r[1]}</button>`).join('')}</div>
+                <div class="panel"><div class="sim">${FIELDS.map(([k, t, u, a, b, s]) => `<div class="sl"><span><label for="s${k}">${t}</label><input class="in" id="s${k}" data-s="${k}" inputmode="decimal" autocomplete="off" value="${esc(ui.s[k])}"></span><input type="range" data-r="${k}" aria-label="${t}" min="${a}" max="${b}" step="${s}" value="${esc(ui.s[k])}" dir="ltr"><small>${u}</small></div>`).join('')}<label class="ck"><input type="checkbox" id="sx"${ui.s.x ? ' checked' : ''}><span>أزمة في السنة العاشرة: ينكمش الناتج 5%، ويزيد العجز 6 نقاط</span></label></div></div><div class="out" id="go" aria-live="polite"></div></div>`; drawGrow();
+        };
+        const drawGrow = () => {
+            const o = $('go'); if (!o) return; plots = []; const v = { x: ui.s.x, n: read(ui.s.n) || 30 }; for (const [k, t, , , , , max] of FIELDS) { const r = read(ui.s[k]); if (r === null) { o.innerHTML = `<p class="none">اكتب رقمًا في «${t}».</p>`; return; } if (Math.abs(r) > max) { o.innerHTML = `<p class="none">«${t}» أكبر مما وقع في التاريخ. جرّب ${max} أو أقل.</p>`; return; } v[k] = r; }
+            if (v.d < 0) return o.innerHTML = '<p class="none">الدين لا يكون أقل من صفر.</p>'; if (v.i < 0) return o.innerHTML = '<p class="none">جرّب فائدة من صفر فأكثر.</p>'; if (v.g < -30 || v.f < -30) return o.innerHTML = '<p class="none">لم يعرف بلد هبوطًا كهذا كل سنة.</p>';
+            const r = grow(v), e = r[r.length - 1], G = ((1 + v.g / 100) * (1 + v.f / 100) - 1) * 100, gap = v.i - G, h = hold(v), zero = r.find(z => z.t && z.d === 0), dr = doubles(r, 'd'), da = doubles(r, 'amt'), P = N.PRE.find(p => p[0] === ui.pre), yr = (n) => few(n, 'سنة', 'سنتين', 'سنوات', 'سنة');
+            const say = zero ? `يُسدد الدين كله في السنة ${zero.t}. ولا تكاد دولة تصل إلى هنا، لأنها تبدأ بالإنفاق قبله.` : Math.abs(e.d - v.d) < Math.max(2, v.d * .04) ? 'الدين في مكانه تقريبًا. يزيد مبلغه ويزيد معه ما يحمله.' : e.d < v.d ? 'الدين يصغر إلى الناتج، وإن كبر مبلغه.' : e.d > 300 ? 'لا تصل دولة إلى هنا. يتوقف من يقرضها قبل ذلك بسنين.' : e.d > v.d * 2 ? 'الدين يكبر أسرع بكثير مما يحمله.' : 'الدين يكبر إلى الناتج سنة بعد سنة.';
+            o.innerHTML = `<div class="res"><div><span>الدين بعد ${yr(v.n)}</span><b class="big">${num(+e.d.toFixed(1))}%</b></div><div><span>الفائدة في تلك السنة</span><b class="big">${plainNum(e.int, 1)}%</b><span>من الناتج. وهي في الأولى ${plainNum(r[1].int, 1)}%</span></div><div><span>تتضاعف النسبة</span><b style="font-size:20px;display:block">${v.d === 0 ? 'يبدأ من صفر' : dr ? `بعد ${yr(dr)}` : `لا تتضاعف في ${yr(v.n)}`}</b></div><div><span>ويتضاعف المبلغ نفسه</span><b style="font-size:20px;display:block">${v.d === 0 ? 'يبدأ من صفر' : da ? `بعد ${yr(da)}` : `لا يتضاعف في ${yr(v.n)}`}</b></div><div class="w"><p><strong>${say}</strong></p><p>${Math.abs(gap) < .05 ? 'الفائدة والنمو متساويان.' : `الفائدة ${gap > 0 ? 'أعلى من' : 'أقل من'} نمو الناتج بالأسعار الجارية بـ${plainNum(Math.abs(gap), 1)} نقطة.`} ${v.d === 0 ? '' : Math.abs(h) < .05 ? 'فتثبت النسبة إذا توازنت الموازنة قبل الفوائد.' : h > 0 ? `ولتثبت النسبة اليوم يلزم فائض قبل الفوائد قدره ${plainNum(h, 1)}% من الناتج.` : `فتثبت النسبة اليوم وإن عجزت الدولة ${plainNum(-h, 1)}% من الناتج قبل الفوائد.`}</p></div></div><div class="panel" style="margin-top:14px">${line({ title: 'الدين إلى الناتج', label: 'مسار الدين', year: 'السنة ', unit: '%', top: Math.max(20, ...r.map(z => z.d)) * 1.08, series: [{ ar: 'الدين', c: '#8C3422', pts: r.map(z => [z.t, +z.d.toFixed(1)]) }] })}</div>${P ? `<div class="note" style="margin-top:12px"><p style="font-size:16.5px;line-height:1.9"><strong>${P[1]}:</strong> ${P[8]}</p></div>` : ''}<p class="cap">نموذج للتعليم، وليس توقعًا لبلد. الأرقام تتغير كل سنة في الواقع، والسوق ترفع الفائدة حين يكبر الدين، والعملة قد تهبط. وشرح القاعدة في <a class="lnk" href="#grow">كيف يتراكم الدين؟</a></p>`;
+        };
+
+        const viewCompare = (pick) => {
+            if (LAND[pick]) { ui.a = pick; if (ui.b === pick) ui.b = pick === 'sa' ? 'jp' : 'sa'; }
+            const opt = (v) => [...LANDS].sort((a, b) => a.ar.localeCompare(b.ar, 'ar')).map(c => `<option value="${c.id}"${c.id === v ? ' selected' : ''}>${c.ar}</option>`).join('');
+            view.innerHTML = `<div class="one">${head('مقارنة دولتين', `دين الحكومة في جداول ${N.edition}.`)}<div class="panel" style="margin-top:16px"><div class="inp p2" ><label class="f">الأولى<select class="in" id="ca">${opt(ui.a)}</select></label><label class="f">الثانية<select class="in" id="cb">${opt(ui.b)}</select></label></div></div><div id="co" style="margin-top:14px"></div></div>`; drawCompare();
+        };
+        const drawCompare = () => {
+            const o = $('co'); if (!o) return; plots = []; const A = LAND[ui.a], B = LAND[ui.b], row = (t, f) => [t, f(A), f(B)], at = (c, y) => { const p = (PAST[c.id] || []).find(q => q[0] === y); return p ? p[1] + '%' : 'لا رقم'; }, S = [[A, '#8C3422'], [B, '#3f51c4']].filter((z, j) => (PAST[z[0].id] || []).length > 1 && (!j || A !== B));
+            const more = A === B ? 'اخترت الدولة نفسها مرتين.' : A.g !== null && B.g !== null && A.i !== null && B.i !== null && (A.g - B.g) * (A.i - B.i) < 0 ? `${A.g > B.g ? A.ar : B.ar} أكثر دينًا إلى ناتجها، والفائدة أثقل على ${A.g > B.g ? B.ar : A.ar}.` : '';
+            o.innerHTML = `${table({ head: ['', A.ar, B.ar], rows: [row('الدين إلى الناتج', c => pct(c.g)), row('الصافي', c => pct(c.n)), row('المبلغ', sum), row('نصيب الفرد', c => each(c.p)), row('الفائدة من الإيرادات', c => pct(c.i)), row('ما تجبيه الحكومة من الناتج', c => pct(c.r)), row('ميزان الموازنة', c => c.b === null ? 'لا رقم' : c.b < 0 ? `عجز ${plainNum(-c.b, 1)}%` : `فائض ${plainNum(c.b, 1)}%`), row('الدين سنة 2000م', c => at(c, 2000)), row('سنة 2015م', c => at(c, 2015)), row('وينتظره الصندوق سنة 2031م', c => at(c, 2031)), row('سنة الرقم', c => `${c.y}م${c.y === 2026 ? '، توقع' : ''}${c.act ? `. وآخر سنة فعلية ${c.act}م` : ''}`)] })}${more ? `<p class="said" style="margin-top:10px">${more}</p>` : ''}${[A, B].some(c => WAR.has(c.id)) ? `<p class="said" style="margin-top:6px">أرقام ${[...new Set([A, B])].filter(c => WAR.has(c.id)).map(c => c.ar).join(' و')} تقديرية جدًا: حرب، أو حسابات لم تُنشر.</p>` : ''}${S.length ? `<div class="panel" style="margin-top:14px">${line({ title: 'الدين إلى الناتج منذ سنة 2000م', unit: '%', cut: 2025, series: S.map(([c, k]) => ({ ar: c.ar, c: k, pts: PAST[c.id] })) })}</div><p class="cap">المنقط توقع صندوق النقد بعد 2025م.</p>` : ''}`;
+        };
+
+        /* ------------------------------ الخارطة ------------------------------ */
+
+        const SHADES = { g: [[20, '#F7E3DC'], [40, '#EFC1B2'], [60, '#E09A85'], [90, '#C96E56'], [120, '#A3422C'], [1e9, '#64200F']], i: [[2, '#DCE6F3'], [5, '#B3C7E3'], [10, '#839FCC'], [18, '#5676B0'], [30, '#34508A'], [1e9, '#172B57']] }, NONE = '#cfc6b4';
+        const shade = (c) => { const v = c && c[ui.see]; return v === null || v === undefined ? NONE : SHADES[ui.see].find(s => v < s[0])[1]; };
+        const loaded = {}, script = (f) => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.body.appendChild(s); }));
+        let SHAPES = null;
+        const shapes = () => SHAPES || (SHAPES = (() => {
+            const M = window.GEO_MAP, K = {}; 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.split('').forEach((c, i) => K[c] = i);
+            const decode = (t) => { const o = []; let x = 0, y = 0, v = 0, sh = 0, odd = false; for (const c of t) { const d = K[c]; v |= (d & 31) << sh; sh += 5; if (d & 32) continue; const n = v & 1 ? -(v >>> 1) : v >>> 1; if (odd) { y += n; o.push([x, y]); } else x += n; odd = !odd; v = 0; sh = 0; } return o; }, arcs = M.arcs.split(' ').map(decode);
+            const ring = (ids) => { const o = []; ids.forEach((id, n) => { const a = id < 0 ? [...arcs[~id]].reverse() : arcs[id]; o.push(...(n ? a.slice(1) : a)); }); return o; };
+            const d = (g) => g.flat().map(r => 'M' + ring(r).map(p => (p[0] / 100).toFixed(1) + ' ' + (p[1] / 100).toFixed(1)).join('L') + 'Z').join('');
+            const S = Math.sqrt(3) / 2, proj = (lon, lat) => { const t = Math.asin(S * Math.sin(lat * Math.PI / 180)), t2 = t * t, t6 = t2 ** 3; return [(lon * Math.PI / 180 * Math.cos(t) / (S * (1.340264 - .243318 * t2 + t6 * (.006251 + .034164 * t2))) * M.S + M.W / 2) / 100, (M.H / 2 - t * (1.340264 - .081106 * t2 + t6 * (.000893 + .003796 * t2)) * M.S) / 100]; };
+            return { M, list: Object.entries(M.countries).filter(([k]) => k !== 'aq').map(([iso, c]) => ({ iso, ar: c.ar, p: c.p, d: d(c.g) })), zones: M.zones.filter(z => z.own && z.g).map(z => ({ ar: z.ar, note: z.note, d: d(z.g) })), box: (v) => { const P = [proj(v[0], v[1]), proj(v[2], v[3]), proj(v[0], v[3]), proj(v[2], v[1]), proj((v[0] + v[2]) / 2, v[3]), proj((v[0] + v[2]) / 2, v[1])], xs = P.map(p => p[0]), ys = P.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; } };
+        })());
+        const ownOf = (c) => LAND[c.iso] || (c.p && c.p !== 'gb' ? LAND[c.p] : null);
+        const viewMap = async () => {
+            const route = location.hash; view.innerHTML = `<div>${head('خارطة الديون', `دين الحكومة في كل دولة. توقع سنة 2026م من جداول ${N.edition}، أو آخر رقم معروف.`)}<p class="wait">تُحمّل الخارطة…</p></div>`;
+            try { await script('geography-map.js'); } catch (e) { view.querySelector('.wait').textContent = 'تعذر تحميل الخارطة. تحقق من الاتصال ثم أعد فتح الصفحة.'; return; }
+            if (location.hash !== route) return; await new Promise(r => setTimeout(r)); const S = shapes(), V = { world: 'العالم', asia: 'آسيا', africa: 'أفريقيا', europe: 'أوروبا', 'north-america': 'أمريكا الشمالية', 'south-america': 'أمريكا الجنوبية' };
+            view.querySelector('.wait').outerHTML = `<div class="row" role="group" aria-label="ما تعرضه الألوان" style="margin:12px 0 6px"><button class="btn" data-layer="g">الدين إلى الناتج</button><button class="btn" data-layer="i">الفائدة من الإيرادات</button></div><div class="scroll" style="margin:0 0 8px">${Object.entries(V).map(([k, t]) => `<button class="btn" data-see="${k}" aria-pressed="${k === 'world'}">${t}</button>`).join('')}</div><div class="map"><svg id="ms" role="group" aria-label="خارطة العالم ملونة بالدين">${S.list.map(c => `<path data-c="${c.iso}" d="${c.d}"><title>${esc(c.ar)}</title></path>`).join('')}${S.zones.map(z => `<path d="${z.d}" fill="${NONE}"><title>${esc(z.ar)}: ${esc(z.note)}</title></path>`).join('')}</svg><div class="zoom"><button data-zoom="1.6" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button><button data-zoom=".625" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button></div></div><div class="leg" id="ml"></div><p class="panel" id="mi" aria-live="polite" style="margin-top:10px;font-size:17px;line-height:1.9">اضغط دولة لتقرأ أرقامها.</p><div class="note" style="margin-top:12px"><p style="font-size:16.5px;line-height:1.9">الرمادي بلا رقم عند الصندوق: كوبا وكوريا الشمالية ليستا فيه، والصومال واليمن لا رقم لهما للإجمالي. ولون فنزويلا من إعلان حكومتها. والحدود في الخارطة للتوضيح، لا لرأي في نزاع.</p></div>`;
+            const svg = $('ms'), full = [90, 20, 1830, 850]; let b = [...full], cur = 'sa'; const set = () => { b[2] = Math.max(60, Math.min(full[2], b[2])); b[3] = Math.max(28, Math.min(full[3], b[3])); b[0] = Math.max(full[0], Math.min(full[0] + full[2] - b[2], b[0])); b[1] = Math.max(full[1], Math.min(full[1] + full[3] - b[3], b[1])); svg.setAttribute('viewBox', b.map(n => n.toFixed(1)).join(' ')); svg.classList.toggle('in2', b[2] < full[2] * .98); };
+            const by = (f) => { const cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2, w = Math.max(60, Math.min(full[2], b[2] / f)), h = w * b[3] / b[2]; b = [cx - w / 2, cy - h / 2, w, h]; set(); }; set();
+            const paint = () => { S.list.forEach(c => svg.querySelector(`[data-c="${c.iso}"]`).setAttribute('fill', shade(ownOf(c)))); document.querySelectorAll('[data-layer]').forEach(x => x.setAttribute('aria-pressed', x.dataset.layer === ui.see)); $('ml').innerHTML = SHADES[ui.see].map((s, j, a) => `<span><i style="background:${s[1]}"></i>${j === 0 ? `دون ${s[0]}%` : j === a.length - 1 ? `${a[j - 1][0]}% فأكثر` : `${a[j - 1][0]} – ${s[0]}%`}</span>`).join('') + `<span><i style="background:${NONE}"></i>لا رقم</span>`; };
+            const tell = (iso) => { cur = iso; const c = S.list.find(x => x.iso === iso), L = ownOf(c); svg.querySelectorAll('.on').forEach(p => p.classList.remove('on')); const p = svg.querySelector(`[data-c="${iso}"]`); p.classList.add('on'); svg.appendChild(p); $('mi').innerHTML = `<strong>${esc(c.ar)}:</strong> ${!L ? 'لا رقم.' : `${L.g !== null ? `الدين ${pct(L.g)} من الناتج` : `الصافي ${pct(L.n)} من الناتج، ولا رقم للإجمالي`}${L.u !== null ? `، وهو ${sum(L)}، و${each(L.p)} للفرد` : ''}.${L.i !== null ? ` والفائدة ${L.i < 0 ? 'أقل مما تقبضه من استثماراتها' : pct(L.i) + ' من الإيرادات'}.` : ''}${L.y !== 2026 ? ` والرقم لسنة ${L.y}م.` : ''}${WAR.has(L.id) ? ' وهو تقدير.' : ''}${L.id !== iso ? ` والأرقام ${esc(L.ar.startsWith('ال') ? 'لل' + L.ar.slice(2) : 'ل' + L.ar)}.` : ''} <a class="lnk" href="#tool/compare/${L.id}">قارنها</a>`}`; };
+            let moved = 0; const P = new Map();
+            svg.addEventListener('pointerdown', e => { P.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; });
+            svg.addEventListener('pointermove', e => { if (!P.has(e.pointerId)) return; const q = P.get(e.pointerId), r = svg.getBoundingClientRect(), s = Math.max(b[2] / r.width, b[3] / r.height), dx = e.clientX - q[0], dy = e.clientY - q[1]; if (P.size === 2) { const [o] = [...P].filter(x => x[0] !== e.pointerId).map(x => x[1]), d0 = Math.hypot(q[0] - o[0], q[1] - o[1]), d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (d0 > 8) by(d1 / d0); moved = 99; } else if (svg.classList.contains('in2')) { b[0] -= dx * s; b[1] -= dy * s; set(); } moved += Math.abs(dx) + Math.abs(dy); P.set(e.pointerId, [e.clientX, e.clientY]); });
+            ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => svg.addEventListener(t, e => P.delete(e.pointerId)));
+            svg.addEventListener('click', e => { const c = e.target.closest('[data-c]'); if (c && moved < 8) tell(c.dataset.c); });
+            svg.addEventListener('wheel', e => { if (!e.ctrlKey && !svg.classList.contains('in2')) return; e.preventDefault(); by(e.deltaY < 0 ? 1.2 : 1 / 1.2); }, { passive: false });
+            viewMap.zoom = by; viewMap.see = (k) => { b = k === 'world' ? [...full] : S.box(S.M.views[k]); set(); }; viewMap.paint = paint; paint(); tell('sa');
+        };
+
+        /* ------------------------------ التنقل ------------------------------ */
+
+        const TABS = [['', 'Guide', 'fa-book-open'], ['tool/grow', 'Simulator', 'fa-chart-line'], ['world', 'World Debt', 'fa-table-list'], ['tool/map', 'Map', 'fa-earth-africa'], ['tool/compare', 'Compare', 'fa-scale-balanced'], ['people', 'Stories', 'fa-people-group'], ['timeline', 'Timeline', 'fa-timeline']];
+        let shown = null;
+        const go = () => {
+            const at = decodeURIComponent(location.hash.slice(1)), [a, b, x] = at.split('/'), c = C.chapters.find(z => z.id === a), cs = a === 'case' && C.cases.find(z => z.id === b), tl = a === 'tool' && TOOLS.find(t => t[0] === b); plots = [];
+            const on = tl ? (b === 'table' ? 'world' : 'tool/' + b) : cs || a === 'people' ? 'people' : a === 'world' || a === 'timeline' ? a : '', name = c ? c.ar : cs ? cs.ar : tl ? tl[2] : a === 'tools' ? 'Tools' : '';
+            $('tabs').innerHTML = TABS.map(t => `<a href="#${t[0]}"${t[0] === on ? ' aria-current="page"' : ''}><i class="fa-solid ${t[2]}"></i>${t[1]}</a>`).join('');
+            $('breadcrumb').innerHTML = `<a href="index.html"><i class="fa-solid fa-house"></i> Home</a><i class="fa-solid fa-chevron-right sep"></i><a href="economy.html">Economy</a><i class="fa-solid fa-chevron-right sep"></i>${name ? `<a href="#">Debt</a><i class="fa-solid fa-chevron-right sep"></i><span dir="auto">${esc(name)}</span>` : '<span>Debt</span>'}`;
+            const cur = $('tabs').querySelector('[aria-current]'); if (cur) $('tabs').scrollLeft = Math.max(0, cur.offsetLeft - $('tabs').offsetLeft - 60); $('breadcrumb').scrollLeft = 999;
+            document.title = (name ? name + ' | ' : '') + 'الديون | hejaili.com';
+            if (c) viewChapter(c); else if (cs) viewCase(b); else if (tl) ({ grow: viewGrow, compare: viewCompare, map: viewMap, table: () => viewChapter(C.chapters.find(z => z.id === 'world')) })[b](x); else if (a === 'tools') view.innerHTML = head('أدوات', 'أربع أدوات تجرب بها ما قرأته.') + `<div style="margin-top:16px">${toolCards()}</div>`; else viewHome();
+            if (shown !== null) scrollTo(0, 0); shown = at;
+        };
+        addEventListener('hashchange', go);
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.go) { const h = $(d.go); if (h) h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+            else if (d.by) { if (ui.by === d.by) ui.dir = -ui.dir; else { ui.by = d.by; ui.dir = d.by === 'ar' ? 1 : -1; } drawWorld(); }
+            else if (d.all) { ui.all = +d.all; drawWorld(); if (!ui.all) $('wt').scrollIntoView(); }
+            else if (d.pre) { const y = document.querySelector('[role=group].scroll').scrollLeft; viewGrow(d.pre); document.querySelector('[role=group].scroll').scrollLeft = y; }
+            else if (d.layer) { ui.see = d.layer; viewMap.paint(); }
+            else if (d.see) { document.querySelectorAll('[data-see]').forEach(x => x.setAttribute('aria-pressed', x === b)); viewMap.see(d.see); }
+            else if (d.zoom) viewMap.zoom(+d.zoom);
+        });
+        const mine = () => { if (ui.pre) { ui.pre = ''; ui.s.n = '30'; document.querySelectorAll('[data-pre]').forEach(x => x.setAttribute('aria-pressed', 'false')); } };
+        document.addEventListener('input', (e) => {
+            const t = e.target, v = t.value, d = t.dataset;
+            if (t.id === 'wq') { ui.q = v; drawWorld(); }
+            else if (d.s) { ui.s[d.s] = v; mine(); const r = read(v); if (r !== null) document.querySelector(`[data-r="${d.s}"]`).value = r; drawGrow(); }
+            else if (d.r) { ui.s[d.r] = v; mine(); $('s' + d.r).value = v; drawGrow(); }
+        });
+        document.addEventListener('change', (e) => { const t = e.target; if (t.id === 'wk') { ui.kind = t.value; drawWorld(); } else if (t.id === 'wl') { ui.lvl = t.value; drawWorld(); } else if (t.id === 'sx') { ui.s.x = t.checked; drawGrow(); } else if (t.id === 'ca' || t.id === 'cb') { ui[t.id === 'ca' ? 'a' : 'b'] = t.value; drawCompare(); } });
+        go();
+    </script>
+
+    <!-- (2) حارس الدخول المشترك -->
+    <script type="module" src="auth-guard.js"></script>
+</body>
+</html>

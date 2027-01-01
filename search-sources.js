@@ -432,6 +432,14 @@
                 ] }
             ]; } },
 
+        // الديون: الأقسام وقصص الدول والأدوات، وcheck كما في العملات
+        { key: 'debt', ar: 'الديون', en: 'Debt', group: 'other', page: 'debt.html', kind: 'قسم في الديون', late: true, files: ['economy-numbers-debt.js', 'debt-data.js', 'debt-more.js', 'debt-end.js', 'debt-cases.js'],
+            cards: (w) => { const D = w.DEBT, V = w.ECO_DEBT.V; D.check(w.ECO_DEBT); const said = (v) => typeof v === 'string' ? v.replace(/\{\{([^}]+)\}\}/g, (m, k) => V[k] ? V[k].v + (V[k].u || '') : '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).filter(x => typeof x !== 'number').map(said) : ''; return [
+                ...D.chapters.map(c => ({ id: c.id, ar: c.ar, sum: c.one, years: c.body.flatMap(b => b.time || []).map(t => [t[0], said(t[1])]), names: c.body.filter(b => b.story).map(b => [b.story[0], 'قصة في الديون']), body: said(c.body) })),
+                ...D.cases.map(c => ({ id: 'case/' + c.id, ar: (c.k === 'fall' ? 'تعثر ' : 'ديون ') + c.ar, aka: [c.ar], kind: 'قصة دين', sum: said(c.line), body: said([c.y, c.facts, c.why, c.how, c.life, c.end]) })),
+                ...[['grow', 'كيف يتراكم الدين؟ (محاكاة)', 'غيّر الدين والعجز والفائدة والنمو والتضخم وانظر إلى ثلاثين سنة'], ['map', 'خارطة الديون', 'الدول ملونة بالدين إلى الناتج'], ['compare', 'مقارنة ديون دولتين', 'كل رقم بجانب نظيره منذ سنة 2000م'], ['table', 'جدول ديون الدول', 'الدين إلى الناتج والمبلغ ونصيب الفرد والفائدة']].map(([id, ar, sum]) => ({ id: 'tool/' + id, ar, kind: 'أداة', sum }))
+            ]; } },
+
         // الأفلام والمسلسلات والوثائقيات: في الفهرس العنوان والسطر والمخرج. وبطاقة العمل تُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في screen-data.js بلا تعديل هنا
         { key: 'screen', ar: 'الأفلام والمسلسلات والوثائقيات', en: 'Movies & Series', group: 'other', page: 'screen.html', kind: 'فيلم', late: true, files: ['screen-data.js'],
             units: (w) => { const S = w.SCREEN; return [
