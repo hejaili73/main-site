@@ -546,7 +546,9 @@
         // الأحاديث نفسها لا تُفهرس هنا لكثرتها: search.html تعرض سطرًا يفتح صفحة الحديث بالكلمات نفسها
         { key: 'hadith', ar: 'الحديث', en: 'Hadith', group: 'islamic', page: 'hadith.html', kind: 'مرجع', files: [],
             cards: () => [{ u: 'hadith.html', id: 'hadith-page', ar: 'الحديث', en: 'Hadith', aka: ['الأحاديث', 'الكتب الستة', 'صحيح البخاري', 'صحيح مسلم', 'سنن أبي داود', 'سنن الترمذي', 'سنن النسائي', 'سنن ابن ماجه'], sum: 'البحث في الكتب الستة بما تذكره من كلمات الحديث، مع درجته وتخريجه' },
-                { u: 'hadith.html#weak', id: 'hadith-weak', ar: 'أحاديث مشهورة لا تصح', en: 'Not Authentic', aka: ['الأحاديث الضعيفة', 'الأحاديث الموضوعة', 'أحاديث لا أصل لها', 'المقاصد الحسنة', 'ما ليس بحديث'], sum: 'ما اشتهر على الألسنة ولا يصح: حكمه ومن حكم به وسببه، والصحيح في معناه' }] },
+                { u: 'hadith.html#weak', id: 'hadith-weak', ar: 'أحاديث مشهورة لا تصح', en: 'Not Authentic', aka: ['الأحاديث الضعيفة', 'الأحاديث الموضوعة', 'أحاديث لا أصل لها', 'المقاصد الحسنة', 'ما ليس بحديث'], sum: 'ما اشتهر على الألسنة ولا يصح: حكمه ومن حكم به وسببه، والصحيح في معناه' },
+                { u: 'hadith.html#books/s', id: 'hadith-sahiha', ar: 'السلسلة الصحيحة', en: 'Silsila Sahiha', aka: ['سلسلة الأحاديث الصحيحة', 'الألباني'], sum: 'متونها وأرقامها وحكم الألباني ومن أخرجها' },
+                { u: 'hadith.html#books/z', id: 'hadith-daifa', ar: 'السلسلة الضعيفة', en: 'Silsila Daifa', aka: ['سلسلة الأحاديث الضعيفة والموضوعة', 'الألباني'], sum: 'متونها وأرقامها وحكم الألباني ومن أخرجها' }] },
 
         { key: 'akhlaq', ar: 'محاسن الأخلاق وأضدادها', en: 'Character', group: 'islamic', page: 'akhlaq.html', kind: 'خلق', late: true, files: ['akhlaq-data.js', /*<AKHLAQ>*/'akhlaq-1.js', 'akhlaq-2.js', 'akhlaq-3.js', 'akhlaq-4.js', 'akhlaq-5.js'/*</AKHLAQ>*/],
             cards: (w) => {

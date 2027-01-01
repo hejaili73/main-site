@@ -186,7 +186,8 @@
         };
 
         /* ---------- البحث ---------- */
-        const TIER = (d, g) => { const b = BK[d.b]; return g && g.agreed ? 30 : d.b === 'b' ? 22 : d.b === 'm' ? 18 : b && b.sahih ? 15 : Math.min(10, (g ? g.ids.length : 1) * 2) + (d.k === 1 ? 2 : 0); };
+        // وحديث «الصحيحة» الذي لم يُضم إلى حديث في الكتب الستة يأتي بعد ما يساويه فيها
+        const TIER = (d, g) => { const b = BK[d.b]; if (b && b.series && !b.weak && !(g && g.ids.some(x => !BK[x[0]] || !BK[x[0]].series))) return -70; return g && g.agreed ? 30 : d.b === 'b' ? 22 : d.b === 'm' ? 18 : b && b.sahih ? 15 : Math.min(10, (g ? g.ids.length : 1) * 2) + (d.k === 1 ? 2 : 0); };
         const pass = (d, o) => { if (o.book && d.b !== o.book) return false; if (o.who >= 0 && !d.who.includes(o.who) && d.comp !== o.who) return false; if (o.good && !(d.k === 1 || d.k === 2)) return false; if (o.agreed) { const g = group.get(d.id); if (!g || !g.agreed) return false; } return true; };
         const run = (P, o, loose) => {
             const T = P.t, n = T.length, X = T.map((w, i) => expand(w, P.open && i === n - 1, loose)), N = docs.length, acc = new Float32Array(N), best = new Float32Array(N), stamp = new Int32Array(N).fill(-1);
@@ -296,13 +297,23 @@
     };
     // أيعرض حكم ما لا يصح قبل الصحيح؟ نعم إن كان المكتوب أقرب إليه بوضوح
     const first = (good, bad) => {
-        const a = good && good.hits[0], b = bad && bad.hits[0]; if (!b || bad.num || !(b.cov > .62) || b.lv < 2) return false; if (!a || good.num) return !a;
+        const a = good && good.hits[0], b = bad && bad.hits[0]; if (!b || bad.num || !(b.cov > (b.b === 'x' ? .58 : b.b === 'z' ? .95 : .62)) || b.lv < 2) return false; if (!a || good.num) return !a;
         // «نصف كلماته أو أكثر»: من كتب المشهور بلفظه، لا كلمة وردت فيه. وكلمات البحث المخفية (.9) لا تسبق صحيحًا وافق المكتوب
         const q = index(good.q).split(' ').filter(Boolean).length, whole = b.b === 'x' && !/\.9$/.test(b.id) && b.cov > .95 && q / b.text.split(' ').length >= (a.name ? .95 : .7);
-        if (a.name || a.lv === 3 && a.cov > .84) return whole && b.k === 3 && (a.name || b.st >= (a.st || 0)); return b.st > (a.st || 0) + 70;
+        if (a.name || a.lv === 3 && a.cov > .84) return whole && b.k === 3 && (a.name || b.st >= (a.st || 0)); // رقم في «الضعيفة» لا يسبق الصحيح إلا إن كُتب أكثره بلفظه
+        return b.st > (a.st || 0) + (b.b === 'z' ? 110 : 70) && (b.b !== 'z' || q > 3);
     };
 
-    const API = { weak, first, spread, root3, fold, index, title, core, stem, skel, create };
+    // ملف روابط الضعيفة (hadith-groups-weak.txt): «x12 z345» يُضم إلى مجموعات البطاقات، و«> z345 d12» رابط يُعرض ولا يجمع
+    const join = (g, text) => { const at = new Map(); for (const l of (g + '\n' + text).split('\n')) { if (!l || l[0] === '>') continue; const w = l.split(' '), k = w.find(x => at.has(x)); if (k) { const L = at.get(k); w.forEach(x => { if (!L.includes(x)) L.push(x); at.set(x, L); }); } else w.forEach(x => at.set(x, w)); } return [...new Set(at.values())].map(w => w.join(' ')).join('\n'); };
+    const links = (text) => { const m = new Map(), put = (a, b) => { const l = m.get(a); if (l) l.push(b); else m.set(a, [b]); }; text.split('\n').forEach(l => { if (l[0] !== '>') return; const [, z, ...L] = l.split(' '); L.forEach(x => { put(z, x); put(x, z); }); }); return m; };
+    // نتائج ما لا يصح كما تُعرض: البطاقة التي فيها أقوال العلماء قبل رقم الضعيفة، ولا يتكرر حديث ذُكر في بطاقة أو رُبط بنتيجة أخرى. وما كان أصله في الصحيحين لا يُعرض في الخانة الحمراء، بل في صفحته
+    const tidy = (L, six, link) => { const X = L.map(h => { const x = h.id[0] === 'x' ? '' : h.also.find(y => y[0] === 'x'); return x ? { ...h, id: x.replace(/\..*/, ''), b: 'x', pos: [], via: h.id } : h; }).filter((h, i, A) => A.findIndex(y => y.id.replace(/^(x\d+)\..*/, '$1') === h.id.replace(/^(x\d+)\..*/, '$1')) === i), cover = new Set(X.filter(h => h.b === 'x').flatMap(h => six(h.id.replace(/\..*/, '')) || [])), ids = new Set(X.filter(h => h.b !== 'x').flatMap(h => [h.id, ...h.also])); return X.filter(h => h.b === 'x' || !(h.b === 'z' && (link.get(h.id) || []).some(y => /^[bm]/.test(y))) && !([h.id, ...h.also].some(y => cover.has(y)) || (link.get(h.id) || []).some(y => cover.has(y) || h.b === 'z' && ids.has(y)))); };
+    // حديث في «الضعيفة» لفظه أو قريب منه صحيح في كتاب آخر: لا يُقدَّم على الصحيح
+    const sound = (h, link, k) => (link.get(h.id) || []).some(y => k(y) === 1 || k(y) === 2);
+    // «الضعيفة 12»: رقم في كتاب من كتب ما لا يصح، فلا يُبحث في الصحيح
+    const byNumber = (q, w) => !!(w && w.num && /(^| )(السلسله )?الضعيفه /.test(index(q) + ' '));
+    const API = { weak, byNumber, first, join, links, tidy, sound, spread, root3, fold, index, title, core, stem, skel, create };
     if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.HADITH = API;
 
     /* ------------------------------ عاملًا في الخلفية ------------------------------ */

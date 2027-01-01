@@ -69,7 +69,7 @@
 
 ## الحديث (`hadith.html`)
 
-- **لا يُكتب حديث باليد ولا يُعدّل ملف `hadith-*.json` ولا `hadith-*.txt`.** كلها من `node tools/hadith-build.js <مجلد المصادر>`. والمصادر وروابطها في `tools/hadith-log.md`، فاقرأه أولًا. والخطوات أول `tools/hadith-build.js`.
+- **لا يُكتب حديث باليد ولا يُعدّل ملف `hadith-*.json` ولا `hadith-*.txt`.** كلها من `node tools/hadith-build.js <مجلد المصادر>` (ومعها `hadith-groups-weak.txt`). والمصادر وروابطها في `tools/hadith-log.md`، فاقرأه أولًا. والخطوات أول `tools/hadith-build.js`.
 - **بعد كل بناء بالترتيب:** `node tools/hadith-check.js --names` ثم `node tools/hadith-check.js` ثم `node tools/search-index.js`. ولا يُرفع إن سقط الفحص (الأولى 85%، وفي الثلاثة الأولى 95%).
 - **كتاب جديد:** ملفاه في مجلد المصادر، وسطر في `BOOKS` في `tools/hadith-read.js`، وسطر في `BOOK` في `tools/hadith-build.js` بحرف لم يُستعمل. ومن كان مصدره بغير هذه الصيغة فله قارئ يعيد الحقول نفسها. والصفحة تقرأ `hadith-books.json` فلا تُعدّل.
 - **راو ظهر خطأ:** أضف اسمه في `tools/hadith-narrators.js`، أو رقم سجله في `OWN` آخر الملف بعد قراءة سنده.
@@ -78,6 +78,7 @@
 - **بعد تعديل `hadith.html` أو `hadith-search.js` أو `notebook-clip.js` أو `to-top.js` أو `search-button.js`** غيّر `VERSION` في `hadith-sw.js`.
 - الصفحة بلا `auth-guard.js` كي تعمل دون إنترنت، ولا بيانات شخصية فيها. والأحاديث لا تدخل البحث الشامل، وفيه سطر يفتحها هنا.
 - **حديث مشهور لا يصح:** بطاقة في `tools/hadith-weak.txt` تحت موضوعها، وصيغتها أول `tools/hadith-weak.js`. ثم `node tools/hadith-weak.js <مجلد الكتب>`، فهو يقابل كل حكم بكتابه ويكتب `hadith-weak.json`، ثم `--names` وما بعده. والكتب تُنزل مرة بـ`node tools/hadith-weak.js fetch <مجلد>`.
+- **السلسلتان:** `s` الصحيحة، و`z` الضعيفة، وقارئهما `tools/hadith-series.js`. يأخذ الرقم والمتن والراوي والحكم ومن أخرجه، ولا يُؤخذ من الشرح شيء لأنه محفوظ الحقوق. وما أخطأت فيه القاعدة يُكتب في `FIX` بعد قراءته في الكتاب. والكتاب الذي علامته `weak` في محرك بحث وحده.
 - **لا حكم من الذاكرة:** كل بطاقة معها من حكم وكتابه وموضعه. وما صححه إمام معتبر فحكمه «مختلف فيه» ومعه الفريقان. والضعيف له محرك بحث وحده، ولا يظهر بين الصحيح.
 
 ## محاسن الأخلاق (`akhlaq.html`)

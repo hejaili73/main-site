@@ -14,10 +14,10 @@ const read = (f) => fs.readFileSync(path.join(D, f), 'utf8'), B = JSON.parse(rea
 const MAIN = B.books.filter(b => !b.weak), SIDE = B.books.filter(b => b.weak), WK = JSON.parse(read('hadith-weak.json')), X = H.create(), WC = new Map(WK.cards.map(c => [c.i, c]));
 E.books({ ...B, books: MAIN }); const t0 = Date.now(); for (const b of MAIN) E.add(b.k, b.find.map(read).join('')); E.groups(read(B.groups)); const tLoad = Date.now() - t0;
 // محرك ما لا يصح، كما تفعل الصفحة
-{ let g = H.weak(X, WK, B); for (const b of SIDE) { X.add(b.k, b.find.map(read).join('')); if (b.groups) g += '\n' + read(b.groups); } X.groups(g); }
+let LINK = new Map(); { let g = H.weak(X, WK, B); for (const b of SIDE) { X.add(b.k, b.find.map(read).join('')); if (b.groups) { const t = read(b.groups); g = H.join(g, t); LINK = H.links(t); } } X.groups(g); }
 const base = (id) => id[0] === 'x' ? id.replace(/\..*/, '') : id, engine = (k) => k === 'x' || SIDE.some(b => b.k === k) ? X : E;
 // ما تعرضه الصفحة بترتيبه: حكم المشهور إن كان هو المكتوب، ثم الصحيح، ثم خانة «ووُجد في غير الصحيح»
-const page = (q) => { const r = E.search(q, { split: 1 }), w = X.search(q, { limit: 8 }), ok = (h) => h.cov > .6 && h.lv > 1, L = r.num ? [] : [...(!w.num ? w.hits.filter(ok) : []), ...(r.bad || []).filter(ok)].sort((a, b) => b.st + (b.b === 'x' ? 120 : 0) - a.st - (a.b === 'x' ? 120 : 0)), ahead = L.length && H.first(r, { hits: L }) ? L.shift() : null; return { r, ahead, side: L, list: [...(ahead ? [ahead] : []), ...r.hits, ...L] }; };
+const page = (q) => { const r = E.search(q, { split: 1 }), w = X.search(q, { limit: 14 }), no = H.byNumber(q, w), ok = (h) => h.cov > .6 && h.lv > 1, L = r.num ? [] : H.tidy([...(!w.num ? w.hits.filter(ok) : []), ...(r.bad || []).filter(ok)], (x) => WC.get(x).six, LINK).sort((a, b) => b.st + (b.b === 'x' ? 120 : 0) - a.st - (a.b === 'x' ? 120 : 0)), ahead = L.length && H.first(r, { hits: L }) && !H.sound(L[0], LINK, (x) => (E.doc(x) || {}).k) ? L.shift() : null; if (no) return { r: { ...r, hits: [], n: 0 }, ahead: null, side: w.hits, list: w.hits.filter(h => h.b === 'z') }; return { r, ahead, side: L, list: [...(ahead ? [ahead] : []), ...r.hits, ...L] }; };
 const NAMES = path.join(D, 'hadith-famous.json');
 
 /* ---------- المشهورة بأسمائها ---------- */
@@ -62,6 +62,16 @@ if (fs.existsSync(NAMES)) for (const x of JSON.parse(read('hadith-famous.json'))
         for (const t of [c.t, ...(c.a || [])]) { const k = H.index(t); if (seen.has(k) && seen.get(k) !== c.i) die(`${n}: نصه في ${seen.get(k)}`); seen.set(k, c.i); }
     }
     console.log(`ما لا يصح: ${WK.cards.length} بطاقة. ${WK.grades.map(g => `${g} ${WK.cards.filter(c => c.g === g).length}`).join('، ')}`);
+}
+
+/* ---------- السلسلتان ---------- */
+// لا بطاقة في الضعيفة بلا حكم، وما نُقل عنهما في بطاقات المشهور يوافق رقمه هنا، وكل رابط له طرفان
+{
+    const row = new Map(); for (const b of B.books.filter(x => x.series)) for (const [f] of b.show) for (const r of JSON.parse(read(f))) { row.set(r[0], r); if (!r[4]) die(`${r[0]}: بلا حكم`); if (!r[3] || r[3].length < 4) die(`${r[0]}: بلا متن`); const d = engine(b.k).doc(r[0]); if (d && (b.weak ? d.k !== 3 : !(d.k === 1 || d.k === 2))) die(`${r[0]}: درجته ${d.k}`); }
+    const same = (a, b) => H.index(a).replace(/ /g, '').slice(0, 6) === H.index(b).replace(/ /g, '').slice(0, 6);
+    for (const c of WK.cards) for (const v of c.v) { if (v[1] !== 'السلسلة الضعيفة' || !row.size) continue; const r = row.get('z' + (v[2].match(/\d+/) || [])[0]); if (!r || !same(r[4], v[3])) die(`${c.i}: «${v[3]}» في السلسلة الضعيفة ${v[2]}، وفيها ${r ? r[4] : 'لا شيء'}`); }
+    for (const b of SIDE) if (b.groups) for (const l of read(b.groups).split('\n').filter(Boolean)) for (const x of l.replace(/^> /, '').split(' ')) if (x[0] === 'x' ? !WC.has(x) : !ids.has(x)) die(`روابط الضعيفة: ${x} غير موجود`);
+    if (row.size) console.log(B.books.filter(x => x.series).map(b => `${b.ar} ${b.count}`).join('، '));
 }
 
 /* ---------- أمثلة البحث ---------- */

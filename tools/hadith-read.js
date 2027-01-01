@@ -109,4 +109,6 @@ const pair = (api, jk) => {
     api.forEach(h => { const c = h.cand; if (c) { h.jk = c.q; h.sim = c.sim; h.map = c.map; } delete h.cand; });
 };
 
-module.exports = { mended, BOOKS, fold, words, readJK, readAPI, tidy, align, pair, clean };
+// السلسلتان الصحيحة والضعيفة لهما صيغة أخرى، وقارئهما في ملفه
+const series = require('./hadith-series.js').read;
+module.exports = { mended, BOOKS, fold, words, readJK, readAPI, tidy, align, pair, clean, series };
