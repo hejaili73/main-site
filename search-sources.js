@@ -411,6 +411,14 @@
                 ...[['inflation', 'حاسبة التضخم', 'ماذا يبقى من مبلغك بعد سنوات؟'], ['crisis', 'محاكاة انهيار عملة', 'أنت محافظ البنك المركزي، وفي كل جولة قرار'], ['compare', 'مقارنة أسعار العملات', 'السعر أمام الدولار اليوم وقبل عشر سنوات وعشرين'], ['map', 'خارطة أنظمة الصرف', 'المثبت والمعوّم والدولرة والعملات المشتركة']].map(([id, ar, sum]) => ({ id: 'tool/' + id, ar, kind: 'أداة', sum }))
             ]; } },
 
+        // المنظمات: البطاقات والأقسام وما مات منها. وcheck يقف إذا خالف عددُ الأعضاء قائمتهم، أو طُلب رقم أو رابط غير موجود
+        { key: 'organizations', ar: 'المنظمات الاقتصادية', en: 'Organizations', group: 'other', page: 'organizations.html', kind: 'منظمة', late: true, files: ['economy-numbers-organizations.js', 'organizations-data.js', 'organizations-cards-1.js', 'organizations-cards-2.js', 'organizations-cards-3.js', 'organizations-more.js'],
+            cards: (w) => { const C = w.ORGS, N = w.ECO_ORG; C.check(N); const said = (v) => typeof v === 'string' ? v.replace(/\{\{([^}]+)\}\}/g, (m, k) => { const [a, b] = k.split(':'), x = N.V[k]; return a === 'n' ? String(N.MEMBERS[b].n) : a === 'head' ? N.HEADS[b].who : x ? x.v + (x.u || '') : ''; }) : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).filter(x => typeof x !== 'number').map(said) : ''; return [
+                ...C.cards.map(c => ({ id: 'org/' + c.id, ar: c.ar, en: c.en, aka: [c.ab], sum: said(c.def[0]), names: [[c.fun[0], 'قصة في المنظمات']], body: said([c.hq, N.HEADS[c.id].role, N.HEADS[c.id].who, c.def, c.born, c.mem, c.rule, c.cash, c.did, c.pro, c.con, c.sa, c.fun.slice(0, 2), c.mix.map(m => m[1])]) })),
+                ...C.chapters.map(c => ({ id: c.id, ar: c.id === 'timeline' ? 'الخط الزمني للمنظمات الاقتصادية' : c.id === 'myths' ? 'أقوال لا تصح عن المنظمات الاقتصادية' : c.ar, kind: 'قسم في المنظمات', sum: c.one, years: c.id === 'timeline' ? c.body[0].time.map(t => [t[0], t[1]]) : [], names: c.id === 'dead' ? C.dead.map(d => [d.ar, 'منظمة ماتت، ' + d.y]) : c.body.filter(b => b.story).map(b => [b.story[0], 'قصة في المنظمات']), body: said([c.body, c.id === 'dead' ? C.dead : '', c.id === 'myths' ? C.myths.map(m => [m[0], m[1]]) : '']) })),
+                ...[['map', 'خارطة المنظمات الاقتصادية', 'اختر منظمة فترى أعضاءها، أو دولة فترى منظماتها'], ['versus', 'مقارنة منظمتين', 'المشترك والمنفرد من الأعضاء']].map(([id, ar, sum]) => ({ id, ar, kind: 'أداة', sum }))
+            ]; } },
+
         // الأفلام والمسلسلات والوثائقيات: في الفهرس العنوان والسطر والمخرج. وبطاقة العمل تُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في screen-data.js بلا تعديل هنا
         { key: 'screen', ar: 'الأفلام والمسلسلات والوثائقيات', en: 'Movies & Series', group: 'other', page: 'screen.html', kind: 'فيلم', late: true, files: ['screen-data.js'],
             units: (w) => { const S = w.SCREEN; return [
