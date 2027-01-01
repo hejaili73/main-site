@@ -560,7 +560,7 @@
             } },
 
         // المذاهب الأربعة: المسألة والإمام والقسم كلها بطاقات. والملف الجديد يُضاف هنا وفي madhahib.html
-        { key: 'madhahib', ar: 'المذاهب الأربعة', en: 'Four Schools', group: 'islamic', page: 'madhahib.html', kind: 'المذاهب الأربعة', late: true, files: ['madhahib-data.js', 'madhahib-origins.js', 'madhahib-imams.js'],
+        { key: 'madhahib', ar: 'المذاهب الأربعة', en: 'Four Schools', group: 'islamic', page: 'madhahib.html', kind: 'المذاهب الأربعة', late: true, files: ['madhahib-data.js', 'madhahib-origins.js', 'madhahib-imams.js', 'madhahib-usul.js', 'madhahib-masail.js'],
             cards: (w) => {
                 const M = w.MADHAHIB, said = (v) => typeof v === 'string' ? (/^[a-z]+:\S+$/.test(v) ? '' : v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾').replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, '$1')) : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).map(said) : v;   // الآيات يجدها قسم القرآن
                 const list = (tab, kind, l) => (l || []).flatMap(s => [{ id: `${tab}/${s.id}`, ar: s.ar, kind, body: said(s.b.filter(x => !x.card)) }, ...s.b.filter(x => x.card && x.id).map(x => ({ id: `${tab}/${x.id}`, ar: x.card, kind: s.ar, sum: x.sub, body: said(x.b) }))]);

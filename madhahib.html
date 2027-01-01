@@ -250,7 +250,8 @@
         /* ---------- المسألة ---------- */
         .say4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; } .say4 > section { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--c); border-radius: 18px; padding: 15px 18px 18px; --rz: var(--c); --rz-bd: color-mix(in srgb, var(--c) 34%, #fff); } .say4 h2 { font-weight: 800; font-size: 17px; color: var(--c); } .say4 .r { font-weight: 700; font-size: 19px; line-height: 1.75; color: var(--ink-strong); margin-top: 3px; } .say4 .lb { font-weight: 800; font-size: 15px; color: var(--c); margin-top: 13px; } .say4 p.e { font-size: 16.5px; line-height: 1.85; } .say4 .qt { padding-inline: 13px 0; margin-top: 5px; } .say4 .qt .txt { font-size: 19px; line-height: 1.9; }
         @media (max-width: 760px) { .say4 { grid-template-columns: 1fr; } }
-        .mrow { display: block; padding: 15px 18px; } .mrow b { display: block; font-weight: 800; font-size: 18px; line-height: 1.6; color: var(--ink-strong); } .mrow .ln { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 9px; } .mrow .ln span { font-size: 15px; line-height: 1.6; border-top: 4px solid var(--c); padding-top: 5px; } @media (max-width: 760px) { .mrow .ln { grid-template-columns: 1fr; gap: 4px; } .mrow .ln span { border-top: 0; border-inline-start: 4px solid var(--c); padding: 0 10px 0 0; padding-inline-start: 9px; } }
+        h2.bab { font-weight: 800; font-size: 22px; color: var(--ink-strong); margin: 30px 0 12px; display: flex; align-items: center; gap: 10px; } h2.bab i { color: var(--rz); font-size: 18px; }
+        .mrow { display: block; padding: 15px 18px; } .mrow b { display: block; font-weight: 800; font-size: 18px; line-height: 1.6; color: var(--ink-strong); } .mrow .ln .sn { display: inline; font-size: 15px; } .mrow .ln .sn::after { content: ': '; } .mrow .ln { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 9px; } .mrow .ln span { font-size: 15px; line-height: 1.6; border-top: 4px solid var(--c); padding-top: 5px; } @media (max-width: 760px) { .mrow .ln { grid-template-columns: 1fr; gap: 4px; } .mrow .ln span { border-top: 0; border-inline-start: 4px solid var(--c); padding: 0 10px 0 0; padding-inline-start: 9px; } }
         .mark { background: #FBEFC9; }
         @media (max-width: 640px) { .panel { padding: 18px 16px 20px; border-radius: 18px; } .lead { padding: 20px 18px; } .lead h1 { font-size: 31px; } .facts > div { grid-template-columns: 92px 1fr; } .qt .txt { font-size: 20px; } .qt { padding-inline: 12px 2px; } }
         @media (max-width: 480px) { .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; } .acts button { flex-direction: column; justify-content: center; gap: 3px; padding: 6px 0; font-size: 14px; min-height: 54px; } .acts i { font-size: 18px; } }
@@ -281,6 +282,8 @@
     <script src="madhahib-data.js"></script>
     <script src="madhahib-origins.js"></script>
     <script src="madhahib-imams.js"></script>
+    <script src="madhahib-usul.js"></script>
+    <script src="madhahib-masail.js"></script>
     <script>
         'use strict';
         {
@@ -372,7 +375,39 @@
 
 /*<MASAIL>*/
             /* ---------- المسائل ---------- */
-            const masail = () => {};
+            const BAB = Object.fromEntries((M.babs || []).map(b => [b.id, b]));
+            let bab = '', find = '';
+            const row = (x) => `<a class="d-card card-hover mrow" href="#masail/${x.id}"><b>${esc(x.ar)}</b><span class="ln">${S4.map(s => `<span style="--c:${s.c}"><b class="sn" style="color:${s.c}">${s.ar}</b>${esc(x.say[s.id].r)}</span>`).join('')}</span></a>`;
+            const rows = () => {
+                const w = fold(find).split(' ').filter(Boolean), l = M.masail.filter(x => (!bab || x.bab === bab) && w.every(y => fold(x.ar + ' ' + (x.aka || []).join(' ') + ' ' + S4.map(s => x.say[s.id].r).join(' ')).includes(y.replace(/^ال(?=..)/, ''))));
+                $('#mlist').innerHTML = (l.length ? M.babs.map(b => [b, l.filter(x => x.bab === b.id)]).filter(g => g[1].length).map(([b, g]) => `<h2 class="bab"><i class="fa-solid ${b.icon}" aria-hidden="true"></i>${esc(b.ar)}<span class="source">${count(g.length, 'مسألة واحدة', 'مسألتان', 'مسائل', 'مسألة')}</span></h2><div class="grid gap-3">${g.map(row).join('')}</div>`).join('') : '<p class="d-card p-6 mt-5 text-lg">لا مسألة بهذا اللفظ. جرّب كلمة أقصر.</p>');
+                document.querySelectorAll('[data-bab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bab === bab));
+            };
+            const masail = () => {
+                crumb([['', 'Differences']]); const A = M.asbab || [];
+                wrap('masail', `${title('الاختلاف', `${count(M.masail.length, 'مسألة', 'مسألتان', 'مسائل', 'مسألة')} يكثر السؤال عنها، وقول كل مذهب فيها من كتابه. وقبلها: لماذا اختلفوا؟`)}<div class="max-w-3xl mx-auto"><nav class="toc noprint" style="border:0;box-shadow:none" aria-label="أقسام الصفحة">${A.map(s => `<a href="#masail/${s.id}">${esc(s.sh || s.ar)}</a>`).join('')}<a href="#masail/list">المسائل</a></nav>
+                    ${A.map(s => s.id === 'limadha' ? panel(s) : `<details class="cardx" id="s-${s.id}"><summary><b>${esc(s.ar)}</b><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>${body(s.b)}</details>`).join('')}</div>
+                    <section id="s-list" class="mt-10" style="scroll-margin-top:100px"><div class="relative mb-3 noprint"><i class="fa-solid fa-magnifying-glass absolute right-5 top-[19px] text-slate-400" aria-hidden="true"></i><input id="mfind" class="find" type="search" autocomplete="off" value="${esc(find)}" placeholder="ابحث في المسائل" aria-label="ابحث في المسائل"></div>
+                    <div class="flex flex-wrap gap-2 noprint"><button class="chip" data-bab="">كل الأبواب</button>${M.babs.map(b => `<button class="chip" data-bab="${b.id}">${esc(b.ar)}</button>`).join('')}</div><div id="mlist" aria-live="polite"></div></section>`);
+                $('#mfind').addEventListener('input', (e) => { find = e.target.value; rows(); }); rows();
+            };
+            const other = (x) => Array.isArray(x) ? `<p class="lb">قول آخر</p>${x[2] ? `<p class="e">${html(x[2])}</p>` : ''}${quote([x[0], x[1]])}` : `<p class="lb">قول آخر</p><p class="e">${html(x)}</p>`;
+            const proof = (d) => typeof d === 'string' ? quote([d]) : hadith(d);
+            const block = (ic, t, x) => `<section class="panel"><h2><i class="fa-solid ${ic}" aria-hidden="true"></i>${t}</h2><div class="body">${x}</div></section>`;
+            const masala = (x) => {
+                const b = BAB[x.bab], n = M.masail.indexOf(x), N = M.masail.length, pv = M.masail[(n + N - 1) % N], nx = M.masail[(n + 1) % N];
+                crumb([['#masail', 'Differences'], ['', b.ar]]);
+                wrap('masail', `<article><header><a class="source" href="#masail/list"><i class="fa-solid ${b.icon}" aria-hidden="true"></i> ${esc(b.ar)}</a><h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-snug mt-1">${esc(x.ar)}</h1></header>
+                    <div class="say4">${S4.map(s => { const y = x.say[s.id]; return `<section style="--c:${s.c}"><h2>${s.pl}</h2><p class="r">${esc(y.r)}</p>${quote(y.q)}<p class="lb">دليلهم</p><p class="e">${html(y.e)}</p>${y.x ? other(y.x) : ''}</section>`; }).join('')}</div>
+                    <div class="max-w-3xl mx-auto">${x.d && x.d.length ? block('fa-book-open', 'نصوص الباب', x.d.map(proof).join('')) : ''}
+                    ${block('fa-code-branch', 'لماذا اختلفوا؟', `<p>${html(x.why.t)}</p>${x.why.q ? quote(x.why.q) : refs(x.why.s)}`)}
+                    ${block('fa-handshake', 'ما اتفقوا عليه', `<p>${html(x.agree.t)}</p>${x.agree.q ? quote(x.agree.q) : x.agree.s ? refs(x.agree.s) : '<p class="source mt-2">خلاصة من كتب المذاهب الأربعة، وليس نصًا في كتاب واحد.</p>'}`)}
+                    ${block('fa-landmark', 'من الفتاوى المعاصرة', x.fat.map(f => quote([f[1], f[2], f[0]])).join('') + '<p class="source mt-3">الفتوى لمن سأل عن حاله. وفي حالتك الخاصة اسأل أهل العلم.</p>')}
+                    <section class="panel noprint"><div class="acts" data-notebook-skip><button data-copy="${x.id}"><i class="fa-solid fa-copy"></i>نسخ</button><button data-link="#masail/${x.id}"><i class="fa-solid fa-link"></i>الرابط</button><button data-share="#masail/${x.id}"><i class="fa-solid fa-share-nodes"></i>مشاركة</button><button data-print><i class="fa-solid fa-print"></i>طباعة</button></div></section>
+                    <nav class="flex flex-wrap justify-between gap-2 mt-6 noprint" style="background:none;border:0;box-shadow:none;position:static" aria-label="التنقل بين المسائل"><a class="chip" href="#masail/${pv.id}"><i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>${esc(pv.ar)}</a><a class="chip" href="#masail/${nx.id}">${esc(nx.ar)}<i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></a></nav></div></article>`);
+            };
+            const textOf = (id) => { const x = M.masail.find(y => y.id === id), un = (r) => { const t = document.createElement('p'); t.innerHTML = ref(r); return t.textContent; }; return [x.ar, '', ...S4.map(s => `${s.pl}: ${x.say[s.id].r}\n«${x.say[s.id].q[0]}» (${un(x.say[s.id].q[1])})`), '', 'سبب الاختلاف: ' + plain(x.why.t), 'ما اتفقوا عليه: ' + plain(x.agree.t), '', new URL('madhahib.html#masail/' + id, location.href).href].join('\n'); };
+            document.addEventListener('click', (e) => { const b = e.target.closest('[data-bab]'); if (b) { bab = b.dataset.bab; rows(); } });
 /*</MASAIL>*/
 
             /* ---------- الواجهة والبحث ---------- */
