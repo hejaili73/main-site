@@ -2,8 +2,8 @@
 # الدرجة: 1 يُكتب أولًا، 2 بعده، - لا يدخل. والحال: مرشح، مكتوب، مرفوض: السبب
 # المعرّف	النوع	الرف	العنوان (العربي / الأصلي)	السنة	المخرج	زمن القصة	لماذا يستحق	الدرجة	الحال
 stagecoach	فيلم	west	عربة الجياد / Stagecoach	1939	John Ford	أريزونا نحو 1880م	رفع أفلام الغرب من التسلية إلى الفن، وصنع نجومية جون وين	1	مرشح
-my-darling-clementine	فيلم	west	عزيزتي كليمنتاين / My Darling Clementine	1946	John Ford	تومبستون 1881م	أجمل ما صُوّر عن وايت إيرب، وأبعده عن الوقائع	1	مرشح
-red-river	فيلم	west	النهر الأحمر / Red River	1948	Howard Hawks	تكساس وكنساس 1865م	سوق آلاف الأبقار في طريق تشيزم، وصراع أب وابنه	1	مرشح
+my-darling-clementine	فيلم	west	عزيزتي كليمنتاين / My Darling Clementine	1946	John Ford	تومبستون 1881م	أجمل ما صُوّر عن وايت إيرب، وأبعده عن الوقائع	1	مكتوب
+red-river	فيلم	west	النهر الأحمر / Red River	1948	Howard Hawks	تكساس وكنساس 1865م	سوق آلاف الأبقار في طريق تشيزم، وصراع أب وابنه	1	مكتوب
 winchester-73	فيلم	west	وينشستر 73 / Winchester '73	1950	Anthony Mann	كنساس 1876م	حكاية بندقية تنتقل من يد إلى يد	2	مرشح
 broken-arrow	فيلم	native	السهم المكسور / Broken Arrow	1950	Delmer Daves	أريزونا 1870م	من أوائل الأفلام التي أنصفت الأباتشي	2	مرشح
 high-noon	فيلم	west	ظهيرة عالية / High Noon	1952	Fred Zinnemann	بلدة في نيومكسيكو نحو 1898م	شريف يتخلى عنه الناس، والزمن فيه زمن الساعة	1	مرشح
@@ -20,7 +20,7 @@ good-bad-ugly	فيلم	west	الطيب والشرس والقبيح / Il buono, i
 once-west	فيلم	west	حدث ذات مرة في الغرب / C'era una volta il West	1968	Sergio Leone	الغرب نحو 1870م	السكة الحديدية ونهاية عصر المسلحين	1	مرشح
 true-grit-1969	فيلم	west	عزيمة حقيقية / True Grit	1969	Henry Hathaway	أركنساس 1880م	أوسكار جون وين الوحيد	2	مرشح
 butch-cassidy	فيلم	west	بوتش كاسيدي وساندانس كيد / Butch Cassidy and the Sundance Kid	1969	George Roy Hill	وايومنغ وبوليفيا 1899–1908م	لصان خفيفا الظل، والعالم يضيق بهما	1	مرشح
-little-big-man	فيلم	native	الرجل الكبير الصغير / Little Big Man	1970	Arthur Penn	السهول الكبرى 1859–1876م	تاريخ الغرب من عين رجل عاش مع الشايان	1	مرشح
+little-big-man	فيلم	native	الرجل الكبير الصغير / Little Big Man	1970	Arthur Penn	السهول الكبرى 1859–1876م	تاريخ الغرب من عين رجل عاش مع الشايان	1	مكتوب
 jeremiah-johnson	فيلم	west	جيرمايا جونسون / Jeremiah Johnson	1972	Sydney Pollack	جبال روكي نحو 1850م	رجل يعيش وحده في الجبل	1	مرشح
 josey-wales	فيلم	west	جوزي ويلز الخارج على القانون / The Outlaw Josey Wales	1976	Clint Eastwood	ميزوري وتكساس 1865م	ما بعد الحرب الأهلية في عين مزارع مهزوم	2	مرشح
 silverado	فيلم	west	سيلفرادو / Silverado	1985	Lawrence Kasdan	الغرب نحو 1880م	تحية مرحة لأفلام الغرب القديمة	2	مرشح
@@ -30,7 +30,7 @@ tombstone	فيلم	west	تومبستون / Tombstone	1993	George P. Cosmatos	ت�
 geronimo	فيلم	native	جيرونيمو / Geronimo: An American Legend	1993	Walter Hill	أريزونا 1885–1886م	آخر حروب الأباتشي	2	مرشح
 open-range	فيلم	west	المرعى المفتوح / Open Range	2003	Kevin Costner	مونتانا 1882م	رعاة وصاحب بلدة، ومعركة واقعية	2	مرشح
 yuma-2007	فيلم	west	قطار 3:10 إلى يوما / 3:10 to Yuma	2007	James Mangold	أريزونا في ثمانينيات القرن 19م	إعادة أوسع وأسرع	2	مرشح
-jesse-james	فيلم	west	اغتيال جيسي جيمس على يد الجبان روبرت فورد / The Assassination of Jesse James by the Coward Robert Ford	2007	Andrew Dominik	ميزوري 1881–1892م	من أدق أفلام الغرب في التاريخ، وأهدئها	1	مرشح
+jesse-james	فيلم	west	اغتيال جيسي جيمس على يد الجبان روبرت فورد / The Assassination of Jesse James by the Coward Robert Ford	2007	Andrew Dominik	ميزوري 1881–1892م	من أدق أفلام الغرب في التاريخ، وأهدئها	1	مكتوب
 true-grit	فيلم	west	عزيمة حقيقية / True Grit	2010	Joel Coen	أركنساس 1878م	فتاة تطلب قاتل أبيها، أقرب إلى الرواية	1	مرشح
 meeks-cutoff	فيلم	west	طريق ميك المختصر / Meek's Cutoff	2010	Kelly Reichardt	أوريغون 1845م	قافلة تائهة بلا بطولات	2	مرشح
 homesman	فيلم	west	المرافق / The Homesman	2014	Tommy Lee Jones	نبراسكا 1854م	ما فعلته السهول بالنساء	2	مرشح
@@ -57,7 +57,7 @@ vikings-1958	فيلم	medieval	الفايكنغ / The Vikings	1958	Richard Fleis
 becket	فيلم	medieval	بيكيت / Becket	1964	Peter Glenville	إنجلترا 1155–1174م	صداقة ملك وأسقف تنقلب عداوة	2	مرشح
 lion-winter	فيلم	rulers	الأسد في الشتاء / The Lion in Winter	1968	Anthony Harvey	فرنسا 1183م	أسرة ملكية تتقاتل على العرش في ليلة	2	مرشح
 andrei-rublev	فيلم	medieval	أندريه روبليف / Андрей Рублёв	1966	Andrei Tarkovsky	روسيا 1400–1423م	رسام في زمن المغول	2	مرشح
-alexander-nevsky	فيلم	medieval	ألكسندر نيفسكي / Александр Невский	1938	Sergei Eisenstein	نوفغورود 1242م	معركة على الجليد صارت مدرسة	1	مرشح
+alexander-nevsky	فيلم	medieval	ألكسندر نيفسكي / Александр Невский	1938	Sergei Eisenstein	نوفغورود 1242م	معركة على الجليد صارت مدرسة	1	مكتوب
 name-rose	فيلم	medieval	اسم الوردة / Der Name der Rose	1986	Jean-Jacques Annaud	إيطاليا 1327م	دير ومكتبة ومخطوط	-	مرفوض: أصله غموض وتحقيق، وفيه مشهد فاضح
 braveheart	فيلم	medieval	القلب الشجاع / Braveheart	1995	Mel Gibson	اسكتلندا 1280–1314م	أشهر أفلام القرون الوسطى، وأكثرها نقدًا من المؤرخين	1	مكتوب
 outlaw-king	فيلم	medieval	الملك الخارج على القانون / Outlaw King	2018	David Mackenzie	اسكتلندا 1304–1307م	تصحيح هادئ لـ«القلب الشجاع»	1	مكتوب
@@ -75,8 +75,8 @@ message	فيلم	islam	الرسالة / The Message	1976	Moustapha Akkad	مكة 
 lion-desert	فيلم	islam	أسد الصحراء / Lion of the Desert	1981	Moustapha Akkad	ليبيا 1929–1931م	عمر المختار والاحتلال الإيطالي	1	مكتوب
 omar-series	مسلسل	islam	عمر / عمر	2012	Hatem Ali	مكة والمدينة إلى 23هـ	أضخم مسلسل عربي في زمنه، وأكثرها جدلًا	1	مكتوب
 saqr-quraish	مسلسل	islam	صقر قريش / صقر قريش	2002	Hatem Ali	الشام والأندلس 132–172هـ	عبد الرحمن الداخل من الفرار إلى الملك	1	مكتوب
-rabi-qurtuba	مسلسل	islam	ربيع قرطبة / ربيع قرطبة	2003	Hatem Ali	قرطبة 350–392هـ	الحاجب المنصور من طالب علم إلى سيد الأندلس	1	مرشح
-muluk-tawaif	مسلسل	islam	ملوك الطوائف / ملوك الطوائف	2005	Hatem Ali	الأندلس في القرن 5هـ	ابن عباد وابن تاشفين وضياع طليطلة	1	مرشح
+rabi-qurtuba	مسلسل	islam	ربيع قرطبة / ربيع قرطبة	2003	Hatem Ali	قرطبة 350–392هـ	الحاجب المنصور من طالب علم إلى سيد الأندلس	1	مكتوب
+muluk-tawaif	مسلسل	islam	ملوك الطوائف / ملوك الطوائف	2005	Hatem Ali	الأندلس في القرن 5هـ	ابن عباد وابن تاشفين وضياع طليطلة	1	مكتوب
 taghriba	مسلسل	islam	التغريبة الفلسطينية / التغريبة الفلسطينية	2004	Hatem Ali	فلسطين 1933–1967م	أسرة فلاحين من الثورة إلى المخيم	1	مكتوب
 zir-salem	مسلسل	islam	الزير سالم / الزير سالم	2000	Hatem Ali	جزيرة العرب نحو 494–534م	حرب البسوس بكلام فصيح	1	مكتوب
 farouk-series	مسلسل	rulers	الملك فاروق / الملك فاروق	2007	Hatem Ali	مصر 1936–1952م	سنوات الملك الأخيرة في مصر	2	مرشح
@@ -95,15 +95,15 @@ harakiri	فيلم	asia	هاراكيري / 切腹	1962	Masaki Kobayashi	إيدو 
 kagemusha	فيلم	asia	ظل المحارب / 影武者	1980	Akira Kurosawa	اليابان 1573–1575م	لص يحل محل أمير	1	مكتوب
 ran	فيلم	asia	ران / 乱	1985	Akira Kurosawa	اليابان في القرن 16م	الملك لير وأبناؤه الثلاثة	1	مرشح
 last-samurai	فيلم	asia	الساموراي الأخير / The Last Samurai	2003	Edward Zwick	اليابان 1876–1877م	تمرد ساتسوما في ثوب هوليوودي	1	مكتوب
-twilight-samurai	فيلم	asia	ساموراي الغروب / たそがれ清兵衛	2002	Yoji Yamada	اليابان في ستينيات القرن 19م	ساموراي فقير يحب بناته أكثر من سيفه	1	مرشح
+twilight-samurai	فيلم	asia	ساموراي الغروب / たそがれ清兵衛	2002	Yoji Yamada	اليابان في ستينيات القرن 19م	ساموراي فقير يحب بناته أكثر من سيفه	1	مكتوب
 thirteen-assassins	فيلم	asia	ثلاثة عشر قاتلًا / 十三人の刺客	2010	Takashi Miike	اليابان 1844م	معركة طويلة في قرية	2	مرشح
 shogun-1980	مسلسل	asia	شوغون / Shōgun	1980	Jerry London	اليابان 1600م	أول من أدخل اليابان إلى بيوت الغرب	2	مرشح
 shogun-2024	مسلسل	asia	شوغون / Shōgun	2024	Justin Marks	اليابان 1600م	أدق مسلسل غربي عن اليابان، وأكثره باليابانية	1	مكتوب
-mongol	فيلم	asia	المغولي / Монгол	2007	Sergei Bodrov	منغوليا 1172–1206م	تيموجين قبل أن يصير جنكيز خان	1	مرشح
+mongol	فيلم	asia	المغولي / Монгол	2007	Sergei Bodrov	منغوليا 1172–1206م	تيموجين قبل أن يصير جنكيز خان	1	مكتوب
 last-emperor	فيلم	rulers	الإمبراطور الأخير / The Last Emperor	1987	Bernardo Bertolucci	الصين 1908–1967م	من عرش التنين إلى بستاني	1	مكتوب
-red-cliff	فيلم	asia	المنحدر الأحمر / 赤壁	2008	John Woo	الصين 208م	أكبر معارك الممالك الثلاث	1	مرشح
+red-cliff	فيلم	asia	المنحدر الأحمر / 赤壁	2008	John Woo	الصين 208م	أكبر معارك الممالك الثلاث	1	مكتوب
 hero-2002	فيلم	asia	بطل / 英雄	2002	Zhang Yimou	الصين نحو 227 ق.م	من أراد قتل الإمبراطور الأول؟	2	مرشح
-admiral	فيلم	asia	الأميرال: تيارات هادرة / 명량	2014	Kim Han-min	كوريا 1597م	ثلاث عشرة سفينة أمام مئات	1	مرشح
+admiral	فيلم	asia	الأميرال: تيارات هادرة / 명량	2014	Kim Han-min	كوريا 1597م	ثلاث عشرة سفينة أمام مئات	1	مكتوب
 jodhaa-akbar	فيلم	asia	جودا أكبر / जोधा अकबर	2008	Ashutosh Gowariker	الهند المغولية 1555–1570م	زواج أكبر، وجدل المؤرخين في اسم زوجته	2	مرشح
 lagaan	فيلم	native	لاغان / लगान	2001	Ashutosh Gowariker	الهند 1893م	فلاحون يلعبون الكريكت على الضريبة	1	مرشح
 gandhi	فيلم	rulers	غاندي / Gandhi	1982	Richard Attenborough	جنوب أفريقيا والهند 1893–1948م	ثمانية أوسكار، وجنازة بمئات الآلاف	1	مكتوب
@@ -124,7 +124,7 @@ lost-city-z	فيلم	sea	مدينة زد المفقودة / The Lost City of Z	2
 terror	مسلسل	sea	الرعب / The Terror	2018	Edward Berger	القطب الشمالي 1845–1848م	بعثة فرانكلين، وفيه وحش خيالي	-	مرفوض: رعب ووحش خيالي
 mission	فيلم	native	المهمة / The Mission	1986	Roland Joffé	باراغواي والبرازيل 1740–1756م	قساوسة وغواراني بين إمبراطوريتين	1	مكتوب
 last-mohicans	فيلم	native	آخر الموهيكان / The Last of the Mohicans	1992	Michael Mann	نيويورك 1757م	حصن وليم هنري وحرب السنوات السبع	1	مكتوب
-new-world	فيلم	native	العالم الجديد / The New World	2005	Terrence Malick	فرجينيا 1607–1617م	بوكاهانتس بلغة أهلها	1	مرشح
+new-world	فيلم	native	العالم الجديد / The New World	2005	Terrence Malick	فرجينيا 1607–1617م	بوكاهانتس بلغة أهلها	1	مكتوب
 apocalypto	فيلم	native	أبوكاليبتو / Apocalypto	2006	Mel Gibson	يوكاتان في أول القرن 16م	مطاردة بلغة المايا، وغضب من علماء المايا	2	مرشح
 roots	مسلسل	native	الجذور / Roots	1977	David Greene	غامبيا وأمريكا 1750–1870م	المسلسل الذي أوقف أمريكا ثماني ليال	1	مرشح
 twelve-years	فيلم	native	اثنا عشر عامًا عبدًا / 12 Years a Slave	2013	Steve McQueen	لويزيانا 1841–1853م	مذكرات سولومون نورثوب	1	مكتوب
@@ -155,14 +155,14 @@ all-quiet-2022	فيلم	ww1	كل شيء هادئ في الجبهة الغربي�
 paths-glory	فيلم	ww1	دروب المجد / Paths of Glory	1957	Stanley Kubrick	فرنسا 1916م	جنرالات يحاكمون جنودهم	1	مكتوب
 grande-illusion	فيلم	ww1	الوهم الكبير / La Grande Illusion	1937	Jean Renoir	ألمانيا 1914–1918م	أسرى وضباط، والطبقة أقوى من الوطن	2	مرشح
 lawrence-arabia	فيلم	ww1	لورنس العرب / Lawrence of Arabia	1962	David Lean	الحجاز والشام 1916–1918م	أجمل ما صُوّرت به الصحراء، وفي تاريخه كلام كثير	1	مكتوب
-gallipoli	فيلم	ww1	غاليبولي / Gallipoli	1981	Peter Weir	أستراليا والدردنيل 1915م	عدّاءان في حرب ليست حربهما	1	مرشح
+gallipoli	فيلم	ww1	غاليبولي / Gallipoli	1981	Peter Weir	أستراليا والدردنيل 1915م	عدّاءان في حرب ليست حربهما	1	مكتوب
 joyeux-noel	فيلم	ww1	عيد ميلاد سعيد / Joyeux Noël	2005	Christian Carion	فرنسا 1914م	هدنة صنعها الجنود لا القادة	2	مرشح
 war-horse	فيلم	ww1	حصان الحرب / War Horse	2011	Steven Spielberg	إنجلترا وفرنسا 1912–1918م	الحرب من جانب حصان	2	مرشح
 water-diviner	فيلم	ww1	باحث الماء / The Water Diviner	2014	Russell Crowe	تركيا 1919م	أب يبحث عن أبنائه في غاليبولي	2	مرشح
 nineteen-seventeen	فيلم	ww1	1917 / 1917	2019	Sam Mendes	فرنسا 6 أبريل 1917م	رسالة تُحمل في لقطة كأنها واحدة	1	مكتوب
 sergeant-york	فيلم	ww1	الرقيب يورك / Sergeant York	1941	Howard Hawks	تينيسي وفرنسا 1916–1918م	فلاح لا يريد القتل صار أشهر جندي	2	مرشح
 bridge-kwai	فيلم	ww2	جسر على نهر كواي / The Bridge on the River Kwai	1957	David Lean	تايلاند 1943م	عقيد يبني لعدوه جسرًا متقنًا	1	مرشح
-longest-day	فيلم	ww2	أطول يوم / The Longest Day	1962	Ken Annakin	نورماندي 6 يونيو 1944م	كل جيش بلغته	1	مرشح
+longest-day	فيلم	ww2	أطول يوم / The Longest Day	1962	Ken Annakin	نورماندي 6 يونيو 1944م	كل جيش بلغته	1	مكتوب
 great-escape	فيلم	ww2	الهروب الكبير / The Great Escape	1963	John Sturges	بولندا 1943–1944م	ثلاثة أنفاق و76 هاربًا	1	مرشح
 patton	فيلم	ww2	باتون / Patton	1970	Franklin J. Schaffner	تونس وصقلية وأوروبا 1943–1945م	قائد يحب الحرب أكثر مما ينبغي	1	مرشح
 tora-tora	فيلم	ww2	تورا! تورا! تورا! / Tora! Tora! Tora!	1970	Richard Fleischer	بيرل هاربر 1941م	الهجوم من الجانبين، بلا قصة حب	1	مرشح
@@ -177,7 +177,7 @@ private-ryan	فيلم	ww2	إنقاذ الجندي رايان / Saving Private Ry
 thin-red-line	فيلم	ww2	الخيط الأحمر الرفيع / The Thin Red Line	1998	Terrence Malick	غوادالكانال 1942م	حرب وتأمل في الطبيعة	2	مرشح
 enemy-gates	فيلم	ww2	العدو على الأبواب / Enemy at the Gates	2001	Jean-Jacques Annaud	ستالينغراد 1942م	قناص حقيقي ومبارزة مشكوك فيها	2	مرشح
 days-glory	فيلم	ww2	بلديون / Indigènes	2006	Rachid Bouchareb	إيطاليا وفرنسا 1943–1945م	جنود المغرب الذين حرروا فرنسا ونُسوا	1	مرشح
-iwo-jima	فيلم	ww2	رسائل من إيو جيما / Letters from Iwo Jima	2006	Clint Eastwood	إيو جيما 1944–1945م	المعركة من كهوف اليابانيين	1	مرشح
+iwo-jima	فيلم	ww2	رسائل من إيو جيما / Letters from Iwo Jima	2006	Clint Eastwood	إيو جيما 1944–1945م	المعركة من كهوف اليابانيين	1	مكتوب
 downfall	فيلم	ww2	السقوط / Der Untergang	2004	Oliver Hirschbiegel	برلين أبريل 1945م	آخر اثني عشر يومًا في القبو	1	مرشح
 dunkirk	فيلم	ww2	دنكيرك / Dunkirk	2017	Christopher Nolan	دنكيرك 1940م	ثلاثة أزمنة: أسبوع ويوم وساعة	1	مرشح
 hacksaw-ridge	فيلم	ww2	تل المنشار / Hacksaw Ridge	2016	Mel Gibson	أوكيناوا 1945م	مسعف بلا سلاح أنقذ العشرات	1	مرشح
@@ -219,7 +219,7 @@ centennial	مسلسل	west	سنتينيال / Centennial	1978	Virgil W. Vogel	ك
 civil-war	وثائقي	d-history	الحرب الأهلية / The Civil War	1990	Ken Burns	أمريكا 1861–1865م	غيّر طريقة صنع الوثائقي التاريخي	1	مكتوب
 the-west	وثائقي	d-history	الغرب / The West	1996	Stephen Ives	الغرب الأمريكي 1500–1914م	الغرب بلسان من ربحوه ومن خسروه	1	مرشح
 ascent-man	وثائقي	d-history	ارتقاء الإنسان / The Ascent of Man	1973	Adrian Malone	تاريخ العلم كله	رحلة في العلم بصوت عالم	2	مرشح
-american-buffalo	وثائقي	d-history	الجاموس الأمريكي / The American Buffalo	2023	Ken Burns	السهول الكبرى إلى اليوم	كيف كاد يفنى حيوان قامت عليه أمم؟	1	مرشح
+american-buffalo	وثائقي	d-history	الجاموس الأمريكي / The American Buffalo	2023	Ken Burns	السهول الكبرى إلى اليوم	كيف كاد يفنى حيوان قامت عليه أمم؟	1	مكتوب
 islam-empire-faith	وثائقي	d-history	الإسلام: إمبراطورية الإيمان / Islam: Empire of Faith	2000	Robert H. Gardner	من البعثة إلى سليمان القانوني	أنصف ما قُدم للجمهور الأمريكي في زمنه	1	مكتوب
 nakba	وثائقي	d-history	النكبة / النكبة	2008	Rawan Damen	فلسطين 1799–1948م	القصة بوثائقها وشهودها من الجانبين	1	مكتوب
 ottomans-bbc	وثائقي	d-history	العثمانيون: أباطرة أوروبا المسلمون / The Ottomans: Europe's Muslim Emperors	2013	Rageh Omaar	1299–1923م	ستة قرون في ثلاث حلقات	2	مرشح، ويُتحقق من وجوده قبل كتابته
