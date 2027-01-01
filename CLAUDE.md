@@ -135,6 +135,11 @@
 - جدول بدايات الشهور ثابت في `starts` في `calendar-data.js`، وهو من موقع تقويم أم القرى الرسمي (`ummulqura.org.sa`، والسنة تُختار من قائمته). والحساب كله في `calendar-rules.js`. ولا تُكتب إجازة ولا رصيد في المستودع، فهي في جهاز صاحبها وحسابه (المعرّف `calendar`).
 - **سنة جديدة:** الخطوات في أول `calendar-data.js`. ثم `node tools/calendar-check.js`، ولا ترفع إن فشل. ثم `node tools/search-index.js`.
 
+## الصوم والمشي (`fasting.html`)
+
+- تقويم ميلادي لأيام الصيام المتقطع (20/4 وحده) والمشي، يُفتح من زر Fasting في Health. والحساب كله في `fasting-rules.js`، ورمضان من `starts` في `calendar-data.js`، فلا يُعدّل لسنة جديدة. ولا يُكتب يوم مسجل في المستودع، فالسجل في جهاز صاحبه وحسابه (المعرّف `fasting`).
+- لا عداد للساعات ولا للأيام المتتالية، ولا وزن ولا سعرات. **بعد التعديل:** `node tools/fasting-check.js`، ولا ترفع إن فشل.
+
 ## الاقتصاد (`economy.html`)
 
 قواعد تلزم محادثات الفروع كلها: Currencies وDebt وOrganizations وBrands وCrises وSaudi Economy وGlossary.

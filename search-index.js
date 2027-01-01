@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "148bf2c680b7";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "5be9087df401";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -2209,6 +2209,9 @@ window.SEARCH_INDEX = {
 ["africa=why","أسباب التحول كما يراها الباحثون","","","قسم في أفريقيا: كيف تغيّر دينها؟"],
 ["africa=muslim-lands","لماذا تعثر التنصير في البلاد المسلمة؟","","","قسم في أفريقيا: كيف تغيّر دينها؟"],
 ["africa=faultline","خط التماس من السنغال إلى الصومال","","","قسم في أفريقيا: كيف تغيّر دينها؟"]
+],
+"fasting":[
+["fasting.html","الصوم والمشي","Fasting","تقويم الصيام المتقطع|سجل المشي|20/4"]
 ],
 "calendar":[
 ["upcoming","التقويم الهجري","Hijri Calendar","تقويم أم القرى","أداة"],

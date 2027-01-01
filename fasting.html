@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
+    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+
+    <title>Fasting | hejaili.com</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fdfbf6">
+
+    <!-- الوضع الداكن: كوضع الجهاز، إلا إن اختير غيره من زر الصفحة -->
+    <script>
+        (() => {
+            const mq = matchMedia('(prefers-color-scheme: dark)'), own = () => { try { return localStorage.getItem('fasting_theme'); } catch (e) { return null; } };
+            const set = () => { const t = own() || (mq.matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#25211b' : '#fdfbf6'; };
+            set(); mq.addEventListener('change', set);
+            window.fastingTheme = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { if (t === (mq.matches ? 'dark' : 'light')) localStorage.removeItem('fasting_theme'); else localStorage.setItem('fasting_theme', t); } catch (e) { } set(); if (document.documentElement.dataset.theme !== t) document.documentElement.dataset.theme = t; };
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f4efe6; --surface: #fdfbf6; --alt: #f6f0e4; --field: #fff; --ink: #3f3a33; --strong: #2c2823; --soft: #645d53;
+            --border: #e7e0d3; --edge: #d8cfbe; --accent: #6e4608; --accent-bg: #f5e9cf; --accent-bd: #e5cf9f; --on: #fff;
+            /* الصيام لون الجمر، والمشي لون الطريق بعد المطر: زوج يفرّق بينه من لا يميز الأحمر والأخضر */
+            --f: #b8561c; --f-bg: #fbeadd; --f-ink: #93400f; --w: #1f6f9a; --w-bg: #e0eef5; --w-ink: #165475;
+            --ram: #e3e4f6; --ram-ink: #454a86; --warn: #8f1230; --shadow: rgba(80, 60, 30, .1); --toast: #2c2823;
+        }
+        :root[data-theme=dark] {
+            color-scheme: dark;
+            --page: #1a1713; --surface: #26221c; --alt: #302b23; --field: #1f1b16; --ink: #ddd5c7; --strong: #f5eee1; --soft: #b3a998;
+            --border: #3a342a; --edge: #51493c; --accent: #e6bd72; --accent-bg: #40341d; --accent-bd: #65522d; --on: #17130e;
+            --f: #e07f3f; --f-bg: #43291a; --f-ink: #f4b58b; --w: #4ca3cc; --w-bg: #1b3644; --w-ink: #9bd0ea;
+            --ram: #35375a; --ram-ink: #c3c7f5; --warn: #f1a0ae; --shadow: rgba(0, 0, 0, .35); --toast: #4a4234;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        [hidden] { display: none !important; }
+        html { -webkit-text-size-adjust: 100%; }
+        body { font: 500 17px/1.65 'Tajawal', 'Inter', sans-serif; background: var(--page); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+        button, input, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; background: none; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        a { color: inherit; }
+        svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        nav.top { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px var(--shadow); }
+        nav.top > div { max-width: 1180px; margin: 0 auto; padding: 0 16px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .crumb { display: flex; align-items: center; gap: 7px; font: 600 14px 'Inter', sans-serif; color: var(--soft); white-space: nowrap; }
+        .crumb a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-weight: 700; }
+        .crumb a:hover { color: var(--accent); } .crumb svg { width: 16px; height: 16px; } .crumb span:last-child { color: var(--strong); }
+        #sync { font-size: 13px; font-weight: 700; line-height: 1.3; text-decoration: none; min-width: 0; margin-inline-start: auto; }
+        [data-theme=dark] #sync { color: #f0b869 !important; } [data-theme=dark] #sync[data-state=ok] { color: #8fd3a8 !important; } [data-theme=dark] #sync[data-state=wait] { color: var(--soft) !important; }
+        #theme { width: 44px; height: 44px; display: grid; place-items: center; color: var(--soft); flex: none; margin-inline-end: -10px; } #theme:hover { color: var(--accent); }
+        #theme .sun, [data-theme=dark] #theme .moon { display: none; } [data-theme=dark] #theme .sun { display: block; }
+
+        main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 16px 12px 90px; display: grid; gap: 14px; align-content: start; }
+        h2 { font-size: 20px; font-weight: 800; color: var(--strong); line-height: 1.4; }
+        .soft { color: var(--soft); } small { font-size: 14px; color: var(--soft); }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; min-width: 0; }
+        .box { padding: 14px 16px; }
+
+        /* الرأس: حلقة اليوم، عشرون ساعة منها صيام */
+        .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 6px 4px 0; }
+        .hero .ring { width: 92px; height: 92px; } .ring .t { stroke: var(--w-bg); stroke-width: 9; } .ring .a { stroke: var(--f); stroke-width: 9; stroke-linecap: butt; } .ring text { fill: var(--strong); stroke: none; font: 800 23px 'Inter', sans-serif; text-anchor: middle; dominant-baseline: central; }
+        .hero h1 { font-size: 31px; font-weight: 800; color: var(--strong); line-height: 1.3; } .hero p { font-size: 18px; font-weight: 700; line-height: 1.5; }
+        .hero .care { grid-column: 1 / -1; font-size: 14.5px; font-weight: 500; color: var(--soft); line-height: 1.7; margin-top: 4px; }
+
+        /* زرّا اليوم */
+        .now { padding: 12px; } .now > p { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 4px 6px; font-weight: 700; color: var(--strong); line-height: 1.4; }
+        .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .big { min-height: 78px; border-radius: 16px; border: 2px solid var(--c); background: var(--b); color: var(--i); font-size: 20px; font-weight: 800; line-height: 1.25; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 10px; }
+        .big svg { width: 30px; height: 30px; } .big .ok { display: none; width: 24px; height: 24px; stroke-width: 3; }
+        .big[aria-pressed=true] { background: var(--c); color: var(--on); } .big[aria-pressed=true] .ok { display: block; }
+        .big:disabled { border: 2px dashed var(--edge); background: var(--ram); color: var(--ram-ink); cursor: default; font-size: 16px; }
+        .isf { --c: var(--f); --b: var(--f-bg); --i: var(--f-ink); } .isw { --c: var(--w); --b: var(--w-bg); --i: var(--w-ink); }
+        .link { min-height: 44px; padding: 0 4px; color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent-bd); display: inline-flex; align-items: center; }
+
+        /* التقويم */
+        .cols { display: grid; gap: 14px; min-width: 0; } .side { display: grid; gap: 14px; align-content: start; min-width: 0; }
+        .tabs { display: flex; gap: 6px; padding: 8px 8px 4px; } .tabs button { flex: 1; min-height: 44px; border-radius: 12px; font: 700 15px 'Inter', sans-serif; color: var(--soft); } .tabs button[aria-selected=true] { background: var(--accent); color: var(--on); }
+        .mhead { display: flex; align-items: center; gap: 4px; padding: 2px 6px 6px; text-align: center; } .mhead > div { flex: 1; min-width: 0; line-height: 1.4; } .mhead h2 { font-size: 23px; } .mhead small { display: block; font-size: 15px; }
+        .arrow { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); flex: none; } .arrow:hover { background: var(--accent-bg); } .arrow:disabled { opacity: .25; cursor: default; background: none; }
+        .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 0 6px 8px; user-select: none; -webkit-user-select: none; }
+        .grid .dn { text-align: center; font-size: 13px; font-weight: 700; color: var(--soft); padding: 4px 0; } .dn .full { display: none; }
+        .day { position: relative; min-height: 72px; border-radius: 11px; background: var(--alt); display: flex; flex-direction: column; align-items: center; padding: 5px 2px 4px; line-height: 1.15; border: 2px solid transparent; }
+        .day b { font-size: 20px; font-weight: 800; color: var(--strong); font-variant-numeric: tabular-nums; }
+        .day em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--ram-ink); line-height: 1; margin-top: 1px; }
+        .day.ram { background: var(--ram); }
+        .day.fut { cursor: default; } .day.fut b { font-weight: 500; color: var(--soft); opacity: .75; } .day.fut:not(.ram) { background: none; border-color: var(--border); border-width: 1px; }
+        .day.today { border-color: var(--strong); } .day.today b { background: var(--strong); color: var(--surface); border-radius: 8px; padding: 1px 8px; }
+        .mk { display: flex; gap: 2px; margin-top: auto; width: 100%; justify-content: center; } .mk i { flex: 0 1 21px; height: 21px; display: grid; place-items: center; border-radius: 6px; }
+        .mk .f, .key.f { background: var(--f); color: var(--on); } .mk .w, .key.w { background: var(--w); color: var(--on); } .mk svg { width: 15px; height: 15px; stroke-width: 2.6; }
+        .pen { position: absolute; top: 3px; inset-inline-end: 3px; width: 10px; height: 10px; color: var(--soft); stroke-width: 2.6; }
+        .keys { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 14px 14px; font-size: 15px; } .keys span { display: inline-flex; align-items: center; gap: 6px; }
+        .key { width: 21px; height: 21px; border-radius: 6px; display: grid; place-items: center; flex: none; } .key svg { width: 15px; height: 15px; stroke-width: 2.6; } .key.ram { background: var(--ram); border: 1px solid var(--edge); } .key.fw { position: relative; color: var(--on); }
+
+        /* السنة: مربعات */
+        .ygrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 2px 8px 12px; }
+        .mini { border: 1px solid var(--border); border-radius: 13px; padding: 7px 6px 9px; display: flex; flex-direction: column; justify-content: flex-start; text-align: start; } .mini:hover { border-color: var(--accent); }
+        .mini > span { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 0 2px 4px; line-height: 1.3; } .mini strong { font-size: 16px; color: var(--strong); } .mini em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--ram-ink); background: var(--ram); border-radius: 6px; padding: 0 6px; }
+        .g7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; } .g7 i { aspect-ratio: 1; border-radius: 4px; position: relative; display: grid; place-items: center; color: var(--on); } .g7 i.d { background: var(--alt); box-shadow: inset 0 0 0 1px var(--border); } .g7 i.d.ram { background: var(--ram); box-shadow: none; } .g7 i.d.fut:not(.ram) { background: none; }
+        i.m-f { background: var(--f) !important; } i.m-w { background: var(--w) !important; } i.m-fw { background: linear-gradient(225deg, var(--f) 50%, var(--w) 50%) !important; }
+        .g7 i[class*=m-] { box-shadow: none; } .g7 i.d.td { box-shadow: 0 0 0 2px var(--strong); z-index: 1; }
+        .g7 svg { width: 66%; height: 66%; stroke-width: 3; } .m-fw svg { position: absolute; width: 46% !important; height: 46% !important; stroke-width: 3.4 !important; } .m-fw svg:first-child { top: 4%; right: 4%; } .m-fw svg:last-child { bottom: 4%; left: 4%; }
+
+        /* الحساب */
+        table { width: 100%; border-collapse: collapse; line-height: 1.35; } th, td { padding: 9px 4px; border-top: 1px solid var(--border); text-align: center; font-variant-numeric: tabular-nums; } thead th { border: 0; font-size: 15px; color: var(--soft); padding-top: 2px; } tbody th { text-align: start; font-size: 16px; font-weight: 700; } tbody th span { display: flex; align-items: center; gap: 8px; } td { font-size: 21px; font-weight: 800; color: var(--strong); } td.sm { font-size: 17px; }
+        .aim + .aim { margin-top: 14px; } .aim p { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; line-height: 1.5; } .aim p span { display: inline-flex; align-items: center; gap: 8px; } .aim p b { color: var(--strong); font-weight: 800; }
+        .segs { display: flex; gap: 3px; margin: 5px 0 3px; } .segs i { flex: 1; height: 16px; border-radius: 5px; background: var(--b); } .segs i.on { background: var(--c); }
+        details > summary { cursor: pointer; list-style: none; } details > summary::-webkit-details-marker { display: none; }
+        .step { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-weight: 700; } .step div { display: flex; align-items: center; gap: 4px; } .step b { min-width: 40px; text-align: center; font-size: 21px; color: var(--strong); }
+        .step button { width: 48px; height: 48px; border-radius: 13px; border: 1.5px solid var(--edge); background: var(--alt); font-size: 24px; font-weight: 700; line-height: 1; } .step button:disabled { opacity: .35; cursor: default; }
+
+        /* أعمدة الشهور */
+        .ch { display: flex; align-items: stretch; gap: 2px; margin-top: 10px; } .ch button { flex: 1 1 0; min-width: 0; border-radius: 8px; display: flex; flex-direction: column; } .ch button:hover { background: var(--alt); }
+        .ch .bars { height: 148px; display: flex; align-items: flex-end; justify-content: center; gap: 2px; border-bottom: 2px solid var(--edge); } .ch .bars i { flex: 0 1 18px; min-width: 0; border-radius: 4px 4px 0 0; position: relative; background: var(--c); } .ch .bars i:not([style*="height:0"]) { min-height: 3px; }
+        .ch .bars i::before { content: attr(data-v); position: absolute; inset: auto -4px 100%; text-align: center; font: 700 12px/1.35 'Inter', sans-serif; color: var(--ink); letter-spacing: -.4px; }
+        .ch em { font: 700 14px/1.9 'Tajawal', sans-serif; color: var(--soft); text-align: center; display: block; } .ch em .full { display: none; } .ch .top em { color: var(--strong); background: var(--accent-bg); border-radius: 0 0 8px 8px; }
+
+        .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn { min-height: 50px; padding: 0 18px; border-radius: 13px; font-weight: 800; background: var(--alt); border: 1.5px solid var(--edge); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; } .btn:hover { border-color: var(--accent); } .btn.go { background: var(--accent); border-color: var(--accent); color: var(--on); } .btn.wide { flex: 1 1 140px; }
+        .more { display: grid; gap: 8px; } .more a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 8px 16px; text-decoration: none; font-weight: 700; line-height: 1.4; } .more a:hover { border-color: var(--accent); } .more small { display: block; font-weight: 500; } .more svg { color: var(--soft); width: 17px; height: 17px; }
+
+        /* لوحة اليوم */
+        dialog { border: 0; background: var(--surface); color: var(--ink); width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; padding: 0; overflow: auto; overscroll-behavior: contain; box-shadow: 0 -10px 40px -10px rgba(20, 12, 2, .6); }
+        dialog::backdrop { background: rgba(30, 22, 10, .5); } dialog[open] { animation: up .2s ease; } @keyframes up { from { transform: translateY(40px); opacity: .4; } }
+        .sh { display: grid; gap: 13px; padding: 6px 16px calc(16px + env(safe-area-inset-bottom)); } .sh > header { position: sticky; top: 0; z-index: 2; margin: 0 -16px; padding: 6px 16px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .lab { display: block; font-size: 15px; font-weight: 700; color: var(--soft); margin-bottom: 4px; }
+        .inp { width: 100%; min-height: 50px; padding: 8px 12px; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--field); font-size: 18px; } .inp[aria-invalid=true] { border-color: var(--warn); } textarea.inp { resize: vertical; line-height: 1.5; }
+        .bad { color: var(--warn); font-weight: 700; font-size: 15px; }
+        .said { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; color: var(--soft); } .said button { min-height: 46px; padding: 0 18px; border-radius: 12px; background: var(--accent-bg); color: var(--accent); font-weight: 800; }
+
+        #toast { position: fixed; z-index: 60; inset: auto 12px calc(14px + env(safe-area-inset-bottom)); max-width: 460px; margin: 0 auto; background: var(--toast); color: #fff; border-radius: 14px; padding: 8px 16px; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .6); line-height: 1.4; }
+        #toast button { min-height: 44px; padding: 0 16px; border-radius: 10px; background: rgba(255, 255, 255, .18); font-weight: 800; }
+        footer { border-top: 1px solid var(--border); padding: 20px; text-align: center; font: 500 14px 'Inter', sans-serif; color: var(--soft); background: var(--surface); }
+
+        @media (max-width: 979px) { .cols > .side { display: contents; } #chart { order: 1; } .last { order: 2; } }
+        @media (min-width: 620px) {
+            main { padding: 20px 16px 90px; gap: 16px; } .dn i { display: none; } .dn .full { display: inline; } .ygrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .more { grid-template-columns: 1fr 1fr; }
+            dialog { width: 480px; margin: auto; border-radius: 20px; } .ch em .no { display: none; } .ch em .full { display: inline; } .ch { gap: 4px; } .ch .bars i::before { font-size: 13px; }
+            .day { min-height: 80px; } .mk i { flex-basis: 26px; height: 24px; } .mk svg { width: 17px; height: 17px; }
+        }
+        @media (min-width: 980px) {
+            .hero { grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 20px; } .hero .care { grid-column: auto; margin: 0; padding-inline-start: 20px; border-inline-start: 1px solid var(--edge); }
+            .cols { grid-template-columns: minmax(0, 1fr) 370px; align-items: start; gap: 16px; } .day { min-height: 92px; padding-top: 8px; } .day b { font-size: 23px; } .day em { font-size: 13px; } .day:not(.fut):hover { border-color: var(--accent); }
+            .ygrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .more { grid-template-columns: repeat(4, 1fr); } .mk i { flex-basis: 32px; height: 26px; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+        @media (forced-colors: active) { .mk i, .key, .g7 i, .segs i, .ch .bars i { forced-color-adjust: none; } }
+    </style>
+
+    <!-- (2) حارس الدخول -->
+    <script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+    <!-- i-f حلقة ينقصها السدس: أربع ساعات من أربع وعشرين. وi-w ماشٍ -->
+    <svg hidden aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.500l5 5L19.500 7"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z"/></symbol><symbol id="i-f" viewBox="0 0 24 24"><path d="M19.800 7.500A9 9 0 1 1 12 3"/></symbol><symbol id="i-w" viewBox="0 0 24 24"><circle cx="13" cy="3.600" r="1.600" fill="currentColor"/><path d="M12.500 8.500L11 14.500l4 3L16.500 22M11 14.500L7.500 22M7 12.500l1.500-3.500 4-.5 2.500 3 3 1"/></symbol></svg>
+
+    <nav class="top">
+        <div dir="ltr">
+            <div class="crumb" lang="en"><a href="index.html" title="العودة للمستودع الرئيسي" aria-label="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a><span aria-hidden="true">›</span><a href="health.html">Health</a><span aria-hidden="true">›</span><span>Fasting</span></div>
+            <a id="sync" role="status" dir="rtl"></a>
+            <button id="theme" aria-label="الوضع الفاتح أو الداكن" title="الوضع الفاتح أو الداكن"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        </div>
+    </nav>
+
+    <main dir="rtl" lang="ar" data-notebook>
+        <header class="hero">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="43"/><path class="a" d="M87.240 28.500A43 43 0 1 1 50 7"/><text x="50" y="51" direction="ltr">20/4</text></svg>
+            <div><h1>الصوم والمشي</h1><p>صيام 20 ساعة، والأكل في 4</p></div>
+            <p class="care">من يأخذ دواء للسكري أو الضغط، أو عنده مرض مزمن، يسأل طبيبه قبل البدء. ومن أحس بدوخة أو رجفة أو تعب شديد يفطر.</p>
+        </header>
+        <section class="card now" id="now" aria-label="اليوم"></section>
+        <div class="cols">
+            <div class="side">
+                <section class="card" aria-label="التقويم">
+                    <div class="tabs" role="tablist" dir="ltr" id="tabs"><button role="tab" data-view="month">Month</button><button role="tab" data-view="year">Year</button></div>
+                    <div id="view"></div>
+                </section>
+                <section class="card box" id="chart" aria-label="شهور السنة"></section>
+            </div>
+            <div class="side">
+                <section class="card box" id="goals" aria-label="هدف الأسبوع"></section>
+                <section class="card box" id="sums" aria-label="الحساب"></section>
+                <section class="card box last"><h2>السجل</h2><p class="soft" style="font-size:15px;margin-bottom:10px">في جهازك وحسابك وحدهما.</p><div class="acts"><button class="btn wide" data-do="save">تصدير السجل</button><button class="btn wide" data-do="open">استيراد سجل</button></div></section>
+            </div>
+        </div>
+        <nav class="more" aria-label="روابط">
+            <a class="card" href="health.html#time-fasting"><span>الصيام المتقطع<small>ما ثبت فيه، ومن لا يناسبه</small></span><svg aria-hidden="true"><use href="#i-l"/></svg></a>
+            <a class="card" href="health.html#walk-daily"><span>المشي<small>كم يكفي؟ وكيف تبدأ؟</small></span><svg aria-hidden="true"><use href="#i-l"/></svg></a>
+            <a class="card" href="in-depth.html#walking"><span>المشي: الموضوع كاملًا<small>تاريخه وفوائده وما قيل فيه</small></span><svg aria-hidden="true"><use href="#i-l"/></svg></a>
+            <a class="card" href="calendar.html"><span>التقويم<small>الهجري والإجازات</small></span><svg aria-hidden="true"><use href="#i-l"/></svg></a>
+        </nav>
+    </main>
+    <footer>© <span id="yr"></span> hejaili.com | Fasting</footer>
+
+    <dialog id="sheet" dir="rtl" lang="ar" data-notebook></dialog>
+    <div id="toast" role="status" dir="rtl" lang="ar" hidden></div>
+
+    <script src="calendar-data.js"></script>
+    <script src="fasting-rules.js"></script>
+    <script>
+    (() => {
+        'use strict';
+        const C = window.CALENDAR, F = window.FAST, R = F.ramadan(C), { num, iso } = F, KEY = 'fasting_v1', AT = 'fasting_at', META = 'sync_fasting';
+        const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+        const icon = (n, c = '') => `<svg aria-hidden="true" class="${c}"><use href="#i-${n}"/></svg>`;
+        const copy = (x) => JSON.parse(JSON.stringify(x)), eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        // FAST_TODAY للتجربة وحدها
+        const todayNum = () => { if (window.FAST_TODAY) return num(window.FAST_TODAY); const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+        $('#yr').textContent = new Date().getFullYear();
+
+        /* ------------------------------ البيانات: في الجهاز أولًا، ثم الحساب ------------------------------ */
+        // سجل تلف كله أو بعضه يُقرأ ما صلح منه، وتُنسى معه آخر نسخة اتفق عليها الجهاز والسحابة، فلا يُظن ما سقط محذوفًا فيُمحى من السحابة
+        const load = () => {
+            let raw = null; try { raw = localStorage.getItem(KEY); } catch (e) { } if (!raw) return F.blank();
+            let d = null; try { d = JSON.parse(raw); } catch (e) { }
+            if (!F.intact(d)) try { localStorage.setItem(KEY + '_bad', raw); localStorage.removeItem(META); } catch (e) { }
+            return F.clean(d);
+        };
+        let data = load(), today = todayNum(), sync = null, kept = true;
+        const store = () => {
+            try { localStorage.setItem(KEY, JSON.stringify(data)); return kept = true; }
+            catch (e) { if (kept) { kept = false; toast('تعذر الحفظ في هذا الجهاز. قد تكون مساحة المتصفح ممتلئة أو معطلة.'); } return false; }
+        };
+        const save = () => { if (store()) try { localStorage.setItem(AT, String(Date.now())); } catch (e) { } render(); sync?.changed(); };
+        // كل تعديل يمر من هنا، فله تراجع واحد. والتراجع يعيد ما تغير وحده، فلا يمحو ما وصل من جهاز آخر. وbefore: أول الكتابة في خانة
+        const commit = (fn, say, before) => {
+            if (kept) data = load();                            // قد تكون نافذة أخرى سجّلت شيئًا
+            const was = before || copy(data), old = data, next = fn(copy(data)); if (!next || eq(old, next)) return false;
+            data = next; const now = copy(data); save();
+            tell(say, () => {
+                if (kept) data = load(); const d = copy(data);
+                ['days', 'goals'].forEach(s => new Set([...Object.keys(was[s]), ...Object.keys(now[s])]).forEach(k => { if (!eq(was[s][k], now[s][k])) { if (was[s][k] === undefined) delete d[s][k]; else d[s][k] = was[s][k]; } }));
+                data = F.clean(d); save(); panel?.fill(); tell('أُعيد كما كان');
+            });
+            return true;
+        };
+        const mark = (n, patch, say, before) => { tick(); const done = commit(d => F.set(d, R, n, patch, today), say, before); panel?.paint(); return done; };
+
+        /* ------------------------------ الكلام ------------------------------ */
+        const days = (n) => n === 0 ? 'لا شيء' : n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n % 100 > 2 && n % 100 < 11 ? n + ' أيام' : n % 100 > 10 ? n + ' يومًا' : n + ' يوم';
+        const date = (n, w = true) => { const p = F.parts(n); return `${w ? C.DAYS[F.dow(n)] + ' ' : ''}${p.d} ${C.G_MONTHS[p.m - 1]} ${p.y}م`; };
+        const big = (n) => n.toLocaleString('en-US'), NAME = { f: 'الصيام', w: 'المشي' };
+        const glyph = { f: icon('f'), w: icon('w') };
+        const amount = (d) => [d.m && `${big(d.m)} دقيقة`, d.s && `${big(d.s)} خطوة`].filter(Boolean).join('، ');
+
+        /* ------------------------------ الحال ------------------------------ */
+        const first = () => { const p = F.parts(Math.max(today, F.FIRST)); return { y: p.y, m: p.m }; };
+        let cur = first(), view = 'month', panel = null;
+        const lastYear = () => first().y + 1;                   // يُرى إلى آخر السنة القادمة
+        const go = (y, m, v) => { if (y < F.FIRST_YEAR || y > lastYear()) return; cur = { y, m }; if (v) view = v; render(); address(); };
+        const address = () => history.replaceState(null, '', '#' + (view === 'year' ? `year-${cur.y}` : `${cur.y}-${cur.m}`));
+        const tick = () => { const n = todayNum(); if (n === today) return; const was = first(), here = view === 'month' && cur.y === was.y && cur.m === was.m; today = n; if (here) cur = first(); render(); };
+
+        /* ------------------------------ اليوم ------------------------------ */
+        const toggle = (k, d, n, t) => k === 'f' && R.is(n) ? '<button class="big" disabled>رمضان: لا يُحسب من المتقطع</button>' : `<button class="big is${k}" data-mark="${k}" data-n="${n}" aria-pressed="${!!d[k]}">${glyph[k]}<span>${t}</span>${icon('ok', 'ok')}</button>`;
+        const drawNow = () => {
+            if (today < F.FIRST) { $('#now').innerHTML = '<p>يبدأ التسجيل من 1 يناير 2027م.</p>'; return; }
+            const d = F.marks(data, R, today);
+            $('#now').innerHTML = `<p><span>${date(today)}</span><button class="link" data-do="day" data-n="${today}">${d.w && amount(d) ? amount(d) : 'الدقائق والملاحظة'}</button></p><div class="pair">${toggle('f', d, today, 'صمت اليوم')}${toggle('w', d, today, 'مشيت اليوم')}</div>`;
+        };
+
+        /* ------------------------------ الشهر والسنة ------------------------------ */
+        const spoken = (n, d) => [date(n), R.is(n) && 'رمضان', d.f && 'صيام', d.w && 'مشي' + (amount(d) ? ' ' + amount(d) : ''), d.n && 'ملاحظة: ' + d.n, n > today && 'لم يأت بعد'].filter(Boolean).join('، ');
+        const arrows = (h, sub, a, b) => `<div class="mhead"><button class="arrow" ${a.off ? 'disabled' : ''} data-do="go" data-y="${a.y}" data-m="${a.m}" aria-label="${a.t}">${icon('r')}</button><div><h2>${h}</h2><small>${sub}</small></div><button class="arrow" ${b.off ? 'disabled' : ''} data-do="go" data-y="${b.y}" data-m="${b.m}" aria-label="${b.t}">${icon('l')}</button></div>`;
+        const key = (c, t, g = '') => `<span><i class="key ${c}">${g}</i>${t}</span>`;
+        const guess = (a, b) => { for (let n = a; n <= b; n++) if (R.guess(n)) return '<span class="soft">موعد رمضان في هذه السنة تقديري.</span>'; return ''; };
+        const drawMonth = () => {
+            const { y, m } = cur, a = F.monthStart(y, m), L = F.monthLen(y, m), c = F.count(data, R, a, a + L - 1, today), cells = [];
+            let ram = false, note = false;
+            for (let i = 0; i < F.dow(a); i++) cells.push('<span></span>');
+            for (let i = 0; i < L; i++) {
+                const n = a + i, d = F.marks(data, R, n), r = R.is(n), fut = n > today; ram = ram || r; note = note || !!d.n;
+                cells.push(`<button class="day ${r ? 'ram' : ''} ${n === today ? 'today' : ''} ${fut ? 'fut' : ''}" data-n="${n}" aria-label="${esc(spoken(n, d))}" ${fut ? 'aria-disabled="true"' : ''} ${n === today ? 'aria-current="date"' : ''}>${d.n && !fut ? icon('pen', 'pen') : ''}<b>${i + 1}</b>${r ? '<em>رمضان</em>' : ''}<span class="mk"><i class="${d.f && !fut ? 'f' : ''}">${d.f && !fut ? glyph.f : ''}</i><i class="${d.w && !fut ? 'w' : ''}">${d.w && !fut ? glyph.w : ''}</i></span></button>`);
+            }
+            const p = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }, q = m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 };
+            $('#view').innerHTML = `${arrows(`${C.G_MONTHS[m - 1]} ${y}`, a > today ? 'لم يأت بعد' : `صيام ${c.f} · مشي ${c.w} · معًا ${c.both}`, { ...p, off: p.y < F.FIRST_YEAR, t: 'الشهر السابق' }, { ...q, off: q.y > lastYear(), t: 'الشهر التالي' })}
+                <div class="grid">${C.DAYS.map(d => `<div class="dn"><i style="font-style:normal">${d.replace('ال', '').replace('اثنين', 'اثن').replace('ثلاثاء', 'ثلاث').replace('أربعاء', 'أربع')}</i><span class="full">${d}</span></div>`).join('')}${cells.join('')}</div>
+                <div class="keys">${key('f', 'صيام', glyph.f)}${key('w', 'مشي', glyph.w)}${ram ? key('ram', 'رمضان') : ''}${note ? `<span>${icon('pen')}ملاحظة</span>` : ''}${guess(a, a + L - 1)}</div>`;
+        };
+        const drawYear = () => {
+            const { y, m } = cur, T = F.count(data, R, F.monthStart(y, 1), F.monthStart(y + 1, 1) - 1, today); let out = '';
+            for (let i = 1; i <= 12; i++) {
+                const a = F.monthStart(y, i), L = F.monthLen(y, i), c = F.count(data, R, a, a + L - 1, today); let g = '<i></i>'.repeat(F.dow(a)), ram = false;
+                for (let n = a; n < a + L; n++) { const d = n > today ? {} : F.marks(data, R, n), r = R.is(n), k = (d.f ? 'f' : '') + (d.w ? 'w' : ''); ram = ram || r; g += `<i class="d ${r ? 'ram' : ''} ${n > today ? 'fut' : ''} ${n === today ? 'td' : ''} ${k ? 'm-' + k : ''}">${d.f ? glyph.f : ''}${d.w ? glyph.w : ''}</i>`; }
+                out += `<button class="mini" data-do="go" data-y="${y}" data-m="${i}" data-v="month" aria-label="${C.G_MONTHS[i - 1]} ${y}: صيام ${c.f}، مشي ${c.w}، معًا ${c.both}${ram ? '، فيه رمضان' : ''}"><span><strong>${C.G_MONTHS[i - 1]}</strong>${ram ? '<em>رمضان</em>' : ''}</span><div class="g7" aria-hidden="true">${g}</div></button>`;
+            }
+            $('#view').innerHTML = `${arrows(y, a0(y) ? 'لم تأت بعد' : `صيام ${T.f} · مشي ${T.w} · معًا ${T.both}`, { y: y - 1, m, off: y <= F.FIRST_YEAR, t: 'السنة السابقة' }, { y: y + 1, m, off: y >= lastYear(), t: 'السنة التالية' })}<div class="ygrid">${out}</div>
+                <div class="keys">${key('m-f', 'صيام', glyph.f)}${key('m-w', 'مشي', glyph.w)}${key('m-fw fw', 'الاثنان معًا', glyph.f + glyph.w)}${key('ram', 'رمضان')}${guess(F.monthStart(y, 1), F.monthStart(y + 1, 1) - 1)}</div>`;
+        };
+        const a0 = (y) => F.monthStart(y, 1) > today;
+
+        /* ------------------------------ الحساب ------------------------------ */
+        const drawSums = () => {
+            const S = F.spans(today), c = ['week', 'month', 'year'].map(k => F.count(data, R, ...S[k], today)), row = (k, t, cls = '') => `<tr><th scope="row"><span>${t}</span></th>${c.map(x => `<td class="${cls}">${big(x[k])}</td>`).join('')}</tr>`;
+            $('#sums').innerHTML = `<table><thead><tr><th><span class="soft" style="font-weight:700">الأيام</span></th><th scope="col">الأسبوع</th><th scope="col">الشهر</th><th scope="col">السنة</th></tr></thead><tbody>${row('f', `<i class="key f">${glyph.f}</i>الصيام`)}${row('w', `<i class="key w">${glyph.w}</i>المشي`)}${row('both', `<i class="key m-fw fw">${glyph.f}${glyph.w}</i>معًا`)}${c[2].m ? row('m', 'دقائق المشي', 'sm') : ''}${c[2].s ? row('s', 'خطوات المشي', 'sm') : ''}</tbody></table>`;
+        };
+        const drawGoals = () => {
+            const W = F.week(data, R, today), open = $('#goals details')?.open, one = (k) => {
+                const g = W[k], less = g.goal < g.set ? `<small>${g.open === 0 ? 'هذا أسبوع رمضان، فلا صيام متقطع فيه.' : `الهدف ${days(g.goal)}، لأن المتاح في هذا الأسبوع ${days(g.open)}${k === 'f' && g.open < W.w.open ? ' خارج رمضان' : ''}.`}</small>` : '';
+                return `<div class="aim is${k}"><p><span><i class="key ${k}">${glyph[k]}</i>${NAME[k]}</span>${g.goal ? `<b>${g.met ? 'تم الهدف ✓ ' : ''}${g.done} من ${g.goal}</b>` : ''}</p>${g.goal ? `<div class="segs" role="img" aria-label="${NAME[k]}: ${g.done} من ${g.goal}">${Array.from({ length: g.goal }, (_, i) => `<i class="${i < g.done ? 'on' : ''}"></i>`).join('')}</div>` : ''}${less}</div>`;
+            }, step = (k) => `<div class="step"><span>${NAME[k]} في الأسبوع</span><div><button data-do="goal" data-k="${k}" data-d="-1" aria-label="أنقص" ${data.goals[k] <= 1 ? 'disabled' : ''}>−</button><b>${data.goals[k]}</b><button data-do="goal" data-k="${k}" data-d="1" aria-label="زد" ${data.goals[k] >= 7 ? 'disabled' : ''}>+</button></div></div>`;
+            $('#goals').innerHTML = `<h2 style="margin-bottom:8px">هدف هذا الأسبوع</h2>${one('f')}${one('w')}<details ${open ? 'open' : ''}><summary class="link">تغيير الهدف</summary>${step('f')}${step('w')}</details>`;
+        };
+        const drawChart = () => {
+            const y = cur.y, list = F.months(data, R, y, today), top = F.best(list), max = Math.max(8, ...list.flatMap(x => [x.f, x.w])), H = (v) => `height:${v ? Math.round(v / max * 86) : 0}%`, bar = (k, v) => `<i class="is${k}" style="${H(v)}" data-v="${v || ''}"></i>`;
+            const best = top.length === 1 ? `أفضل شهر: <b>${C.G_MONTHS[top[0].no - 1]}</b>، صيام ${top[0].f} ومشي ${top[0].w}.` : top.length ? `أفضل الشهور: <b>${top.map(x => C.G_MONTHS[x.no - 1]).join(' و')}</b>، في كل منها صيام ${top[0].f} ومشي ${top[0].w}.` : 'يظهر أفضل شهر بعد أول تسجيل.';
+            $('#chart').innerHTML = `<h2>شهور ${y}</h2><p>${best.replace(/<b>/g, '<b style="color:var(--strong)">')}</p>
+                <div class="ch">${list.map(x => `<button data-do="go" data-y="${y}" data-m="${x.no}" data-v="month" class="${top.includes(x) ? 'top' : ''}" aria-label="${C.G_MONTHS[x.no - 1]}: صيام ${x.f}، مشي ${x.w}" title="${C.G_MONTHS[x.no - 1]}: صيام ${x.f}، مشي ${x.w}"><span class="bars">${bar('f', x.f)}${bar('w', x.w)}</span><em><span class="no">${x.no}</span><span class="full">${C.G_MONTHS[x.no - 1]}</span></em></button>`).join('')}</div>
+                <div class="keys" style="padding:10px 0 0">${key('f', 'أيام الصيام', glyph.f)}${key('w', 'أيام المشي', glyph.w)}</div>`;
+        };
+        const render = () => {
+            const at = document.activeElement, back = at?.dataset && at !== document.body && !D.open ? Object.entries(at.dataset).filter(([k]) => k !== 'v').map(([k, v]) => `[data-${k}="${v}"]`).join('') : '', box = at?.closest?.('section')?.id;
+            $$('#tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
+            drawNow(); (view === 'year' ? drawYear : drawMonth)(); drawSums(); drawGoals(); drawChart();
+            if (back && !at.isConnected) $(`${box ? '#' + box + ' ' : ''}${back}`)?.focus({ preventScroll: true });   // إعادة الرسم لا تُضيع موضع لوحة المفاتيح
+        };
+
+        /* ------------------------------ لوحة اليوم: الحفظ فوري ------------------------------ */
+        const D = $('#sheet'), head = (t) => `<header><h2>${t}</h2><button class="arrow" data-do="close" aria-label="إغلاق">${icon('x')}</button></header>`;
+        const sheet = (html) => { D.innerHTML = `<div class="sh">${html}</div>`; if (!D.open) D.showModal(); D.scrollTop = 0; };
+        D.addEventListener('click', (e) => { if (e.target === D) D.close(); });
+        D.addEventListener('close', () => { panel?.flush(); const late = said; panel = null; D.innerHTML = ''; if (late && Date.now() - late.at < 9000) toast(late.t, late.undo); said = null; if (stale) { stale = false; data = load(); } render(); });
+        const openDay = (n) => {
+            tick(); if (n > today) return toast('هذا اليوم لم يأت بعد'); if (n < F.FIRST) return;
+            const FIELD = { m: ['دقائق المشي', F.MAX.m], s: ['خطوات المشي', F.MAX.s] }, wait = {};
+            said = null;
+            sheet(`${head(date(n))}<div class="pair" id="p-t"></div>
+                <div class="two">${Object.entries(FIELD).map(([k, [t]]) => `<div><label class="lab" for="p-${k}">${t}</label><input class="inp" id="p-${k}" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="اختياري"></div>`).join('')}</div><p class="bad" id="p-bad" role="alert" hidden></p>
+                <div><label class="lab" for="p-n">ملاحظة</label><textarea class="inp" id="p-n" rows="2" maxlength="${F.MAX.n}" placeholder="اختيارية"></textarea></div>
+                <div class="said" id="p-said" role="status"></div><button class="btn" id="p-done" data-do="close">تم</button>`);
+            const now = () => data.days[iso(n)] || {};
+            const write = (k) => {
+                const w = wait[k]; if (!w) return; clearTimeout(w.t); const el = $('#p-' + k), v = k === 'n' ? el.value.trim() : F.int(el.value, FIELD[k][1]);
+                el.setAttribute('aria-invalid', v === null); const wrong = $$('.inp[aria-invalid=true]', D)[0]; $('#p-bad').hidden = !wrong; if (wrong) $('#p-bad').textContent = `${FIELD[wrong.id.slice(2)][0]}: اكتب رقمًا صحيحًا لا يزيد على ${big(FIELD[wrong.id.slice(2)][1])}.`;
+                if (v !== null) mark(n, { [k]: v }, 'حُفظ', w.before);
+            };
+            panel = {
+                n, paint: () => { const d = F.marks(data, R, n); const f = document.activeElement?.dataset?.mark; $('#p-t').innerHTML = toggle('f', d, n, 'صيام') + toggle('w', d, n, 'مشي'); if (f) $(`#p-t [data-mark=${f}]`)?.focus(); if (!d.w) for (const k of ['m', 's']) if (document.activeElement !== $('#p-' + k)) $('#p-' + k).value = ''; },
+                fill: () => { const d = now(); for (const k of ['m', 's', 'n']) { delete wait[k]; $('#p-' + k).value = d[k] || ''; $('#p-' + k).removeAttribute('aria-invalid'); } $('#p-bad').hidden = true; panel.paint(); },
+                flush: () => Object.keys(wait).forEach(k => { write(k); delete wait[k]; })
+            };
+            // الكتابة في خانة تعديل واحد: تُحفظ أثناءها، والتراجع يعيد ما كان قبلها
+            ['m', 's', 'n'].forEach(k => {
+                const el = $('#p-' + k);
+                el.addEventListener('input', () => { const w = wait[k] = wait[k] || { before: copy(data) }; clearTimeout(w.t); w.t = setTimeout(() => write(k), 500); });
+                el.addEventListener('change', () => { write(k); delete wait[k]; });
+                if (k !== 'n') el.addEventListener('keydown', (e) => { if (e.key === 'Enter') el.blur(); });
+            });
+            panel.fill(); $('#p-done').focus({ preventScroll: true });
+        };
+
+        /* ------------------------------ رسالة قصيرة وتراجع ------------------------------ */
+        let clock = 0, said = null, stale = false;
+        function toast(t, undo) { const T = $('#toast'); clearTimeout(clock); T.innerHTML = `<span>${esc(t)}</span>${undo ? '<button>تراجع</button>' : ''}`; T.hidden = false; if (undo) $('button', T).onclick = () => { T.hidden = true; undo(); }; clock = setTimeout(() => { T.hidden = true; }, undo ? 9000 : 4500); }
+        function tell(t, undo) {
+            if (!panel) return toast(t, undo);
+            said = undo ? { t, undo, at: Date.now() } : null; const el = $('#p-said'); el.innerHTML = `<span>${esc(t)}</span>${undo ? '<button>تراجع</button>' : ''}`; if (undo) $('button', el).onclick = undo;
+        }
+
+        /* ------------------------------ التصدير والاستيراد ------------------------------ */
+        const exportLog = () => {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([F.pack(data, new Date().toISOString())], { type: 'application/json' }));
+            a.download = `fasting-log-${iso(todayNum())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        };
+        const importLog = () => {
+            $('#file')?.remove(); const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.id = 'file'; f.hidden = true; document.body.append(f);
+            f.onchange = async () => {
+                let x = null; try { x = F.unpack(await f.files[0].text(), todayNum()); } catch (e) { } f.remove();
+                if (!x) return toast('هذا الملف ليس سجلًا من هذه الصفحة');
+                const c = (d) => days(Object.keys(d.days).length);
+                sheet(`${head('استيراد سجل')}<p>في الملف: ${c(x.data)}.<br>وعندك الآن: ${c(data)}.${x.skipped ? `<br><span class="soft">وفي الملف ما لا يصلح، فتُرك: ${days(x.skipped)}.</span>` : ''}</p>
+                    <div class="acts"><button class="btn go wide" id="r-join">أضفه إلى سجلي</button><button class="btn wide" id="r-swap">ضعه مكان سجلي</button></div><p class="soft" style="font-size:15px">الإضافة لا تمحو يومًا، وعند الاختلاف يؤخذ ما في الملف. والثاني يمحو سجلك الحالي في هذا الجهاز وفي حسابك. ويمكن التراجع بعد كل منهما مباشرة.</p>`);
+                $('#r-join').onclick = () => { D.close(); if (!commit(d => F.join(d, x.data), 'أُضيف السجل')) toast('كل ما في الملف مسجل عندك'); };
+                $('#r-swap').onclick = () => { D.close(); if (!commit(() => x.data, 'استُبدل السجل')) toast('الملف هو سجلك نفسه'); };
+            };
+            f.click();
+        };
+
+        /* ------------------------------ الضغط ------------------------------ */
+        const SAY = { f: ['سُجّل الصيام', 'أُلغي الصيام'], w: ['سُجّل المشي', 'أُلغي المشي'] };
+        const acts = {
+            go: (e) => go(+e.y, +e.m, e.v), day: (e) => openDay(+e.n), close: () => D.close(), save: exportLog, open: importLog,
+            goal: (e) => commit(d => { const v = d.goals[e.k] + +e.d; return v < 1 || v > 7 ? null : { ...d, goals: { ...d.goals, [e.k]: v } }; }, 'تغير الهدف')
+        };
+        document.addEventListener('click', (e) => {
+            const m = e.target.closest('[data-mark]'); if (m) { const k = m.dataset.mark, n = +m.dataset.n, on = m.getAttribute('aria-pressed') !== 'true'; panel?.flush(); if (!panel && n !== todayNum()) return tick(); return void mark(n, { [k]: on ? 1 : 0 }, SAY[k][on ? 0 : 1]); }
+            const b = e.target.closest('[data-do]'); if (b && !b.disabled) { acts[b.dataset.do](b.dataset); if (b.dataset.v && innerWidth < 980) $('#tabs').scrollIntoView({ block: 'center' }); return; }
+            const t = e.target.closest('[data-view]'); if (t) { view = t.dataset.view; render(); return address(); }
+            const c = e.target.closest('.day'); if (c) openDay(+c.dataset.n);
+        });
+        $('#theme').onclick = () => window.fastingTheme();
+        document.addEventListener('keydown', (e) => {
+            const c = document.activeElement?.closest?.('.day'); if (!c || D.open) return; const d = { ArrowLeft: 1, ArrowRight: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]; if (!d) return;
+            const t = $(`.day[data-n="${+c.dataset.n + d}"]`); if (t) { e.preventDefault(); t.focus(); }
+        });
+
+        /* ------------------------------ الرابط والبداية ------------------------------ */
+        // #2027-3 شهر · #year-2027 سنة
+        const route = () => {
+            const q = location.hash.match(/^#(?:(year)-)?(\d{4})(?:-(\d{1,2}))?$/), y = q && +q[2];
+            if (q && y >= F.FIRST_YEAR && y <= lastYear()) { if (q[1]) { view = 'year'; cur.y = y; } else if (q[3] >= 1 && q[3] <= 12) { view = 'month'; cur = { y, m: +q[3] }; } }
+            render();
+        };
+        addEventListener('hashchange', route); route();
+        document.addEventListener('visibilitychange', () => { if (document.hidden) panel?.flush(); else if (!panel) tick(); });
+        setInterval(() => { if (!document.hidden && !panel) tick(); }, 30000);
+        addEventListener('pagehide', () => panel?.flush());
+        addEventListener('storage', (e) => { if (e.key !== KEY) return; if (D.open) stale = true; else { data = load(); render(); } });
+
+        // المزامنة بالحساب. وإن تعذرت، أو لم تقبلها قواعد السحابة، بقي كل شيء في الجهاز
+        let tries = 0;
+        const connect = async () => {
+            if (sync) return;
+            try {
+                const { startSync } = await import('./site-sync.js' + (tries ? '?r=' + tries : ''));
+                sync = startSync({ id: 'fasting', localKey: KEY, metaKey: META, defaults: F.blank(), savedAt: +localStorage.getItem(AT) || 0, status: $('#sync'), read: () => data, write: (d) => { data = F.clean(d); store(); render(); }, busy: () => D.open });
+            } catch (e) { tries++; $('#sync').dataset.state = 'off'; $('#sync').textContent = 'غير متزامن · محفوظ في هذا الجهاز فقط'; $('#sync').style.color = '#b45309'; }
+        };
+        connect(); addEventListener('online', connect);
+    })();
+    </script>
+</body>
+</html>
