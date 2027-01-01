@@ -410,7 +410,7 @@ def text(i,q='',f='',ids=None):
     if f.startswith('H:'):
         r=TS.get(i); g=hin(f[2:],q or r[3].split(' / ')[0])
         if not g: return None
-        r0=rhyme(g[1][0][1]); z=next((j for j in range(1,len(g[1])) if all(rhyme(y[1])!=r0 for y in g[1][j:j+2])),len(g[1]))      # تقف عند تغير القافية
+        r0=rhyme(g[1][0][1]); z=next((j for j in range(1,len(g[1])) if all(rhyme(y[1])!=r0 for y in g[1][j:j+3])),len(g[1]))      # تقف عند تغير القافية
         rows=[(a,b,key(a),key(b)) for a,b in g[1][:z]]; m,v=voc(rows); C[k]={'f':os.path.basename(g[0]),'m':m,'pg':['']*len(rows),'v':[[a,b,fl] for a,b,fl in v]}; return C[k]
     if ids:
         rows=D.execute('select id,pg,pos,a,b,ka,kb,sec,f from v where id between ? and ?',ids).fetchall(); m,v=voc([(x[3],x[4],x[5],x[6]) for x in rows])
