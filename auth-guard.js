@@ -6,7 +6,7 @@
    ===================================================================== */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut, getIdToken } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut, getIdToken, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -24,10 +24,16 @@ const db   = getFirestore(app);
 
 function reveal() { document.documentElement.classList.add('auth-ready'); }
 
+// الصفحة التي تريد أن يعود إليها الداخل تكتب اسمها في window.hejailiBack قبل هذا الملف، وغيرها يعود إلى الرئيسية.
+// والتطبيق المثبت الذي يعرض الدخول داخله يضع window.hejailiLogin(دالة الدخول)، ويُستدعى بـ null بعد الدخول.
+const loginPage = () => "login.html" + (window.hejailiBack ? "?next=" + encodeURIComponent(window.hejailiBack) : "");
+
 onAuthStateChanged(auth, (user) => {
     if (!user) {
-        window.location.replace("login.html");
+        if (window.hejailiLogin) window.hejailiLogin((email, password) => signInWithEmailAndPassword(auth, email, password));
+        else window.location.replace(loginPage());
     } else {
+        window.hejailiLogin?.(null);
         reveal();
     }
 }, (err) => {

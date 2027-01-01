@@ -1,0 +1,17 @@
+{
+ "name": "Budget",
+ "short_name": "Budget",
+ "description": "ميزانية الشهر",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "budget.html",
+ "start_url": "budget.html",
+ "scope": "budget.html",
+ "display": "standalone",
+ "background_color": "#f4efe6",
+ "theme_color": "#fdfbf6",
+ "icons": [
+  { "src": "budget-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "budget-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}

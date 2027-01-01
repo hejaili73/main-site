@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-gate>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- (1) إخفاء المحتوى حتى يتأكد الحارس من تسجيل الدخول -->
-    <style>html:not(.auth-ready) body{visibility:hidden}</style>
+    <style>html:not(.auth-ready):not(.sign-in) body{visibility:hidden}</style>
 
     <title>Budget | hejaili.com</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#fdfbf6">
+    <link rel="manifest" href="budget-manifest.json">
+    <link rel="icon" href="budget-icon.png"><link rel="apple-touch-icon" href="budget-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget">
 
     <!-- الوضع الداكن: كوضع الجهاز، إلا إن اختير غيره من زر الصفحة -->
     <script>
@@ -19,6 +22,15 @@
             set(); mq.addEventListener('change', set);
             window.budgetTheme = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { if (t === (mq.matches ? 'dark' : 'light')) localStorage.removeItem('budget_theme'); else localStorage.setItem('budget_theme', t); } catch (e) { } set(); if (document.documentElement.dataset.theme !== t) document.documentElement.dataset.theme = t; };
         })();
+    </script>
+
+    <!-- الدخول: من الموقع بصفحة الدخول ثم العودة إلى هنا. وفي التطبيق المثبت داخل الصفحة نفسها، لأن صفحة الدخول خارج نطاقه -->
+    <script>
+        window.hejailiBack = 'budget.html';
+        if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+            document.documentElement.classList.add('app');
+            window.hejailiLogin = (enter) => { window.budgetEnter = enter; document.documentElement.classList.toggle('sign-in', !!enter); dispatchEvent(new Event('budget:login')); };
+        }
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,13 +43,13 @@
             --page: #f4efe6; --surface: #fdfbf6; --alt: #f6f0e4; --field: #fff; --ink: #3f3a33; --strong: #2c2823; --soft: #645d53;
             --border: #e7e0d3; --edge: #d8cfbe; --accent: #6e4608; --accent-bg: #f5e9cf; --accent-bd: #e5cf9f; --on: #fff;
             /* ثلاثة ألوان للشريط، وبين كل قطعتين فاصل، ومع كل لون اسمه */
-            --paid: #b8561c; --hold: #5a5fb0; --left: #2f8a5b; --rail: #ebe3d3; --note: #f3ead8; --shadow: rgba(80, 60, 30, .1); --toast: #2c2823;
+            --paid: #b8561c; --hold: #5a5fb0; --left: #2f8a5b; --save: #a03c78; --rail: #ebe3d3; --note: #f3ead8; --shadow: rgba(80, 60, 30, .1); --toast: #2c2823;
         }
         :root[data-theme=dark] {
             color-scheme: dark;
             --page: #1a1713; --surface: #26221c; --alt: #302b23; --field: #1f1b16; --ink: #ddd5c7; --strong: #f5eee1; --soft: #b3a998;
             --border: #3a342a; --edge: #51493c; --accent: #e6bd72; --accent-bg: #40341d; --accent-bd: #65522d; --on: #17130e;
-            --paid: #d9763a; --hold: #8288d8; --left: #3f9d6c; --rail: #3a342a; --note: #332c20; --shadow: rgba(0, 0, 0, .35); --toast: #4a4234;
+            --paid: #d9763a; --hold: #8288d8; --left: #3f9d6c; --save: #cf6ba6; --rail: #3a342a; --note: #332c20; --shadow: rgba(0, 0, 0, .35); --toast: #4a4234;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         [hidden] { display: none !important; }
@@ -72,6 +84,7 @@
         .sum .big { display: block; font-size: 50px; font-weight: 800; color: var(--strong); line-height: 1.15; letter-spacing: -1px; } .sum .big small { font-size: 18px; font-weight: 700; letter-spacing: 0; } .sum .big.long { font-size: 40px; }
         .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 12px; } .stats span { background: var(--alt); border-radius: 12px; padding: 7px 12px; line-height: 1.35; font-size: 15px; color: var(--soft); font-weight: 700; } .stats b { display: block; font-size: 22px; color: var(--strong); font-weight: 800; }
         .bar { display: flex; gap: 2px; height: 18px; border-radius: 5px; overflow: hidden; background: var(--rail); } .bar i { min-width: 0; flex: 0 0 auto; } .bar i.g { flex: 1 1 0; }
+        .c4 { background: var(--save); } .keys.four { grid-template-columns: repeat(4, auto); } .keys.four b { font-size: 16px; } .keys.four { font-size: 13.5px; }
         .c1 { background: var(--paid); } .c2 { background: var(--hold); } .c3 { background: var(--left); }
         .keys { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2px 10px; margin-top: 8px; font-size: 14.5px; line-height: 1.35; color: var(--soft); font-weight: 700; } .keys b { display: block; color: var(--strong); font-size: 17px; } .keys span { display: block; } .keys i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-inline-end: 5px; }
         .how { display: block; margin-top: 8px; font-size: 14.5px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--edge); }
@@ -85,7 +98,7 @@
         .pill { min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent-bg); color: var(--accent); font-weight: 800; white-space: nowrap; flex: none; } .pill:hover { box-shadow: inset 0 0 0 1.5px var(--accent-bd); }
 
         /* التبويبات */
-        .tabs { display: flex; gap: 2px; padding: 5px; position: sticky; top: 49px; z-index: 10; } .tabs button { flex: 1 1 auto; min-height: 44px; padding: 0 4px; border-radius: 12px; font: 700 14.5px 'Inter', sans-serif; color: var(--soft); text-align: center; } .tabs button[aria-selected=true] { background: var(--accent); color: var(--on); }
+        .tabs { display: flex; gap: 2px; padding: 5px; position: sticky; top: 49px; z-index: 10; } .tabs button { flex: 1 1 auto; min-height: 44px; padding: 0 3px; border-radius: 12px; font: 700 clamp(12px, 3.6vw, 14.5px) 'Inter', sans-serif; color: var(--soft); text-align: center; } .tabs button[aria-selected=true] { background: var(--accent); color: var(--on); }
         #view { display: grid; gap: 12px; min-width: 0; }
         .mhead { display: flex; align-items: center; gap: 4px; padding: 4px 6px; text-align: center; } .mhead > div { flex: 1; min-width: 0; line-height: 1.4; } .mhead small { display: block; }
         .arrow { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); flex: none; } .arrow:hover { background: var(--accent-bg); } .arrow:disabled { opacity: .25; cursor: default; background: none; }
@@ -101,6 +114,17 @@
         .acts { display: flex; flex-wrap: wrap; gap: 8px; } .btn { min-height: 50px; padding: 0 18px; border-radius: 13px; font-weight: 800; background: var(--alt); border: 1.5px solid var(--edge); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; text-align: center; line-height: 1.3; } .btn:hover { border-color: var(--accent); } .btn.go { background: var(--accent); border-color: var(--accent); color: var(--on); } .btn.wide { flex: 1 1 140px; }
         .step { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--border); } .step.done { color: var(--soft); padding: 8px 0; } .step h3 { display: flex; gap: 9px; align-items: center; } .step h3 i { font: 800 15px 'Inter', sans-serif; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-bg); color: var(--accent); flex: none; } .in2 { display: flex; gap: 8px; } .in2 .inp { flex: 1; min-width: 0; }
 
+        /* شاشة «من أنت؟»: لا يُرسم شيء من الصفحة قبلها */
+        html[data-gate] main, html[data-gate] footer, html[data-gate] #add, html:not([data-gate]) #gate { display: none !important; }
+        html[data-gate] nav.top { position: absolute; visibility: hidden; inset: 0 0 auto; }       /* مستور لا محذوف: أيقونة البحث تبحث عن مكانها فيه */
+        #gate { flex: 1; width: 100%; max-width: 440px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 16px 40px; display: grid; gap: 14px; align-content: center; } #gate img { width: 76px; height: 76px; border-radius: 18px; margin: 0 auto; } #gate h1 { font-size: 26px; font-weight: 800; color: var(--strong); text-align: center; } #gate p { text-align: center; } #gate form { display: grid; gap: 12px; } #gate .btn { width: 100%; min-height: 60px; font-size: 19px; } #gate .link { justify-content: center; }
+        .pin { text-align: center; font: 700 30px 'Inter', sans-serif; letter-spacing: 10px; min-height: 62px; direction: ltr; -webkit-text-security: disc; } .pin::placeholder { letter-spacing: 0; font: 500 16px 'Tajawal', sans-serif; }
+        .app .crumb a, .app .crumb [aria-hidden], .app #site-search, .app #inst { display: none !important; } .app nav.top { padding-top: env(safe-area-inset-top); }
+        .mv { width: 44px; height: 44px; margin-inline-end: -8px; display: grid; place-items: center; color: var(--soft); flex: none; } .mv:hover { color: var(--accent); } .mv svg { width: 18px; height: 18px; }
+        .tag.sv { border-color: var(--save); color: var(--save); background: none; } .tag.up { border-style: dashed; }
+        .chip small { display: block; font-size: 13px; line-height: 1.2; color: inherit; opacity: .85; } .chip[aria-pressed=true] small { color: var(--on); } .big2 { font-size: 34px; font-weight: 800; color: var(--strong); line-height: 1.25; } .big2 small { font-size: 16px; font-weight: 700; }
+        .meter.s { display: block; } .meter.s i { background: var(--save); } .sec { display: grid; gap: 4px; } .est { display: grid; grid-template-columns: 1fr 120px; gap: 8px; align-items: center; padding: 5px 0; font-weight: 700; } .est .inp { min-height: 44px; text-align: left; direction: ltr; } .steps { padding-inline-start: 22px; display: grid; gap: 6px; }
+
         /* زر التسجيل */
         #add { position: fixed; z-index: 30; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); max-width: 480px; margin: 0 auto; min-height: 60px; border-radius: 18px; background: var(--accent); color: var(--on); font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 22px -8px rgba(40, 25, 5, .6); } #add svg { width: 24px; height: 24px; stroke-width: 2.6; }
 
@@ -110,6 +134,7 @@
         .sh { display: grid; gap: 11px; padding: 0 16px calc(14px + env(safe-area-inset-bottom)); } .sh > * { min-width: 0; } .sh > header { position: sticky; top: 0; z-index: 2; margin: 0 -16px; padding: 3px 16px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); } .sh > header .arrow { height: 46px; margin-inline-end: -12px; }
         .foot { position: sticky; bottom: 0; background: var(--surface); padding: 6px 0 2px; display: flex; gap: 8px; z-index: 2; } .foot .btn { min-height: 54px; } .foot .go { flex: 1; font-size: 19px; }
         .amt { display: flex; align-items: center; gap: 8px; border-bottom: 2.5px solid var(--accent); font-weight: 700; color: var(--soft); } .amt input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; font-size: 38px; line-height: 1.2; padding: 2px 0; font-weight: 800; color: var(--strong); outline: 0; direction: ltr; text-align: right; }
+        dialog .amt { position: sticky; top: 53px; z-index: 1; background: var(--surface); } #c-p { display: flex; align-items: center; gap: 10px; } #c-p .lab { margin: 0; }
         .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .pad button { min-height: 50px; border-radius: 12px; background: var(--alt); font: 700 23px 'Inter', sans-serif; display: grid; place-items: center; color: var(--strong); } .pad button:active { background: var(--accent-bg); }
         .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; } .lab { display: block; font-size: 15px; font-weight: 700; color: var(--soft); margin-bottom: 3px; }
         .inp { width: 100%; min-height: 50px; padding: 8px 12px; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--field); font-size: 17px; } textarea.inp { resize: vertical; line-height: 1.6; } input[type=date].inp { -webkit-appearance: none; appearance: none; }
@@ -123,6 +148,7 @@
         #toast button { min-height: 44px; padding: 0 16px; border-radius: 10px; background: rgba(255, 255, 255, .18); font-weight: 800; flex: none; }
         footer { border-top: 1px solid var(--border); padding: 18px 20px 96px; text-align: center; font: 500 14px 'Inter', sans-serif; color: var(--soft); background: var(--surface); }
 
+        @media (max-width: 350px) { .crumb a[href='economy.html'], .crumb a[href='economy.html'] + span { display: none; } }
         @media (min-width: 620px) { main { padding: 18px 16px 120px; gap: 16px; } dialog { width: 500px; margin: auto; border-radius: 20px; } .tabs button { font-size: 15.5px; } }
         @media (min-width: 980px) { main.two-col { grid-template-columns: 400px minmax(0, 1fr); align-items: start; gap: 16px; } .side.now { position: sticky; top: 64px; } #add { max-width: 400px; } }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -133,7 +159,9 @@
     <script type="module" src="auth-guard.js"></script>
 </head>
 <body>
-    <svg hidden aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol><symbol id="i-del" viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9.500l5 5M17 9.500l-5 5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eyex" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 5.300A10 10 0 0 1 12 5c6.500 0 10 7 10 7a17 17 0 0 1-3 3.700M6 7.500A17 17 0 0 0 2 12s3.500 7 10 7a10 10 0 0 0 4-.8M10 10a3 3 0 0 0 4 4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z"/></symbol></svg>
+    <svg hidden aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol><symbol id="i-del" viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9.500l5 5M17 9.500l-5 5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eyex" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 5.300A10 10 0 0 1 12 5c6.500 0 10 7 10 7a17 17 0 0 1-3 3.700M6 7.500A17 17 0 0 0 2 12s3.500 7 10 7a10 10 0 0 0 4-.8M10 10a3 3 0 0 0 4 4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></symbol></svg>
+
+    <section id="gate" dir="rtl" lang="ar" aria-label="من يستعمل الجهاز؟"></section>
 
     <nav class="top">
         <div dir="ltr">
@@ -149,10 +177,13 @@
         <div class="side now">
             <section class="card hero" id="top" aria-label="ميزانية الشهر"></section>
             <section class="card box" id="ask" aria-label="سؤال" hidden></section>
+            <section class="card box" id="news" aria-label="جديد منذ آخر زيارة" hidden></section>
+            <section class="card box" id="due" aria-label="المستحق" hidden></section>
             <section class="card box" id="next" aria-label="القادم" hidden></section>
+            <button class="btn" id="inst" data-do="install" hidden>ثبّت التطبيق</button>
         </div>
         <div class="side" id="body">
-            <div class="card tabs" role="tablist" dir="ltr" lang="en" id="tabs"><button role="tab" data-tab="month">Month</button><button role="tab" data-tab="bills">Bills</button><button role="tab" data-tab="cars">Cars</button><button role="tab" data-tab="year">Year</button><button role="tab" data-tab="settings">Settings</button></div>
+            <div class="card tabs" role="tablist" dir="ltr" lang="en" id="tabs"><button role="tab" data-tab="month">Month</button><button role="tab" data-tab="bills">Bills</button><button role="tab" data-tab="cars">Cars</button><button role="tab" data-tab="savings">Savings</button><button role="tab" data-tab="year">Year</button><button role="tab" data-tab="settings">Settings</button></div>
             <div id="view"></div>
         </div>
     </main>
@@ -166,7 +197,8 @@
     <script>
     (() => {
         'use strict';
-        const B = window.BUDGET, { num, iso, idx, key } = B, KEY = 'budget_v1', AT = 'budget_at', META = 'sync_budget', yKey = (y) => `budget_${y}_v1`, yMeta = (y) => `${META}-${y}`, yAt = (y) => `budget_${y}_at`;
+        const B = window.BUDGET, { num, iso, idx, key } = B, KEY = 'budget_v2', AT = 'budget_at2', META = 'sync_budget2', yKey = (y) => `budget_${y}_v2`, yMeta = (y) => `${META}-${y}`, yAt = (y) => `budget_${y}_at2`;
+        const WHO = 'budget_who', PASS = 'budget_pin_ok', TRIES = 'budget_tries', PAID = 'budget_paid', SEEN = 'budget_seen', APP = document.documentElement.classList.contains('app');
         const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
         const icon = (n) => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -184,14 +216,26 @@
         };
         const load = () => {
             const s = { conf: read1(KEY, META, B.clean, B.blank), years: {} }, ys = new Set([...Object.keys(s.conf.ys), iso(todayNum()).slice(0, 4)]);
-            try { for (let i = 0; i < localStorage.length; i++) { const m = localStorage.key(i).match(/^budget_(20\d\d)_v1$/); if (m) ys.add(m[1]); } } catch (e) { }
+            try { for (let i = 0; i < localStorage.length; i++) { const m = localStorage.key(i).match(/^budget_(20\d\d)_v[12]$/); if (m) ys.add(m[1]); } } catch (e) { }
             ys.forEach(y => { s.years[y] = read1(yKey(y), yMeta(y), B.cleanYear, B.blankYear); }); return s;
         };
-        let S = load(), today = todayNum(), kept = true, X = null; const link = {};
+        // النسخة السابقة من الصفحة تحفظ بأسماء أخرى (v1)، ولا تعرف الحقول الجديدة. فيُنقل ما فيها مرة، وما كتبته بعدها لسانٌ قديم مفتوح يُضاف ولا يُنسى
+        const adopt = () => {
+            const json = (t) => { try { return JSON.parse(t); } catch (e) { return null; } }, list = [['budget_v1', KEY, 'sync_budget', META, 'budget_at', AT]], late = { conf: B.blank(), years: {} }; let more = false;
+            try { for (let i = 0; i < localStorage.length; i++) { const m = localStorage.key(i).match(/^budget_(20\d\d)_v1$/); if (m) list.push([m[0], yKey(m[1]), 'sync_budget-' + m[1], yMeta(m[1]), `budget_${m[1]}_at`, yAt(m[1]), m[1]]); } } catch (e) { }
+            list.forEach(([a, b, am, bm, at1, bt, y]) => {
+                const raw = own.get(a), mark = raw && B.hash(raw); if (!raw || own.get(b + '_from') === mark) return;
+                if (own.get(b) === null) { own.set(b, raw); own.set(bm, own.get(am)); own.set(bt, own.get(at1)); } else { more = true; if (y) late.years[y] = B.cleanYear(json(raw)); else late.conf = B.clean(json(raw)); }
+                own.set(b + '_from', mark);
+            });
+            return more ? late : null;
+        };
+        const late = adopt();
+        let S = load(), today = todayNum(), kept = true, X = null, me = null; const link = {}, boss = () => me === 'owner';
         const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return kept = true; } catch (e) { if (kept) { kept = false; toast('تعذر الحفظ في هذا الجهاز. قد تكون مساحة المتصفح ممتلئة أو معطلة.'); } return false; } };
-        const calc = () => { const recs = B.live(S.years), now = B.monthOf(S.conf, today), months = B.run(S.conf, recs, now); X = { recs, now, months, m: months[months.length - 1], on: Object.keys(S.conf.pay).length > 0 }; };
+        const calc = () => { const recs = B.live(S.years), now = B.monthOf(S.conf, today), mv = B.moves(S.years), sets = B.settles(S.years), months = B.run(S.conf, recs, now, mv); X = { recs, now, months, mv, sets, due: B.dues(recs, sets), m: months[months.length - 1], on: Object.keys(S.conf.pay).length > 0 }; };
         // كل تعديل يمر من هنا. والتراجع يعيد ما تغير وحده، فلا يمحو ما وصل من جهاز آخر
-        const SEC = Object.keys(B.blank()), LIVE = ['cars', 'bills'];
+        const SEC = Object.keys(B.blank()), LIVE = ['cars', 'bills', 'ppl'];
         const commit = (fn, say) => {
             if (kept) S = load();                                 // قد تكون نافذة أخرى سجّلت شيئًا
             const was = S, got = fn(B.copy(S)); if (!got) return false;
@@ -200,7 +244,7 @@
             if (say) toast(say, () => {
                 const d = kept ? load() : B.copy(S), from = B.copy(d), back = (to, a, b, mark) => new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => { if (B.eq(a?.[k] ?? null, b?.[k] ?? null)) return; if (a?.[k] === undefined) { if (mark) to[k] = { x: 1 }; else delete to[k]; } else to[k] = a[k]; });
                 SEC.filter(k => k !== 'ys').forEach(k => back(d.conf[k], was.conf[k], now.conf[k], LIVE.includes(k)));
-                Object.keys(now.years).forEach(y => { d.years[y] = d.years[y] || B.blankYear(); back(d.years[y].e, was.years[y]?.e, now.years[y].e, true); });
+                Object.keys(now.years).forEach(y => { d.years[y] = d.years[y] || B.blankYear(); ['e', 's', 'm'].forEach(q => { const t = d.years[y][q] || {}; back(t, was.years[y]?.[q], now.years[y][q], true); if (q === 'e' || Object.keys(t).length) d.years[y][q] = t; }); });
                 save(from, d); toast('أُعيد كما كان');
             });
             return true;
@@ -214,6 +258,17 @@
         const setRec = (s, id, r) => { const y = B.at(r).slice(0, 4); for (const q in s.years) if (q !== y && s.years[q].e[id] && !s.years[q].e[id].x) s.years[q].e[id] = { x: 1 }; (s.years[y] = s.years[y] || B.blankYear()).e[id] = r; s.conf.ys[y] = 1; return s; };
         const delRec = (s, id) => { for (const q in s.years) if (s.years[q].e[id]) s.years[q].e[id] = { x: 1 }; return s; };
         const setConf = (fn, say) => commit(s => { const c = fn(s.conf); return c ? { ...s, conf: c } : null; }, say);
+
+        const put1 = (s, q, id, v) => { const y = v.d.slice(0, 4), t = s.years[y] = s.years[y] || B.blankYear(); (t[q] = t[q] || {})[id] = v; s.conf.ys[y] = 1; return s; };
+        const drop1 = (s, q, ids) => { for (const y in s.years) ids.forEach(id => { if (s.years[y][q]?.[id]) s.years[y][q][id] = { x: 1 }; }); return s; };
+
+        /* ------------------------------ الأشخاص ------------------------------ */
+        const pName = (id) => !id || id === 'owner' ? 'صاحب الميزانية' : S.conf.ppl[id]?.n || 'فرد محذوف';
+        // من يستعمل هذا الجهاز؟ وصاحب الميزانية لا يُعرف إلا بالرمز الحالي، فإن غيّره من جهاز آخر سُئل عنه هنا
+        const who = () => { const w = own.get(WHO), p = w && w !== 'owner' && S.conf.ppl[w]; return w === 'owner' ? (S.conf.pin && own.get(PASS) === B.hash(S.conf.pin) ? w : null) : p && !p.x && !p.h ? w : null; };
+        const mineToEdit = (r) => boss() || r.w === me && !r.r && !B.settled(X.sets, r.id);
+        // ما لم يصل إلى السحابة بعد: يخالف آخر نسخة اتفق عليها الجهاز معها
+        const UP = {}, waits = (r) => { const y = B.at(r).slice(0, 4), raw = own.get(yMeta(y)) || ''; if (UP[y]?.raw !== raw) { let e = {}; try { e = JSON.parse(raw).base.e || {}; } catch (x) { } UP[y] = { raw, e }; } const { id, ...v } = r; return !B.eq(UP[y].e[id] || null, v); };
 
         /* ------------------------------ الكلام والأرقام ------------------------------ */
         const hidden = () => own.get('budget_hide') === '1';
@@ -233,7 +288,15 @@
         const fund = (id) => X.m.funds.find(f => f.b === id);
 
         /* ------------------------------ الأعلى ------------------------------ */
+        const spendOf = (id, n, m) => { const v = B.sums(m.list, r => r.k)[id] || 0, L = B.limit(S.conf, id, m.i); return `<div class="cat"><span>${esc(n)}<b>${$m(v)}${L ? ` <small style="display:inline">من ${$m(L)}</small>` : ''}</b></span>${L ? meter(v, L) + `<small>${v > L ? `زاد على الحد ${$m(v - L)}` : `بقي ${$m(L - v)}`}</small>` : ''}</div>`; };
+        // الفرد: ما له، والمقاضي. ولا تُكتب في صفحته الميزانية ولا المتبقي ولا ما يُحسبان به
+        const drawMine = (T) => {
+            const d = X.due[me], t = d?.total || 0, n = d?.rows.filter(q => q.rest).length || 0, g = B.catList(S.conf).find(c => c.id === 'groc');
+            T.className = 'card hero'; T.innerHTML = `<div class="hd"><div><h1>${esc(pName(me))}</h1><p class="mn">${t < 0 ? 'زيادة في تعويضك' : 'لك'}</p></div></div>
+                <button class="sum" data-do="person" data-p="${me}"><span class="big">${$m(Math.abs(t))} <small>ريال</small></span><span class="how">${t ? `${many(n, 'مصروف واحد', 'مصروفان', 'مصاريف', 'مصروفًا', 'مصروف')}. التفاصيل وما عُوِّض عنك` : 'لا شيء ينتظر التعويض. ما عُوِّض عنك'}</span></button>${X.on && g ? `<div class="cats" style="padding:0 16px 10px">${spendOf('groc', g.n, X.m)}</div>` : ''}${X.on ? '' : '<p class="hint">لم يُكمل صاحب الميزانية إعداد الصفحة بعد، فالتسجيل يبدأ بعد ذلك.</p>'}`;
+        };
         const drawTop = () => {
+            if (!boss()) { $('#add').hidden = !X.on; $('#body').hidden = !X.on; $('#main').classList.toggle('two-col', X.on); return drawMine($('#top')); }
             const T = $('#top'), m = X.m; $('#add').hidden = !X.on; $('#body').hidden = !X.on; $('#main').classList.toggle('two-col', X.on);
             T.className = 'card ' + (X.on && m.budget !== null ? 'hero' : 'box');
             if (!X.on || m.budget === null) {
@@ -244,18 +307,18 @@
                     ${first ? `<div class="step"><h3><i>3</i>البنود الثابتة</h3></div><p class="soft" style="margin:6px 0 8px;font-weight:700">أو أدخل كل شيء مرة واحدة:</p><div class="acts"><button class="btn wide" data-do="paste">لصق نص الإعداد</button><button class="btn wide" data-do="open">استيراد نسخة</button></div>` : ''}`;
                 return;
             }
-            const d = B.daily(m, today), over = m.left < 0, base = Math.max(m.hold + m.own, m.total, 1), w = (v) => `${Math.max(0, v) / base * 100}%`, L = [...new Set(m.lack.map(x => x.b))].length, big = over ? -m.left : m.left;
+            const d = B.daily(m, today), over = m.left < 0, sv = Math.max(0, m.net), base = Math.max(m.hold + m.own + sv, m.total + Math.max(0, -m.net), 1), w = (v) => `${Math.max(0, v) / base * 100}%`, L = [...new Set(m.lack.map(x => x.b))].length, big = over ? -m.left : m.left;
             T.innerHTML = `<div class="hd"><div><h1>ميزانية الشهر</h1><p class="mn">${mName(m.i)}</p><small>${range(m.i)}</small></div><button class="link" data-do="bud">${icon('pen')}الميزانية</button></div>
                 <button class="sum" data-do="calc" aria-label="كيف حُسب المتبقي؟"><span class="soft" style="font-weight:700">${over ? 'الزيادة على الميزانية' : 'المتبقي'}</span><span class="big ${!hidden() && B.fmt(big).length > 9 ? 'long' : ''}">${$m(big)} <small>ريال</small></span>
                     <span class="stats"><span>تصرف في اليوم<b>${$m(d.a >= 1000 ? Math.floor(d.a / 100) * 100 : d.a)}</b></span><span>الأيام الباقية<b>${d.days}</b></span></span>
-                    <span class="bar" aria-hidden="true">${m.own > 0 ? `<i class="c1" style="width:${w(m.own)}"></i>` : ''}${m.hold > 0 ? `<i class="c2" style="width:${w(m.hold)}"></i>` : ''}${m.left > 0 ? '<i class="c3 g"></i>' : ''}</span>
-                    <span class="keys"><span><i class="c1"></i>المدفوع<b>${$m(m.own)}</b></span><span><i class="c2"></i>المحجوز<b>${$m(m.hold)}</b></span><span><i class="c3"></i>المتبقي<b>${$m(m.left)}</b></span></span><span class="how">كيف حُسب الرقم؟</span></button>
+                    <span class="bar" aria-hidden="true">${m.own > 0 ? `<i class="c1" style="width:${w(m.own)}"></i>` : ''}${m.hold > 0 ? `<i class="c2" style="width:${w(m.hold)}"></i>` : ''}${sv ? `<i class="c4" style="width:${w(sv)}"></i>` : ''}${m.left > 0 ? '<i class="c3 g"></i>' : ''}</span>
+                    <span class="keys ${m.net ? 'four' : ''}"><span><i class="c1"></i>المدفوع<b>${$m(m.own)}</b></span><span><i class="c2"></i>المحجوز<b>${$m(m.hold)}</b></span>${m.net ? `<span><i class="c4"></i>الادخار<b>${$m(m.net)}</b></span>` : ''}<span><i class="c3"></i>المتبقي<b>${$m(m.left)}</b></span></span><span class="how">كيف حُسب الرقم؟</span></button>
                 ${L ? `<button class="hint" data-do="lack"><span>${many(L, 'بند واحد ناقص', 'بندان ناقصان', 'بنود ناقصة', 'بندًا ناقصًا', 'بند ناقص')}: لم يُحسب ما ينقصه المبلغ</span>${icon('l')}</button>` : ''}`;
         };
         const opts = (n, v) => Array.from({ length: n }, (_, i) => `<option ${v === i + 1 ? 'selected' : ''} value="${i + 1}">${i + 1}</option>`).join('');
         const KIND8 = ['maid', 'mobile', 'net', 'elec', 'water', 'rent', 'sub', 'bill'];
         const drawAsk = () => {
-            const A = $('#ask'), prev = X.months.find(m => m.i === X.now - 1); let h = '';
+            const A = $('#ask'); if (!boss()) { A.hidden = true; A.innerHTML = ''; return; } const prev = X.months.find(m => m.i === X.now - 1); let h = '';
             if (X.on && prev && prev.left !== null && X.m.budget !== null && B.eff(S.conf.roll, key(X.now)) === undefined)
                 h = `<h2>${prev.left < 0 ? 'زاد مصروف' : 'بقي من'} ${B.MONTHS[prev.i % 12]} ${rs(Math.abs(prev.left))}</h2><p>هل يُرحّل ما بقي إلى الشهر الذي بعده؟ وإن زاد المصروف خُصمت الزيادة. الجواب لكل الشهور، وتغييره من Settings.</p><div class="acts" style="margin-top:10px"><button class="btn go wide" data-do="roll" data-v="1">نعم، يُرحّل</button><button class="btn wide" data-do="roll" data-v="0">لا، يبدأ كل شهر جديدًا</button></div>`;
             else if (X.on && X.m.budget !== null && !alive().length && own.get('budget_start') !== '1')
@@ -263,6 +326,20 @@
             A.hidden = !h; A.innerHTML = h;
         };
         const templates = () => `<div class="chips">${KIND8.map(g => `<button class="chip dash" data-do="newbill" data-g="${g}">+ ${B.KINDS[g].t}</button>`).join('')}</div>`;
+
+        /* ------------------------------ المستحق، والجديد ------------------------------ */
+        const recName = (r) => r.b && !S.conf.bills[r.b]?.x && S.conf.bills[r.b]?.g !== 'season' || r.sk ? bName(r.b) : B.catName(S.conf, r.k);
+        const drawDue = () => {
+            const E = $('#due'), ids = boss() ? [...new Set([...B.people(S.conf).map(p => p.id), ...Object.keys(X.due).filter(p => X.due[p].total)])] : []; E.hidden = !ids.length || !X.on; if (E.hidden) { E.innerHTML = ''; return; }
+            const t = ids.reduce((s, p) => s + (X.due[p]?.total || 0), 0);
+            E.innerHTML = `<div class="hd"><h2>المستحق</h2><b>${t ? rs(t) : ''}</b></div><div class="rows">${ids.map(p => { const d = X.due[p]?.total || 0; return `<button class="row" data-do="person" data-p="${p}"><span class="t">${esc(pName(p))}<small>${d < 0 ? 'زاد تعويضه، ويُخصم من القادم' : d ? many(X.due[p].rows.filter(q => q.rest).length, 'مصروف واحد من ماله', 'مصروفان من ماله', 'مصاريف من ماله', 'مصروفًا من ماله', 'مصروف من ماله') : 'لا شيء له'}</small></span><span class="m">${$m(d)}</span>${icon('l')}</button>`; }).join('')}</div>`;
+        };
+        const byOthers = () => X.recs.filter(r => r.w && !r.r && !r.sk), seenSet = () => { try { return new Set(JSON.parse(own.get(SEEN))); } catch (e) { return null; } };
+        const markSeen = () => own.set(SEEN, JSON.stringify(byOthers().map(r => r.id)));
+        const drawNews = () => {
+            const E = $('#news'); let l = []; if (boss()) { if (own.get(SEEN) === null) { if (P.dataset.state === 'ok') markSeen(); } else { const s = seenSet(); l = byOthers().filter(r => !s?.has(r.id)).sort((a, b) => a.id < b.id ? 1 : -1); } }
+            E.hidden = !l.length; E.innerHTML = l.length ? `<div class="hd"><h2>جديد منذ آخر زيارة</h2><button class="pill" data-do="seen">اطلعت عليها</button></div><div class="rows">${l.slice(0, 6).map(r => `<button class="row" data-do="edit" data-id="${r.id}"><span class="t">${esc(pName(r.w))}: ${esc(recName(r))}<small>${date(num(r.d))}، ${r.y ? 'من ماله' : 'من مال البيت'}${r.n ? ' · ' + esc(r.n) : ''}</small></span><span class="m">${$m(r.a)}</span></button>`).join('')}</div>${l.length > 6 ? `<small>ومعها ${l.length - 6} في السجل.</small>` : ''}` : '';
+        };
 
         /* ------------------------------ القادم ------------------------------ */
         const RENEW = ['ins', 'reg', 'insp', 'lic'], AHEAD = 31; let wide = false;
@@ -274,7 +351,7 @@
         const nextList = () => {
             const svc = B.service(S.conf, X.recs, today).filter(s => (s.days !== null && s.days <= AHEAD) || (s.km !== null && s.km <= 1000)).map(s => ({ svc: s, o: s.days !== null && s.days <= AHEAD ? s.next : today, days: s.days ?? 0 }));
             // الشهري يظهر إلى آخر الشهر، وما بعده قبل موعده بأسبوع. والتجديد والمتباعد قبل موعده بشهر
-            const near = B.upcoming(S.conf, X.recs, today, today + AHEAD).filter(u => u.v.n !== 1 || u.o <= X.m.b || u.days <= 7);
+            const near = B.upcoming(S.conf, X.recs, today, today + AHEAD, X.mv).filter(u => u.v.n !== 1 || u.o <= X.m.b || u.days <= 7);
             return [...near, ...svc].sort((a, b) => (a.undated ? 1 : 0) - (b.undated ? 1 : 0) || a.o - b.o || byName(a.bill?.n || '', b.bill?.n || ''));
         };
         let U = [];
@@ -284,12 +361,12 @@
             N.innerHTML = `<div class="hd"><h2>القادم</h2><small>${late ? `<b style="color:var(--strong)">المتأخر: ${late}</b>` : ''}</small></div><div class="rows">${show.map((u, i) => {
                 if (u.svc) { const s = u.svc; return `<div class="row"><button class="t" data-do="add" data-k="svc" data-car="${s.car}">الصيانة الدورية: ${esc(carName(s.car))}<small>${s.days !== null && s.days <= AHEAD ? `<span class="tag ${s.days < 0 ? 'late' : s.days <= 7 ? 'now' : ''}">${s.days < 0 ? 'متأخرة ' + days(-s.days) : s.days === 0 ? 'اليوم' : 'بعد ' + ins(s.days)}</span> ${date(s.next)}` : ''} ${s.km !== null && s.km <= 1000 ? `<span class="tag ${s.km <= 0 ? 'late' : 'now'}">${s.km <= 0 ? `تجاوز العداد موعدها بـ${km(-s.km)}` : `بقي ${km(s.km)}`}</span>` : ''}</small></button><button class="pill" data-do="add" data-k="svc" data-car="${s.car}">سجّلها</button></div>`; }
                 const season = u.bill.g === 'season';
-                return `<div class="row"><button class="t" data-do="pay" data-i="${i}">${esc(bName(u.b))}<small>${when(u)}</small></button><span class="m ${u.a ? '' : 'no'}">${u.a ? $m(u.a) : 'ينقصه المبلغ'}</span>${season && u.days > 0 ? '' : `<button class="pill" data-do="${season ? 'pay' : 'paid'}" data-i="${i}" aria-label="${season ? 'انتهى' : 'دُفع'}: ${esc(bName(u.b))}">${season ? 'انتهى' : 'دُفع'}</button>`}</div>`;
+                return `<div class="row"><button class="t" ${season && !boss() ? '' : `data-do="pay" data-i="${i}"`}>${esc(bName(u.b))}<small>${when(u)}${u.fd ? ` <span class="tag sv">من صندوق ${esc(B.fundName(S.conf, u.fd))}</span>` : ''}</small></button><span class="m ${u.a ? '' : 'no'}">${u.a ? $m(u.a) : 'ينقصه المبلغ'}</span>${season && (u.days > 0 || !boss()) ? '' : `<button class="pill" data-do="${season ? 'pay' : 'paid'}" data-i="${i}" aria-label="${season ? 'انتهى' : 'دُفع'}: ${esc(bName(u.b))}">${season ? 'انتهى' : 'دُفع'}</button>`}</div>`;
             }).join('') || '<p class="soft">لا شيء مستحق الآن.</p>'}</div>${U.length > show.length || wide && U.length > 5 ? `<button class="link" data-do="wide">${wide ? 'أقل' : `الكل (${U.length})`}</button>` : ''}`;
         };
 
         /* ------------------------------ Month ------------------------------ */
-        const TABS = ['month', 'bills', 'cars', 'year', 'settings']; let tab = 'month', seen = null, Y = null, q = '', only = '';
+        const TABS = ['month', 'bills', 'cars', 'savings', 'year', 'settings']; let tab = 'month', seen = null, Y = null, q = '', only = '', by = '';
         const view = () => X.months.find(m => m.i === seen) || X.m;
         const arrows = (h, sub, p, n) => `<div class="mhead"><button class="arrow" data-do="${p[0]}" data-v="-1" ${p[1] ? '' : 'disabled'} aria-label="السابق">${icon('r')}</button><div><h2>${h}</h2><small>${sub}</small></div><button class="arrow" data-do="${p[0]}" data-v="1" ${n ? '' : 'disabled'} aria-label="التالي">${icon('l')}</button></div>`;
         const meter = (v, max) => `<span class="meter" aria-hidden="true"><i style="width:${Math.min(100, v / max * 100)}%"></i></span>`;
@@ -299,31 +376,34 @@
             const one = (id, n, v) => { const L = B.limit(S.conf, id, m.i); return `<button class="cat" data-do="only" data-k="${id}"><span>${esc(n)}<b>${$m(v || 0)}${L ? ` <small style="display:inline">من ${$m(L)}</small>` : ''}</b></span>${L ? meter(v || 0, L) + `<small>${(v || 0) > L ? `زاد على الحد ${$m(v - L)}` : `بقي من الحد ${$m(L - (v || 0))}`}</small>` : ''}</button>`; };
             const grocL = B.limit(S.conf, 'groc', m.i);
             return `<section class="card">${arrows(mName(m.i), range(m.i), ['month', m.i > X.months[0].i], m.i < X.now)}
-                    <div style="text-align:center;margin-top:-6px"><button class="link" data-do="start" data-i="${m.i}">تقدم الراتب أو تأخر؟</button></div>
-                    ${m.i !== X.now ? `<div class="three"><span>الميزانية<b>${m.budget === null ? '—' : $m(m.budget + m.carry)}</b></span><span>المصروف<b>${$m(m.spent)}</b></span><span>الباقي<b>${m.left === null ? '—' : $m(m.left)}</b></span></div>` : ''}</section>
-                <section class="card box"><div class="hd"><h2>الفئات</h2><button class="link" data-do="tab" data-v="settings" data-to="cats">تعديلها</button></div><div class="cats">${cats.map(c => one(c.id, c.n, sum[c.id]) + (c.id === 'groc' && !grocL && m.i === X.now ? '<button class="link" data-do="cat" data-k="groc" style="margin-top:-8px">ضع للمقاضي حدًا شهريًا</button>' : '')).join('')}${sum[OTHER] ? one(OTHER, 'الالتزامات المدفوعة', sum[OTHER]) : ''}${sum[CARS] ? one(CARS, 'السيارات', sum[CARS]) : ''}<div class="cat all"><span>مصروف الشهر<b>${rs(m.spent)}</b></span></div></div></section>
-                <section class="card box" id="log"><h2>السجل</h2><div class="find"><input class="inp" id="q" type="search" placeholder="بحث" aria-label="بحث في سجل الشهر" value="${esc(q)}"><select class="inp" id="only" aria-label="الفئة"></select></div><div id="list"></div></section>`;
+                    ${boss() ? `<div style="text-align:center;margin-top:-6px"><button class="link" data-do="start" data-i="${m.i}">تقدم الراتب أو تأخر؟</button></div>` : ''}
+                    ${m.i !== X.now && boss() ? `<div class="three"><span>الميزانية<b>${m.budget === null ? '—' : $m(m.budget + m.carry)}</b></span><span>المصروف<b>${$m(m.spent)}</b></span><span>الباقي<b>${m.left === null ? '—' : $m(m.left)}</b></span></div>` : ''}</section>
+                <section class="card box"><div class="hd"><h2>الفئات</h2>${boss() ? '<button class="link" data-do="tab" data-v="settings" data-to="cats">تعديلها</button>' : ''}</div><div class="cats">${cats.map(c => one(c.id, c.n, sum[c.id]) + (c.id === 'groc' && !grocL && m.i === X.now && boss() ? '<button class="link" data-do="cat" data-k="groc" style="margin-top:-8px">ضع للمقاضي حدًا شهريًا</button>' : '')).join('')}${sum[OTHER] ? one(OTHER, 'الالتزامات المدفوعة', sum[OTHER]) : ''}${sum[CARS] ? one(CARS, 'السيارات', sum[CARS]) : ''}<div class="cat all"><span>مصروف الشهر<b>${rs(m.spent)}</b></span>${m.cov ? `<small>منه من الادخار ${$m(m.cov)}</small>` : ''}</div></div></section>
+                <section class="card box" id="log"><h2>السجل</h2><div class="find"><input class="inp" id="q" type="search" placeholder="بحث" aria-label="بحث في سجل الشهر" value="${esc(q)}"><select class="inp" id="only" aria-label="الفئة"></select>${B.people(S.conf, true).length ? '<select class="inp" id="by" aria-label="الشخص" style="grid-column:1/-1"></select>' : ''}</div><div id="list"></div></section>`;
         };
+        const srcTag = (r, v) => !v?.a ? '' : v.a < r.a ? `<span class="tag sv">${$m(v.a)} من الادخار (${esc(B.fundName(S.conf, v.f))})</span> والباقي من الشهر` : `<span class="tag sv">من الادخار: ${esc(B.fundName(S.conf, v.f))}</span>`;
+        const logRow = (r, m) => `<div class="row"><button class="t" data-do="edit" data-id="${r.id}">${esc(recName(r))}<small>${[r.w && esc(pName(r.w)) + (r.y ? '، من ماله' : '، من مال البيت') + (r.y && B.settled(X.sets, r.id) ? '، عُوِّض' : ''), r.sk && 'تُخطّي هذه المرة', r.b && S.conf.bills[r.b]?.g === 'season' && !r.sk && 'من حجز ' + esc(bName(r.b)), r.car && !(r.b && S.conf.bills[r.b]?.car) && esc(carName(r.car)), r.c && `موعده ${date(num(r.o))}، ويُحسب على شهره`, r.od && km(r.od), r.n && esc(r.n)].filter(Boolean).join(' · ')}</small>${[srcTag(r, m.via[r.id]), waits(r) ? '<span class="tag up">لم يُرفع بعد</span>' : ''].filter(Boolean).join(' ')}</button><span class="m">${r.sk ? '' : $m(r.a)}</span>${mineToEdit(r) && !r.b && !r.sk ? `<button class="mv" data-do="recat" data-id="${r.id}" aria-label="نقل إلى فئة أخرى" title="نقل إلى فئة أخرى">${icon('swap')}</button>` : ''}</div>`;
         const drawLog = () => {
             if (!$('#list')) return; const m = view(), has = [...new Set(m.list.flatMap(r => [groupOf(r), r.k]))].filter(k => !B.KINDS[k] || B.isCarCat(S.conf, k));
             const name = (k) => k === OTHER ? 'الالتزامات' : k === CARS ? 'السيارات' : B.catName(S.conf, k); if (only && !has.includes(only)) has.push(only);
             $('#only').innerHTML = `<option value="">كل الفئات</option>${has.map(k => `<option value="${esc(k)}" ${k === only ? 'selected' : ''}>${esc(name(k))}</option>`).join('')}`;
-            const w = norm(q).split(/\s+/).filter(Boolean), hit = (r) => (!only || r.k === only || groupOf(r) === only) && w.every(x => norm([B.catName(S.conf, r.k), r.b && bName(r.b), r.car && carName(r.car), r.n, hidden() ? '' : B.fmt(r.a) + ' ' + r.a / 100].join(' ')).includes(x));
+            if ($('#by')) $('#by').innerHTML = `<option value="">كل الأشخاص</option>${[['-', 'صاحب الميزانية'], ...B.people(S.conf, true).filter(p => !p.h || m.list.some(r => r.w === p.id)).map(p => [p.id, p.n])].map(([id, n]) => `<option value="${id}" ${id === by ? 'selected' : ''}>${esc(n)}</option>`).join('')}`;
+            const w = norm(q).split(/\s+/).filter(Boolean), hit = (r) => (!by || (r.w || '-') === by) && (!only || r.k === only || groupOf(r) === only) && w.every(x => norm([B.catName(S.conf, r.k), r.b && bName(r.b), r.car && carName(r.car), r.n, r.w && pName(r.w), m.via[r.id]?.a && 'من الادخار ' + B.fundName(S.conf, m.via[r.id].f), hidden() ? '' : B.fmt(r.a) + ' ' + r.a / 100].join(' ')).includes(x));
             const list = m.list.filter(hit).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : a.id < b.id ? 1 : -1), day = {}; list.forEach(r => (day[r.d] = day[r.d] || []).push(r));
-            $('#list').innerHTML = (q || only) && list.length ? `<p class="soft" style="font-weight:700">${many(list.length, 'مصروف واحد', 'مصروفان', 'مصاريف', 'مصروفًا', 'مصروف')}، ${rs(list.reduce((s, r) => s + r.a, 0))}</p>` : '';
-            $('#list').innerHTML += Object.entries(day).map(([d, rs_]) => `<div class="dayh"><span>${num(d) === today ? 'اليوم' : num(d) === today - 1 ? 'أمس' : wday(num(d))} ${date(num(d))}</span><span>${$m(rs_.reduce((s, r) => s + r.a, 0))}</span></div><div class="rows">${rs_.map(r => `<button class="row" data-do="edit" data-id="${r.id}"><span class="t">${esc(r.b && !S.conf.bills[r.b]?.x && S.conf.bills[r.b]?.g !== 'season' || r.sk ? bName(r.b) : B.catName(S.conf, r.k))}<small>${[r.sk && 'تُخطّي هذه المرة', r.b && S.conf.bills[r.b]?.g === 'season' && !r.sk && 'من حجز ' + esc(bName(r.b)), r.car && !(r.b && S.conf.bills[r.b]?.car) && esc(carName(r.car)), r.c && `موعده ${date(num(r.o))}، ويُحسب على شهره`, r.od && km(r.od), r.n && esc(r.n)].filter(Boolean).join(' · ')}</small></span><span class="m">${r.sk ? '' : $m(r.a)}</span></button>`).join('')}</div>`).join('') || `<p class="soft" style="padding:8px 0">${m.list.length ? 'لا نتيجة.' : 'لم يُسجل شيء في هذا الشهر.'}</p>`;
+            $('#list').innerHTML = (q || only || by) && list.length ? `<p class="soft" style="font-weight:700">${many(list.length, 'مصروف واحد', 'مصروفان', 'مصاريف', 'مصروفًا', 'مصروف')}، ${rs(list.reduce((s, r) => s + r.a, 0))}</p>` : '';
+            $('#list').innerHTML += Object.entries(day).map(([d, rs_]) => `<div class="dayh"><span>${num(d) === today ? 'اليوم' : num(d) === today - 1 ? 'أمس' : wday(num(d))} ${date(num(d))}</span><span>${$m(rs_.reduce((s, r) => s + r.a, 0))}</span></div><div class="rows">${rs_.map(r => logRow(r, m)).join('')}</div>`).join('') || `<p class="soft" style="padding:8px 0">${m.list.length ? 'لا نتيجة.' : 'لم يُسجل شيء في هذا الشهر.'}</p>`;
         };
 
         /* ------------------------------ Bills ------------------------------ */
         const lacks = (b) => [!b.v.a && 'ينقصه المبلغ', (b.v.n === 1 ? !b.v.d : !b.v.at) && 'ينقصه الموعد'].filter(Boolean);
         const billRow = (b, label) => {
-            const f = b.v.n !== 1 && fund(b.id), occ = X.m.occ.filter(o => o.b === b.id), paid = occ.length && occ.every(o => o.paid), L = lacks(b), sub = [b.v.n === 1 ? b.v.d && `يوم ${b.v.d} من كل شهر` : f?.open ? `${date(f.due, 1)}${b.v.n ? '، ' + every(b.v.n) : ''}` : b.g === 'season' && b.v.at ? 'انتهى. ضع له موعدًا جديدًا' : every(b.v.n), b.v.e && 'تقديري', paid && (occ[0].paid.sk ? 'تُخطّي هذا الشهر' : 'دُفع هذا الشهر'), f && b.v.rv && b.v.a && f.open && `المحجوز حتى الآن ${$m(f.acc)}، وقسط الشهر ${$m(f.share)}`].filter(Boolean);
-            return `<button class="row ${b.v.p ? 'off' : ''}" data-do="bill" data-id="${b.id}"><span class="t">${esc(label || bName(b.id))}<small>${sub.join(' · ')}</small>${b.v.p ? '<span class="tag">موقوف مؤقتًا</span> ' : ''}${L.map(t => `<span class="tag now">${t}</span> `).join('')}</span><span class="m">${b.v.a ? $m(b.v.a) : '—'}</span></button>`;
+            const f = b.v.n !== 1 && fund(b.id), occ = X.m.occ.filter(o => o.b === b.id), paid = occ.length && occ.every(o => o.paid), L = lacks(b), sub = [b.v.n === 1 ? b.v.d && `يوم ${b.v.d} من كل شهر` : f?.open ? `${date(f.due, 1)}${b.v.n ? '، ' + every(b.v.n) : ''}` : b.g === 'season' && b.v.at ? 'انتهى. ضع له موعدًا جديدًا' : every(b.v.n), b.v.e && 'تقديري', paid && (occ[0].paid.sk ? 'تُخطّي هذا الشهر' : 'دُفع هذا الشهر'), f?.fd && `من صندوق ${esc(B.fundName(S.conf, f.fd))}`, f && !f.fd && b.v.rv && b.v.a && f.open && `المحجوز حتى الآن ${$m(f.acc)}، وقسط الشهر ${$m(f.share)}`].filter(Boolean);
+            return `<button class="row ${b.v.p ? 'off' : ''}" ${boss() ? `data-do="bill" data-id="${b.id}"` : 'disabled style="cursor:default"'}><span class="t">${esc(label || bName(b.id))}<small>${sub.join(' · ')}</small>${b.v.p ? '<span class="tag">موقوف مؤقتًا</span> ' : ''}${L.map(t => `<span class="tag now">${t}</span> `).join('')}</span><span class="m">${b.v.a ? $m(b.v.a) : '—'}</span></button>`;
         };
-        const part = (h, list, side = '', after = '') => list.length || after ? `<section class="card box"><div class="hd"><h2>${h}</h2><b>${side}</b></div><div class="rows">${list.map(b => billRow(b)).join('')}</div>${after}</section>` : '';
+        const part = (h, list, side = '', after = '') => list.length || after ? `<section class="card box"><div class="hd"><h2>${h}</h2><b>${side}</b></div><div class="rows">${list.map(b => billRow(b)).join('')}</div>${boss() ? after : ''}</section>` : '';
         const drawBills = () => {
             const all = alive().filter(b => KIND8.includes(b.g)), on = (l) => l.filter(b => !b.v.p).reduce((s, b) => s + (b.v.a || 0), 0), mob = all.filter(b => b.g === 'mobile'), mon = all.filter(b => b.g !== 'mobile' && b.v.n === 1), far = all.filter(b => b.g !== 'mobile' && b.v.n !== 1), sumOf = (l) => { l = l.filter(b => b.v.n === 1 && !b.v.p); const t = on(l), no = l.filter(b => !b.v.a).length; return !l.length ? '' : `${t ? rs(t) : ''}${no ? `<small>${t ? ' · ' : ''}ينقص مبلغ ${many(no, 'بند واحد', 'بندين', 'بنود', 'بندًا', 'بند')}</small>` : ''}`; };
-            return `<section class="card box"><div class="hd"><h2>الالتزامات الثابتة</h2><b>${sumOf(all)}</b></div><p class="soft" style="margin-bottom:10px">${all.length ? 'مجموع الشهري منها. تُحجز من أول الشهر، وعند الدفع يحل المبلغ الفعلي محل المحجوز.' : 'أضف ما يتكرر عليك، ليُحجز مبلغه من أول الشهر.'}</p>${templates()}</section>
+            return `<section class="card box"><div class="hd"><h2>الالتزامات الثابتة</h2><b>${sumOf(all)}</b></div><p class="soft" style="margin-bottom:10px">${all.length ? 'مجموع الشهري منها. تُحجز من أول الشهر، وعند الدفع يحل المبلغ الفعلي محل المحجوز.' : boss() ? 'أضف ما يتكرر عليك، ليُحجز مبلغه من أول الشهر.' : 'لا بنود بعد.'}</p>${boss() ? templates() : ''}</section>
                 ${part('باقات الجوالات', mob, sumOf(mob), mob.length ? '<button class="link" data-do="newbill" data-g="mobile">+ باقة أخرى</button>' : '')}${part('الشهرية', mon, sumOf(mon))}${part('كل عدة أشهر أو كل سنة', far)}`;
         };
 
@@ -334,17 +414,17 @@
             const loose = [...new Set(yr.recs.filter(r => r.car && !C.some(c => c.id === r.car)).map(r => r.car))].map(id => ({ id, n: carName(id) }));
             const card = (c) => {
                 const M = mine(c.id, X.m.list), A = mine(c.id, yr.recs), s = sv.find(x => x.car === c.id), used = cats.filter(k => A[k.id]), extra = Object.keys(A).filter(k => !cats.some(q => q.id === k));
-                return `<section class="card box"><div class="hd"><h2>${esc(c.n)}</h2><button class="link" data-do="car" data-id="${c.id}">${icon('pen')}تعديل</button></div>
+                return `<section class="card box"><div class="hd"><h2>${esc(c.n)}</h2>${boss() ? `<button class="link" data-do="car" data-id="${c.id}">${icon('pen')}تعديل</button>` : ''}</div>
                     <div class="three" style="padding:4px 0 10px;grid-template-columns:1fr 1fr"><span>هذا الشهر<b>${$m(B.total(M))}</b></span><span>سنة ${y}<b>${$m(B.total(A))}</b></span></div>
-                    <div class="rows">${RENEW.slice(0, 3).map(g => { const list = bills.filter(b => b.g === g && b.car === c.id); return list.map(b => billRow(b, b.n)).join('') || `<div class="row"><span class="t">${B.KINDS[g].t}</span><button class="link" data-do="newbill" data-g="${g}" data-car="${c.id}">أضف موعده</button></div>`; }).join('')}
+                    <div class="rows">${RENEW.slice(0, 3).map(g => { const list = bills.filter(b => b.g === g && b.car === c.id); return list.map(b => billRow(b, b.n)).join('') || `<div class="row"><span class="t">${B.KINDS[g].t}</span>${boss() ? `<button class="link" data-do="newbill" data-g="${g}" data-car="${c.id}">أضف موعده</button>` : '<small>لم يُكتب موعده</small>'}</div>`; }).join('')}
                     <div class="row"><span class="t">الصيانة الدورية<small>${s.last ? `آخرها ${date(num(s.last.d), 1)}${s.last.od ? ' عند ' + km(s.last.od) : ''}${s.next ? `. القادمة ${date(s.next, 1)}` : ''}${s.no ? `${s.next ? ' أو' : '. القادمة'} عند ${km(s.no)}` : ''}` : 'لم تُسجل بعد'}${s.od ? `. العداد ${km(s.od)}` : ''}</small></span><button class="link" data-do="add" data-k="svc" data-car="${c.id}">سجّلها</button></div></div>
                     ${used.length || extra.length ? `<div class="wrap"><table style="margin-top:8px"><thead><tr><th>الفئة</th><th>الشهر</th><th>السنة</th></tr></thead><tbody>${[...used.map(k => [k.id, k.n]), ...extra.map(k => [k, B.catName(S.conf, k)])].map(([k, n]) => `<tr><th scope="row">${esc(n)}</th><td>${$m(M[k] || 0)}</td><td>${$m(A[k])}</td></tr>`).join('')}</tbody></table></div>` : ''}
                     <button class="btn" style="width:100%;margin-top:10px" data-do="add" data-k="fuel" data-car="${c.id}">سجّل مصروفًا لها</button></section>`;
             };
             const cols = [...C, ...loose], rows = cats.filter(k => yr.recs.some(r => r.car && r.k === k.id)), max = Math.max(1, ...cols.map(c => yr.cars[c.id] || 0));
-            return `<section class="card box"><div class="hd"><h2>السيارات</h2><button class="pill" data-do="car">+ سيارة</button></div>${C.length ? '' : '<p class="soft">أضف سيارة لتسجيل مصاريفها ومواعيد تجديدها وصيانتها.</p>'}</section>${C.map(card).join('')}
+            return `<section class="card box"><div class="hd"><h2>السيارات</h2>${boss() ? '<button class="pill" data-do="car">+ سيارة</button>' : ''}</div>${X.m.on ? `<p class="soft">تُدفع مصاريفها من صندوق السيارات. رصيده ${rs(X.m.sv[B.CARF]?.bal || 0)}، وما صُرف على السيارات معًا هذا الشهر ${$m(B.total(B.sums(X.m.list.filter(r => B.isCarThing(S.conf, r.k)), () => 'a')))} وفي السنة ${$m(B.total(B.sums(yr.recs.filter(r => B.isCarThing(S.conf, r.k)), () => 'a')))}.</p>` : ''}${C.length ? '' : '<p class="soft">أضف سيارة لتسجيل مصاريفها ومواعيد تجديدها وصيانتها.</p>'}</section>${C.map(card).join('')}
                 ${cols.length > 1 ? `<section class="card box"><h2>مقارنة في سنة ${y}</h2><div class="wrap"><table><thead><tr><th></th>${cols.map(c => `<th scope="col">${esc(c.n)}</th>`).join('')}</tr></thead><tbody>${rows.map(k => `<tr><th scope="row">${esc(k.n)}</th>${cols.map(c => `<td>${$m(B.total(B.sums(yr.recs.filter(r => r.car === c.id && r.k === k.id), () => 'a')))}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">المجموع</th>${cols.map(c => `<td>${$m(yr.cars[c.id] || 0)}${meter(yr.cars[c.id] || 0, max)}</td>`).join('')}</tr></tfoot></table></div></section>` : ''}
-                <section class="card box"><div class="hd"><h2>رخص القيادة</h2><button class="pill" data-do="newbill" data-g="lic">+ سائق</button></div><div class="rows">${lic.map(b => billRow(b, b.n)).join('') || '<p class="soft">الرخصة للسائق لا للسيارة. أضف كل سائق وتاريخ انتهاء رخصته.</p>'}</div></section>`;
+                <section class="card box"><div class="hd"><h2>رخص القيادة</h2>${boss() ? '<button class="pill" data-do="newbill" data-g="lic">+ سائق</button>' : ''}</div><div class="rows">${lic.map(b => billRow(b, b.n)).join('') || '<p class="soft">الرخصة للسائق لا للسيارة. أضف كل سائق وتاريخ انتهاء رخصته.</p>'}</div></section>`;
         };
 
         /* ------------------------------ Year ------------------------------ */
@@ -352,30 +432,69 @@
             const cy = Math.floor(X.now / 12), y = Y = Math.max(Math.floor(X.months[0].i / 12), Math.min(Y ?? cy, cy)), yr = B.year(X.months, y, X.now), list = yr.list.filter(m => m.budget !== null || m.spent), max = Math.max(1, ...list.map(m => m.spent)), cats = Object.entries(yr.cats).filter(([, v]) => v).sort((a, b) => b[1] - a[1]), top = Math.max(1, cats[0]?.[1] || 0), c = B.compare(X.months, X.now, today), seasons = alive().filter(b => b.g === 'season');
             const cmp = [['هذا الشهر حتى اليوم', c.now], ['الشهر الماضي حتى مثل هذا اليوم', c.same], ['الشهر الماضي كاملًا', c.prev], [c.count > 1 ? `متوسط ${many(c.count, '', 'الشهرين', 'شهور', 'شهرًا', 'شهر')} قبله` : '', c.count > 1 ? c.avg : null]].filter(x => x[1] !== null), cm = Math.max(1, ...cmp.map(x => x[1]));
             const row = ([k, v]) => `<div class="cat"><span>${esc(B.catName(S.conf, k))}<b>${$m(v)}</b></span>${meter(v, top)}</div>`, carsY = Object.entries(yr.cars).sort((a, b) => b[1] - a[1]);
-            return `<section class="card box">${arrows(y, 'اثنا عشر شهرًا من شهور الميزانية', ['year', y > Math.floor(X.months[0].i / 12)], y < cy)}<div class="wrap"><table><thead><tr><th>الشهر</th><th>الميزانية</th><th>المصروف</th><th>الباقي</th></tr></thead><tbody>${list.map(m => `<tr class="${m.i === X.now ? 'on' : ''}"><th scope="row"><button class="link" data-do="goto" data-i="${m.i}">${B.MONTHS[m.i % 12]}</button></th><td>${m.budget === null ? '—' : $m(m.budget)}</td><td>${$m(m.spent)}${meter(m.spent, max)}</td><td>${m.left === null ? '—' : $m(m.left)}</td></tr>`).join('') || '<tr><td colspan="4">لا شيء بعد</td></tr>'}</tbody><tfoot><tr><th scope="row">السنة</th><td>${$m(yr.budget)}</td><td>${$m(yr.spent)}</td><td></td></tr></tfoot></table></div><small>الباقي بعد المحجوز والمرحّل، فقد لا يساوي الفرق بين العمودين.</small></section>
+            return `<section class="card box">${arrows(y, 'اثنا عشر شهرًا من شهور الميزانية', ['year', y > Math.floor(X.months[0].i / 12)], y < cy)}<div class="wrap"><table><thead><tr><th>الشهر</th>${boss() ? '<th>الميزانية</th>' : ''}<th>المصروف</th>${boss() ? '<th>الباقي</th>' : ''}</tr></thead><tbody>${list.map(m => `<tr class="${m.i === X.now ? 'on' : ''}"><th scope="row"><button class="link" data-do="goto" data-i="${m.i}">${B.MONTHS[m.i % 12]}</button></th>${boss() ? `<td>${m.budget === null ? '—' : $m(m.budget)}</td>` : ''}<td>${$m(m.spent)}${meter(m.spent, max)}</td>${boss() ? `<td>${m.left === null ? '—' : $m(m.left)}</td>` : ''}</tr>`).join('') || '<tr><td colspan="4">لا شيء بعد</td></tr>'}</tbody><tfoot><tr><th scope="row">السنة</th>${boss() ? `<td>${$m(yr.budget)}</td>` : ''}<td>${$m(yr.spent)}</td>${boss() ? '<td></td>' : ''}</tr></tfoot></table></div>${boss() ? '<small>الباقي بعد المحجوز والمرحّل والادخار، فقد لا يساوي الفرق بين العمودين.</small>' : ''}</section>
                 ${y === cy && cmp.length > 1 ? `<section class="card box"><h2>هذا الشهر وما قبله</h2><div class="cats">${cmp.map(([t, v]) => `<div class="cat"><span>${t}<b>${$m(v)}</b></span>${meter(v, cm)}</div>`).join('')}</div></section>` : ''}
                 ${cats.length ? `<section class="card box"><h2>أعلى الفئات</h2><div class="cats">${cats.slice(0, 5).map(row).join('')}</div>${cats.length > 5 ? `<details><summary class="link" style="cursor:pointer">بقية الفئات</summary><div class="cats">${cats.slice(5).map(row).join('')}</div></details>` : ''}<div class="cat all"><span>مجموع السنة<b>${rs(yr.spent)}</b></span></div></section>` : ''}
                 ${carsY.length ? `<section class="card box"><h2>السيارات في السنة</h2><div class="cats">${carsY.map(([id, v]) => `<div class="cat"><span>${esc(carName(id))}<b>${$m(v)}</b></span>${meter(v, carsY[0][1])}</div>`).join('')}</div></section>` : ''}
-                <section class="card box"><h2>المواسم</h2><p class="soft" style="margin-bottom:8px">ضع للموسم تاريخًا ومبلغًا، فيُقسم على الشهور التي قبله. وما تصرفه فيه يُؤخذ من حجزه.</p><div class="rows">${seasons.map(b => billRow(b)).join('')}</div><div class="chips" style="margin-top:8px">${['رمضان', 'عيد الفطر', 'عيد الأضحى', 'المدارس', 'السفر'].filter(n => !seasons.some(b => b.n === n)).map(n => `<button class="chip dash" data-do="newbill" data-g="season" data-n="${n}">+ ${n}</button>`).join('')}<button class="chip dash" data-do="newbill" data-g="season" data-n="">+ موسم آخر</button></div></section>`;
+                ${B.people(S.conf, true).length ? `<section class="card box"><h2>كم سجّل كل فرد</h2><div class="cats">${[['', 'صاحب الميزانية'], ...B.people(S.conf, true).map(p => [p.id, p.n])].filter(([id, n]) => yr.ppl[id] || !S.conf.ppl[id]?.h).map(([id, n]) => `<div class="cat"><span>${esc(n)}<b>${$m(yr.ppl[id] || 0)}</b></span>${meter(yr.ppl[id] || 0, Math.max(1, ...Object.values(yr.ppl)))}</div>`).join('')}</div></section>` : ''}
+                ${Object.keys(yr.funds).length ? `<section class="card box"><h2>الادخار في السنة</h2><div class="wrap"><table><thead><tr><th>الصندوق</th><th>ادُّخر</th><th>صُرف</th><th>الرصيد</th></tr></thead><tbody>${B.fundList(S.conf).filter(f => yr.funds[f.id]).map(f => { const v = yr.funds[f.id]; return `<tr><th scope="row">${esc(f.n)}${v.moved ? `<small style="display:block">${v.moved > 0 ? 'نُقل إليه' : 'نُقل منه أو أُعيد'} ${$m(Math.abs(v.moved))}</small>` : ''}</th><td>${$m(v.saved)}</td><td>${$m(v.spent)}</td><td>${$m(v.bal)}</td></tr>`; }).join('')}</tbody><tfoot><tr><th scope="row">المجموع</th>${['saved', 'spent', 'bal'].map(k => `<td>${$m(Object.values(yr.funds).reduce((s, v) => s + v[k], 0))}</td>`).join('')}</tr></tfoot></table></div></section>` : ''}
+                ${!boss() && !seasons.length ? '' : `<section class="card box"><h2>المواسم</h2>${boss() ? '<p class="soft" style="margin-bottom:8px">ضع للموسم تاريخًا ومبلغًا، فيُقسم على الشهور التي قبله. وما تصرفه فيه يُؤخذ من حجزه.</p>' : ''}<div class="rows">${seasons.map(b => billRow(b)).join('')}</div>${!boss() ? '' : `<div class="chips" style="margin-top:8px">${['رمضان', 'عيد الفطر', 'عيد الأضحى', 'المدارس', 'السفر'].filter(n => !seasons.some(b => b.n === n)).map(n => `<button class="chip dash" data-do="newbill" data-g="season" data-n="${n}">+ ${n}</button>`).join('')}<button class="chip dash" data-do="newbill" data-g="season" data-n="">+ موسم آخر</button></div>`}</section>`}`;
         };
 
         /* ------------------------------ Settings ------------------------------ */
+        const device = () => `<section class="card box"><h2>هذا الجهاز</h2><div class="rows"><button class="row" data-do="switch"><span class="t">${esc(pName(me))}<small>من يستعمل هذا الجهاز. والعودة إلى صاحب الميزانية بالرمز</small></span><span class="m" style="font-size:15px">تغيير</span>${icon('l')}</button><button class="row" data-do="look"><span class="t">المظهر<small>الوضع الفاتح أو الداكن</small></span><span class="m" style="font-size:17px">${document.documentElement.dataset.theme === 'dark' ? 'داكن' : 'فاتح'}</span>${icon('l')}</button>${APP ? '' : `<button class="row" data-do="install"><span class="t">ثبّت التطبيق<small>على شاشة الجوال، ويعمل بلا إنترنت</small></span>${icon('l')}</button>`}</div></section>`;
         const drawSettings = () => {
+            if (!boss()) return device();
             const p = B.eff(S.conf.pay, key(X.now), true), nx = B.eff(S.conf.pay, key(X.now + 1), true), roll = B.eff(S.conf.roll, key(X.now)), line = (t, sub, v, act) => `<button class="row" ${act}><span class="t">${t}<small>${sub}</small></span><span class="m" style="font-size:17px">${v}</span>${icon('l')}</button>`;
             const cats = (z, h, id) => { const l = B.catList(S.conf, z, true); return `<section class="card box" id="${id}"><div class="hd"><h2>${h}</h2><button class="pill" data-do="cat" data-z="${z}">+ فئة</button></div><div class="rows">${l.map((c, i) => { const L = B.limit(S.conf, c.id, X.now); return `<div class="row ${c.h ? 'off' : ''}"><button class="t" data-do="cat" data-k="${c.id}">${esc(c.n)}<small>${[c.h && 'مخفية', L && `الحد ${$m(L)}`].filter(Boolean).join(' · ')}</small></button><span class="ord"><button class="arrow" data-do="order" data-k="${c.id}" data-v="-1" ${i ? '' : 'disabled'} aria-label="ارفع ${esc(c.n)}">${icon('up')}</button><button class="arrow" data-do="order" data-k="${c.id}" data-v="1" ${i < l.length - 1 ? '' : 'disabled'} aria-label="أنزل ${esc(c.n)}">${icon('dn')}</button></span></div>`; }).join('')}</div></section>`; };
-            return `<section class="card box"><h2>الميزانية</h2><div class="rows">${line('يوم الراتب', nx.d !== p.d ? `من الشهر القادم: يوم ${nx.d}` : 'أول يوم في شهر الميزانية', p.d, 'data-do="payday"')}${line('ميزانية الشهر', 'لهذا الشهر وما بعده، أو له وحده', X.m.budget === null ? '—' : $m(X.m.budget), 'data-do="bud"')}${line('بداية هذا الشهر والذي بعده', range(X.now), '', `data-do="start" data-i="${X.now}"`)}${line('ترحيل الباقي', 'ما يبقى آخر الشهر ينتقل إلى ما بعده', roll === undefined ? 'لم يُحدد' : roll ? 'نعم' : 'لا', 'data-do="rollset"')}${line('البنود الثابتة', 'في Bills', alive().filter(b => KIND8.includes(b.g)).length, 'data-do="tab" data-v="bills"')}${line('السيارات ورخص القيادة', 'في Cars', B.cars(S.conf).length, 'data-do="tab" data-v="cars"')}</div></section>
+            return `<section class="card box"><h2>الميزانية</h2><div class="rows">${line('يوم الراتب', nx.d !== p.d ? `من الشهر القادم: يوم ${nx.d}` : 'أول يوم في شهر الميزانية', p.d, 'data-do="payday"')}${line('ميزانية الشهر', 'لهذا الشهر وما بعده، أو له وحده', X.m.budget === null ? '—' : $m(X.m.budget), 'data-do="bud"')}${line('بداية هذا الشهر والذي بعده', range(X.now), '', `data-do="start" data-i="${X.now}"`)}${line('ترحيل الباقي', 'ما يبقى آخر الشهر ينتقل إلى ما بعده', roll === undefined ? 'لم يُحدد' : roll ? 'نعم' : 'لا', 'data-do="rollset"')}${line('البنود الثابتة', 'في Bills', alive().filter(b => KIND8.includes(b.g)).length, 'data-do="tab" data-v="bills"')}${line('السيارات ورخص القيادة', 'في Cars', B.cars(S.conf).length, 'data-do="tab" data-v="cars"')}${line('صناديق الادخار', 'مبالغها في Savings', $m(X.m.sav), 'data-do="tab" data-v="savings"')}</div></section>
+                <section class="card box" id="people"><div class="hd"><h2>الأفراد</h2><button class="pill" data-do="man">+ فرد</button></div><p class="soft">أضف اسم كل فرد، ثم يفتح هذه الصفحة في جواله ويختار اسمه. يسجل ما دفعه، ولا يرى الميزانية ولا المتبقي.</p><div class="rows">${B.people(S.conf).map(p => `<button class="row" data-do="man" data-id="${p.id}"><span class="t">${esc(p.n)}</span>${icon('pen')}</button>`).join('')}<button class="row" data-do="newpin"><span class="t">تغيير الرمز<small>رمز صاحب الميزانية في كل الأجهزة</small></span>${icon('l')}</button></div></section>
+                ${device()}
                 <section class="card box"><h2>الخصوصية</h2><label class="chk"><input type="checkbox" id="hideBox" ${hidden() ? 'checked' : ''}><span>إخفاء المبالغ<small>يستر الأرقام على الشاشة في هذا الجهاز. وهو زر العين في الأعلى.</small></span></label></section>
                 ${cats('', 'فئات المصاريف', 'cats')}${cats('car', 'فئات السيارات', 'carcats')}
+                <section class="card box"><h2>ترتيب الصناديق</h2><div class="rows">${B.fundList(S.conf).map((f, i, l) => `<div class="row ${B.fundVer(S.conf, f.id, X.now)?.z ? 'off' : ''}"><button class="t" data-do="fund" data-f="${f.id}">${esc(f.n)}</button><span class="ord"><button class="arrow" data-do="orderf" data-k="${f.id}" data-v="-1" ${i ? '' : 'disabled'} aria-label="ارفع ${esc(f.n)}">${icon('up')}</button><button class="arrow" data-do="orderf" data-k="${f.id}" data-v="1" ${i < l.length - 1 ? '' : 'disabled'} aria-label="أنزل ${esc(f.n)}">${icon('dn')}</button></span></div>`).join('')}</div></section>
                 <section class="card box"><h2>البيانات</h2><p class="soft" style="margin-bottom:10px">محفوظة في جهازك وحسابك وحدهما.</p><div class="acts"><button class="btn wide" data-do="paste">لصق نص الإعداد</button><button class="btn wide" data-do="export">تصدير نسخة احتياطية</button><button class="btn wide" data-do="open">استيراد نسخة</button><button class="btn wide" data-do="csv">تصدير CSV إلى Excel</button></div></section>`;
         };
 
-        const DRAW = { month: drawMonth, bills: drawBills, cars: drawCars, year: drawYear, settings: drawSettings };
+        /* ------------------------------ Savings ------------------------------ */
+        const fBal = (id) => X.m.sv[id]?.bal || 0, stopped = (id) => !!B.fundVer(S.conf, id, X.now)?.z, started = (f) => !!(f.op || B.fundVer(S.conf, f.id, X.now)?.a || fBal(f.id) || X.months.some(m => m.sv[f.id]?.add || m.mv.some(v => v.f === f.id)));
+        const MOVE = { op: 'رصيد افتتاحي', add: 'اقتطاع الشهر', dep: 'إيداع إضافي', ret: 'أُعيد إلى ميزانية الشهر' };
+        const history_ = (id) => X.months.flatMap(m => m.mv.filter(v => v.f === id).map(v => ({ ...v, m: m.i }))).reverse();
+        const moveRow = (v) => {
+            const r = v.t === 'exp' && X.recs.find(x => x.id === v.id), t = r ? esc(recName(r)) + (r.car ? '، ' + esc(carName(r.car)) : '') : v.t === 'res' ? 'ما كان محجوزًا لـ' + esc(bName(v.b)) : v.t === 'in' ? 'من صندوق ' + esc(B.fundName(S.conf, v.o)) : v.t === 'out' ? 'إلى صندوق ' + esc(B.fundName(S.conf, v.o)) : MOVE[v.t], act = r ? `data-do="edit" data-id="${r.id}"` : boss() && v.id ? `data-do="unmove" data-id="${v.id}"` : 'disabled style="cursor:default"';
+            return `<button class="row" ${act}><span class="t">${t}<small>${v.t === 'add' ? mName(v.m) : date(num(v.d), 1)}${r?.w ? ' · ' + esc(pName(r.w)) : ''}${r && r.a > -v.a ? ` · والباقي من الشهر` : ''}</small></span><span class="m">${v.a > 0 ? `<bdi dir="ltr">+${bare(v.a)}</bdi>` : $m(v.a)}</span></button>`;
+        };
+        const planUse = () => B.carPlan(S.conf, X.months, X.now).use;
+        const lackText = (s, a) => `${a ? 'بهذا المبلغ ينقص' : 'المبلغ الشهري لا يكفي: ينقص'} ${rs(s.short)} عند ${s.bills.map(b => esc(bName(b))).join(' و')} في ${mName(s.i)}.`;
+        const drawSavings = () => {
+            const all = B.fundList(S.conf), on_ = all.filter(f => started(f) && !stopped(f.id)), off = all.filter(f => stopped(f.id)), idle = all.filter(f => !started(f) && !stopped(f.id)), total = all.reduce((s, f) => s + fBal(f.id), 0), y = Math.floor(X.now / 12), yr = B.year(X.months, y, X.now);
+            const card = (f) => {
+                const bal = fBal(f.id), v = B.fundVer(S.conf, f.id, X.now)?.a || 0, one = f.one?.[key(X.now)], g = B.goalNeed(S.conf, f, bal, X.now), h = history_(f.id), lk = boss() && B.shortfall(S.conf, X.months, X.now, f.id, f.id === B.CARF ? planUse() : 0), car = f.id === B.CARF;
+                const line = one !== undefined && one !== v ? `${one ? `هذا الشهر وحده ${$m(one)}` : 'تُخطّي هذا الشهر'}${v ? `، والمعتاد ${$m(v)}` : ''}` : v ? `${rs(v)} كل شهر` : 'بلا مبلغ شهري';
+                return `<section class="card box" id="f-${f.id}"><div class="hd"><h2>${esc(f.n)}</h2>${boss() ? `<button class="link" data-do="fund" data-f="${f.id}">${icon('pen')}تعديل</button>` : ''}</div><p class="big2">${$m(bal)} <small>ريال</small></p><p class="soft">${line}</p>
+                    ${f.go ? `<span class="meter s" aria-hidden="true"><i style="width:${Math.min(100, bal / f.go.a * 100)}%"></i></span><small>الهدف ${$m(f.go.a)}${f.go.d ? ` في ${date(num(f.go.d), 1)}` : ''}. ${!g.rest ? 'اكتمل' : `بقي ${$m(g.rest)}${g.late ? '، وقد حلّ موعده' : g.a ? `، ويلزم له ${$m(g.a)} كل شهر` : ''}`}</small>` : ''}
+                    ${lk ? `<p class="hint" style="margin-top:8px">${lackText(lk)}</p>` : ''}
+                    ${car && X.m.on ? `<div class="wrap"><table style="margin-top:8px"><thead><tr><th>ما صُرف منه</th><th>الشهر</th><th>السنة</th></tr></thead><tbody>${[...B.cars(S.conf).map(c => [c.n, (r) => r.car === c.id]), ['رخص القيادة', (r) => r.k === 'lic']].map(([n, t]) => { const s = (ms) => ms.reduce((q, m) => q + m.list.reduce((w, r) => w + (m.via[r.id]?.f === B.CARF && t(r) ? m.via[r.id].a : 0), 0), 0), a = s([X.m]), b = s(yr.list); return n === 'رخص القيادة' && !b ? '' : `<tr><th scope="row">${esc(n)}</th><td>${$m(a)}</td><td>${$m(b)}</td></tr>`; }).join('')}</tbody><tfoot><tr><th scope="row">المجموع</th><td>${$m(X.m.sv[f.id]?.spent || 0)}</td><td>${$m(yr.funds[f.id]?.spent || 0)}</td></tr></tfoot></table></div>` : ''}
+                    ${boss() && car ? '<button class="link" data-do="plan">احسب لي المبلغ الشهري</button>' : ''}
+                    ${boss() && B.monthly(S.conf, f.id, X.now) ? `<label class="chk"><input type="checkbox" data-tick="${f.id}" ${f.tk?.[key(X.now)] ? 'checked' : ''}><span>حوّلته إلى حساب الادخار<small>للتذكير فقط، ولا يغيّر الحساب</small></span></label>` : ''}
+                    ${h.length ? `<h3 style="margin-top:6px">الحركة</h3><div class="rows">${h.slice(0, 3).map(moveRow).join('')}</div>${h.length > 3 ? `<button class="link" data-do="moves" data-f="${f.id}">الحركة كلها (${h.length})</button>` : ''}` : ''}</section>`;
+            };
+            const brief = (f, t, b) => `<div class="row"><button class="t" ${boss() ? `data-do="fund" data-f="${f.id}"` : 'disabled style="cursor:default"'}>${esc(f.n)}<small>${t}</small></button>${b}</div>`;
+            return `<section class="card box"><h2>المدخر</h2><p class="big2">${$m(total)} <small>ريال</small></p>${X.m.sav ? `<p class="soft">منه اقتطاع هذا الشهر ${$m(X.m.sav)}</p>` : ''}${boss() ? `<div class="acts" style="margin-top:8px"><button class="btn wide" data-do="shift">نقل أو إيداع أو إعادة</button><button class="btn wide" data-do="fund">+ صندوق</button></div>` : !on_.length ? '<p class="soft">لم يبدأ صندوق بعد.</p>' : ''}</section>${on_.map(card).join('')}
+                ${boss() && idle.length ? `<section class="card box"><h2>صناديق تنتظر مبلغها</h2><p class="soft">اكتب المبلغ الشهري لكل صندوق، فيُقتطع من أول هذا الشهر وما بعده.</p><div class="rows">${idle.map(f => brief(f, f.id === B.CARF ? 'البنزين والغسيل والصيانة والتجديد. وحتى تكتبه تبقى على ميزانية الشهر' : f.id === 'sv-sos' ? 'لما لا يدخل في غيره، ويُختار باليد' : 'بلا مبلغ بعد', `<button class="pill" data-do="${f.id === B.CARF ? 'plan' : 'fund'}" data-f="${f.id}">${f.id === B.CARF ? 'احسب لي' : 'اكتب مبلغه'}</button>`)).join('')}</div></section>` : ''}
+                ${off.length ? `<section class="card box"><h2>موقوفة</h2><div class="rows">${off.map(f => brief(f, 'لا يُقتطع لها، ورصيدها باق', `<span class="m">${$m(fBal(f.id))}</span>`)).join('')}</div></section>` : ''}`;
+        };
+
+        const DRAW = { savings: drawSavings, month: drawMonth, bills: drawBills, cars: drawCars, year: drawYear, settings: drawSettings };
+        let asking = false, opened = false;
         const render = () => {
+            me = who(); gate(); if (!me) { ['#top', '#ask', '#news', '#due', '#next', '#view'].forEach(s => { $(s).innerHTML = ''; }); $('#add').hidden = true; X = null; return; }
             calc(); if (seen !== null && (seen > X.now || seen < X.months[0].i)) seen = null; document.documentElement.toggleAttribute('data-hide', hidden()); $('#hide').setAttribute('aria-pressed', hidden());
             const at = document.activeElement, back = at?.dataset?.do && !D.open ? Object.entries(at.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '', pos = at?.id === 'q' ? at.selectionStart : null;
-            drawTop(); drawAsk(); drawNext(); $$('#tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+            drawTop(); drawAsk(); drawNews(); drawDue(); drawNext(); $('#inst').hidden = APP; $$('#tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
             $('#view').innerHTML = X.on ? DRAW[tab]() : ''; drawLog();
             if (back && !at.isConnected) $(back)?.focus({ preventScroll: true }); if (pos !== null) { $('#q')?.focus({ preventScroll: true }); $('#q')?.setSelectionRange(pos, pos); }
+            if (APP && !opened && X.on && !asking && (!boss() || X.m.budget !== null)) { opened = true; setTimeout(() => { if (me && !D.open && !asking) openRec(); }, 0); }   // التطبيق المثبت يفتح على شاشة التسجيل
         };
         const open = (t, to) => { tab = t; history.replaceState(null, '', '#' + t); render(); (to && $('#' + to) || $('#body')).scrollIntoView({ block: 'start' }); if (!to) scrollBy(0, -56); else scrollBy(0, -110); };
 
@@ -389,7 +508,8 @@
             $('[data-x]', D).onclick = () => D.close();
         };
         D.addEventListener('click', (e) => { if (e.target === D) D.close(); });
-        D.addEventListener('close', () => { D.innerHTML = ''; ready = null; if (stale) { stale = false; S = load(); } today = todayNum(); render(); });
+        D.addEventListener('close', () => { if (D.open) return; D.innerHTML = '';   // فُتحت نافذة أخرى قبل أن يصل الخبر
+             ready = null; if (stale) { stale = false; S = load(); } today = todayNum(); render(); });
         const V = (id) => $('#f-' + id, D)?.value ?? '', on = (id) => !!$('#f-' + id, D)?.checked;
         const field = (id, lab, v = '', x = '') => `<div><label class="lab" for="f-${id}">${lab}</label><input class="inp" id="f-${id}" autocomplete="off" value="${esc(v)}" ${x}></div>`;
         const fMoney = (id, lab, v, ph = '') => `<div><label class="lab" for="f-${id}">${lab}</label><input class="inp mny" id="f-${id}" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${v ? B.fmt(v) : ''}"></div>`;
@@ -404,81 +524,140 @@
         };
         const mstr = (v) => `${bare(v)} ريال`;
 
+        // المصروف كما سيُحسب لو حُفظ: كم يُؤخذ من الصندوق وكم يبقى فيه
+        const onAt = (i) => !!X.months.find(m => m.i === i)?.on;
+        const trial = (o, id) => {
+            const c = B.cleanYear({ e: { q: o } }).e.q; if (!c) return null; const rid = id || '~', i = B.monthOf(S.conf, num(B.at(c))), ms = B.run(S.conf, [...X.recs.filter(x => x.id !== id), { id: rid, ...c }], X.now, X.mv), v = ms.find(m => m.i === i)?.via[rid];
+            return v && { f: v.f, a: v.a, rest: c.a - v.a, bal: ms[ms.length - 1].sv[v.f]?.bal || 0 };
+        };
+        // «من أين؟» لصاحب الميزانية: ميزانية الشهر، أو صندوق. والمقترح للفئة يظهر ولا يُختار وحده. وللفرد سطر يبين أن مصروف السيارة من صندوقها
+        const srcPick = (box, say, first) => {
+            let src = first || '', more = false, last = {};
+            const live = () => B.fundList(S.conf).filter(f => fBal(f.id) > 0 || B.monthly(S.conf, f.id, X.now) > 0), auto = () => last.auto || null, eff = () => src === '-' ? null : src || auto();
+            const draw = (x) => {
+                last = x; const L = live(), a = auto(), e = eff(), hint = L.some(f => f.id === B.HINT[x.k]) ? B.HINT[x.k] : null, chip = (id, t, sub, on_) => `<button type="button" class="chip" data-s="${id}" aria-pressed="${on_}">${t}${sub ? `<small>${sub}</small>` : ''}</button>`;
+                const fc = (f) => chip(f, esc(B.fundName(S.conf, f)), `${f === hint && f !== e ? 'مقترح · ' : ''}${$m(fBal(f))}`, e === f), mc = chip('-', 'ميزانية الشهر', '', !e), near = [...new Set([a, hint, e].filter(Boolean))], far = L.filter(f => !near.includes(f.id));
+                box.hidden = !boss() || !L.length && !a && !e; box.innerHTML = box.hidden ? '' : `<span class="lab">من أين؟</span><div class="chips">${a ? fc(a) + mc + near.filter(f => f !== a).map(fc).join('') : mc + near.map(fc).join('')}${more ? far.map(f => fc(f.id)).join('') : far.length ? `<button type="button" class="chip dash" data-s="*">صندوق آخر</button>` : ''}</div>`;
+                const t = e && x.o?.a > 0 ? trial({ ...x.o, ...value() }, x.id) : null; say.hidden = !t;
+                say.innerHTML = !t ? '' : t.rest ? `رصيد صندوق ${esc(B.fundName(S.conf, t.f))} لا يكفي: يُؤخذ منه ${rs(t.a)}، والزائد ${rs(t.rest)} يُخصم من ميزانية الشهر.` : `من صندوق ${esc(B.fundName(S.conf, t.f))}، ويبقى فيه ${rs(t.bal)}.`;
+            };
+            const value = () => { const v = src === '-' ? (auto() || first === '-' ? '-' : '') : src; return v ? { s: v } : {}; };
+            box.addEventListener('click', (ev) => { const b = ev.target.closest('[data-s]'); if (!b) return; const v = b.dataset.s; if (v === '*') more = true; else src = v === auto() ? '' : v; draw(last); });
+            return { draw, value };
+        };
+        const payerChips = (y, mine) => `<span class="lab">من دفع؟</span><div class="chips"><button type="button" class="chip" data-y="1" aria-pressed="${y}">${mine ? 'من مالي' : 'من ماله'}</button><button type="button" class="chip" data-y="0" aria-pressed="${!y}">من مال البيت</button></div>`;
+        const openView = (r) => {
+            const m = X.months.find(q => q.i === B.monthOf(S.conf, num(B.at(r)))), v = m?.via[r.id], got = X.sets.filter(q => q.r === r.id), line = (a, b) => b ? `<p><span>${a}</span><b>${b}</b></p>` : '';
+            sheet(esc(recName(r)), `<div class="calc">${line('المبلغ', rs(r.a))}${line('التاريخ', date(num(r.d), 1))}${line('السيارة', r.car ? esc(carName(r.car)) : '')}${line('سجله', esc(pName(r.w)))}${line('دفعه', r.w && r.y ? esc(pName(r.w)) + ' من ماله' : 'مال البيت')}${line('من الادخار', v?.a ? `${esc(B.fundName(S.conf, v.f))} ${$m(v.a)}` : '')}${line('عُوِّض عنه', got.map(q => date(num(q.d), 1)).join('، '))}${line('ملاحظة', r.n ? esc(r.n) : '')}</div>${r.w === me ? `<p class="hint">${got.length ? 'عُوِّضت عنه، فتعديله عند صاحب الميزانية.' : 'سجله عنك صاحب الميزانية، فتعديله عنده.'}</p>` : ''}`, null, '');
+        };
+
         // تسجيل مصروف أو تعديله
+        const FIRST = ['groc', 'veg', 'fuel', 'wash', 'pharm', 'health', 'cloth'], TAP = ['fuel', 'wash'];
         const openRec = (id, pre = {}) => {
-            const r = id ? X.recs.find(x => x.id === id) : null; if (id && !r) return; const C = B.cars(S.conf), bill = r?.b && S.conf.bills[r.b], fixed = r && r.b && bill?.g !== 'season', edit = !!r;
-            let k = r?.k || pre.k || '', car = r?.car || pre.car || '', all = false, from = r?.b && !fixed ? r.b : ''; const last = own.get('budget_car');
+            const r = id ? X.recs.find(x => x.id === id) : null; if (id && !r) return; if (r && !mineToEdit(r)) return openView(r); const C = B.cars(S.conf), bill = r?.b && S.conf.bills[r.b], fixed = r && r.b && bill?.g !== 'season', edit = !!r, mine = !boss(), P_ = B.people(S.conf);
+            let k = r?.k || pre.k || '', car = r?.car || pre.car || '', all = false, grp = false, from = r?.b && !fixed ? r.b : '', w = r ? r.w || '' : mine ? me : '', y = r ? r.y === 1 : mine ? own.get(PAID) !== 'house' : true; const last = own.get('budget_car');
             if (r?.sk) return sheet(esc(bName(r.b)), `<p>تُخطّي موعد ${date(num(r.o), 1)}، فلم يُخصم له شيء.</p>`, () => { commit(s => delRec(s, id), 'عاد إلى القادم'); }, '<div class="foot"><button class="btn go">إلغاء التخطي</button></div>');
-            const cats = [...B.catList(S.conf), ...(C.length ? B.catList(S.conf, 'car') : [])], rank = B.usual(X.recs, cats, today), seasons = X.m.funds.filter(f => f.v.n === 0 && f.open && f.v.rv && !f.v.p);
-            if (k && !rank.some(c => c.id === k) && !fixed) rank.unshift({ id: k, n: B.catName(S.conf, k) });
-            sheet(fixed ? esc(bName(r.b)) : edit ? 'تعديل المصروف' : 'مصروف جديد', `${amount(r?.a)}${fixed ? '' : '<div class="chips" id="c-k" role="group" aria-label="الفئة"></div>'}<div class="chips" id="c-c" role="group" aria-label="السيارة" hidden></div><div class="two" id="c-s" hidden></div>
-                ${pad()}<details id="more" ${edit ? 'open' : ''}><summary class="link" style="cursor:pointer" id="c-sum"></summary><div style="display:grid;gap:10px"><div class="two">${fDate('d', 'التاريخ', r?.d || iso(today), `max="${iso(today)}" min="2020-01-01"`)}${field('n', 'ملاحظة', r?.n || '', 'maxlength="200" placeholder="اختيارية"')}</div>${seasons.length && !fixed ? `<div><span class="lab">من حجز موسم</span><div class="chips" id="c-b">${seasons.map(f => `<button type="button" class="chip" data-b="${f.b}">${esc(bName(f.b))}</button>`).join('')}</div></div>` : ''}</div></details>`, () => {
+            const wheels = C.length ? B.catList(S.conf, 'car') : [], tap = wheels.filter(c => TAP.includes(c.id)), rest = wheels.filter(c => !TAP.includes(c.id)), plainCats = B.catList(S.conf), cats = [...plainCats.slice(0, 2), ...tap, ...plainCats.slice(2)], used = B.usual(X.recs.filter(x => mine ? x.w === me : true), cats, today), seasons = mine ? [] : X.m.funds.filter(f => f.v.n === 0 && f.open && (f.v.rv || f.fd) && !f.v.p);
+            const rank = mine ? [...FIRST.map(f => cats.find(c => c.id === f)).filter(Boolean), ...used.filter(c => !FIRST.includes(c.id))] : used; if (k && ![...rank, ...rest].some(c => c.id === k) && !fixed) rank.unshift({ id: k, n: B.catName(S.conf, k) });
+            sheet(fixed ? esc(bName(r.b)) : edit ? 'تعديل المصروف' : 'مصروف جديد', `${amount(r?.a)}${fixed ? '' : '<div class="chips" id="c-k" role="group" aria-label="الفئة"></div>'}<div class="chips" id="c-c" role="group" aria-label="السيارة" hidden></div><div id="c-p" role="group" aria-label="من دفع؟" hidden></div><div id="c-f" role="group" aria-label="من أين؟" hidden></div><p class="hint" id="c-w" role="status" hidden></p><div class="two" id="c-s" hidden></div>
+                ${pad()}<details id="more" ${edit ? 'open' : ''}><summary class="link" style="cursor:pointer" id="c-sum"></summary><div style="display:grid;gap:10px"><div class="two">${fDate('d', 'التاريخ', r?.d || iso(today), `max="${iso(today)}" min="2020-01-01"`)}${field('n', 'ملاحظة', r?.n || '', 'maxlength="200" placeholder="اختيارية"')}</div>${!mine && (P_.length || w) ? `<div><span class="lab">سجّله نيابة عن</span><div class="chips" id="c-o">${[['', 'لا أحد'], ...P_.map(p => [p.id, p.n]), ...(w && !P_.some(p => p.id === w) ? [[w, pName(w)]] : [])].map(([i, n]) => `<button type="button" class="chip" data-w="${i}">${esc(n)}</button>`).join('')}</div></div>` : ''}${seasons.length && !fixed ? `<div><span class="lab">من حجز موسم</span><div class="chips" id="c-b">${seasons.map(f => `<button type="button" class="chip" data-b="${f.b}">${esc(bName(f.b))}</button>`).join('')}</div></div>` : ''}</div></details>`, () => {
                 const a = B.money(V('a')), d = V('d') || iso(today), od = B.whole(V('od'), 5e6), no = B.whole(V('no'), 5e6), zero = ['svc', 'insp'].includes(k);
                 if (a === null) return BADM; if (!a && !(zero && V('a').trim() !== '')) return 'اكتب المبلغ'; if (!k) return 'اختر الفئة'; if (!B.isDate(d) || num(d) > today) return 'التاريخ لا يكون بعد اليوم'; if (B.isCarCat(S.conf, k) && !car) return 'اختر السيارة'; if (od === null || no === null) return 'العداد رقم صحيح';
-                const isCar = B.isCarCat(S.conf, k) || fixed && car, o = { a, d, k, n: V('n') }; if (isCar) { o.car = car; if (!fixed) own.set('budget_car', car); if (od) o.od = od; if (k === 'svc' && !fixed) { if (no) o.no = no; if (V('nd')) o.nd = V('nd'); } else if (r?.no || r?.nd) { if (r.no) o.no = r.no; if (r.nd) o.nd = r.nd; } }
-                if (fixed) { o.b = r.b; o.o = r.o; if (r.nx) o.nx = r.nx; const c = B.charge(S.conf, B.ver(bill || { v: {} }, B.monthOf(S.conf, num(r.o))), r.o, d); if (c) o.c = c; }
-                else if (from) { const f = seasons.find(x => x.b === from); o.b = from; o.o = r?.b === from ? r.o : iso(f.due); }
-                commit(s => setRec(s, id || newId(), o), edit ? 'حُفظ التعديل' : `سُجّل ${mstr(a)}: ${B.catName(S.conf, k)}${isCar ? '، ' + carName(car) : ''}`);
+                const isCar = B.isCarCat(S.conf, k) || fixed && car, o = draft(a, d); if (isCar && !fixed) own.set('budget_car', car); if (mine && !edit) own.set(PAID, y ? 'me' : 'house');
+                commit(s => setRec(s, id || newId(), o), edit ? 'حُفظ التعديل' : `سُجّل ${mstr(a)}: ${B.catName(S.conf, k)}${isCar ? '، ' + carName(car) : ''}${mine && y ? '، وأُضيف إلى ما لك' : ''}`);
             }, `<div class="foot">${edit ? '<button type="button" class="btn" id="del">حذف</button>' : ''}<button class="btn go">حفظ</button></div>`);
+            // المصروف من الخانات كما هي الآن، بلا «من أين؟»
+            const body = (a, d) => {
+                const od = B.whole(V('od'), 5e6), no = B.whole(V('no'), 5e6), isCar = B.isCarCat(S.conf, k) || fixed && car, o = { a, d, k, n: V('n') }; if (isCar) { o.car = car; if (od) o.od = od; if (k === 'svc' && !fixed) { if (no) o.no = no; if (V('nd')) o.nd = V('nd'); } else if (fixed && (r?.no || r?.nd)) { if (r.no) o.no = r.no; if (r.nd) o.nd = r.nd; } }
+                if (fixed) { o.b = r.b; o.o = r.o; if (r.nx) o.nx = r.nx; const v = B.ver(bill || { v: {} }, B.monthOf(S.conf, num(r.o))), i = B.monthOf(S.conf, num(d)), c = B.charge(S.conf, v, r.o, d, bill && B.billFund(bill, B.ver(bill, i), onAt(i))); if (c) o.c = c; }
+                else if (from) { const f = seasons.find(x => x.b === from); o.b = from; o.o = r?.b === from ? r.o : iso(f.due); }
+                if (w) { o.w = w; if (y) o.y = 1; if (!mine && (!r || r.r || r.w !== w)) o.r = 1; } return o;
+            };
+            const draft = (a, d) => ({ ...body(a, d), ...(mine ? (r?.s ? { s: r.s } : {}) : src.value()) });
+            const src = srcPick($('#c-f'), $('#c-w'), r?.s);
+            const paintSrc = () => { const d = V('d') || iso(today), a = B.money(V('a')) || 0; if (!k || !B.isDate(d)) return; const o = body(a, d), i = B.monthOf(S.conf, num(o.c || d)); src.draw({ k, o, id, auto: B.source(S.conf, o, i, onAt(i)) }); };
             const paint = () => {
                 const isCar = B.isCarCat(S.conf, k) && !fixed; if (isCar && !car) car = C.find(c => c.id === last)?.id || C[0]?.id || '';
-                if (!fixed) { const top = all || rank.length < 10 ? rank : rank.slice(0, 8); if (k && !top.some(c => c.id === k)) top.splice(top.length - 1, 1, rank.find(c => c.id === k)); $('#c-k').innerHTML = top.map(c => `<button type="button" class="chip" data-k="${c.id}" aria-pressed="${c.id === k}">${esc(c.n)}</button>`).join('') + (top.length < rank.length ? '<button type="button" class="chip dash" data-k="*">كل الفئات</button>' : ''); }
+                const chip = (c) => `<button type="button" class="chip" data-k="${c.id}" aria-pressed="${c.id === k}">${esc(c.n)}</button>`;
+                if (!fixed) {
+                    const top = all || rank.length < 11 ? rank.slice() : rank.slice(0, 9); tap.forEach((c, i) => { if (!top.some(x => x.id === c.id)) top.splice(top.length - tap.length + i, 1, c); }); if (k && !top.some(c => c.id === k) && rank.some(c => c.id === k)) top.push(rank.find(c => c.id === k)); const open_ = grp || rest.some(c => c.id === k);
+                    $('#c-k').innerHTML = top.map(chip).join('') + (rest.length ? open_ ? rest.map(chip).join('') : '<button type="button" class="chip dash" data-k="~">مصروف آخر للسيارة</button>' : '') + (top.length < rank.length ? '<button type="button" class="chip dash" data-k="*">كل الفئات</button>' : '');
+                }
                 $('#c-c').hidden = !isCar; $('#c-c').innerHTML = isCar ? [...C, ...(car && !C.some(c => c.id === car) ? [{ id: car, n: carName(car) }] : [])].map(c => `<button type="button" class="chip" data-c="${c.id}" aria-pressed="${c.id === car}">${esc(c.n)}</button>`).join('') : '';
+                $('#c-p').hidden = !w; $('#c-p').innerHTML = w ? payerChips(y, mine) : ''; $$('#c-o .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w));
                 const svc = k === 'svc' && !fixed, want = svc ? 'svc' : isCar ? 'od' : '', box = $('#c-s'); if (box.dataset.w !== want) { box.dataset.w = want; box.hidden = !want; box.innerHTML = want ? field('od', 'قراءة العداد (كم)', r?.od || '', 'inputmode="numeric" placeholder="اختيارية"') + (svc ? field('no', 'القادمة عند (كم)', r?.no || '', 'inputmode="numeric" placeholder="اختيارية"') + fDate('nd', 'أو القادمة بتاريخ', r?.nd || '') : '') : ''; if (want === 'od') $('#more').querySelector('div').append(box); else if (svc) $('#more').before(box); }
-                $$('#c-b .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === from)); const d = V('d'); $('#c-sum').textContent = `${!d || num(d) === today ? 'اليوم' : date(num(d))}${V('n') ? '، ' + V('n').slice(0, 24) : ''}${from ? '، من حجز ' + bName(from) : ''} · تغيير التاريخ أو إضافة ملاحظة`;
+                $$('#c-b .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === from)); const d = V('d'); $('#c-sum').textContent = `${!d || num(d) === today ? 'اليوم' : date(num(d))}${V('n') ? '، ' + V('n').slice(0, 24) : ''}${from ? '، من حجز ' + bName(from) : ''} · تغيير التاريخ أو إضافة ملاحظة`; paintSrc();
             };
-            D.onchange = (e) => { if (/f-(d|n)/.test(e.target.id)) paint(); };
-            $('form', D).addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; const x = b.dataset; if (x.k === '*') all = true; else if (x.k) k = x.k; if (x.c) car = x.c; if ('b' in x) from = from === x.b ? '' : x.b; $('#bad').hidden = true; paint(); });
-            if (edit) $('#del').onclick = () => { D.close(); commit(s => delRec(s, id), `حُذف ${mstr(r.a)}`); };
+            D.onchange = (e) => { if (/f-(d|n)/.test(e.target.id)) paint(); }; D.oninput = (e) => { if (e.target.id === 'f-a') paintSrc(); };
+            $('form', D).addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b || 's' in b.dataset) return; const x = b.dataset; if (x.k === '*') all = true; else if (x.k === '~') grp = true; else if (x.k) k = x.k; if (x.c) car = x.c; if ('b' in x) from = from === x.b ? '' : x.b; if ('y' in x) y = x.y === '1'; if ('w' in x) w = x.w; $('#bad').hidden = true; paint(); });
+            if (edit) $('#del').onclick = () => {
+                const got = B.settled(X.sets, id), bye = () => { D.close(); commit(s => delRec(s, id), `حُذف ${mstr(r.a)}`); }; if (!got) return bye();
+                sheet('حذف مصروف عُوِّض عنه', `<p>عُوِّض ${esc(pName(r.w))} عن هذا المصروف. فإن حُذف بقي ما دُفع له زيادةً تُخصم من مستحقه القادم.</p>`, () => { setTimeout(bye, 0); }, '<div class="foot"><button class="btn go">احذفه</button></div>');
+            };
             paint(); padOn();
+        };
+        // نقل إلى فئة أخرى بضغطتين: زر الصف، ثم الفئة
+        const openMoveCat = (id) => {
+            const r = X.recs.find(x => x.id === id); if (!r || !mineToEdit(r) || r.b) return; const C = B.cars(S.conf), list = [...B.catList(S.conf), ...(C.length ? B.catList(S.conf, 'car') : [])].filter(c => c.id !== r.k);
+            sheet('نقل إلى فئة', `<p class="soft">${esc(B.catName(S.conf, r.k))}، ${rs(r.a)}${r.n ? '، ' + esc(r.n) : ''}</p><div class="chips" id="c-m">${list.map(c => `<button type="button" class="chip" data-k="${c.id}">${esc(c.n)}</button>`).join('')}</div>`, null, '');
+            $('#c-m').onclick = (e) => { const k = e.target.closest('.chip')?.dataset.k; if (!k) return; const { id: _, ...o } = r, isCar = B.isCarCat(S.conf, k), last = own.get('budget_car'); o.k = k; delete o.no; delete o.nd; if (isCar) o.car = r.car || C.find(c => c.id === last)?.id || C[0].id; else { delete o.car; delete o.od; } D.close(); commit(s => setRec(s, id, o), `نُقل إلى ${B.catName(S.conf, k)}${isCar ? '، ' + carName(o.car) : ''}`); };
         };
 
         // دفع بند: بضغطة إن كان مبلغه ثابتًا، وبنافذة إن كان متغيرًا أو له موعد بعده
-        const payRec = (u, a, d, x = {}) => { const o = iso(u.o), c = B.charge(S.conf, u.v, o, d); return { a, d, k: u.bill.g, b: u.b, o, ...(u.bill.car ? { car: u.bill.car } : {}), ...(c ? { c } : {}), ...x }; };
-        const paid = (i) => { const u = U[i]; if (u.v.n === 1 && u.a && !u.v.e) commit(s => setRec(s, newId(), payRec(u, u.a, iso(today))), `دُفع: ${bName(u.b)}، ${mstr(u.a)}`); else openPay(i); };
+        const payRec = (u, a, d, x = {}) => { const o = iso(u.o), c = B.charge(S.conf, u.v, o, d, u.fd); return { a, d, k: u.bill.g, b: u.b, o, ...(u.bill.car ? { car: u.bill.car } : {}), ...(c ? { c } : {}), ...x }; };
+        const paid = (i) => { const u = U[i]; if (boss() && u.v.n === 1 && u.a && !u.v.e && !u.fd) commit(s => setRec(s, newId(), payRec(u, u.a, iso(today))), `دُفع: ${bName(u.b)}، ${mstr(u.a)}`); else openPay(i); };
         const openPay = (i) => {
             const u = U[i], season = u.bill.g === 'season', far = u.v.n > 1, nx = far ? iso(B.addMonths(u.o, u.v.n)) : '', f = u.fund, name = esc(bName(u.b)), skip = (say) => { D.close(); commit(s => setRec(s, newId(), payRec(u, 0, iso(today), { sk: 1 })), say); };
-            const head = `<p class="soft">${u.undated ? 'بلا موعد محدد' : `${RENEW.includes(u.bill.g) ? 'ينتهي' : 'موعده'} ${wday(u.o)} ${date(u.o, 1)}`}${u.v.e && u.a ? `. المقدّر ${rs(u.a)}` : ''}${f && u.v.rv && u.a ? `. المحجوز له ${rs(f.acc)}` : ''}</p>`;
+            const head = `<p class="soft">${u.undated ? 'بلا موعد محدد' : `${RENEW.includes(u.bill.g) ? 'ينتهي' : 'موعده'} ${wday(u.o)} ${date(u.o, 1)}`}${u.v.e && u.a ? `. المقدّر ${rs(u.a)}` : ''}${f && u.v.rv && u.a && !u.fd ? `. المحجوز له ${rs(f.acc)}` : ''}</p>`, mine = !boss(); let y = own.get(PAID) !== 'house';
             if (season) {
-                sheet(name, `${head}<p>صُرف من حجزه حتى الآن ${rs(f.z)}. وإذا انتهى الموسم عاد ما بقي من حجزه إلى ميزانية الشهر.</p>`, null, `<div class="foot"><button type="button" class="btn" id="p-bill">تعديل الموسم</button><button type="button" class="btn go" id="p-end">انتهى الموسم</button></div>`);
+                if (mine) return;
+                sheet(name, `${head}${u.fd ? `<p>يُدفع من صندوق ${esc(B.fundName(S.conf, u.fd))}، وصُرف فيه حتى الآن ${rs(f.z)}.</p>` : `<p>صُرف من حجزه حتى الآن ${rs(f.z)}. وإذا انتهى الموسم عاد ما بقي من حجزه إلى ميزانية الشهر.</p>`}`, null, `<div class="foot"><button type="button" class="btn" id="p-bill">تعديل الموسم</button><button type="button" class="btn go" id="p-end">انتهى الموسم</button></div>`);
                 $('#p-end').onclick = () => skip('انتهى الموسم'); $('#p-bill').onclick = () => openBill(u.b); return;
             }
-            sheet(`دفع ${name}`, `${head}${amount(u.a)}${pad()}<div class="two">${fDate('d', 'تاريخ الدفع', iso(today), `max="${iso(today)}" min="2020-01-01"`)}${far ? fDate('nx', RENEW.includes(u.bill.g) ? 'ينتهي الجديد في' : 'الموعد الذي بعده', nx) : field('n', 'ملاحظة', '', 'maxlength="200" placeholder="اختيارية"')}</div>${u.v.rv && far ? '<small>يُؤخذ المبلغ من المحجوز له أولًا، والزائد وحده يُخصم من الشهر.</small>' : ''}<div class="acts"><button type="button" class="link" id="p-skip">لن يُدفع هذه المرة</button><button type="button" class="link" id="p-bill">تعديل البند</button></div>`, () => {
+            sheet(`دفع ${name}`, `${head}${amount(u.a)}${mine ? '<div id="c-p" role="group" aria-label="من دفع؟"></div>' : ''}<div id="c-f" role="group" aria-label="من أين؟" hidden></div><p class="hint" id="c-w" role="status" hidden></p>${pad()}<div class="two">${fDate('d', 'تاريخ الدفع', iso(today), `max="${iso(today)}" min="2020-01-01"`)}${far ? fDate('nx', RENEW.includes(u.bill.g) ? 'ينتهي الجديد في' : 'الموعد الذي بعده', nx) : field('n', 'ملاحظة', '', 'maxlength="200" placeholder="اختيارية"')}</div>${u.v.rv && far && !u.fd ? '<small>يُؤخذ المبلغ من المحجوز له أولًا، والزائد وحده يُخصم من الشهر.</small>' : ''}${mine ? '' : '<div class="acts"><button type="button" class="link" id="p-skip">لن يُدفع هذه المرة</button><button type="button" class="link" id="p-bill">تعديل البند</button></div>'}`, () => {
                 const a = B.money(V('a')), d = V('d') || iso(today), x = V('nx'); if (a === null) return BADM; if (!a && u.bill.g !== 'insp') return 'اكتب المبلغ'; if (num(d) > today) return 'التاريخ لا يكون بعد اليوم'; if (far && x && num(x) <= u.o) return 'الموعد الجديد يكون بعد الموعد الحالي';
-                commit(s => setRec(s, newId(), payRec(u, a, d, { ...(x && x !== nx ? { nx: x } : {}), n: V('n') })), `دُفع: ${bName(u.b)}، ${mstr(a)}`);
+                if (mine) own.set(PAID, y ? 'me' : 'house'); commit(s => setRec(s, newId(), payRec(u, a, d, { ...(x && x !== nx ? { nx: x } : {}), n: V('n'), ...extra() })), `دُفع: ${bName(u.b)}، ${mstr(a)}${mine && y ? '، وأُضيف إلى ما لك' : ''}`);
             }, '<div class="foot"><button class="btn go">دُفع</button></div>');
-            $('#p-skip').onclick = () => skip('تُخطّي هذه المرة'); $('#p-bill').onclick = () => openBill(u.b); padOn();
+            const src = srcPick($('#c-f'), $('#c-w'), ''), extra = () => mine ? { w: me, ...(y ? { y: 1 } : {}) } : src.value();
+            const paint = () => { if (mine) $('#c-p').innerHTML = payerChips(y, true); const d = V('d') || iso(today); if (B.isDate(d)) src.draw({ k: u.bill.g, o: payRec(u, B.money(V('a')) || 0, d, extra()), auto: u.fd || null }); };
+            D.onchange = D.oninput = () => { if ($('#c-w')) paint(); }; if (mine) $('#c-p').onclick = (e) => { const b = e.target.closest('[data-y]'); if (b) { y = b.dataset.y === '1'; paint(); } };
+            if (!mine) { $('#p-skip').onclick = () => skip('تُخطّي هذه المرة'); $('#p-bill').onclick = () => openBill(u.b); } paint(); padOn();
         };
 
         // بند: إضافة أو تعديل
         const openBill = (id, pre = {}) => {
             const old = id && S.conf.bills[id], g = old ? old.g : pre.g, K = B.KINDS[g], v = old ? { ...now(old) } : { n: K.n, e: K.e, rv: 1 }, f = old && fund(id), C = B.cars(S.conf); let car = old?.car || pre.car || C[0]?.id;
             const isCar = !!K.car, season = g === 'season', renew = RENEW.includes(g), list = season ? [] : renew ? [12, 24, 36, 60, 120] : [1, 2, 3, 4, 6, 12], at = f?.open ? iso(f.due) : season ? '' : v.at || ''; if (!list.includes(v.n) && !season) list.push(v.n);
+            // مصروف السيارات يُدفع من صندوقها وحده منذ أن يعمل (s بلا قيمة)، واختيار غيره يُكتب
+            const carKind = isCar || g === 'lic', linked = old ? B.billFund(old, v, X.m.on) : carKind && X.m.on ? B.CARF : null, how = linked || (v.rv ? 'rv' : 'mo'), kept_ = f && !linked ? Math.max(0, f.acc - f.share) : 0;
+            const pay_ = () => { const h = V('how'); if (h === 'rv' || h === 'mo') return { rv: h === 'rv' ? 1 : 0, s: carKind && X.m.on || v.s === '-' ? '-' : undefined }; return { rv: v.rv, s: carKind && h === B.CARF ? undefined : h, mb: on('mb') || h === linked && v.mb ? 1 : 0 }; };
             const num_ = !season && !renew ? `<option value="x">كل عدة أشهر، وأكتب العدد</option>` : '';
             sheet(old ? 'تعديل البند' : `${season ? 'موسم جديد' : g === 'lic' ? 'سائق جديد' : K.t}`, `${isCar ? `<p class="soft">${K.t}: ${esc(carName(car))}</p>` : field('name', g === 'lic' ? 'اسم السائق' : g === 'mobile' ? 'اسم صاحب الباقة أو وصفها' : 'الاسم', old ? old.n : pre.n ?? (g === 'mobile' || g === 'lic' ? '' : K.t), 'maxlength="60"')}
                 ${fMoney('a', `<span id="l-a"></span>`, v.a, 'يمكن تركه الآن')}
                 ${season || renew ? '' : `<label class="chk"><input type="checkbox" id="f-e" ${v.e ? 'checked' : ''}><span>المبلغ يتغير كل مرة<small>يُحجز التقدير، ثم تكتب الفعلي عند الدفع</small></span></label>`}
                 <div class="two">${season ? '' : `<div><label class="lab" for="f-every">${renew ? 'مدة التجديد' : 'التكرار'}</label><select class="inp" id="f-every">${list.map(n => `<option value="${n}" ${n === v.n ? 'selected' : ''}>${every(n)}</option>`).join('')}${num_}</select></div>`}
                 <div id="w-d"><label class="lab" for="f-day">يوم الاستحقاق</label><select class="inp" id="f-day"><option value="">غير محدد</option>${opts(31, v.d)}</select></div><div id="w-at">${fDate('at', renew ? 'تاريخ الانتهاء' : season ? 'تاريخ الموسم' : 'الموعد القادم', at)}</div></div><div id="w-x" hidden>${field('x', 'كل كم شهر؟', '', 'inputmode="numeric" maxlength="3"')}</div>
-                <label class="chk" id="w-rv"><input type="checkbox" id="f-rv" ${v.rv ? 'checked' : ''}><span>احجز له قسطًا كل شهر<small id="t-rv"></small></span></label>
+                <div id="w-rv"><label class="lab" for="f-how">كيف يُدفع؟</label><select class="inp" id="f-how">${[['rv', 'يُحجز له شهريًا'], ['mo', 'من ميزانية شهره'], ...B.fundList(S.conf).filter(f => f.id === linked || !(carKind && f.id === B.CARF && !X.m.on)).map(f => [f.id, `من صندوق ${f.n}`])].map(([i, n]) => `<option value="${i}" ${i === how ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><small id="t-rv" style="display:block;margin-top:4px"></small></div>
+                <div id="w-mb" hidden><span class="lab">المحجوز له حتى الآن ${rs(kept_)}</span><label class="chk"><input type="radio" name="mb" checked><span>ينتقل إلى الصندوق</span></label><label class="chk"><input type="radio" name="mb" id="f-mb"><span>يعود إلى ميزانية الشهر</span></label></div>
                 ${old ? `<label class="chk"><input type="checkbox" id="f-p" ${v.p ? 'checked' : ''}><span>إيقاف مؤقت<small>لا يُحجز له ولا يظهر في القادم حتى تعيده</small></span></label><small>يسري التعديل من شهر ${mName(X.now)} وما بعده، وما قبله لا يتغير.</small>` : ''}`, () => {
                 const a = B.money(V('a')), name = isCar ? K.t : V('name').trim(), n = season ? 0 : V('every') === 'x' ? B.whole(V('x'), 120) : +V('every'); if (!name) return g === 'mobile' ? 'اكتب اسم صاحب الباقة أو وصفها' : 'اكتب الاسم'; if (a === null) return BADM; if (V('every') === 'x' && !n) return 'اكتب عدد الأشهر، من 1 إلى 120';
-                commit(s => ({ ...s, conf: B.setBill(s.conf, id || newId(), { g, n: name, ...(isCar ? { car } : {}) }, { a, n, e: on('e') ? 1 : 0, d: +V('day') || 0, at: V('at') || undefined, rv: on('rv') ? 1 : 0, p: on('p') ? 1 : 0 }, X.now) }), old ? 'حُفظ التعديل' : 'أُضيف');
+                commit(s => ({ ...s, conf: B.setBill(s.conf, id || newId(), { g, n: name, ...(isCar ? { car } : {}) }, { a, n, e: on('e') ? 1 : 0, d: +V('day') || 0, at: V('at') || undefined, p: on('p') ? 1 : 0, ...pay_() }, X.now) }), old ? 'حُفظ التعديل' : 'أُضيف');
             }, `<div class="foot">${old ? '<button type="button" class="btn" id="del">حذف</button>' : ''}<button class="btn go">حفظ</button></div>`);
             const paint = () => {
                 const n = season ? 0 : V('every') === 'x' ? 2 : +V('every'), one = n === 1; $('#w-d').hidden = !one; $('#w-at').hidden = one; $('#w-x').hidden = V('every') !== 'x'; $('#w-rv').hidden = one; $('#l-a').textContent = on('e') ? 'المبلغ التقديري' : 'المبلغ';
-                const a = B.money(V('a')), t = V('at'), D_ = t && B.monthOf(S.conf, num(t)), left = D_ ? D_ - X.now + 1 : 0, got = f?.acc - (f?.share || 0) || 0; $('#t-rv').textContent = !on('rv') ? (season ? 'بلا حجز: تذكير بالموعد والمبلغ وحده' : 'بلا حجز: يُخصم كله في شهر موعده') : a && left > 0 ? `نحو ${bare(Math.floor(Math.max(0, a - got) / left))} ريال في الشهر، حتى ${date(num(t), 1)}` : 'يُقسم المبلغ على الشهور الباقية حتى موعده';
+                const a = B.money(V('a')), t = V('at'), D_ = t && B.monthOf(S.conf, num(t)), left = D_ ? D_ - X.now + 1 : 0, got = f?.acc - (f?.share || 0) || 0, h = V('how'), box = !['rv', 'mo'].includes(h); $('#w-mb').hidden = one || !box || !kept_; $('#t-rv').textContent = box ? 'لا يُحجز له شيء من الشهر. ويُدفع من رصيد الصندوق، وما زاد عليه من ميزانية الشهر' : h === 'mo' ? (season ? 'بلا حجز: تذكير بالموعد والمبلغ وحده' : 'بلا حجز: يُخصم كله في شهر موعده') : a && left > 0 ? `نحو ${bare(Math.floor(Math.max(0, a - got) / left))} ريال في الشهر، حتى ${date(num(t), 1)}` : 'يُقسم المبلغ على الشهور الباقية حتى موعده';
             };
             D.onchange = D.oninput = () => { if (D.open && $('#w-d')) paint(); }; paint();
             if (old) $('#del').onclick = () => { const used = X.recs.some(r => r.b === id); D.close(); setConf(c => B.endBill(c, id, X.now, used), `حُذف ${bName(id)}. وما مضى منه باق في شهوره`); };
         };
 
         const openCalc = () => {
-            const m = X.m, d = B.daily(m, today), p = (t, v, c = '') => `<p class="${c}"><span>${t}</span><b>${v}</b></p>`, minus = (v) => v ? $m(-v) : $m(0), pend = [...m.occ.filter(o => !o.paid && o.a).map(o => [o.b, o.a]), ...m.funds.filter(f => f.pend).map(f => [f.b, f.pend])], sh = m.funds.filter(f => f.share), bills = m.list.filter(r => r.b && !r.sk && S.conf.bills[r.b]?.g !== 'season').reduce((s, r) => s + r.a, 0), L = [...new Set(m.lack.map(x => x.b))];
+            const m = X.m, d = B.daily(m, today), p = (t, v, c = '') => `<p class="${c}"><span>${t}</span><b>${v}</b></p>`, minus = (v) => v ? $m(-v) : $m(0), pend = [...m.occ.filter(o => !o.paid && o.a && !o.fd).map(o => [o.b, o.a]), ...m.funds.filter(f => f.pend).map(f => [f.b, f.pend])], sh = m.funds.filter(f => f.share), bills = m.list.filter(r => r.b && !r.sk && S.conf.bills[r.b]?.g !== 'season').reduce((s, r) => s + r.a, 0), L = [...new Set(m.lack.map(x => x.b))];
             sheet('كيف حُسب الرقم؟', `<div class="calc">${p(`ميزانية ${mName(m.i)}`, $m(m.budget))}${m.carry ? p('مرحّل من الشهر الماضي', $m(m.carry)) : ''}${m.back ? p('عاد من حجز سابق', $m(m.back)) : ''}
                 ${p('التزامات لم تُدفع بعد', minus(m.pend))}${pend.map(([b, a]) => p(esc(bName(b)), $m(a), 'sub')).join('')}
                 ${p('قسط هذا الشهر من السنوي والمتباعد', minus(m.share))}${sh.map(f => p(`${esc(bName(f.b))}، المحجوز له ${$m(f.acc)}`, $m(f.share), 'sub')).join('')}
-                ${p('المصروف الفعلي', minus(m.own))}${m.list.length ? p('التزامات مدفوعة', $m(bills), 'sub') + p('بقية المصاريف', $m(m.spent - bills), 'sub') : ''}${m.used ? p('غطاها حجز الشهور السابقة', $m(-m.used), 'sub') : ''}
+                ${p('المصروف الفعلي', minus(m.own))}${m.list.length ? p('التزامات مدفوعة', $m(bills), 'sub') + p('بقية المصاريف', $m(m.spent - bills), 'sub') : ''}${m.used ? p('غطاها حجز الشهور السابقة', $m(-m.used), 'sub') : ''}${m.cov ? p('صُرف من صناديق الادخار', $m(-m.cov), 'sub') : ''}
+                ${m.sav || m.dep || m.ret ? p('الادخار', minus(m.net)) + B.fundList(S.conf).filter(f => m.sv[f.id]?.add).map(f => p(`اقتطاع ${esc(f.n)}`, $m(m.sv[f.id].add), 'sub')).join('') + (m.dep ? p('إيداع إضافي', $m(m.dep), 'sub') : '') + (m.ret ? p('أُعيد من الصناديق', $m(-m.ret), 'sub') : '') : ''}
                 ${p('المتبقي', $m(m.left), 'eq')}${p(`على ${days(d.days)} مع اليوم`, `${$m(d.a)} في اليوم`)}</div>${L.length ? `<p class="hint">لم يُحسب: ${L.map(b => `${esc(bName(b))} (${[m.lack.some(x => x.b === b && x.a) && 'ينقصه المبلغ', m.lack.some(x => x.b === b && x.d) && 'ينقصه الموعد'].filter(Boolean).join('، و')})`).join('، ')}. والبند الشهري الذي له مبلغ وينقصه الموعد محسوب.</p>` : ''}`, null, '');
         };
         const openBudget = () => sheet('ميزانية الشهر', `<p class="soft">${mName(X.now)}، ${range(X.now)}</p>${fMoney('b', 'الميزانية بالريال', X.m.budget)}<label class="chk"><input type="radio" name="w" checked><span>من هذا الشهر وما بعده</span></label><label class="chk"><input type="radio" name="w" id="f-only"><span>هذا الشهر وحده</span></label>`, () => { const a = B.money(V('b')); if (a === null) return BADM; if (!a) return 'اكتب المبلغ'; setConf(c => B.setBudget(c, X.now, a, on('only')), 'حُفظت الميزانية'); });
@@ -506,6 +685,62 @@
                 setConf(q => { const id = k || newId(), o = { ...q.cats[id] }; if (!c) { o.i = Math.max(...B.catList(q, z, true).map(x => x.i)) + 10; if (z) o.z = z; } if (n !== c?.n) o.n = n; if (on('h')) o.h = 1; else delete o.h; q.cats[id] = o; return a !== B.limit(q, id, X.now) ? B.setLimit(q, id, X.now, a) : q; }, c ? 'حُفظ التعديل' : 'أُضيفت الفئة');
             });
         };
+        const openFund = (id) => {
+            const f = id && B.fundList(S.conf).find(x => x.id === id), cur = id ? B.fundVer(S.conf, id, X.now) : null, base = cur?.a || 0, one = f?.one?.[key(X.now)], off = !!cur?.z, h = id ? X.months.some(m => m.mv.some(v => v.f === id)) : false, own_ = id && !B.FUNDS.some(x => x[0] === id), tied = id && Object.values(S.conf.bills).some(b => !b.x && Object.values(b.v).some(v => v.s === id));
+            sheet(f ? esc(f.n) : 'صندوق جديد', `${field('name', 'اسم الصندوق', f?.n || '', 'maxlength="40"')}${fMoney('a', 'المبلغ الشهري', one ?? base, 'يُقتطع من أول الشهر')}
+                ${f && (base || one !== undefined) ? `<div><label class="chk"><input type="radio" name="w" ${one === undefined ? 'checked' : ''}><span>من هذا الشهر وما بعده</span></label><label class="chk"><input type="radio" name="w" id="f-only" ${one === undefined ? '' : 'checked'}><span>هذا الشهر وحده<small>${mName(X.now)}. والصفر يعني تخطيه</small></span></label></div>` : ''}
+                ${id === B.CARF ? `<p class="hint">منذ أن يُكتب مبلغه تُدفع منه كل مصاريف السيارات ورخص القيادة، ويُلغى الحجز الشهري لبنودها وينتقل إليه ما حُجز لها. وما قبل هذا الشهر لا يتغير.</p><button type="button" class="link" id="f-plan">احسب لي المبلغ</button>` : ''}
+                <div class="two">${fMoney('op', 'رصيد افتتاحي', f?.op?.a, 'اختياري')}${fMoney('g', 'الهدف', f?.go?.a, 'اختياري')}</div>${fDate('gd', 'تاريخ الهدف (اختياري)', f?.go?.d || '', `min="${iso(today)}"`)}<small>الرصيد الافتتاحي ما عندك في هذا الصندوق قبل أن تبدأ هنا، فلا يُخصم من ميزانية الشهر.</small>
+                ${f ? `<div class="acts">${base && !off && one !== 0 ? '<button type="button" class="link" id="f-skip">تخطَّ هذا الشهر</button>' : one !== undefined ? '<button type="button" class="link" id="f-back">أعد هذا الشهر كغيره</button>' : ''}${off ? '<button type="button" class="link" id="f-go">أعد تشغيله</button>' : '<button type="button" class="link" id="f-stop">أوقف الصندوق</button>'}${own_ && !h && !tied ? '<button type="button" class="link" id="f-del">حذفه</button>' : ''}</div>` : ''}`, () => {
+                const n = V('name').trim(), a = B.money(V('a')), op = B.money(V('op')), g = B.money(V('g')), gd = V('gd'); if (!n) return 'اكتب اسم الصندوق'; if (a === null || op === null || g === null) return BADM; if (gd && !g) return 'اكتب مبلغ الهدف'; if (B.fundList(S.conf).some(x => x.id !== id && norm(x.n) === norm(n))) return 'هذا الاسم لصندوق آخر';
+                const only_ = on('only'), moved = a !== (one ?? base) || one !== undefined && !only_ || !f;
+                setConf(c => { const q = id || newId(), x = c.sav[q] = { ...c.sav[q] }; if (n !== f?.n) x.n = n; if (!id) x.i = Math.max(...B.fundList(S.conf).map(y => y.i)) + 10; if (op) x.op = { a: op, m: f?.op?.m || key(X.now) }; else delete x.op; if (g) x.go = { a: g, ...(gd ? { d: gd } : {}) }; else delete x.go; if (!moved) return c; return only_ ? B.setOne(c, q, X.now, a) : a || base || !f ? B.setOne(B.setFund(c, q, X.now, a), q, X.now, null) : c; }, f ? 'حُفظ التعديل' : 'أُضيف الصندوق');
+            });
+            const quick = (b, fn, say) => { const e = $('#f-' + b); if (e) e.onclick = () => { D.close(); setConf(fn, say); }; };
+            quick('skip', c => B.setOne(c, id, X.now, 0), `تُخطّي ${f?.n} في ${mName(X.now)}`); quick('back', c => B.setOne(c, id, X.now, null), 'عاد كغيره'); quick('stop', c => B.setFund(c, id, X.now, 0, 1), `أُوقف ${f?.n}، ورصيده باق`); quick('go', c => B.setFund(c, id, X.now, 0), 'عاد الصندوق. اكتب مبلغه'); quick('del', c => { c.sav[id] = { x: 1 }; return c; }, 'حُذف الصندوق'); if ($('#f-plan')) $('#f-plan').onclick = () => openPlan();
+        };
+        const openShift = () => {
+            const L = B.fundList(S.conf), opt = (v) => `<option value="">ميزانية الشهر</option>${L.map(f => `<option value="${f.id}" ${f.id === v ? 'selected' : ''}>${esc(f.n)}${fBal(f.id) ? ` (${bare(fBal(f.id))})` : ''}</option>`).join('')}`, best = L.slice().sort((a, b) => fBal(b.id) - fBal(a.id))[0];
+            sheet('نقل أو إيداع أو إعادة', `<div class="two"><div><label class="lab" for="f-f">من</label><select class="inp" id="f-f">${opt('')}</select></div><div><label class="lab" for="f-g">إلى</label><select class="inp" id="f-g">${opt(best.id)}</select></div></div>${fMoney('a', 'المبلغ', 0)}<p class="hint" id="f-say"></p>`, () => {
+                const f = V('f'), g = V('g'), a = B.money(V('a')); if (a === null) return BADM; if (!a) return 'اكتب المبلغ'; if (f === g) return 'اختر جهتين مختلفتين'; if (f && a > fBal(f)) return `رصيد ${B.fundName(S.conf, f)} ${bare(fBal(f))} ريال`; if (!f && X.m.left !== null && a > X.m.left) return `المتبقي في الشهر ${bare(Math.max(0, X.m.left))} ريال`;
+                commit(s => put1(s, 'm', newId(), { a, d: iso(today), ...(f ? { f } : {}), ...(g ? { g } : {}) }), !f ? `أُودع ${mstr(a)} في ${B.fundName(S.conf, g)}` : !g ? `أُعيد ${mstr(a)} إلى ميزانية الشهر` : `نُقل ${mstr(a)} إلى ${B.fundName(S.conf, g)}`);
+            });
+            const say = () => { const f = V('f'), g = V('g'); $('#f-say').textContent = f === g ? 'اختر جهتين مختلفتين' : !f ? 'إيداع إضافي: يُخصم من المتبقي في الشهر ويزيد رصيد الصندوق.' : !g ? 'إعادة: ينقص رصيد الصندوق ويزيد المتبقي في الشهر.' : 'نقل بين صندوقين، ولا يتغير المتبقي في الشهر.'; }; D.onchange = () => { if ($('#f-say')) say(); }; say();
+        };
+        const openMoves = (f) => sheet(`حركة ${esc(B.fundName(S.conf, f))}`, `<div class="rows">${history_(f).map(moveRow).join('')}</div>`, null, '');
+        const openUnmove = (id) => { const v = X.mv.find(x => x.id === id); if (v) sheet('حركة في الصناديق', `<p>${v.f ? `من صندوق ${esc(B.fundName(S.conf, v.f))}` : 'من ميزانية الشهر'} ${v.g ? `إلى صندوق ${esc(B.fundName(S.conf, v.g))}` : 'إلى ميزانية الشهر'}: ${rs(v.a)}، ${date(num(v.d), 1)}.</p>`, () => { commit(s => drop1(s, 'm', [id]), 'أُلغيت الحركة'); }, '<div class="foot"><button class="btn go">ألغِ هذه الحركة</button></div>'); };
+        // «احسب لي»: يُعرض بتفصيله، ولا يُعتمد إلا بالضغط
+        const openPlan = () => {
+            const es = B.copy(S.conf.sav[B.CARF]?.es || {}), NAME = { fuel: 'بنزين', wash: 'غسيل', svc: 'صيانة وإصلاح' }, calc_ = () => B.carPlan(S.conf, X.months, X.now, es), P0 = calc_(), per = (l) => `${$m(l.t)} ${every(l.n)}`;
+            const row = (c, l) => NAME[l.k] ? l.from === 'log' ? `<p class="sub"><span>${NAME[l.k]}<br>متوسط ${many(l.n, 'الشهر الماضي', 'الشهرين الماضيين', 'أشهر مضت', 'شهرًا مضى', 'شهر مضى')}</span><b>${$m(l.a)}</b></p>` : `<div class="est"><label for="f-e-${c.id}-${l.k}">${NAME[l.k]}: تقدير شهري</label><input class="inp mny" id="f-e-${c.id}-${l.k}" data-car="${c.id}" data-u="${l.k}" inputmode="decimal" autocomplete="off" placeholder="لا سجل له" value="${es[c.id]?.[l.k] ? B.fmt(es[c.id][l.k]) : ''}"></div>` : `<p class="sub"><span>${esc(l.name ? `رخصة ${l.name}` : B.KINDS[l.k].t)}<br>${l.t ? per(l) : 'ينقصه المبلغ، أضفه من Cars'}</span><b>${$m(l.a)}</b></p>`;
+            sheet('المبلغ المقترح لصندوق السيارات', `${P0.cars.length ? '' : '<p class="hint">أضف سياراتك من Cars أولًا.</p>'}${P0.cars.map(c => `<section><h3>${esc(c.n)}</h3><div class="calc">${c.lines.map(l => row(c, l)).join('')}${c.lines.some(l => B.KINDS[l.k]) ? '' : '<p class="sub"><span>لا تجديد مكتوب لها. أضف موعده ومبلغه من Cars</span></p>'}<p><span>مجموعها في الشهر</span><b id="p-${c.id}"></b></p></div></section>`).join('')}${P0.lic.length ? `<section><h3>رخص القيادة</h3><div class="calc">${P0.lic.map(l => row(null, l)).join('')}</div></section>` : ''}<div class="calc"><p class="eq"><span>المقترح كل شهر</span><b id="p-all"></b></p></div><p class="hint" id="p-lack" hidden></p><small>كل سطر مجبور إلى ريال. والقسائم لا تدخل في الحساب، فزد لها إن شئت.</small>`, () => {
+                const p = calc_(); if (!p.total) return 'اكتب تقديرًا أو أضف تجديدًا أولًا'; setConf(c => { c = B.setOne(B.setFund(c, B.CARF, X.now, p.total), B.CARF, X.now, null); if (Object.keys(es).length) c.sav[B.CARF].es = es; return c; }, `صندوق السيارات: ${mstr(p.total)} كل شهر`);
+            }, `<div class="foot"><button type="button" class="btn" id="p-own">مبلغ آخر</button><button class="btn go" id="p-ok"></button></div>`);
+            const paint = () => { const p = calc_(); p.cars.forEach(c => { $('#p-' + CSS.escape(c.id)).innerHTML = $m(c.total); }); $('#p-all').innerHTML = rs(p.total); $('#p-ok').textContent = `اعتمد ${bare(p.total)}`; const c = B.setFund(S.conf, B.CARF, X.now, p.total), l = p.total ? B.shortfall(c, B.run(c, X.recs, X.now, X.mv), X.now, B.CARF, p.use) : null; $('#p-lack').hidden = !l; $('#p-lack').innerHTML = l ? lackText(l, true) + ' زد المبلغ، أو ضع رصيدًا افتتاحيًا، أو أودع في الصندوق قبله.' : ''; };
+            D.oninput = (e) => { const { car, u } = e.target.dataset; if (!car) return; const v = B.money(e.target.value); if (v === null) return; es[car] = { ...es[car] }; if (v) es[car][u] = v; else delete es[car][u]; if (!Object.keys(es[car]).length) delete es[car]; paint(); };
+            $('#p-own').onclick = () => openFund(B.CARF); paint();
+        };
+        // المستحق لفرد: تفصيله وتعويضه عند صاحب الميزانية، وقراءته عند الفرد نفسه
+        const openPerson = (p) => {
+            if (!boss() && p !== me) return; const d = X.due[p] || { total: 0, rows: [] }, open_ = d.rows.filter(q => q.rest), hist = {}; d.rows.forEach(q => q.by.forEach(s => (hist[s.d] = hist[s.d] || []).push({ ...s, q }))); const days_ = Object.keys(hist).sort().reverse();
+            const label = (q) => q.r ? `${esc(recName(q.r))}<small>${date(num(q.r.d), 1)}${q.r.car ? ' · ' + esc(carName(q.r.car)) : ''}${q.r.n ? ' · ' + esc(q.r.n) : ''}${q.paid && q.rest ? ` · ${q.rest > 0 ? `زاد بعد تعويضه، والمعوَّض ${$m(q.paid)}` : 'عُوِّض بأكثر منه'}` : ''}</small>` : 'مصروف حُذف بعد تعويضه<small>يُخصم من القادم</small>';
+            sheet(boss() ? esc(pName(p)) : 'لك', `<p class="big2">${$m(d.total)} <small>ريال</small></p>${open_.length ? `<div class="rows">${open_.map(q => boss() ? `<label class="row" style="cursor:pointer"><input type="checkbox" data-pay="${q.id}" checked style="width:24px;height:24px;accent-color:var(--accent);flex:none"><span class="t">${label(q)}</span><span class="m">${$m(q.rest)}</span></label>` : `<div class="row"><span class="t">${label(q)}</span><span class="m">${$m(q.rest)}</span></div>`).join('')}</div>` : '<p class="soft">لا شيء ينتظر التعويض.</p>'}
+                ${days_.length ? `<h3>ما عُوِّض عنه</h3>${days_.map(t => `<div class="dayh"><span>${date(num(t), 1)}</span><span>${$m(hist[t].reduce((s, x) => s + x.a, 0))}</span></div><div class="rows">${hist[t].map(x => `<div class="row"><span class="t">${x.q.r ? esc(recName(x.q.r)) + `<small>${date(num(x.q.r.d), 1)}</small>` : 'مصروف محذوف'}</span><span class="m">${$m(x.a)}</span></div>`).join('')}</div>${boss() ? `<button type="button" class="link" data-back="${t}">تراجع عن تعويض هذا اليوم</button>` : ''}`).join('')}` : ''}`, boss() && open_.length ? () => {
+                const ids = $$('[data-pay]:checked', D).map(e => e.dataset.pay); if (!ids.length) return 'اختر ما عوّضته عنه'; const t = open_.filter(q => ids.includes(q.id)).reduce((s, q) => s + q.rest, 0); commit(s => B.settle(s, p, ids, iso(today)), t < 0 ? `أعاد ${pName(p)} ${mstr(-t)}` : `عُوِّض ${pName(p)}: ${mstr(t)}`);
+            } : null, boss() && open_.length ? '<div class="foot"><button class="btn go" id="p-sum"></button></div>' : '');
+            const sum = () => { const ids = $$('[data-pay]:checked', D).map(e => e.dataset.pay), t = open_.filter(q => ids.includes(q.id)).reduce((s, q) => s + q.rest, 0); $('#p-sum').textContent = t < 0 ? `أعاد الزيادة: ${bare(-t)} ريال` : `عوّضته: ${bare(t)} ريال`; };
+            if ($('#p-sum')) { D.onchange = () => { if ($('#p-sum')) sum(); }; sum(); } $$('[data-back]', D).forEach(b => { b.onclick = () => { const ids = hist[b.dataset.back].map(x => x.id); D.close(); commit(s => drop1(s, 's', ids), 'أُلغي التعويض، وعاد المبلغ مستحقًا'); }; });
+        };
+        const openMan = (id) => {
+            const c = id && S.conf.ppl[id]; sheet(c ? 'تعديل الاسم' : 'فرد جديد', field('name', 'الاسم', c?.n || '', 'maxlength="40"'), () => { const n = V('name').trim(); if (!n) return 'اكتب الاسم'; if (B.people(S.conf).some(x => x.id !== id && norm(x.n) === norm(n))) return 'هذا الاسم لفرد آخر'; setConf(q => { q.ppl[id || newId()] = { n, i: c?.i ?? Math.max(0, ...B.people(q, true).map(x => x.i || 0)) + 1 }; return q; }, c ? 'حُفظ الاسم' : 'أُضيف. يفتح الصفحة في جواله ويختار اسمه'); }, `<div class="foot">${c ? '<button type="button" class="btn" id="del">إزالة</button>' : ''}<button class="btn go">حفظ</button></div>`);
+            if (c) $('#del').onclick = () => { D.close(); setConf(q => { q.ppl[id] = X.recs.some(r => r.w === id) || X.sets.some(s => s.p === id) ? { ...q.ppl[id], h: 1 } : { x: 1 }; return q; }, 'أُزيل. وما سجله ومستحقه باقيان'); };
+        };
+        let prompt_ = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt_ = e; });
+        const openInstall = async () => {
+            if (prompt_) { const e = prompt_; prompt_ = null; e.prompt(); return; }
+            const ios = `<h3>الآيفون</h3><ol class="steps"><li>افتح هذه الصفحة في Safari وسجّل الدخول.</li><li>اضغط زر المشاركة (مربع فيه سهم إلى أعلى).</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li><li>افتح التطبيق من أيقونته، وسجّل الدخول فيه مرة واحدة، ثم اختر اسمك.</li></ol>`, droid = `<h3>الأندرويد</h3><ol class="steps"><li>افتح هذه الصفحة في Chrome وسجّل الدخول.</li><li>اضغط النقاط الثلاث في الأعلى.</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «تثبيت».</li></ol>`;
+            sheet('ثبّت التطبيق', /android/i.test(navigator.userAgent) ? droid + ios : ios + droid, null, '');
+        };
         const openPaste = () => {
             sheet('لصق نص الإعداد', `<p class="soft">يضيف السيارات والبنود والفئات دفعة واحدة، ولا يكرر الموجود.</p><textarea class="inp" id="f-t" rows="9" aria-label="نص الإعداد" placeholder="يوم الراتب: …&#10;سيارة: …&#10;جوال: …"></textarea>`, () => {
                 const t = V('t'); if (!t.trim()) return 'الصق النص أولًا'; const r = B.setup(S.conf, t, today), names = (l) => l.map(([a, b]) => esc(b && b !== a ? `${a}: ${b}` : a)).join('، '); if (!r.add.length && !r.same.length) return 'لم يُفهم شيء من هذا النص';
@@ -524,51 +759,100 @@
             $('#file')?.remove(); const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.id = 'file'; f.hidden = true; document.body.append(f);
             f.onchange = async () => {
                 let x = null; try { x = B.unpack(await f.files[0].text()); } catch (e) { } f.remove(); if (!x) return toast('هذا الملف ليس نسخة من هذه الصفحة');
-                const n = B.join(S, x, false).n, w = B.join(S, x, true).n, new_ = (q) => [[q.exp, 'المصاريف'], [q.bills, 'البنود'], [q.cars, 'السيارات'], [q.cats, 'تعديلات الفئات']].filter(t => t[0]).map(t => `${t[1]}: ${t[0]}`).concat(q.set ? ['يوم الراتب والميزانية'] : []);
+                const n = B.join(S, x, false).n, w = B.join(S, x, true).n, new_ = (q) => [[q.exp, 'المصاريف'], [q.bills, 'البنود'], [q.cars, 'السيارات'], [q.cats, 'تعديلات الفئات'], [q.ppl, 'الأفراد'], [q.sav, 'الصناديق'], [q.more, 'حركة الصناديق والتعويض']].filter(t => t[0]).map(t => `${t[1]}: ${t[0]}`).concat(q.set ? ['يوم الراتب والميزانية'] : []);
                 sheet('استيراد نسخة', `<p><b>سيُضاف:</b> ${new_(n).join('، ') || 'لا شيء، فكل ما فيها موجود'}.</p>${n.same ? `<p class="soft">موجود فلا يُكرر: ${n.same}. ويبقى كما هو عندك.</p>` : ''}${x.bad ? `<p class="soft">في الملف ما لا يصلح، فتُرك: ${x.bad}.</p>` : ''}${n.gone ? `<label class="chk"><input type="checkbox" id="f-rev"><span>أعد أيضًا ما حذفته بعد هذه النسخة (${n.gone})</span></label>` : ''}`, () => { const rev = on('rev'); if (!commit(s => B.join(s, x, rev).state, 'أُضيفت النسخة')) toastLater('لا جديد في هذه النسخة'); }, `<div class="foot"><button class="btn go">${new_(w).length ? 'أضف' : 'تم'}</button></div>`);
             };
             f.click();
         };
 
         /* ------------------------------ الضغط ------------------------------ */
+        // ما يفعله الفرد. وغيره لصاحب الميزانية، ولو وُجد زره
+        const OPEN = ['add', 'edit', 'pay', 'paid', 'wide', 'tab', 'month', 'goto', 'year', 'only', 'person', 'recat', 'moves', 'install', 'switch', 'look'];
         const acts = {
+            person: (e) => openPerson(e.p), recat: (e) => openMoveCat(e.id), moves: (e) => openMoves(e.f), install: openInstall, switch: () => { asking = true; gatePick = ''; render(); scrollTo(0, 0); }, look: () => { window.budgetTheme(); render(); }, seen: () => { markSeen(); render(); },
+            man: (e) => openMan(e.id), newpin: () => openPin(), fund: (e) => openFund(e.f), plan: openPlan, shift: openShift, unmove: (e) => openUnmove(e.id),
+            orderf: (e) => setConf(c => { const l = B.fundList(c), i = l.findIndex(x => x.id === e.k), j = i + +e.v; if (!l[j]) return null; [l[i], l[j]] = [l[j], l[i]]; l.forEach((x, n) => { if (x.i !== (n + 1) * 10) c.sav[x.id] = { ...c.sav[x.id], i: (n + 1) * 10 }; }); return c; }),
             add: (e) => openRec(null, { k: e.k, car: e.car }), edit: (e) => openRec(e.id), pay: (e) => openPay(+e.i), paid: (e) => paid(+e.i), wide: () => { wide = !wide; render(); }, calc: openCalc, bud: openBudget, start: (e) => openStart(+e.i), payday: openPayday, rollset: openRoll, car: (e) => openCar(e.id), cat: (e) => openCat(e.k, e.z || ''), bill: (e) => openBill(e.id), paste: openPaste, open: pick,
             newbill: (e) => openBill(null, { g: e.g, car: e.car, n: e.n }), started: () => { own.set('budget_start', '1'); render(); }, roll: (e) => setConf(c => B.setRoll(c, X.now, e.v === '1'), 'حُفظ الاختيار'),
             first: () => { const d = +$('#s-d').value; if (!d) return toast('اختر يوم الراتب'); setConf(c => B.setPay(c, d, today)); $('#s-b')?.focus(); },
             bud0: () => { const a = B.money($('#s-b').value); if (!a) return toast(a === null ? BADM : 'اكتب المبلغ'); setConf(c => B.setBudget(c, X.now, a), 'حُفظت الميزانية'); },
             lack: () => { const l = [...new Set(X.m.lack.map(x => x.b))].map(b => S.conf.bills[b].g); open(l.some(g => KIND8.includes(g)) ? 'bills' : l.includes('season') ? 'year' : 'cars'); },
-            tab: (e) => open(e.v, e.to), month: (e) => { seen = view().i + +e.v; q = only = ''; render(); }, goto: (e) => { seen = +e.i; q = only = ''; open('month'); }, year: (e) => { Y += +e.v; render(); }, only: (e) => { only = only === e.k ? '' : e.k; q = ''; render(); $('#log').scrollIntoView({ block: 'start' }); scrollBy(0, -110); },
+            tab: (e) => open(e.v, e.to), month: (e) => { seen = view().i + +e.v; q = only = by = ''; render(); }, goto: (e) => { seen = +e.i; q = only = by = ''; open('month'); }, year: (e) => { Y += +e.v; render(); }, only: (e) => { only = only === e.k ? '' : e.k; q = ''; render(); $('#log').scrollIntoView({ block: 'start' }); scrollBy(0, -110); },
             order: (e) => setConf(c => { const l = B.catList(c, B.isCarCat(c, e.k) ? 'car' : '', true), i = l.findIndex(x => x.id === e.k), j = i + +e.v; if (!l[j]) return null; [l[i], l[j]] = [l[j], l[i]]; l.forEach((x, n) => { if (x.i !== (n + 1) * 10) c.cats[x.id] = { ...c.cats[x.id], i: (n + 1) * 10 }; }); return c; }),
-            export: () => give(B.pack(S, new Date().toISOString()), 'application/json', `budget-backup-${iso(todayNum())}.json`), csv: () => give(B.csv(S.conf, X.recs), 'text/csv;charset=utf-8', `budget-${iso(todayNum())}.csv`)
+            export: () => give(B.pack(S, new Date().toISOString()), 'application/json', `budget-backup-${iso(todayNum())}.json`), csv: () => give(B.csv(S.conf, X.recs, X.mv), 'text/csv;charset=utf-8', `budget-${iso(todayNum())}.csv`)
         };
-        document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b && !b.disabled) return void acts[b.dataset.do](b.dataset); const t = e.target.closest('[data-tab]'); if (t) { seen = null; q = only = ''; open(t.dataset.tab); } });
+        document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) return void (!b.disabled && me && (boss() || OPEN.includes(b.dataset.do)) && acts[b.dataset.do](b.dataset)); const t = e.target.closest('[data-tab]'); if (t) { seen = null; q = only = by = ''; open(t.dataset.tab); } });
         document.addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value; drawLog(); } });
-        document.addEventListener('change', (e) => { if (e.target.id === 'only') { only = e.target.value; drawLog(); } if (e.target.id === 'hideBox') setHide(e.target.checked); });
+        document.addEventListener('change', (e) => { if (e.target.id === 'only') { only = e.target.value; drawLog(); } if (e.target.id === 'by') { by = e.target.value; drawLog(); } const t = e.target.dataset?.tick; if (t && boss()) setConf(c => { const f = c.sav[t] = { ...c.sav[t] }, m = { ...f.tk }; if (e.target.checked) m[key(X.now)] = 1; else delete m[key(X.now)]; f.tk = m; return c; }); if (e.target.id === 'hideBox') setHide(e.target.checked); });
         const setHide = (v) => { own.set('budget_hide', v ? '1' : null); $('#toast').hidden = true; render(); };
         $('#hide').onclick = () => setHide(!hidden()); $('#theme').onclick = () => window.budgetTheme();
 
+        /* ------------------------------ من أنت؟ والرمز ------------------------------ */
+        const hex = (b) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''), ROUNDS = 200000;
+        const mix = async (pin, salt, n) => hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new Uint8Array(salt.match(/../g).map(h => parseInt(h, 16))), iterations: n }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']), 256));
+        const seal = async (pin) => { const salt = hex(crypto.getRandomValues(new Uint8Array(16))); return `${ROUNDS}.${salt}.${await mix(pin, salt, ROUNDS)}`; };
+        const right = async (pin) => { const [n, salt, h] = S.conf.pin.split('.'); return await mix(pin, salt, +n) === h; };
+        const pinOf = (id) => B.digits($(id)?.value).replace(/\D/g, ''), okPin = (p) => /^\d{4,6}$/.test(p), pinBox = (id, ph) => `<input class="inp pin" id="${id}" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="${ph}" aria-label="${ph}">`;
+        const keepPin = async (p) => { const v = await seal(p); own.set(PASS, B.hash(v)); own.set(WHO, 'owner'); asking = false; setConf(c => { c.pin = v; return c; }) || render(); };
+        const tries_ = () => { try { const t = JSON.parse(own.get(TRIES)); return { n: t.n || 0, t: t.t || 0 }; } catch (e) { return { n: 0, t: 0 }; } }, waitFor = () => Math.ceil(Math.min(60000, tries_().t - Date.now()) / 1000);
+        let gatePick = '', gateSig = '', gateClock = 0;
+        function gate() {
+            const H = document.documentElement, G = $('#gate'); if (me && !asking && !H.classList.contains('sign-in')) { if ('gate' in H.dataset) { delete H.dataset.gate; G.innerHTML = ''; gateSig = ''; } return; }
+            H.dataset.gate = ''; const st = pills.conf?.dataset.state || P.dataset.state || 'wait', ps = B.people(S.conf), mode = H.classList.contains('sign-in') ? 'login' : S.conf.pin ? (gatePick === 'owner' || !ps.length ? 'pin' : 'who') : st === 'ok' || gateSig.startsWith('set') ? 'set' : 'wait';
+            const sig = mode + (mode === 'who' ? JSON.stringify(ps) + asking : mode === 'wait' ? st : ''); if (sig === gateSig) return; gateSig = sig; const head = (t, p) => `<img src="budget-icon.png" alt=""><h1>${t}</h1>${p ? `<p class="soft">${p}</p>` : ''}`, bad = '<p class="bad" id="g-bad" role="alert" hidden></p>', back = asking && me ? '<button type="button" class="link" data-g="back">رجوع</button>' : '';
+            if (mode === 'login') G.innerHTML = `${head('ميزانية الشهر', 'سجّل الدخول بحساب الموقع، مرة واحدة في هذا الجهاز.')}<form novalidate><input class="inp" id="g-mail" type="email" dir="ltr" autocomplete="username" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني"><input class="inp" id="g-key" type="password" dir="ltr" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور">${bad}<button class="btn go">دخول</button></form>`;
+            if (mode === 'wait') G.innerHTML = head('ميزانية الشهر', st === 'off' || st === 'login' ? 'تعذر الاتصال. أول فتح في هذا الجهاز يحتاج إنترنت، والمحاولة مستمرة.' : 'يتصل بالحساب…');
+            if (mode === 'set') G.innerHTML = `${head('ضع رمز صاحب الميزانية', 'لصاحب الميزانية وحده: من 4 إلى 6 أرقام. به تُفتح الميزانية والمتبقي في أي جهاز، فاحفظه ولا تعطه غيرك.')}<form novalidate>${pinBox('g-a', 'الرمز')}${pinBox('g-b', 'الرمز مرة أخرى')}${bad}<button class="btn go">حفظ الرمز</button></form>`;
+            if (mode === 'who') G.innerHTML = `${head('من أنت؟', 'اختر مرة واحدة، ويُحفظ في هذا الجهاز.')}${ps.map(p => `<button type="button" class="btn" data-g="${p.id}">${esc(p.n)}</button>`).join('')}<button type="button" class="btn" data-g="owner">صاحب الميزانية</button>${back}`;
+            if (mode === 'pin') G.innerHTML = `${head('صاحب الميزانية', ps.length ? 'اكتب الرمز.' : 'اكتب الرمز. والفرد يختار اسمه هنا بعد أن يضيفه صاحب الميزانية من Settings.')}<form novalidate>${pinBox('g-p', 'الرمز')}${bad}<button class="btn go">دخول</button></form>${ps.length ? '<button type="button" class="link" data-g="list">لست صاحب الميزانية</button>' : back}`;
+            clearInterval(gateClock); if (mode === 'pin') { gateClock = setInterval(lockView, 500); lockView(); } $('input', G)?.focus({ preventScroll: true });
+        }
+        const gateBad = (t) => { const e = $('#g-bad'); if (e) { e.textContent = t; e.hidden = !t; } };
+        function lockView() { const s = waitFor(), b = $('#gate .go'); if (!b || !$('#g-p')) return clearInterval(gateClock); if (s > 0) { b.disabled = true; gateBad(`خمس محاولات خاطئة. انتظر ${s} ثانية.`); } else if (b.disabled && !b.dataset.busy) { b.disabled = false; gateBad(''); } }
+        $('#gate').addEventListener('click', (e) => {
+            const g = e.target.closest('[data-g]')?.dataset.g; if (!g) return; if (g === 'back') { asking = false; gatePick = ''; } else if (g === 'list') gatePick = ''; else if (g === 'owner') { if (boss()) asking = false; else gatePick = 'owner'; } else { own.set(WHO, g); own.set(PASS, null); asking = false; gatePick = ''; tab = 'month'; } render();
+        });
+        $('#gate').addEventListener('submit', async (e) => {
+            e.preventDefault(); const b = $('#gate .go'); if (b.disabled) return; gateBad(''); const hold = (v) => { b.disabled = v; if (v) b.dataset.busy = 1; else delete b.dataset.busy; };
+            try {
+                if ($('#g-mail')) { hold(true); try { await window.budgetEnter($('#g-mail').value.trim(), $('#g-key').value); } catch (x) { hold(false); gateBad(/credential|password|user-not|invalid-email/.test(x.code || '') ? 'البريد أو كلمة المرور غير صحيحة.' : 'تعذر الاتصال. حاول مرة أخرى.'); } return; }
+                if ($('#g-a')) { const p = pinOf('#g-a'); if (!okPin(p)) return gateBad('الرمز من 4 إلى 6 أرقام'); if (p !== pinOf('#g-b')) return gateBad('الرمزان غير متطابقين'); hold(true); return await keepPin(p); }
+                const p = pinOf('#g-p'); if (!okPin(p)) return gateBad('الرمز من 4 إلى 6 أرقام'); hold(true); const ok = await right(p); hold(false);
+                if (ok) { own.set(TRIES, null); own.set(PASS, B.hash(S.conf.pin)); own.set(WHO, 'owner'); asking = false; gatePick = ''; return render(); }
+                const n = tries_().n + 1; own.set(TRIES, JSON.stringify(n >= 5 ? { n: 0, t: Date.now() + 60000 } : { n, t: 0 })); $('#g-p').value = ''; gateBad(n >= 5 ? '' : `الرمز غير صحيح. ${many(5 - n, 'بقيت محاولة واحدة', 'بقيت محاولتان', 'محاولات باقية', '', '')}`); lockView();
+            } catch (x) { hold(false); gateBad('تعذر الحفظ في هذا المتصفح. افتح الصفحة في Safari أو Chrome.'); }
+        });
+        addEventListener('budget:login', () => { gateSig = ''; render(); });
+        const openPin = () => { sheet('تغيير الرمز', `<p class="soft">يتغير في كل الأجهزة. والجهاز الآخر لصاحب الميزانية يطلب الرمز الجديد مرة.</p>${pinBox('f-pa', 'الرمز الجديد')}${pinBox('f-pb', 'الرمز مرة أخرى')}`, () => { const p = pinOf('#f-pa'); if (!okPin(p)) return 'الرمز من 4 إلى 6 أرقام'; if (p !== pinOf('#f-pb')) return 'الرمزان غير متطابقين'; keepPin(p).then(() => toast('تغيّر الرمز')); }); };
+
         /* ------------------------------ البداية، والمزامنة ------------------------------ */
-        const tick = () => { const n = todayNum(); if (n !== today && !D.open) { today = n; render(); } };
+        const tick = () => { const n = todayNum(); if (n !== today && !D.open) { today = n; render(); } }; let hid = 0;
         const route = () => { const h = location.hash.slice(1); if (TABS.includes(h)) tab = h; render(); };
-        addEventListener('hashchange', route); route(); setInterval(() => { if (!document.hidden) tick(); }, 30000);
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
-        addEventListener('storage', (e) => { if (!/^budget_(20\d\d_)?v1$/.test(e.key || '')) return; if (D.open) stale = true; else { S = load(); render(); } });
+        addEventListener('hashchange', route); if (window.budgetEnter) gateSig = '';
+        const P = $('#sync'), pills = {}; route(); setInterval(() => { if (!document.hidden) tick(); }, 30000);
+        // والتطبيق المثبت إن تُرك نصف ساعة ثم فُتح عاد إلى شاشة التسجيل
+        document.addEventListener('visibilitychange', () => { if (document.hidden) { hid = Date.now(); return; } tick(); if (APP && me && X?.on && hid && Date.now() - hid > 18e5 && !D.open) openRec(); });
+        addEventListener('storage', (e) => { if (e.key === WHO || e.key === PASS) return render(); if (!/^budget_(20\d\d_)?v2$/.test(e.key || '')) return; if (D.open) stale = true; else { S = load(); render(); } });
 
         // الإعداد في مستند، وكل سنة في مستند. ولكل منها حاله، ويظهر أسوؤها
-        const pills = {}, LEVEL = ['ok', 'wait', 'off', 'login'], P = $('#sync');
-        const showSync = () => { const w = Object.values(pills).sort((a, b) => LEVEL.indexOf(b.dataset.state) - LEVEL.indexOf(a.dataset.state))[0]; if (!w?.dataset.state) return; P.dataset.state = w.dataset.state; P.textContent = w.textContent.split(' · ')[0]; P.title = w.title; P.style.color = w.style.color; if (w.hasAttribute('href')) P.setAttribute('href', w.getAttribute('href')); else P.removeAttribute('href'); };
+        const LEVEL = ['ok', 'wait', 'off', 'login'];
+        const showSync = () => { if (!me || asking) gate(); else { drawLog(); if (own.get(SEEN) === null) drawNews(); } const w = Object.values(pills).sort((a, b) => LEVEL.indexOf(b.dataset.state) - LEVEL.indexOf(a.dataset.state))[0]; if (!w?.dataset.state) return; P.dataset.state = w.dataset.state; P.textContent = w.textContent.split(' · ')[0]; P.title = w.title; P.style.color = w.style.color; if (w.hasAttribute('href') && !APP) P.setAttribute('href', 'login.html?next=budget.html'); else P.removeAttribute('href'); };
         let startSync = null, tries = 0; const busy = () => D.open || document.activeElement?.matches?.('#q,#s-b,#s-d');
         const join = () => {
-            if (!startSync) return; const one = (k, o) => { if (link[k]) return; const el = pills[k] = document.createElement('a'); new MutationObserver(showSync).observe(el, { attributes: true }); link[k] = {}; link[k] = startSync({ ...o, busy, status: el }); };
+            if (!startSync) return; const one = (k, o) => { if (link[k]) return; const el = pills[k] = document.createElement('a'); new MutationObserver(showSync).observe(el, { attributes: true }); link[k] = {}; link[k] = startSync({ ...o, busy, status: el, encode: B.wrap, decode: B.unwrap }); };
             one('conf', { id: 'budget', localKey: KEY, metaKey: META, defaults: B.blank(), savedAt: +own.get(AT) || 0, read: () => S.conf, write: (d) => { S.conf = B.clean(d); put(KEY, S.conf); Object.keys(S.conf.ys).forEach(y => { S.years[y] = S.years[y] || B.blankYear(); }); render(); join(); } });
             Object.keys(S.years).forEach(y => one(y, { id: 'budget-' + y, localKey: yKey(y), metaKey: yMeta(y), defaults: B.blankYear(), savedAt: +own.get(yAt(y)) || 0, read: () => S.years[y] || B.blankYear(), write: (d) => { S.years[y] = B.cleanYear(d); put(yKey(y), S.years[y]); render(); } }));
         };
         const connect = async () => {
             if (startSync) return;
             try { ({ startSync } = await import('./site-sync.js' + (tries ? '?r=' + tries : ''))); join(); }
-            catch (e) { tries++; P.dataset.state = 'off'; P.textContent = 'غير متزامن'; P.title = 'محفوظ في هذا الجهاز فقط'; P.style.color = '#b45309'; }
+            catch (e) { tries++; P.dataset.state = 'off'; P.textContent = 'غير متزامن'; P.title = 'محفوظ في هذا الجهاز فقط'; P.style.color = '#b45309'; if (!me) gate(); }
         };
+        if (late) { const j = B.join(S, late, false).state; if (!B.eq(j, S)) save(S, j); }
         connect(); addEventListener('online', connect);
+
+        // يعمل بلا إنترنت. والنطاق هذه الصفحة وحدها
+        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('budget-sw.js', { scope: 'budget.html' }).catch(() => {});
     })();
     </script>
 </body>

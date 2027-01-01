@@ -129,10 +129,14 @@
         const errorMsg = document.getElementById('error-msg');
         const errorText = document.getElementById('error-text');
 
+        // إلى أين بعد الدخول؟ الرئيسية، إلا إن طلبت صفحة من الموقع نفسه العودة إليها (?next=budget.html). واسم الملف وحده يُقبل، فلا يُوجَّه أحد إلى موقع آخر
+        const next = new URLSearchParams(location.search).get('next') || '';
+        const home = /^[a-z0-9][a-z0-9-]*\.html$/i.test(next) && next.toLowerCase() !== 'login.html' ? next : 'index.html';
+
         // التحقق مما إذا كان المستخدم مسجلاً بالفعل لترحيله للرئيسية
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                window.location.href = "index.html"; // توجيه لصفحة السفر بعد الدخول الناجح
+                window.location.href = home;
             }
         });
 
