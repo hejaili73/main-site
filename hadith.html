@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hadith | hejaili.com</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fdfbf6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&text=%EF%B7%BA&display=swap" rel="stylesheet"><!-- لرمز ﷺ وحده، فليس في الخطين -->
+    <style>
+        :root { --page: #f4efe6; --surface: #fdfbf6; --alt: #f9f5ec; --ink: #3f3a33; --strong: #2c2823; --soft: #645d53; --border: #e7e0d3; --edge: #d8cfbe; --hd: #1f5560; --hd-bg: #e1eef0; --hd-bd: #bcd6da; --ok: #1f6b45; --ok-bg: #e3f1e7; --ok-bd: #bcdcc6; --mid: #7a5410; --mid-bg: #fbf1dc; --mid-bd: #ead29c; --bad: #a11919; --bad-bg: #fbe3e1; --bad-bd: #e9a9a4; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        [hidden] { display: none !important; }
+        body { font: 500 17px/1.7 'Tajawal', 'Inter', 'Amiri', sans-serif; background: var(--page); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+        button, input { font: inherit; color: inherit; } button { cursor: pointer; background: none; border: 0; text-align: inherit; } a { color: inherit; }
+        svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+        :focus-visible { outline: 2px solid var(--hd); outline-offset: 2px; }
+        mark { background: #f7e08f; color: inherit; border-radius: 4px; padding: 0 1px; }
+        .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px; }
+        nav { background: var(--surface); border-bottom: 1px solid var(--border); } nav > div { max-width: 860px; margin: 0 auto; padding: 0 16px; min-height: 48px; display: flex; align-items: center; }
+        .crumb { display: flex; align-items: center; gap: 8px; font: 600 14px 'Inter', 'Tajawal', sans-serif; color: var(--soft); white-space: nowrap; } .crumb a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-weight: 700; } .crumb a:hover { color: var(--hd); } .crumb svg { width: 16px; height: 16px; }
+        main { flex: 1; padding-bottom: 76px; overflow-anchor: none; }
+        header { padding: 14px 0 0; text-align: center; } h1 { font: 800 30px/1.3 'Inter', sans-serif; color: var(--strong); letter-spacing: -.02em; } header p { color: var(--soft); font-size: 16px; }
+        .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; border-bottom: 1px solid var(--edge); } .tabs::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
+        .tabs a { flex: 1 0 auto; text-align: center; padding: 0 12px; min-height: 46px; display: grid; place-items: center; font: 600 15px 'Inter', sans-serif; text-decoration: none; color: var(--soft); border-bottom: 3px solid transparent; } .tabs a[aria-current=page] { color: var(--hd); border-color: var(--hd); }
+        .top { position: sticky; top: 0; z-index: 20; background: var(--page); padding: 12px 0 6px; }
+        .find { position: relative; } .find > svg { position: absolute; top: 50%; right: 17px; transform: translateY(-50%); width: 23px; height: 23px; color: var(--hd); pointer-events: none; }
+        .find input { width: 100%; height: 62px; padding: 0 52px; border: 2px solid var(--hd-bd); border-radius: 18px; background: var(--surface); font-size: 21px; font-weight: 700; color: var(--strong); box-shadow: 0 2px 8px rgba(31, 85, 96, .1); }
+        .find input::placeholder { color: var(--soft); font-weight: 500; font-size: 18px; } .find input::-webkit-search-cancel-button { display: none; } .find input:focus { outline: none; border-color: var(--hd); box-shadow: 0 0 0 3px var(--hd-bd); }
+        .find button { position: absolute; left: 7px; top: 9px; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--soft); } .find button:hover { background: var(--alt); color: var(--hd); }
+        .chips { display: flex; gap: 6px; overflow-x: auto; padding: 9px 2px 3px; scrollbar-width: none; } .chips button, .pill { flex: none; min-height: 40px; padding: 0 13px; border-radius: 20px; border: 1px solid var(--edge); background: var(--surface); font-weight: 700; font-size: 15.5px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; } .chips button:hover, .pill:hover { border-color: var(--hd); } .chips button[aria-pressed=true] { background: var(--hd); border-color: var(--hd); color: #fff; } .chips button { padding: 0 11px; font-size: 15px; } .chips i { flex: none; width: 1px; background: var(--edge); margin: 7px 2px; }
+        #state { color: var(--soft); font-weight: 700; margin: 8px 2px 10px; } #state:empty { margin: 0; } #state b { color: var(--strong); }
+        h2 { font-size: 21px; font-weight: 800; color: var(--strong); line-height: 1.5; } .sec { margin: 26px 2px 10px; } .sec small { font-size: 15px; font-weight: 500; color: var(--soft); margin-inline-start: 8px; }
+        /* بطاقة الحديث */
+        .h { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 15px 20px 8px; margin-top: 12px; box-shadow: 0 1px 4px -1px rgba(80, 60, 30, .12); scroll-margin-top: 150px; }
+        .h.weak { border: 1.5px solid var(--bad-bd); border-inline-start: 6px solid var(--bad); }
+        .h .who { font-size: 17.5px; line-height: 1.75; color: var(--soft); } .h .who b { font-weight: 800; color: var(--hd); } .h .who a { text-decoration: none; } .h .who a:hover { text-decoration: underline; text-underline-offset: 4px; } .h .who span { font-family: 'Noto Naskh Arabic', 'Amiri', serif; }
+        .h .m { font: 500 23px/2 'Noto Naskh Arabic', 'Amiri', serif; color: var(--strong); text-wrap: pretty; overflow-wrap: break-word; margin-top: 3px; } .h .m .aya { color: #14523b; } .h.raw .m { font-size: 21px; }
+        .h .whole { color: var(--hd); font-weight: 700; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; }
+        .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin-top: 9px; } .g { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 15px; line-height: 1.5; border-radius: 10px; padding: 3px 11px; border: 1px solid var(--edge); background: var(--alt); color: var(--soft); } .g.k1 { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); } .g.k2 { background: var(--mid-bg); border-color: var(--mid-bd); color: var(--mid); } .g.k3 { background: var(--bad); border-color: var(--bad); color: #fff; } .g.ag { background: var(--hd-bg); border-color: var(--hd-bd); color: var(--hd); } .g svg { width: 15px; height: 15px; stroke-width: 2.6; }
+        .src { font-size: 16px; line-height: 1.8; color: var(--ink); margin-top: 6px; } .src a { font-weight: 700; color: var(--hd); text-decoration: none; padding: 4px 1px; } .src a:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .acts { display: flex; flex-wrap: wrap; gap: 2px; margin: 6px -8px 0; border-top: 1px solid var(--border); padding-top: 3px; } .acts button, .acts a { min-height: 44px; padding: 0 10px; border-radius: 12px; font-weight: 700; font-size: 15px; color: var(--soft); display: inline-flex; align-items: center; gap: 6px; text-decoration: none; } .acts :hover { background: var(--alt); color: var(--hd); } .acts [aria-pressed=true] { color: #a3680c; } .acts [aria-pressed=true] svg { fill: #f0c04a; } .acts svg { width: 18px; height: 18px; }
+        .tag { display: inline-block; font-weight: 800; font-size: 15px; color: #7a5410; background: #fbf1dc; border-radius: 9px; padding: 1px 10px; margin-bottom: 5px; }
+        .btn { width: 100%; min-height: 50px; margin-top: 14px; padding: 0 18px; border-radius: 15px; border: 1px solid var(--hd-bd); background: var(--hd-bg); color: var(--hd); font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; } .btn:hover { background: #d3e6e9; }
+        .note { background: var(--surface); border: 1px dashed var(--edge); border-radius: 18px; padding: 16px 18px; margin-top: 12px; } .note p + p { margin-top: 6px; } .note b { color: var(--strong); }
+        .topics { background: var(--hd-bg); border: 1px solid var(--hd-bd); border-radius: 18px; padding: 10px 16px; margin: 4px 0 12px; } .topics h2 { font-size: 17px; color: var(--hd); } .row { display: flex; align-items: baseline; gap: 10px; min-height: 46px; padding: 9px 4px; border-top: 1px solid var(--border); text-decoration: none; width: 100%; } .topics .row { border-color: var(--hd-bd); } .topics .row span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .row:first-of-type { border-top: 0; } .row:hover { color: var(--hd); } .row > span { flex: 1; min-width: 0; } .row small { color: var(--soft); font-size: 15px; white-space: nowrap; } .row b { font-weight: 800; color: var(--strong); }
+        .list { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 6px 18px; margin-top: 12px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; } .bk { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; text-decoration: none; display: block; } .bk:hover { border-color: var(--hd); box-shadow: 0 10px 20px -12px rgba(80, 60, 30, .4); } .bk b { display: block; font-size: 21px; font-weight: 800; color: var(--strong); } .bk small { color: var(--soft); font-size: 15px; display: block; line-height: 1.6; }
+        .words { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 18px 14px; margin-top: 12px; } .box h3 { font-size: 16.5px; font-weight: 800; color: var(--hd); } .box p { font: 500 18.5px/1.95 'Noto Naskh Arabic', 'Amiri', serif; } .box.ui p { font: 500 16.5px/1.8 'Tajawal', sans-serif; }
+        .sub { width: 100%; height: 50px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); padding: 0 16px; font-weight: 700; font-size: 17px; margin-top: 12px; } .pn { display: flex; gap: 10px; } .pn .btn { flex: 1; }
+        .path { font-weight: 700; color: var(--soft); font-size: 16px; margin: 12px 2px 0; } .path + .sec { margin-top: 8px; } .path a { color: var(--hd); text-decoration: none; display: inline-block; padding: 6px 0; } .path a:hover { text-decoration: underline; text-underline-offset: 4px; }
+        footer { text-align: center; padding: 18px 16px 24px; color: var(--soft); font-size: 15px; } .link { min-height: 44px; padding: 0 8px; color: var(--hd); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+        dialog { border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); margin: auto; padding: 20px 22px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); } dialog::backdrop { background: rgba(44, 40, 35, .55); } dialog h3 { font-weight: 800; color: var(--strong); margin-top: 16px; font-size: 18px; } dialog li { margin: 4px 20px 0 0; } .dh { display: flex; align-items: center; justify-content: space-between; } .dh button { width: 44px; height: 44px; display: grid; place-items: center; }
+        #toast { position: fixed; inset-inline: 0; bottom: calc(26px + env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; z-index: 60; } #toast p { background: var(--strong); color: #fff; padding: 11px 20px; border-radius: 16px; font-weight: 700; }
+        .bar { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; margin: 4px 2px 0; } .bar i { display: block; height: 100%; background: var(--hd); transition: width .3s; }
+        @media (max-width: 560px) { header { padding-top: 8px; } h1 { font-size: 25px; } header p { display: none; } .tabs { margin-top: 2px; } .tabs { gap: 0; } .tabs a { padding: 0 6px; font-size: 14px; } .top { padding-top: 9px; } .find input { height: 56px; font-size: 19px; } .find input::placeholder { font-size: 17px; } .find button { top: 6px; } .h { padding: 13px 15px 6px; border-radius: 18px; } .h .m { font-size: 21.5px; line-height: 1.95; } .acts { justify-content: space-between; flex-wrap: nowrap; } .acts [data-link] span { display: none; } .acts button, .acts a { padding: 0 5px; font-size: 14px; gap: 4px; } .grid { grid-template-columns: 1fr 1fr; gap: 10px; } .bk { padding: 14px; } .bk b { font-size: 18.5px; } .list { padding: 4px 14px; } }
+        @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+        @media print { nav, .tabs, .top, .acts, footer, .btn, .chips { display: none !important; } body { background: #fff; } .h { break-inside: avoid; box-shadow: none; } }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.500L12 5l8 6.500M6.500 10v9h11v-9"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 8.500V6a1.500 1.500 0 0 0-1.500-1.500H6A1.500 1.500 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4.500l2.300 4.800 5.200.7-3.800 3.600.9 5.200L12 16.300l-4.600 2.500.9-5.200L4.500 10l5.200-.7z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l2.800-2.800a4 4 0 0 0-5.700-5.700L11.500 6.800M14 10a4 4 0 0 0-5.700 0l-2.800 2.800a4 4 0 0 0 5.700 5.700l1.300-1.300"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M14.500 6L8.500 12l6 6"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M7 4.500h10v15l-5-4-5 4z"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="M5.500 12.500l4 4 9-9.500"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><path d="M12 6v7.500M12 17.500v.1"/></symbol>
+    </svg>
+    <nav><div dir="ltr"><div class="crumb" lang="en" id="breadcrumb"><a href="index.html" title="العودة للمستودع الرئيسي"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a><span aria-hidden="true">›</span><a href="islamic.html">Islamic</a><span aria-hidden="true">›</span><span>Hadith</span></div></div></nav>
+    <main>
+        <div class="wrap"><header><h1 lang="en">Hadith</h1><p>اكتب ما تذكره من الحديث، كيفما كتبته</p></header>
+            <div class="tabs" id="tabs" role="navigation" lang="en" dir="ltr"></div></div>
+        <div class="top" id="top"><div class="wrap">
+            <form class="find" id="form" role="search"><svg aria-hidden="true"><use href="#i-find"/></svg><input type="search" id="q" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="كلمات من الحديث أو رقمه" aria-label="ابحث في الحديث" autofocus><button type="button" id="clear" aria-label="مسح" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button></form>
+            <div class="chips" id="chips" role="group" aria-label="تصفية النتائج"></div>
+        </div></div>
+        <div class="wrap"><p id="state" role="status"></p><div id="out"></div></div>
+    </main>
+    <footer><button class="link" type="button" data-about>عن هذه الصفحة</button></footer>
+    <dialog id="dlg" aria-label="نافذة"></dialog>
+    <div id="toast" role="status"></div>
+
+    <!-- الكتب وملفاتها في hadith-books.json، ويكتبه tools/hadith-build.js. فإذا أُضيف كتاب ظهر هنا بلا تعديل في هذه الصفحة.
+         وهذه الصفحة بلا auth-guard.js كي تفتح دون إنترنت، ولا بيانات شخصية فيها. والبحث في hadith-search.js -->
+    <script src="hadith-search.js"></script>
+    <script>
+    'use strict';
+    {
+        const $ = (i) => document.getElementById(i), H = window.HADITH, esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const icon = (n) => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`, tally = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 > 2 && n % 100 < 11 ? `${num(n)} ${few}` : `${num(n)} ${many}`, num = (n) => n.toLocaleString('en-US'), hads = (n) => tally(n, 'حديث واحد', 'حديثان', 'أحاديث', 'حديثًا');
+        const LS = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+        let tt = 0; const toast = (m) => { $('toast').innerHTML = `<p>${esc(m)}</p>`; clearTimeout(tt); tt = setTimeout(() => { $('toast').innerHTML = ''; }, 2400); };
+        const nm = (b) => b.ar.replace(/^أبي /, 'أبو ');
+
+        /* ------------------------------ المحرك: في الخلفية، أو في الصفحة إن تعذر ------------------------------ */
+        let call; try {
+            const W = new Worker('hadith-search.js'), wait = new Map(); let n = 0, dead = false, local = null;
+            const here = () => local || (local = H.create()); W.onmessage = (e) => { const p = wait.get(e.data.n); wait.delete(e.data.n); if (p) e.data.x ? p.no(new Error(e.data.x)) : p.ok(e.data.r); };
+            W.onerror = () => { dead = true; for (const p of wait.values()) try { p.ok(here()[p.f](...p.a)); } catch (x) { p.no(x); } wait.clear(); };
+            call = (f, ...a) => dead ? Promise.resolve(here()[f](...a)) : new Promise((ok, no) => { wait.set(++n, { ok, no, f, a }); W.postMessage({ n, f, a }); });
+        } catch (e) { const E = H.create(); call = async (f, ...a) => E[f](...a); }
+
+        /* ------------------------------ التحميل ------------------------------ */
+        let META = null, BK = {}, FAM = []; const ready = new Set(), files = new Map(), V = () => '?v=' + META.v; let trouble = false;
+        const fetchOk = async (u, tries = 2) => { for (let i = 0; ; i++) try { const r = await fetch(u); if (!r.ok) throw new Error(u); return r; } catch (e) { if (i >= tries) throw e; await new Promise(r => setTimeout(r, 900 * (i + 1))); } };
+        const load = async () => {
+            trouble = false; if (!META) { META = await (await fetchOk('hadith-books.json')).json(); META.books.forEach(b => { BK[b.k] = b; let n = 0; b.parts = b.show.map(([f, c]) => [f, n, n += c]); }); await call('books', META); chips(); fetchOk('hadith-famous.json' + V()).then(r => r.json()).then(async f => { FAM = f; await call('names', f); again(); }).catch(() => { }); }
+            const text = (f) => fetchOk(f + V()).then(r => r.text()), whole = (b) => Promise.all(b.find.map(text)).then(x => x.join('')), first = META.books.filter(b => b.sahih), rest = META.books.filter(b => !b.sahih), put = async (b) => { if (ready.has(b.k)) return; await call('add', b.k, await b.wait); ready.add(b.k); progress(); again(); };
+            // الصحيحان أولًا، فيبدأ البحث فيهما قبل أن يكتمل الباقي
+            first.forEach(b => { b.wait = whole(b); b.wait.catch(() => { }); }); for (const b of first) await put(b);
+            const g = text(META.groups); rest.forEach(b => { b.wait = whole(b); b.wait.catch(() => { }); }); for (const b of rest) await put(b); await call('groups', await g); ready.add('*'); progress(); again(); offline();
+        };
+        const start = () => load().catch(() => { trouble = true; progress(); });
+        const progress = () => { if (view.tab === 'search' || !META) paintState(); };
+        // نص العرض المشكول: يُحمّل ملف الحديث عند الحاجة إليه
+        const file = (f) => files.get(f) || files.set(f, fetchOk(f + V()).then(r => r.json()).catch(e => { files.delete(f); throw e; })).get(f);
+        const fileOf = (h) => { const p = BK[h.b].parts.find(x => h.o < x[2]); return [p[0], h.o - p[1]]; };
+        const got = new Map(), rowOf = async (h) => { const [f, i] = fileOf(h), x = await file(f); got.set(f, x); return x[i]; }, cached = (h) => { const [f, i] = fileOf(h), x = got.get(f); return x && x[i]; };
+
+        /* ------------------------------ العمل دون اتصال ------------------------------ */
+        const offline = async () => {
+            if (!('serviceWorker' in navigator) || !('caches' in window) || !/^https?:$/.test(location.protocol)) return;
+            try { await navigator.serviceWorker.register('hadith-sw.js', { scope: './hadith' }); await navigator.serviceWorker.ready; if (navigator.connection && navigator.connection.saveData) return; await new Promise(r => setTimeout(r, 2500)); for (const b of META.books) for (const [f] of b.show) { const u = f + V(); if (!(await caches.match(u))) { await fetch(u).then(r => r.ok && navigator.serviceWorker.controller ? r.arrayBuffer() : caches.open('hadith-data').then(c => c.put(u, r))); await new Promise(r => setTimeout(r, 250)); } } if (!LS.get('hadith_offline')) { LS.set('hadith_offline', 1); } } catch (e) { }
+        };
+
+        /* ------------------------------ الحديث ------------------------------ */
+        const person = (i) => { const [ar, t] = META.people[i]; return { ar, t }; }, RA = { m: 'رضي الله عنه', b: 'رضي الله عنهما', f: 'رضي الله عنها', g: 'رضي الله عنها' };
+        // «عن أبي هريرة رضي الله عنه»
+        const from = (who, link) => { const P = who.map(person), name = (p, i) => link ? `<a href="#who=${encodeURIComponent(p.ar)}"><b>${esc(p.ar)}</b></a>` : p.ar; if (P.length > 1) return 'عن ' + P.map(name).join(' و') + (P.every(p => p.t !== 't') ? ' رضي الله عنهم' : ''); return `عن ${name(P[0])}${RA[P[0].t] ? ' ' + RA[P[0].t] : ''}`; };
+        const bare = (s) => String(s || '').replace(/[\u064b-\u0652\u0670]/g, '');
+        const label = (id) => { const m = id.match(/^(.)(\d+)(?:\.(\d+))?$/); return m[2] + (m[3] ? ` (${m[3]})` : ''); }, title = (id) => `${BK[id[0]].full} ${label(id)}`;
+        // «رواه البخاري (1) ومسلم (1907) والترمذي (1647)»
+        const sources = (ids, link, max = 3) => { const by = new Map(); META.books.forEach(b => by.set(b.k, [])); ids.forEach(x => by.get(x[0]).push(x)); return 'رواه ' + [...by].filter(x => x[1].length).map(([k, L]) => `${nm(BK[k])} (${L.slice(0, max).map(x => link ? `<a href="#${x}">${label(x).replace(/ /g, '&nbsp;')}</a>` : label(x)).join('، ')}${L.length > max ? '، وغيرها' : ''})`).join(link ? ' و' : ' و'); };
+        const gradeText = (h, r) => { const g = r ? r[4] : ''; if (BK[h.b].sahih) return g || (h.k === 1 ? 'صحيح' : ''); return g || (r ? 'لا حكم له في المصدر' : { 1: 'صحيح', 2: 'حسن', 3: 'ضعيف' }[h.k] || ''); };
+        const badge = (h, r) => { const g = gradeText(h, r); return (h.agreed ? `<span class="g ag">متفق عليه</span>` : '') + (g ? `<span class="g k${h.k}">${icon(h.k === 3 ? 'no' : h.k ? 'ok' : 'no')}${esc(g)}</span>` : ''); };
+        const lead = (h, r) => { const s = r && r[2] || ''; return h.who.length && RA[person(h.who[0]).t] ? s.replace(/^[^\s:،]+ [^\s:،]+ عَ?نْ?هُ?(مَا|مْ|ا|َا)?[\u064b-\u0652]*(?=[\s:،-]|$)[\s،-]*/, (m) => /^رضي الله/.test(bare(m)) ? '' : m) : s; }, AYA = (s) => s.replace(/﴿[^﴾]*﴾/g, (m) => `<span class="aya">${m}</span>`);
+        // المتن، وفيه الكلمات المطابقة ملونة. والطويل حول موضع المطابقة
+        const matn = (h, text, whole) => {
+            const W = H.spread(text), P = new Set(h.pos || []), LONG = 62; let a = 0, b = W.length;
+            if (!whole && W.length > LONG + 14) { const s = W.findIndex(x => x[1].includes(h.from)), at = s < 0 ? 0 : s; a = at < 22 ? 0 : at - 14; b = Math.min(W.length, a + LONG); if (W.length - b < 8) b = W.length; }
+            let out = '', on = false; for (let i = a; i < b; i++) { const hit = W[i][1].some(z => P.has(z)), next = i + 1 < b && W[i + 1][1].some(z => P.has(z)); out += (hit && !on ? '<mark>' : '') + esc(W[i][0]) + (hit && !next ? '</mark>' : '') + (i + 1 < b ? ' ' : ''); on = hit && next; }
+            return { html: AYA((a ? '… ' : '') + out + (b < W.length ? ' …' : '')), cut: a > 0 || b < W.length };
+        };
+        const FAVS = 'hadith_favs_v1', favs = () => { const f = LS.get(FAVS); return Array.isArray(f) ? f : []; };
+        const card = (h, r, o = {}) => {
+            const raw = !r, text = r ? r[3] : h.text, m = matn(h, text, o.whole), who = h.who.length ? from(h.who, true) : r && r[1] && !Array.isArray(r[1]) ? `عن <b>${esc(bare(r[1]))}</b>` : '', fl = r ? r[8] || 0 : 0, ids = [h.id, ...h.also];
+            return `<article class="h${h.k === 3 ? ' weak' : ''}${raw ? ' raw' : ''}" id="h-${h.id}" data-id="${h.id}">${h.name ? `<span class="tag">${esc(/^(حديث|قصة|دعاء|خطبة|آية|سيد)/.test(h.name) ? h.name : 'حديث «' + h.name + '»')}</span>` : ''}
+                ${who || lead(h, r) ? `<p class="who">${who}${fl & 2 ? ' <small>(تابعي)</small>' : ''}${lead(h, r) ? ` <span>${esc(lead(h, r))}</span>` : ''}</p>` : ''}
+                <p class="m">${m.html || '<small>لا متن له في المصدر</small>'}</p>${m.cut ? `<button type="button" class="whole" data-whole="${h.id}">الحديث كاملًا</button>` : ''}
+                <div class="meta">${badge(h, r)}</div><p class="src">${sources(ids.sort(byBook), true)}${o.also === false ? '' : r && r[7] ? `<br>وله في ${BK[h.b].full.replace(/^(صحيح|سنن) /, (x) => x)} ${tally(r[7].length, 'رواية أخرى', 'روايتان أخريان', 'روايات أخرى', 'رواية أخرى')}: ${r[7].slice(0, 6).map(x => label(x[0])).join('، ')}${r[7].length > 6 ? '…' : ''}` : ''}</p>
+                <div class="acts">${o.page ? '' : `<a href="#${h.id}">${icon('open')}التفاصيل</a>`}<button type="button" data-copy="${h.id}">${icon('copy')}نسخ</button><button type="button" data-fav="${h.id}" aria-pressed="${favs().includes(h.id)}">${icon('star')}المفضلة</button><button type="button" data-clip="${h.id}">${icon('clip')}قُطوف</button><button type="button" data-link="${h.id}" aria-label="نسخ الرابط" title="نسخ الرابط">${icon('link')}<span>الرابط</span></button></div></article>`;
+        };
+        const byBook = (a, b) => BK[a[0]].i - BK[b[0]].i || parseFloat(a.slice(1)) - parseFloat(b.slice(1)) || (+(a.split('.')[1] || 1)) - (+(b.split('.')[1] || 1));
+        const shown = new Map();   // ما في الصفحة الآن: معرّفه ← نتيجته
+        // تُعرض النتيجة فورًا بنص البحث، ثم يحل محله النص المشكول حين يصل
+        const fillCards = async (L, turn, o = {}) => { await Promise.all(L.map(async h => { let r; try { r = await rowOf(h); } catch (e) { return; } if (turn !== view.turn) return; h.row = r; const el = $('h-' + h.id); if (el) el.outerHTML = card(h, r, { ...o, whole: o.whole || h.whole }); })); };
+        const cards = (L, o) => L.map(h => { shown.set(h.id, h); const f = h.row || cached(h); if (f) h.row = f; return card(h, f, o); }).join('');
+
+        /* ------------------------------ العرض ------------------------------ */
+        const TABS = [['search', 'Search', '#'], ['books', 'Books', '#books'], ['agreed', 'Agreed Upon', '#agreed'], ['narrators', 'Narrators', '#narrators'], ['saved', 'Saved', '#saved']];
+        const view = { tab: 'search', q: '', book: '', who: -1, good: false, agreed: false, n: 20, turn: 0, last: null };
+        const tabs = () => { $('tabs').innerHTML = TABS.map(([k, t, u]) => `<a href="${u}"${view.tab === k ? ' aria-current="page"' : ''}>${t}</a>`).join(''); };
+        const chips = () => {
+            if (!META) return; const c = (k, v, t, on) => `<button type="button" data-f="${k}" data-v="${v}" aria-pressed="${!!on}">${t}</button>`;
+            $('chips').innerHTML = c('good', 1, 'الصحيح والحسن فقط', view.good) + c('agreed', 1, 'المتفق عليه', view.agreed) + c('who', '', view.who >= 0 ? esc(person(view.who).ar) + ' ✕' : 'الراوي', view.who >= 0) + '<i></i>' + META.books.map(b => c('book', b.k, nm(b), view.book === b.k)).join('');
+        };
+        const filt = () => ({ book: view.book || undefined, who: view.who >= 0 ? view.who : -1, good: view.good, agreed: view.agreed }), filtering = () => view.book || view.who >= 0 || view.good || view.agreed;
+        const DORAR = (q) => 'https://dorar.net/hadith/search?q=' + encodeURIComponent(q);
+        const paintState = (s) => {
+            const S = $('state'), all = META && META.books.length, n = [...ready].filter(x => x !== '*').length, rest = META && n < all ? `يُبحث الآن في ${META.books.filter(b => ready.has(b.k)).map(nm).join(' و')}، والباقي يُحمّل` : '';
+            if (trouble) { S.innerHTML = `تعذر تحميل ${n ? 'بقية الكتب' : 'الأحاديث'}. <button type="button" class="link" data-retry>أعد المحاولة</button>`; return; }
+            if (s !== undefined) paintState.s = s; S.innerHTML = (view.q || view.tab !== 'search' || filtering() ? paintState.s || '' : '') + (rest && view.tab === 'search' ? (view.q && paintState.s ? '. ' : '') + rest + `<span class="bar" style="display:block"><i style="width:${Math.round(100 * n / all)}%"></i></span>` : !META ? 'تُحمّل الأحاديث…' : '');
+        };
+        const moreBtn = (n, to) => n > to ? `<button type="button" class="btn" data-more>المزيد <small>(${num(n - to)})</small></button>` : '';
+
+        // شاشة البداية: حديث اليوم، والأسماء المشهورة
+        const home = async (turn) => {
+            paintState(''); const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); let html = '';
+            try { const L = home.L || (home.L = await (await fetchOk('hadith-day.json' + V())).json()), id = L[(day * 89) % L.length], r = await call('list', { ids: [id] }); if (turn !== view.turn) return; if (r.hits[0]) html += `<h2 class="sec">حديث اليوم</h2>${cards(r.hits)}`; html += famous(); $('out').innerHTML = html; if (r.hits[0]) await fillCards(r.hits, turn); } catch (e) { if (turn === view.turn && ready.size) $('out').innerHTML = famous(); }
+        };
+        const famous = () => { if (!FAM.length) return ''; const d = new Date().getDate(), pick = FAM.filter((x, i) => (i * 7 + d) % 17 === 0).slice(0, 14); return `<h2 class="sec">أحاديث مشهورة بأسمائها</h2><div class="words">${pick.map(f => `<a class="pill" href="#${f.id}">${esc(f.n[0])}</a>`).join('')}<a class="pill" href="#famous">كلها (${num(FAM.length)})</a></div>
+            <h2 class="sec">كيف تبحث؟</h2><div class="note"><p><b>كلمات:</b> كما تتذكرها، ناقصة أو بغير ترتيبها أو بخطأ في حرف</p><p><b>رقم:</b> بخاري 1، مسلم 2564، ترمذي 1987</p><p><b>راوٍ وكلمة:</b> أبو هريرة الصيام</p><p><b>اسم:</b> حديث جبريل، أم زرع، المسيء صلاته</p><p><b>موضوع:</b> فضل الصدقة، بر الوالدين، آداب الطعام</p><p><b>بلفظه:</b> ضع الكلمات بين علامتي تنصيص "…"</p></div>`; };
+
+        const search = async (more) => {
+            const turn = ++view.turn, q = view.q.trim(); $('clear').hidden = !view.q; if (!more) view.n = 20; if (!ready.size) { paintState(); return; }
+            if (!q && !filtering()) { shown.clear(); return home(turn); }
+            const r = q ? await call('search', view.q, { ...filt(), limit: view.n }) : await call('list', { ...filt(), limit: view.n }); if (turn !== view.turn) return; if (!more) shown.clear(); else r.hits.forEach(h => { const o = shown.get(h.id); if (o) Object.assign(h, { row: o.row, whole: o.whole }); });
+            const all = META.books.every(b => ready.has(b.k)); let html = '', s = '';
+            if (!q) s = `<b>${hads(r.n)}</b>`; else if (!r.hits.length) { s = all ? 'لم أجد ما يقاربه' + (filtering() ? ' مع هذه التصفية' : '') : ''; } else if (r.near) s = 'لم أجد هذه الكلمات في حديث واحد. <b>هذه أقرب الأحاديث إليها</b>'; else s = `<b>${hads(r.n)}</b>`;
+            paintState(s);
+            // أبواب الموضوع أولًا إن كان المكتوب موضوعًا، وبعد الحديث إن وُجد بلفظه
+            let box = ''; if (r.topics && r.topics.length && !filtering() && !r.num) box = `<section class="topics"><h2>أبواب في هذا الموضوع</h2>${r.topics.slice(0, 3).map(t => `<a class="row" href="#bab=${t.id}"><span>${esc(t.t)}</span><small>${nm(BK[t.b])} · ${num(t.n)}</small></a>`).join('')}</section>`;
+            const top = r.hits[0], sure = top && (top.name || top.pos.length > 2 && top.cov > .8); html += sure ? cards(r.hits.slice(0, 2)) + box + cards(r.hits.slice(2)) : box + cards(r.hits); if (!r.near) html += moreBtn(r.n, r.hits.length);
+            if (q && !r.num && (r.near || !r.hits.length || r.n <= r.hits.length)) html += `<div class="note"><p>${r.hits.length ? 'ليس هو؟ ' : ''}هذه الصفحة في ${META.books.length} كتب. وللبحث في كتب السنة كلها:</p><a class="btn" href="${DORAR(q)}" target="_blank" rel="noopener">«${esc(q.slice(0, 40))}» في الموسوعة الحديثية، الدرر السنية</a>${filtering() ? '<button type="button" class="btn" data-clearf>أزل التصفية</button>' : ''}</div>`;
+            $('out').innerHTML = html; view.last = r; await fillCards(r.hits.filter(h => !h.row), turn);
+        };
+        const again = () => { if (view.tab === 'search') search(true); else if (view.pending) route(); };
+
+        const need = (...k) => k.every(x => ready.has(x)) || (view.pending = true, $('out').innerHTML = '<p class="note">يُحمّل…</p>', false);
+        const pageList = async (opt, head) => { const turn = ++view.turn; const r = await call('list', { ...opt, limit: view.n }); if (turn !== view.turn) return; $('out').innerHTML = head + cards(r.hits) + moreBtn(r.n, r.hits.length); await fillCards(r.hits.filter(h => !h.row), turn); return r; };
+        const P = {
+            books: async (k) => {
+                if (!k) { paintState(''); $('out').innerHTML = `<div class="grid">${META.books.map(b => `<a class="bk" href="#books/${b.k}"><b>${esc(b.full)}</b><small>${num(b.top || b.count)} رقمًا، ${num(b.count)} متنًا</small></a>`).join('')}</div>`; return; }
+                const b = BK[k]; if (!b || !need(k)) return; const turn = ++view.turn, T = await call('tree', k); if (turn !== view.turn) return; paintState(''); const R = (x) => parseInt(x.id.slice(1)) + (parseInt(x.last.slice(1)) > parseInt(x.id.slice(1)) ? '–' + parseInt(x.last.slice(1)) : '');
+                $('out').innerHTML = `<p class="path"><a href="#books">Books</a> ›</p><h2 class="sec">${esc(b.full)}<small>${num(b.count)} متنًا</small></h2><form data-go="${k}"><input class="sub" type="text" inputmode="numeric" placeholder="اذهب إلى الرقم" aria-label="رقم الحديث"></form><div class="list">${T.map(x => `<a class="row" href="#kitab=${x.id}"><span><b>${esc(x.t)}</b></span><small dir="ltr">${R(x)}</small></a>`).join('')}</div>`;
+            },
+            kitab: async (id) => { if (!need(id[0])) return; const turn = ++view.turn, a = await call('around', id), T = await call('tree', id[0]); if (turn !== view.turn || !a) return; const x = T.find(y => y.id === id) || T.find(y => y.t === a.kit); if (!x) return; paintState(''); if (x.babs.length < 2) { location.replace('#bab=' + x.babs[0].id); return; } $('out').innerHTML = `<p class="path"><a href="#books">Books</a> › <a href="#books/${id[0]}">${esc(BK[id[0]].full)}</a> ›</p><h2 class="sec">${esc(x.t)}<small>${hads(x.n)}</small></h2><div class="list">${x.babs.map(y => `<a class="row" href="#bab=${y.id}"><span>${esc(y.t || 'بلا عنوان')}</span><small>${label(y.id)}</small></a>`).join('')}</div>`; },
+            bab: async (id) => { if (!need(id[0])) return; const a = await call('around', id), T = await call('tree', id[0]); if (!a) return; const x = T.find(y => y.t === a.kit && y.babs.some(z => z.id === a.first)) || T.find(y => y.t === a.kit); paintState(''); await pageList({ bab: id }, `<p class="path"><a href="#books">Books</a> › <a href="#books/${id[0]}">${esc(BK[id[0]].full)}</a> › <a href="#kitab=${x.id}">${esc(a.kit)}</a></p><h2 class="sec">${esc(a.bab || a.kit)}<small>${hads(a.n)}</small></h2>`); },
+            agreed: async () => { if (!need('*')) return; paintState(''); const r = await pageList({ agreed: true, book: 'b' }, '<h2 class="sec" id="ag">المتفق عليه</h2><p class="note">ما رواه البخاري ومسلم عن الصحابي نفسه. وجُمعت الروايات آليًا بتشابه المتن، فقد يفوت بعضها.</p>'); if (r && $('ag')) $('ag').innerHTML = `المتفق عليه<small>${hads(r.n)}</small>`; },
+            narrators: async () => { if (!need('*')) return; const turn = ++view.turn, L = await call('folk'); if (turn !== view.turn) return; paintState(''); const draw = (f) => { const k = H.index(f), q = k.replace(/^ا?ب[ويا] /, 'ابي '), S = L.filter(p => !q || H.index(p.ar).includes(q)); $('nl').innerHTML = S.slice(0, f ? 200 : 400).map(p => `<a class="row" href="#who=${encodeURIComponent(p.ar)}"><span><b>${esc(p.ar.replace(/^أبي /, 'أبو '))}</b>${p.t === 't' ? ' <small>تابعي أو بعده</small>' : ''}</span><small>${hads(p.n)}</small></a>`).join('') || '<p class="note">لا راوي بهذا الاسم هنا</p>'; }; $('out').innerHTML = `<h2 class="sec">الرواة<small>بعد جمع الروايات</small></h2><input class="sub" id="nf" type="search" placeholder="اسم الراوي" aria-label="اسم الراوي"><div class="list" id="nl"></div>`; $('nf').addEventListener('input', () => draw($('nf').value)); draw(''); },
+            saved: async () => { if (!need('*')) return; const F = favs(); paintState(''); if (!F.length) { $('out').innerHTML = '<h2 class="sec">المفضلة</h2><p class="note">لم تحفظ حديثًا بعد. اضغط النجمة تحت أي حديث، فيُحفظ هنا في هذا الجهاز وحده.</p>'; return; } await pageList({ ids: F }, `<h2 class="sec">المفضلة<small>في هذا الجهاز وحده</small></h2>`); },
+            famous: async () => { paintState(''); $('out').innerHTML = `<h2 class="sec">أحاديث مشهورة بأسمائها<small>${num(FAM.length)}</small></h2><div class="list">${[...FAM].map(f => `<a class="row" href="#${f.id}"><span><b>${esc(f.n[0])}</b></span><small>${nm(BK[f.id[0]])} ${label(f.id)}</small></a>`).join('')}</div>`; },
+            who: async (ar) => { if (!need('*')) return; const i = META.people.findIndex(p => p[0] === ar); if (i < 0) return; paintState(''); const r = await pageList({ who: i }, `<p class="path"><a href="#narrators">Narrators</a> ›</p><h2 class="sec" id="wh">${esc(ar.replace(/^أبي /, 'أبو '))}</h2><button type="button" class="btn" data-within="${i}">${icon('find')}ابحث في أحاديثه</button>`); if (r && $('wh')) $('wh').insertAdjacentHTML('beforeend', `<small>${hads(r.n)}</small>`); },
+            one: async (id) => {
+                if (!need(id[0])) return; const turn = ++view.turn, real = await call('resolve', id); if (turn !== view.turn) return; if (!real) { paintState(''); $('out').innerHTML = '<p class="note">لا حديث بهذا الرقم هنا.</p>'; return; }
+                const [r, a] = [await call('list', { ids: [real] }), await call('around', real)], h = r.hits[0]; if (turn !== view.turn) return; paintState(''); document.title = `${title(real)} · Hadith | hejaili.com`; shown.clear(); shown.set(h.id, h); let row = null; try { row = await rowOf(h); } catch (e) { } if (turn !== view.turn) return; h.row = row; h.whole = true;
+                const fl = row ? row[8] || 0 : 0, b = BK[h.b], merged = id !== real && !real.startsWith(id + '.'), NOTES = { t: 'حكم الترمذي وتعليقه', d: 'كلام أبي داود', n: 'كلام النسائي', b: 'تعليق البخاري', m: 'تعليق في الأصل', j: 'تعليق في الأصل' };
+                const facts = [merged && `الرقم ${label(id)} جزء من هذا الحديث في المصدر`, fl & 1 && 'لم يوجد لهذا المتن نص مشكول، فعُرض بلا تشكيل', fl & 2 && 'الراوي هنا تابعي أو من بعده، فإن رفعه إلى النبي ﷺ بلا ذكر الصحابي فهو مرسل', fl & 4 && !(fl & 2) && 'ليس في لفظه ذكر النبي ﷺ، فيظهر أنه من قول الصحابي أو خبره (موقوف)', fl & 8 && 'معلّق: لم يسق البخاري إسناده كاملًا في هذا الموضع', h.k === 3 && h.also.length && 'هذا الحكم على هذه الرواية وحدها. فانظر أحكام رواياته الأخرى أدناه'].filter(Boolean);
+                $('out').innerHTML = `<p class="path"><a href="#books/${h.b}">${esc(b.full)}</a> › <a href="#bab=${a.first}">${esc([a.kit, a.bab].filter(Boolean).join(' · '))}</a></p><h2 class="sec">${esc(title(real))}</h2>${card(h, row, { whole: true, page: true, also: false })}
+                    ${facts.length ? `<div class="box ui">${facts.map(x => `<p>${x}</p>`).join('')}</div>` : ''}
+                    ${row && row[5] ? `<div class="box"><h3>${h.b === 't' && row[6] ? 'حكم الترمذي: ' + esc(row[6]) : NOTES[h.b] || 'تعليق المصنف'}</h3><p>${AYA(esc(row[5]))}</p></div>` : ''}
+                    ${row && row[7] ? `<div class="box"><h3>روايات أحال فيها ${nm(b)} إلى هذا اللفظ</h3>${row[7].map(x => `<p id="r-${x[0]}"><b>${label(x[0])}:</b> ${esc(x[1])}</p>`).join('')}</div>` : ''}
+                    <div id="rel"></div><div class="pn">${a.prev ? `<a class="btn" href="#${a.prev}">السابق: ${label(a.prev)}</a>` : ''}${a.next ? `<a class="btn" href="#${a.next}">التالي: ${label(a.next)}</a>` : ''}</div>`;
+                if (h.also.length) { const R = await call('list', { ids: [...h.also].sort(byBook) }); if (turn !== view.turn) return; const L = R.hits.slice(0, 30); $('rel').innerHTML = `<h2 class="sec">رواياته الأخرى<small>${num(h.also.length)}</small></h2>${cards(L)}`; await fillCards(L, turn); }
+            }
+        };
+
+        /* ------------------------------ الروابط ------------------------------ */
+        const routes = /^(books|kitab|bab|agreed|narrators|saved|famous|who)(?:[\/=](.*))?$/;
+        const route = () => {
+            if (!META) return; const raw = location.hash.slice(1); let h; try { h = decodeURIComponent(raw); } catch (e) { h = raw; } view.pending = false; document.title = 'Hadith | hejaili.com'; const m = h.match(routes), q = raw.match(/^q=([^&]*)/); view.turn++; let tab = 'search';
+            if (m) { const n = m[1]; tab = { kitab: 'books', bab: 'books', who: 'narrators', famous: 'search' }[n] || n; if (view.at !== h) { view.n = 20; shown.clear(); } view.tab = n === 'famous' ? 'famous' : tab; empty(); show(false); P[n](m[2] || '').catch(fail); }
+            else if (/^[a-z]\d+(\.\d+)?$/.test(h) && BK[h[0]]) { view.tab = 'one'; empty(); show(false); P.one(h).catch(fail); }
+            else { view.tab = 'search'; if (q) { let s = ''; try { s = decodeURIComponent(q[1]); } catch (e) { } const g = new URLSearchParams(raw); view.book = BK[g.get('in')] ? g.get('in') : ''; view.good = g.has('good'); view.agreed = g.has('agreed'); const w = g.get('by'); view.who = w ? META.people.findIndex(p => p[0] === w) : -1; if ($('q').value.trim() !== s) $('q').value = s; view.q = s; } else if (view.at !== undefined && view.at !== h) { view.q = $('q').value = ''; Object.assign(view, { book: '', who: -1, good: false, agreed: false }); } chips(); show(true); search().catch(fail); if (!q && view.at !== undefined) focus(); }
+            if (view.at !== undefined && view.at !== h) scrollTo(0, 0); view.at = h;
+        };
+        const fail = () => { if (!$('out').innerHTML) $('out').innerHTML = '<p class="note">تعذر فتح هذا الجزء. تأكد من الاتصال ثم أعد المحاولة.</p>'; };
+        const empty = () => { view.q = $('q').value = ''; $('clear').hidden = true; };
+        const show = (s) => { $('chips').hidden = !s; tabs(); };
+        const focus = () => { if (matchMedia('(pointer: fine)').matches || !view.q) $('q').focus({ preventScroll: true }); };
+        const write = () => { const q = view.q.trim(), p = q || filtering() ? '#q=' + encodeURIComponent(q) + (view.book ? '&in=' + view.book : '') + (view.good ? '&good' : '') + (view.agreed ? '&agreed' : '') + (view.who >= 0 ? '&by=' + encodeURIComponent(person(view.who).ar) : '') : ''; history.replaceState(null, '', location.pathname + location.search + p); let h = p.slice(1); try { h = decodeURIComponent(h); } catch (e) { } view.at = h; };
+
+        /* ------------------------------ الأزرار ------------------------------ */
+        const full = (h, r) => { const who = h.who.length ? from(h.who) : r[1] && !Array.isArray(r[1]) ? 'عن ' + bare(r[1]) : '', ld = lead(h, r) ? ' ' + lead(h, r) : '', k = gradeText(h, r); return `${who}${ld.replace(/[:،]$/, '')}${who || ld ? ': ' : ''}${r[3]}`.trim().replace(/\.$/, '') + `. ${h.agreed ? 'متفق عليه: ' : ''}${sources([h.id, ...h.also].sort(byBook), false).replace(/^رواه/, h.agreed ? 'رواه' : 'رواه')}${BK[h.b].sahih ? (h.k === 1 ? '' : '، ' + k) : k ? `. حكم الألباني: ${k}` : ''}.`.replace('حكم الألباني: لا حكم له في المصدر', 'لا حكم له في المصدر'); };
+        const pick = async (id) => { const h = shown.get(id); if (!h) return null; if (!h.row) h.row = await rowOf(h); return h; };
+        const copy = async (t, m) => { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } toast(m); };
+        const dialog = (html) => { $('dlg').innerHTML = html; if (!$('dlg').open) $('dlg').showModal(); }, head = (t) => `<div class="dh"><h2>${t}</h2><button type="button" data-close aria-label="إغلاق">${icon('x')}</button></div>`;
+        const about = () => dialog(`${head('عن هذه الصفحة')}<p>متون ${META.books.length} كتب بلا أسانيد، مع الراوي والدرجة والتخريج.</p><h3>الكتب والترقيم</h3><ul>${META.books.map(b => `<li><b>${esc(b.full)}</b>: ${esc(b.num)}.</li>`).join('')}</ul><h3>الأحكام</h3><p>أحاديث الصحيحين صحيحة، وما علّقه البخاري بلا إسناد كامل مبيَّن. وأحكام السنن للشيخ محمد ناصر الدين الألباني، منقولة كما في المصدر. وحكم الترمذي نفسه في خانة مستقلة.</p><h3>النصوص</h3><p>المتن المشكول من مجموعة hadith-api، وفُصل عن السند بالعلامة التي في نسخ OpenITI، وقوبل النصان. واستُخرج الراوي والتخريج آليًا، فقد يقع فيهما خطأ. والمرجع عند الشك الكتاب المطبوع.</p><p>والمتفق عليه هنا ما رواه البخاري ومسلم عن الصحابي نفسه بمتن متقارب.</p>`);
+        const whoDialog = async () => { const L = ready.has('*') ? await call('folk') : META.people.map((p, i) => ({ i, ar: p[0], t: p[1], n: p[3] })).sort((a, b) => b.n - a.n); dialog(`${head('الراوي')}<input class="sub" id="wf" type="search" placeholder="اسم الراوي" aria-label="اسم الراوي"><div id="wl"></div>`); const draw = () => { const q = H.index($('wf').value).replace(/^ا?ب[ويا] /, 'ابي '); $('wl').innerHTML = (view.who >= 0 ? '<button type="button" class="row" data-pick="-1"><span><b>كل الرواة</b></span></button>' : '') + L.filter(p => !q || H.index(p.ar).includes(q)).slice(0, 60).map(p => `<button type="button" class="row" data-pick="${p.i}"><span>${esc(p.ar.replace(/^أبي /, 'أبو '))}</span><small>${num(p.n)}</small></button>`).join(''); }; $('wf').addEventListener('input', draw); draw(); };
+        document.addEventListener('click', async (e) => {
+            const b = e.target.closest('button,[data-go]'); if (e.target === $('dlg')) return $('dlg').close(); if (!b) return; const d = b.dataset;
+            if ('f' in d) { if (d.f === 'who') { if (view.who >= 0 && e.detail !== -1) { view.who = -1; } else return whoDialog(); } else if (d.f === 'book') view.book = view.book === d.v ? '' : d.v; else view[d.f] = !view[d.f]; chips(); write(); search(); scrollTo(0, 0); }
+            else if (d.pick) { view.who = +d.pick; $('dlg').close(); chips(); write(); search(); }
+            else if (d.within) { view.who = +d.within; view.q = $('q').value = ''; location.hash = '#q=&by=' + encodeURIComponent(person(view.who).ar); setTimeout(() => $('q').focus(), 60); }
+            else if ('more' in d) { view.n += 30; view.tab === 'search' ? search(true) : route(); }
+            else if (d.whole) { const h = shown.get(d.whole); if (!h) return; h.whole = true; $('h-' + h.id).outerHTML = card(h, h.row, { whole: true }); }
+            else if (d.copy) { const h = await pick(d.copy); if (h) copy(full(h, h.row), 'نُسخ الحديث مع تخريجه'); }
+            else if (d.link) copy(location.origin + location.pathname + '#' + d.link, 'نُسخ رابط الحديث');
+            else if (d.fav) { const F = favs(), on = !F.includes(d.fav); LS.set(FAVS, on ? [d.fav, ...F] : F.filter(x => x !== d.fav)); b.setAttribute('aria-pressed', on); toast(on ? 'حُفظ في المفضلة' : 'أُزيل من المفضلة'); }
+            else if (d.clip) { const h = await pick(d.clip); if (!h) return; try { const N = await import('./notebook-clip.js'), t = h.row[3]; if (N.same(t)) return toast('محفوظ في قُطوف من قبل'); const a = await call('around', h.id); N.add({ t, b: `${h.who.length ? from(h.who) + '. ' : ''}${sources([h.id, ...h.also].sort(byBook), false)}`, s: 'Hadith', m: title(h.id), k: a ? a.bab : '', u: 'hadith.html#' + h.id }) ? toast('حُفظ في قُطوف') : toast('تعذر الحفظ. لعل مساحة المتصفح ممتلئة'); } catch (x) { toast('تعذر فتح قُطوف'); } }
+            else if ('about' in d) about(); else if ('close' in d) $('dlg').close(); else if ('retry' in d) start(); else if ('clearf' in d) { Object.assign(view, { book: '', who: -1, good: false, agreed: false }); chips(); write(); search(); }
+        });
+        document.addEventListener('submit', (e) => { const k = e.target.dataset.go; if (!k) return; e.preventDefault(); const n = H.fold(e.target.querySelector('input').value).replace(/\D/g, ''); if (n) location.hash = '#' + k + n; });
+        let typing = 0; const typed = () => { view.q = $('q').value; if (view.tab !== 'search') { view.tab = 'search'; show(true); chips(); document.title = 'Hadith | hejaili.com'; } write(); search().catch(fail); if (scrollY > $('top').offsetTop) scrollTo(0, $('top').offsetTop); };
+        $('q').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(typed, 30); });
+        $('form').addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(typing); if ($('q').value !== view.q) typed(); $('q').blur(); });
+        $('clear').addEventListener('click', () => { $('q').value = ''; typed(); $('q').focus(); });
+        addEventListener('hashchange', route); addEventListener('online', () => { if (trouble) start(); });
+        document.addEventListener('keydown', (e) => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); $('q').select(); } });
+
+        tabs(); paintState(); $('q').focus({ preventScroll: true });
+        const q0 = location.hash.match(/^#q=([^&]*)/); if (q0) try { $('q').value = view.q = decodeURIComponent(q0[1]); } catch (e) { }
+        const boot = setInterval(() => { if (META) { clearInterval(boot); META.books.forEach((b, i) => { b.i = i; }); view.at = undefined; route(); } }, 20); start();
+    }
+    </script>
+    <script type="module" src="notebook-clip.js"></script>
+    <script type="module" src="search-button.js"></script>
+    <script type="module" src="to-top.js"></script>
+</body>
+</html>

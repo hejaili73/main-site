@@ -489,6 +489,10 @@
                     ...R.weak.map(x => ({ id: 'la-yasih/' + x.id, ar: x.ar, kind: 'لا يصح', sum: x.v, body: said(x.x) }))];
             } },
 
+        // الأحاديث نفسها لا تُفهرس هنا لكثرتها: search.html تعرض سطرًا يفتح صفحة الحديث بالكلمات نفسها
+        { key: 'hadith', ar: 'الحديث', en: 'Hadith', group: 'islamic', page: 'hadith.html', kind: 'مرجع', files: [],
+            cards: () => [{ u: 'hadith.html', id: 'hadith-page', ar: 'الحديث', en: 'Hadith', aka: ['الأحاديث', 'الكتب الستة', 'صحيح البخاري', 'صحيح مسلم', 'سنن أبي داود', 'سنن الترمذي', 'سنن النسائي', 'سنن ابن ماجه'], sum: 'البحث في الكتب الستة بما تذكره من كلمات الحديث، مع درجته وتخريجه' }] },
+
         { key: 'akhlaq', ar: 'محاسن الأخلاق وأضدادها', en: 'Character', group: 'islamic', page: 'akhlaq.html', kind: 'خلق', late: true, files: ['akhlaq-data.js', /*<AKHLAQ>*/'akhlaq-1.js', 'akhlaq-2.js', 'akhlaq-3.js', 'akhlaq-4.js', 'akhlaq-5.js'/*</AKHLAQ>*/],
             cards: (w) => {
                 const said = (v) => typeof v === 'string' ? v.replace(/\{\{\d+:[^}]*\}\}/g, '﴿…﴾').replace(/<\/?b>/g, '') : Array.isArray(v) ? v.map(said) : v && typeof v === 'object' ? Object.values(v).map(said) : v;   // الآيات يجدها قسم القرآن

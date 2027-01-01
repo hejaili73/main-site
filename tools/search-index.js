@@ -36,6 +36,7 @@ const LIMIT = { first: 250 * 1024, later: 400 * 1024 };
 // فلا يُحسب حجم عند إضافة بطاقات. وlate: true في search-sources.js يبقى لمن أراد نقل قسم بعينه. ومواضيع In Depth وعناوين أقسامها تظهر مع أول نتيجة دائمًا، من ملفيها
 const GOAL = 170 * 1024;
 const SKIP = {
+    'hadith-search.js': 'محرك البحث في الحديث. والأحاديث تُبحث في hadith.html وحدها',
     'index.html': 'الصفحة الرئيسية', 'history.html': 'صفحة تجمع الأقسام، وأقسامها في البحث', 'islamic.html': 'صفحة تجمع الأقسام، وأقسامها في البحث',
     'notebook.html': 'بيانات شخصية تُقرأ من الجهاز وقت البحث', 'travel.html': 'روابطها في travel-open.html',
     'crusades-map.js': 'رسم الخارطة، ونصوصها في crusades-data.js', 'lineages-map.js': 'رسم الخارطة، ونصوصها في lineages-ancient.js', 'lineages-map-wide.js': 'رسم الخارطة الواسعة، ونصوصها في lineages-migrations.js',

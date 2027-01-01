@@ -544,6 +544,9 @@
         const say = (t) => { $('state').hidden = !t; $('state').textContent = t || ''; };
         const deepButton = () => `<button type="button" class="btn main" data-deep><svg aria-hidden="true"><use href="#i-text"/></svg>ابحث داخل النصوص</button>`;
 
+        // الأحاديث ليست في هذا الفهرس، ولها صفحة تبحث فيها بالكلمات نفسها
+        const hadithLink = (q) => /[ء-ي]{2}/.test(q) ? `<a class="btn" style="width:100%;margin-top:10px;text-decoration:none" href="hadith.html#q=${encodeURIComponent(q.slice(0, 120))}">ابحث عن «${esc(q.length > 40 ? q.slice(0, 40) + '…' : q)}» في الحديث</a>` : '';
+
         const RECENT = 'search_recent_v1', recent = () => { const l = json(RECENT); return Array.isArray(l) ? l.filter(x => typeof x === 'string').slice(0, 8) : []; };
         const remember = () => { const q = view.q.trim().slice(0, 80); if (!q) return; try { localStorage.setItem(RECENT, JSON.stringify([q, ...recent().filter(x => fold(x) !== fold(q))].slice(0, 8))); } catch (e) { } };
         const paintEmpty = () => {
@@ -586,7 +589,7 @@
                 say(''); const near = deepOn && view.deep.rows.length ? [] : suggest(raw);
                 html = `<div class="ask"><p>${lacking().length ? 'لا نتيجة فيما وصل من الفهرس' : 'لا نتيجة في العناوين والأسماء'}${near.length ? '. أقرب ما وُجد:' : '.'}</p>${near.length ? `<div class="words">${near.map(w => `<button type="button" data-q="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}</div>`;
             }
-            $('out').innerHTML = (deepOn ? '' : deepButton() + '<div style="height:12px"></div>') + html;
+            $('out').innerHTML = (deepOn ? '' : deepButton()) + hadithLink(raw) + '<div style="height:12px"></div>' + html;
             chips(); if (now.length) seen();
         };
 

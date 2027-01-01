@@ -67,6 +67,17 @@
 - مزاح النبي ﷺ من الصحيح والحسن وحدهما بلفظه وحكمه، في رف `sunna`. وما لا يثبت مكانه السجل.
 - لا يدخل الفاحش، ولا ما يسخر من الدين، ولا ما يحقّر قومًا أو لونًا أو مهنة أو المرأة أو المريض. والحمق صفة أفراد. والعربية أكثر من النصف.
 
+## الحديث (`hadith.html`)
+
+- **لا يُكتب حديث باليد ولا يُعدّل ملف `hadith-*.json` ولا `hadith-*.txt`.** كلها من `node tools/hadith-build.js <مجلد المصادر>`. والمصادر وروابطها في `tools/hadith-log.md`، فاقرأه أولًا. والخطوات أول `tools/hadith-build.js`.
+- **بعد كل بناء بالترتيب:** `node tools/hadith-check.js --names` ثم `node tools/hadith-check.js` ثم `node tools/search-index.js`. ولا يُرفع إن سقط الفحص (الأولى 85%، وفي الثلاثة الأولى 95%).
+- **كتاب جديد:** ملفاه في مجلد المصادر، وسطر في `BOOKS` في `tools/hadith-read.js`، وسطر في `BOOK` في `tools/hadith-build.js` بحرف لم يُستعمل. ومن كان مصدره بغير هذه الصيغة فله قارئ يعيد الحقول نفسها. والصفحة تقرأ `hadith-books.json` فلا تُعدّل.
+- **راو ظهر خطأ:** أضف اسمه في `tools/hadith-narrators.js`، أو رقم سجله في `OWN` آخر الملف بعد قراءة سنده.
+- **حديث باسمه المشهور:** سطر في `tools/hadith-famous.txt`. و«حديث اليوم» أرقام في `hadith-day.json`. وبعدهما `--names`.
+- **بحث لم يُصب:** أضفه إلى `tools/hadith-tests.json`، ثم اضبط `hadith-search.js`. وللتجربة: `node tools/hadith-check.js --q "كلمات"`.
+- **بعد تعديل `hadith.html` أو `hadith-search.js` أو `notebook-clip.js` أو `to-top.js` أو `search-button.js`** غيّر `VERSION` في `hadith-sw.js`.
+- الصفحة بلا `auth-guard.js` كي تعمل دون إنترنت، ولا بيانات شخصية فيها. والأحاديث لا تدخل البحث الشامل، وفيه سطر يفتحها هنا.
+
 ## محاسن الأخلاق (`akhlaq.html`)
 
 - المقدمة والأدوات في `akhlaq-data.js`، وفي أوله شرح الحقول كلها. والأزواج في `akhlaq-1.js` وما بعده، ونحو خمسة إلى سبعة أزواج في الملف.
