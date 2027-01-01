@@ -357,6 +357,14 @@
             ]; } },
 
         // الأغاني: في الفهرس العنوان والشاعر والملحن وسطر، ونص البطاقة يُحمّل ملف رفها وحده. والرف الجديد يدخل من SHELVES في songs-data.js بلا تعديل هنا
+        // المناسبات وحدها. أما الإجازات والأرصدة ففي جهاز صاحبها، ولا تدخل الفهرس ولا البحث
+        { key: 'calendar', ar: 'التقويم', en: 'Calendar', group: 'other', page: 'calendar.html', kind: 'مناسبة', files: ['calendar-data.js', 'calendar-rules.js'],
+            cards: (w) => { const C = w.CALENDAR, K = w.CAL.make(C), day = (n) => { const [y, m, d] = w.CAL.iso(n).split('-'); return `${+d} ${C.G_MONTHS[m - 1]} ${y}م`; }; return [
+                { id: 'upcoming', ar: 'التقويم الهجري', en: 'Hijri Calendar', aka: ['تقويم أم القرى'], kind: 'أداة', sum: `الهجري والميلادي من ${C.first} إلى ${C.last}هـ، والمناسبات، والعطل الرسمية` },
+                { id: 'tool-convert', ar: 'تحويل التاريخ', en: 'Date Converter', aka: ['محول التاريخ', 'هجري إلى ميلادي'], kind: 'أداة', sum: 'من الهجري إلى الميلادي، وعكسه' },
+                ...C.OCC.map(o => ({ id: 'occ-' + o.id, ar: o.ar, sum: o.id === 'white-days' ? '13 و14 و15 من كل شهر هجري' : K.spans.filter(s => s.o.id === o.id && s.a >= K.shown.a && s.a <= K.shown.b).map(s => `${s.y}: ${day(s.a)}`).join('، ') }))
+            ]; } },
+
         { key: 'songs', ar: 'الأغاني', en: 'Songs', group: 'other', page: 'songs.html', kind: 'أغنية', late: true, files: ['songs-data.js', 'songs-people.js'],
             units: (w) => { const who = Object.fromEntries(w.SONGS_PEOPLE.map(p => [p.id, p.ar])), nm = (a) => a.map(x => who[x] || x).join(' و'), own = (x) => (x.see || []).map(l => l[0]).filter(k => /^(btl|city):/.test(k)); return [
                 ...w.SONGS.SHELVES.flatMap(s => s.files.map(f => ({ files: [f], cards: (w) => w.SONGS_FILES[f].map(x => ({ id: x.id, ref: 'song:' + x.id, ar: x.ar, en: x.en, sum: [x.l.length && 'كلمات ' + nm(x.l), x.m.length && 'لحن ' + nm(x.m), nm(x.s)].filter(Boolean).join('، ') + '. ' + x.line, refs: own(x), body: { line: x.line, mean: x.mean, words: x.words, txt: x.txt && [x.txt.v.map(v => [].concat(v).join(' … ')), x.txt.tr, x.txt.note, (x.txt.gl || []).map(g => g.join(': '))], story: x.story.map(a => a[1]), tune: x.tune, fx: x.fx, dis: x.dis, on: x.on } })) }))),

@@ -1,5 +1,5 @@
 /* فهرس البحث: عناوين البطاقات وأسماؤها. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).index = "1c9a7276b489";
+(window.SEARCH_V = window.SEARCH_V || {}).index = "cc65aa19406a";
 window.SEARCH_INDEX = {
 "cities":[
 ["makkah","مكة المكرمة","Makkah","مكة|بكة|أم القرى|البلد الأمين"],
@@ -1945,6 +1945,25 @@ window.SEARCH_INDEX = {
 ["africa=why","أسباب التحول كما يراها الباحثون","","","قسم في أفريقيا: كيف تغيّر دينها؟"],
 ["africa=muslim-lands","لماذا تعثر التنصير في البلاد المسلمة؟","","","قسم في أفريقيا: كيف تغيّر دينها؟"],
 ["africa=faultline","خط التماس من السنغال إلى الصومال","","","قسم في أفريقيا: كيف تغيّر دينها؟"]
+],
+"calendar":[
+["upcoming","التقويم الهجري","Hijri Calendar","تقويم أم القرى","أداة"],
+["tool-convert","تحويل التاريخ","Date Converter","محول التاريخ|هجري إلى ميلادي","أداة"],
+["occ-tasua","تاسوعاء"],
+["occ-ashura","عاشوراء"],
+["occ-ramadan","شهر رمضان"],
+["occ-last-ten","العشر الأواخر"],
+["occ-eid-fitr","عيد الفطر"],
+["occ-fitr-holiday","عطلة عيد الفطر"],
+["occ-six-shawwal","أول أيام ست شوال"],
+["occ-ten-hijjah","عشر ذي الحجة"],
+["occ-adha-holiday","عطلة عيد الأضحى"],
+["occ-arafah","يوم عرفة"],
+["occ-eid-adha","عيد الأضحى"],
+["occ-tashriq","أيام التشريق"],
+["occ-white-days","الأيام البيض"],
+["occ-founding-day","يوم التأسيس"],
+["occ-national-day","اليوم الوطني"]
 ],
 "travel":[
 ["vietnam","فيتنام","Vietnam"],
