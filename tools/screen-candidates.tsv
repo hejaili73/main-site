@@ -11,10 +11,10 @@ shane	فيلم	west	شين / Shane	1953	George Stevens	وايومنغ 1889م	غ�
 searchers	فيلم	west	الباحثون / The Searchers	1956	John Ford	تكساس 1868م	أشهر أفلام الغرب عند النقاد، وفيه مراجعة للكراهية	1	مكتوب
 gunfight-ok	فيلم	west	معركة أو كي كورال / Gunfight at the O.K. Corral	1957	John Sturges	تومبستون 1881م	نسخة الخمسينيات من القصة نفسها	2	مرشح
 yuma-1957	فيلم	west	قطار 3:10 إلى يوما / 3:10 to Yuma	1957	Delmer Daves	أريزونا في ثمانينيات القرن 19م	مزارع فقير يحرس مجرمًا حتى يصل القطار	2	مرشح
-big-country	فيلم	west	البلد الكبير / The Big Country	1958	William Wyler	تكساس في سبعينيات القرن 19م	خصومة على الماء، وبطل يرفض القتال	1	مرشح
+big-country	فيلم	west	البلد الكبير / The Big Country	1958	William Wyler	تكساس في سبعينيات القرن 19م	خصومة على الماء، وبطل يرفض القتال	1	مكتوب
 rio-bravo	فيلم	west	ريو برافو / Rio Bravo	1959	Howard Hawks	تكساس في ستينيات القرن 19م	رد هوكس على «ظهيرة عالية»	2	مرشح
 magnificent-seven	فيلم	west	العظماء السبعة / The Magnificent Seven	1960	John Sturges	المكسيك في ثمانينيات القرن 19م	الساموراي السبعة في ثوب غربي	1	مكتوب
-how-west-won	فيلم	west	كيف غُزي الغرب / How the West Was Won	1962	John Ford	الغرب 1839–1889م	أربعة أجيال وخمسة فصول على أعرض شاشة	1	مرشح
+how-west-won	فيلم	west	كيف غُزي الغرب / How the West Was Won	1962	John Ford	الغرب 1839–1889م	أربعة أجيال وخمسة فصول على أعرض شاشة	1	مكتوب
 liberty-valance	فيلم	west	الرجل الذي قتل ليبرتي فالانس / The Man Who Shot Liberty Valance	1962	John Ford	بلدة في الغرب نحو 1880م	متى تُطبع الأسطورة بدل الحقيقة؟	1	مكتوب
 good-bad-ugly	فيلم	west	الطيب والشرس والقبيح / Il buono, il brutto, il cattivo	1966	Sergio Leone	نيومكسيكو 1862م	ذروة الغرب الإيطالي، والحرب الأهلية خلفيته	1	مكتوب
 once-west	فيلم	west	حدث ذات مرة في الغرب / C'era una volta il West	1968	Sergio Leone	الغرب نحو 1870م	السكة الحديدية ونهاية عصر المسلحين	1	مكتوب
@@ -27,7 +27,7 @@ silverado	فيلم	west	سيلفرادو / Silverado	1985	Lawrence Kasdan	الغ
 dances-wolves	فيلم	native	الراقص مع الذئاب / Dances with Wolves	1990	Kevin Costner	داكوتا 1863–1864م	ضابط يعيش مع اللاكوتا، وحوار بلغتهم	1	مكتوب
 unforgiven	فيلم	west	غير المغفور له / Unforgiven	1992	Clint Eastwood	وايومنغ 1880–1881م	قاتل متقاعد يهدم أسطورة القتل	1	مكتوب
 tombstone	فيلم	west	تومبستون / Tombstone	1993	George P. Cosmatos	تومبستون 1879–1882م	أقرب نسخ القصة إلى أسماء الوقائع	1	مكتوب
-geronimo	فيلم	native	جيرونيمو / Geronimo: An American Legend	1993	Walter Hill	أريزونا 1885–1886م	آخر حروب الأباتشي	2	مرشح
+geronimo	فيلم	native	جيرونيمو / Geronimo: An American Legend	1993	Walter Hill	أريزونا 1885–1886م	آخر حروب الأباتشي	2	مكتوب
 open-range	فيلم	west	المرعى المفتوح / Open Range	2003	Kevin Costner	مونتانا 1882م	رعاة وصاحب بلدة، ومعركة واقعية	2	مرشح
 yuma-2007	فيلم	west	قطار 3:10 إلى يوما / 3:10 to Yuma	2007	James Mangold	أريزونا في ثمانينيات القرن 19م	إعادة أوسع وأسرع	2	مرشح
 jesse-james	فيلم	west	اغتيال جيسي جيمس على يد الجبان روبرت فورد / The Assassination of Jesse James by the Coward Robert Ford	2007	Andrew Dominik	ميزوري 1881–1892م	من أدق أفلام الغرب في التاريخ، وأهدئها	1	مكتوب
@@ -40,21 +40,21 @@ news-world	فيلم	west	أخبار العالم / News of the World	2020	Paul G
 killers-flower-moon	فيلم	native	قتلة زهرة القمر / Killers of the Flower Moon	2023	Martin Scorsese	أوكلاهوما في عشرينيات القرن 20م	قتل شعب الأوساج من أجل النفط	1	مرشح
 spartacus	فيلم	ancient	سبارتاكوس / Spartacus	1960	Stanley Kubrick	إيطاليا 73–71 ق.م	ثورة العبيد على روما	1	مكتوب
 ben-hur	فيلم	ancient	بن هور / Ben-Hur	1959	William Wyler	القدس وروما في القرن الأول م	سباق العربات، وأحد عشر أوسكارًا	1	مكتوب
-cleopatra	فيلم	ancient	كليوباترا / Cleopatra	1963	Joseph L. Mankiewicz	مصر وروما 48–30 ق.م	الفيلم الذي كاد يُفلس شركته	2	مرشح
+cleopatra	فيلم	ancient	كليوباترا / Cleopatra	1963	Joseph L. Mankiewicz	مصر وروما 48–30 ق.م	الفيلم الذي كاد يُفلس شركته	2	مكتوب
 fall-roman	فيلم	ancient	سقوط الإمبراطورية الرومانية / The Fall of the Roman Empire	1964	Anthony Mann	روما 180–192م	أبو «المصارع»، وأكبر ديكور في زمنه	2	مرشح
 gladiator	فيلم	ancient	المصارع / Gladiator	2000	Ridley Scott	روما 180م	أعاد أفلام العالم القديم إلى الشاشة	1	مكتوب
 alexander	فيلم	ancient	الإسكندر / Alexander	2004	Oliver Stone	من مقدونيا إلى الهند 356–323 ق.م	معركة غوغميلا بعناية مؤرخ	2	مرشح
 troy	فيلم	ancient	طروادة / Troy	2004	Wolfgang Petersen	طروادة نحو 1200 ق.م	الإلياذة بلا آلهة	2	مرشح
-three-hundred-spartans	فيلم	ancient	أسود إسبرطة / The 300 Spartans	1962	Rudolph Maté	ثرموبيلاي 480 ق.م	القصة قبل أن تصير خيالًا مصورًا	2	مرشح
+three-hundred-spartans	فيلم	ancient	أسود إسبرطة / The 300 Spartans	1962	Rudolph Maté	ثرموبيلاي 480 ق.م	القصة قبل أن تصير خيالًا مصورًا	2	مكتوب
 egyptian	فيلم	ancient	المصري / The Egyptian	1954	Michael Curtiz	مصر نحو 1350 ق.م	رواية الطبيب سنوحي وعصر أخناتون	2	مرشح
 pharaoh	فيلم	ancient	فرعون / Faraon	1966	Jerzy Kawalerowicz	مصر نحو 1085 ق.م	فيلم بولندي يُعد من أجود ما صُوّر عن مصر القديمة	1	مكتوب
 mummy-night	فيلم	ancient	المومياء / المومياء	1969	Shadi Abdel Salam	طيبة 1881م	أشهر الأفلام المصرية عند نقاد العالم	1	مكتوب
 eagle	فيلم	ancient	النسر / The Eagle	2011	Kevin Macdonald	بريطانيا 140م	البحث عن راية الفيلق التاسع	2	مرشح
-masada	مسلسل	ancient	مسعدة / Masada	1981	Boris Sagal	البحر الميت 70–73م	حصار روماني طويل	2	مرشح
-i-claudius	مسلسل	ancient	أنا كلوديوس / I, Claudius	1976	Herbert Wise	روما 24 ق.م–54م	دسائس الأسرة الأولى لأباطرة روما	2	مرشح
+masada	مسلسل	ancient	مسعدة / Masada	1981	Boris Sagal	البحر الميت 70–73م	حصار روماني طويل	2	مكتوب
+i-claudius	مسلسل	ancient	أنا كلوديوس / I, Claudius	1976	Herbert Wise	روما 24 ق.م–54م	دسائس الأسرة الأولى لأباطرة روما	2	مكتوب
 seventh-seal	فيلم	medieval	الختم السابع / Det sjunde inseglet	1957	Ingmar Bergman	السويد في منتصف القرن 14م	فارس يلاعب الموت الشطرنج زمن الطاعون	2	مرشح
 vikings-1958	فيلم	medieval	الفايكنغ / The Vikings	1958	Richard Fleischer	النرويج وإنجلترا في القرن 9م	مغامرة قديمة بسفن حقيقية	2	مرشح
-becket	فيلم	medieval	بيكيت / Becket	1964	Peter Glenville	إنجلترا 1155–1174م	صداقة ملك وأسقف تنقلب عداوة	2	مرشح
+becket	فيلم	medieval	بيكيت / Becket	1964	Peter Glenville	إنجلترا 1155–1174م	صداقة ملك وأسقف تنقلب عداوة	2	مكتوب
 lion-winter	فيلم	rulers	الأسد في الشتاء / The Lion in Winter	1968	Anthony Harvey	فرنسا 1183م	أسرة ملكية تتقاتل على العرش في ليلة	2	مرشح
 andrei-rublev	فيلم	medieval	أندريه روبليف / Андрей Рублёв	1966	Andrei Tarkovsky	روسيا 1400–1423م	رسام في زمن المغول	2	مرشح
 alexander-nevsky	فيلم	medieval	ألكسندر نيفسكي / Александр Невский	1938	Sergei Eisenstein	نوفغورود 1242م	معركة على الجليد صارت مدرسة	1	مكتوب
@@ -64,7 +64,7 @@ outlaw-king	فيلم	medieval	الملك الخارج على القانون / Ou
 the-king	فيلم	medieval	الملك / The King	2019	David Michôd	فرنسا 1415م	أجينكور من شكسبير لا من التاريخ	2	مرشح
 last-duel	فيلم	medieval	المبارزة الأخيرة / The Last Duel	2021	Ridley Scott	فرنسا 1386م	آخر مبارزة قضائية أقرّها برلمان باريس	2	مرشح
 northman	فيلم	medieval	رجل الشمال / The Northman	2022	Robert Eggers	أيسلندا 914م	عالم الفايكنغ بعناية علماء الآثار، ومعه سحر كثير	2	مرشح
-joan-arc	فيلم	medieval	آلام جان دارك / La Passion de Jeanne d'Arc	1928	Carl Theodor Dreyer	روان 1431م	من محاضر المحاكمة نفسها	2	مرشح
+joan-arc	فيلم	medieval	آلام جان دارك / La Passion de Jeanne d'Arc	1928	Carl Theodor Dreyer	روان 1431م	من محاضر المحاكمة نفسها	2	مكتوب
 last-kingdom	مسلسل	medieval	المملكة الأخيرة / The Last Kingdom	2015	Nick Murphy	إنجلترا 866–937م	ميلاد إنجلترا بين السكسون والدنماركيين	1	مكتوب
 kingdom-heaven	فيلم	crusade	مملكة السماء / Kingdom of Heaven	2005	Ridley Scott	القدس 1184–1187م	حطين وتسليم القدس من عين غربية منصفة	1	مكتوب
 nasser-saladin	فيلم	crusade	الناصر صلاح الدين / الناصر صلاح الدين	1963	Youssef Chahine	المشرق 1187–1192م	أضخم أفلام مصر في زمنه	1	مكتوب
@@ -111,14 +111,14 @@ marco-polo-1982	مسلسل	sea	ماركو بولو / Marco Polo	1982	Giuliano Mo
 master-commander	فيلم	sea	السيد والقائد / Master and Commander: The Far Side of the World	2003	Peter Weir	المحيط الهادئ 1805م	الحياة على سفينة حربية بأدق تفاصيلها	1	مكتوب
 aguirre	فيلم	sea	أغيري غضب الرب / Aguirre, der Zorn Gottes	1972	Werner Herzog	الأمازون 1560–1561م	جنون البحث عن إلدورادو	1	مكتوب
 conquest-1492	فيلم	sea	1492: غزو الجنة / 1492: Conquest of Paradise	1992	Ridley Scott	إسبانيا والكاريبي 1491–1504م	كولومبوس بين الحلم والدم	1	مكتوب
-mutiny-bounty-1935	فيلم	sea	التمرد على باونتي / Mutiny on the Bounty	1935	Frank Lloyd	تاهيتي 1787–1792م	أشهر تمرد في البحر	2	مرشح
+mutiny-bounty-1935	فيلم	sea	التمرد على باونتي / Mutiny on the Bounty	1935	Frank Lloyd	تاهيتي 1787–1792م	أشهر تمرد في البحر	2	مكتوب
 bounty	فيلم	sea	باونتي / The Bounty	1984	Roger Donaldson	تاهيتي 1787–1790م	أعدل النسخ مع القبطان بلاي	1	مرفوض: عري كثير في مشاهد تاهيتي، وهي نحو نصفه
 kon-tiki	فيلم	sea	كون تيكي / Kon-Tiki	2012	Joachim Rønning	المحيط الهادئ 1947م	طوف من خشب عبر المحيط	1	مكتوب
-heart-sea	فيلم	sea	في قلب البحر / In the Heart of the Sea	2015	Ron Howard	المحيط الهادئ 1820م	الحوت الذي ألهم «موبي ديك»	2	مرشح
-scott-antarctic	فيلم	sea	سكوت في القطب الجنوبي / Scott of the Antarctic	1948	Charles Frend	القطب الجنوبي 1910–1912م	الهزيمة التي صارت بطولة	2	مرشح
+heart-sea	فيلم	sea	في قلب البحر / In the Heart of the Sea	2015	Ron Howard	المحيط الهادئ 1820م	الحوت الذي ألهم «موبي ديك»	2	مكتوب
+scott-antarctic	فيلم	sea	سكوت في القطب الجنوبي / Scott of the Antarctic	1948	Charles Frend	القطب الجنوبي 1910–1912م	الهزيمة التي صارت بطولة	2	مكتوب
 shackleton	مسلسل	sea	شاكلتون / Shackleton	2002	Charles Sturridge	القطب الجنوبي 1914–1916م	ضاعت السفينة ولم يضع رجل	1	مكتوب
 longitude	مسلسل	sea	خط الطول / Longitude	2000	Charles Sturridge	إنجلترا 1714–1773م	النجار الذي حل معضلة البحر بساعة	1	مكتوب
-mountains-moon	فيلم	sea	جبال القمر / Mountains of the Moon	1990	Bob Rafelson	شرق أفريقيا 1854–1864م	بيرتون وسبيك ومنابع النيل	2	مرشح
+mountains-moon	فيلم	sea	جبال القمر / Mountains of the Moon	1990	Bob Rafelson	شرق أفريقيا 1854–1864م	بيرتون وسبيك ومنابع النيل	2	مكتوب
 night-to-remember	فيلم	sea	ليلة لا تُنسى / A Night to Remember	1958	Roy Ward Baker	المحيط الأطلسي 1912م	تايتانك بلا قصة حب	1	مكتوب
 lost-city-z	فيلم	sea	مدينة زد المفقودة / The Lost City of Z	2016	James Gray	الأمازون 1906–1925م	فوسيت الذي ابتلعته الغابة	1	مكتوب
 terror	مسلسل	sea	الرعب / The Terror	2018	Edward Berger	القطب الشمالي 1845–1848م	بعثة فرانكلين، وفيه وحش خيالي	-	مرفوض: رعب ووحش خيالي
@@ -131,7 +131,7 @@ twelve-years	فيلم	native	اثنا عشر عامًا عبدًا / 12 Years a 
 amistad	فيلم	native	أميستاد / Amistad	1997	Steven Spielberg	كوبا وأمريكا 1839–1841م	أسرى يستولون على سفينتهم ثم على المحكمة	1	مرشح
 rabbit-fence	فيلم	native	سياج الأرانب / Rabbit-Proof Fence	2002	Phillip Noyce	أستراليا 1931م	ثلاث بنات يمشين 1600 كم إلى أمهن	1	مرشح
 zulu	فيلم	native	زولو / Zulu	1964	Cy Endfield	جنوب أفريقيا 1879م	معركة روركس دريفت	1	مكتوب
-man-would-be-king	فيلم	native	الرجل الذي أراد أن يكون ملكًا / The Man Who Would Be King	1975	John Huston	كافرستان في ثمانينيات القرن 19م	مغامران يطلبان عرشًا وراء أفغانستان	2	مرشح
+man-would-be-king	فيلم	native	الرجل الذي أراد أن يكون ملكًا / The Man Who Would Be King	1975	John Huston	كافرستان في ثمانينيات القرن 19م	مغامران يطلبان عرشًا وراء أفغانستان	2	مكتوب
 khartoum	فيلم	native	الخرطوم / Khartoum	1966	Basil Dearden	السودان 1883–1885م	غوردون والمهدي، ولقاء لم يحدث	1	مكتوب
 utu	فيلم	native	أوتو / Utu	1983	Geoff Murphy	نيوزيلندا في سبعينيات القرن 19م	حرب الماوري من جانبيها	2	مرشح
 bury-heart	فيلم	native	ادفن قلبي في وونديد ني / Bury My Heart at Wounded Knee	2007	Yves Simoneau	داكوتا 1876–1890م	نهاية حرية السيو	2	مرشح
@@ -141,7 +141,7 @@ duellists	فيلم	c19	المتبارزان / The Duellists	1977	Ridley Scott	ف
 napoleon-1927	فيلم	rulers	نابليون / Napoléon	1927	Abel Gance	فرنسا 1781–1796م	ثلاث شاشات قبل عصرها بربع قرن	2	مرشح
 napoleon-2023	فيلم	rulers	نابليون / Napoleon	2023	Ridley Scott	فرنسا 1793–1821م	معارك باهرة وتاريخ مضطرب	2	مرشح
 leopard	فيلم	c19	الفهد / Il gattopardo	1963	Luchino Visconti	صقلية 1860–1862م	أمير يرى عصره ينطفئ	1	مكتوب
-zulu-dawn	فيلم	c19	فجر الزولو / Zulu Dawn	1979	Douglas Hickox	جنوب أفريقيا 1879م	هزيمة إيساندلوانا	2	مرشح
+zulu-dawn	فيلم	c19	فجر الزولو / Zulu Dawn	1979	Douglas Hickox	جنوب أفريقيا 1879م	هزيمة إيساندلوانا	2	مكتوب
 sharpe	مسلسل	c19	شارب / Sharpe	1993	Tom Clegg	إسبانيا والبرتغال 1809–1815م	جندي من العامة صار ضابطًا	2	مرشح
 glory	فيلم	acw	المجد / Glory	1989	Edward Zwick	كارولاينا الجنوبية 1862–1863م	الفوج 54 من الجنود السود	1	مكتوب
 gettysburg	فيلم	acw	غيتيسبيرغ / Gettysburg	1993	Ronald F. Maxwell	بنسلفانيا 1863م	ثلاثة أيام على أرض المعركة نفسها	1	مكتوب
@@ -160,7 +160,7 @@ joyeux-noel	فيلم	ww1	عيد ميلاد سعيد / Joyeux Noël	2005	Christia
 war-horse	فيلم	ww1	حصان الحرب / War Horse	2011	Steven Spielberg	إنجلترا وفرنسا 1912–1918م	الحرب من جانب حصان	2	مرشح
 water-diviner	فيلم	ww1	باحث الماء / The Water Diviner	2014	Russell Crowe	تركيا 1919م	أب يبحث عن أبنائه في غاليبولي	2	مرشح
 nineteen-seventeen	فيلم	ww1	1917 / 1917	2019	Sam Mendes	فرنسا 6 أبريل 1917م	رسالة تُحمل في لقطة كأنها واحدة	1	مكتوب
-sergeant-york	فيلم	ww1	الرقيب يورك / Sergeant York	1941	Howard Hawks	تينيسي وفرنسا 1916–1918م	فلاح لا يريد القتل صار أشهر جندي	2	مرشح
+sergeant-york	فيلم	ww1	الرقيب يورك / Sergeant York	1941	Howard Hawks	تينيسي وفرنسا 1916–1918م	فلاح لا يريد القتل صار أشهر جندي	2	مكتوب
 bridge-kwai	فيلم	ww2	جسر على نهر كواي / The Bridge on the River Kwai	1957	David Lean	تايلاند 1943م	عقيد يبني لعدوه جسرًا متقنًا	1	مرشح
 longest-day	فيلم	ww2	أطول يوم / The Longest Day	1962	Ken Annakin	نورماندي 6 يونيو 1944م	كل جيش بلغته	1	مكتوب
 great-escape	فيلم	ww2	الهروب الكبير / The Great Escape	1963	John Sturges	بولندا 1943–1944م	ثلاثة أنفاق و76 هاربًا	1	مرشح
@@ -207,7 +207,7 @@ kings-speech	فيلم	rulers	خطاب الملك / The King's Speech	2010	Tom Ho
 madness-george	فيلم	rulers	جنون الملك جورج / The Madness of King George	1994	Nicholas Hytner	إنجلترا 1788–1789م	ملك مريض وولي عهد مستعجل	2	مرشح
 ivan-terrible	فيلم	rulers	إيفان الرهيب / Иван Грозный	1944	Sergei Eisenstein	موسكو 1547–1569م	فيلم أعجب ستالين نصفه وأغضبه نصفه	2	مرشح
 el-cid	فيلم	rulers	السيد / El Cid	1961	Anthony Mann	إسبانيا والأندلس 1065–1099م	فارس قشتالة بين المعتمد وابن تاشفين	1	مكتوب
-nicholas-alexandra	فيلم	rulers	نيقولا وألكسندرا / Nicholas and Alexandra	1971	Franklin J. Schaffner	روسيا 1904–1918م	آخر القياصرة	2	مرشح
+nicholas-alexandra	فيلم	rulers	نيقولا وألكسندرا / Nicholas and Alexandra	1971	Franklin J. Schaffner	روسيا 1904–1918م	آخر القياصرة	2	مكتوب
 the-crown	مسلسل	rulers	التاج / The Crown	2016	Peter Morgan	بريطانيا 1947–2005م	الأسرة المالكة، ودقته تنقص مع المواسم	2	مرشح
 john-adams	مسلسل	rulers	جون آدامز / John Adams	2008	Tom Hooper	أمريكا وأوروبا 1770–1826م	تأسيس أمريكا من عين رجل عنيد	1	مكتوب
 wolf-hall	مسلسل	rulers	قصر الذئاب / Wolf Hall	2015	Peter Kosminsky	إنجلترا 1529–1540م	كرومويل وهنري الثامن على ضوء الشموع	1	مكتوب
@@ -238,7 +238,7 @@ apocalypse-ww2	وثائقي	d-war	نهاية العالم: الحرب العال
 nanook	وثائقي	d-explore	نانوك الشمال / Nanook of the North	1922	Robert J. Flaherty	خليج هدسون 1920–1921م	أول وثائقي طويل ناجح، ونصفه تمثيل	1	مكتوب
 grass	وثائقي	d-explore	العشب / Grass: A Nation's Battle for Life	1925	Merian C. Cooper	إيران 1924م	البختيارية يعبرون نهرًا وجبلًا حفاة	1	مكتوب
 south-1919	وثائقي	d-explore	الجنوب / South	1919	Frank Hurley	القطب الجنوبي 1914–1917م	لقطات غرق إندورانس نفسها	1	مكتوب
-great-white-silence	وثائقي	d-explore	الصمت الأبيض العظيم / The Great White Silence	1924	Herbert Ponting	القطب الجنوبي 1910–1912م	رحلة سكوت الأخيرة بعين مصورها	2	مرشح
+great-white-silence	وثائقي	d-explore	الصمت الأبيض العظيم / The Great White Silence	1924	Herbert Ponting	القطب الجنوبي 1910–1912م	رحلة سكوت الأخيرة بعين مصورها	2	مكتوب
 kon-tiki-1950	وثائقي	d-explore	كون تيكي / Kon-Tiki	1950	Thor Heyerdahl	المحيط الهادئ 1947م	صوّره أصحاب الطوف أنفسهم	1	مكتوب
 endurance-2024	وثائقي	d-explore	إندورانس / Endurance	2024	Elizabeth Chai Vasarhelyi	القطب الجنوبي 1914 و2022م	السفينة تُرى بعد 107 سنين	2	مرشح
 touching-void	وثائقي	d-explore	ملامسة الفراغ / Touching the Void	2003	Kevin Macdonald	جبال الأنديز 1985م	حبل قُطع ورجل زحف ثلاثة أيام	1	مرشح
