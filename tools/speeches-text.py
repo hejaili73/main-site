@@ -33,7 +33,7 @@ BOOKS={
  'wasayamuluk':['0250AH','0246DicbilKhuzaci.WasayaMuluk.JK','وصايا الملوك، المنسوب إلى دعبل',0],'zahr':['0425AH','0413AbuIshaqHusri.ZahrAdab.Shamela','زهر الآداب، الحصري',1],
  'hilya':['0450AH','0430AbuNucaymIsbahani.HilyatAwliya.Shamela','حلية الأولياء، أبو نعيم',1],'hamduniyya':['0575AH','0562IbnHamdun.TadhkiraHamduniyya.Shamela','التذكرة الحمدونية، ابن حمدون',1],
  'wafayat':['0700AH','0681IbnKhallikan.WafayatAcyan.Shamela','وفيات الأعيان، ابن خلكان',1],'rawdatayn':['0675AH','0665AbuShama.Rawdatayn.Shamela','الروضتين في أخبار الدولتين، أبو شامة',1],
- 'nafh':['1050AH','1041Maqqari.NafhTib.Shamela','نفح الطيب، المقري',1],'jawahir':['1375AH','1362AhmadHashimi.JawahirAdab','جواهر الأدب، أحمد الهاشمي',1],
+ 'nafh':['1050AH','1041Maqqari.NafhTib.Shamela','نفح الطيب، المقري',1],'smusa':['1400AH','1377SalamaMusa.AshharKhutab','أشهر الخطب ومشاهير الخطباء، سلامة موسى، فصل عيون الخطب العربية',2],'fayad':['1400AH','1377NiqulaFayad.Khitaba.','الخطابة، نقولا فياض، فصل خطب العرب',2],'jawahir':['1375AH','1362AhmadHashimi.JawahirAdab','جواهر الأدب، أحمد الهاشمي',1],
  'safwa':['0600AH','0597IbnJawzi.SifatSafwa.Shamela','صفة الصفوة، ابن الجوزي',1],'mudhish':['0600AH','0597IbnJawzi.Mudhish.JK','المدهش، ابن الجوزي',0],
  'ibnabihadid':['0675AH','0656IbnAbiHadid.SharhNahj.*JK','شرح نهج البلاغة، ابن أبي الحديد',1],'ibnsad':['0250AH','0230IbnSacd.TabaqatKubra.Shamela0001686','الطبقات الكبرى، ابن سعد',1],
  'baladhuri':['0300AH','0279Baladhuri.AnsabAshraf.Shamela','أنساب الأشراف، البلاذري',1],'waqidi':['0225AH','0207Waqidi.Maghazi.Shamela','المغازي، الواقدي',1],
@@ -93,7 +93,9 @@ def pageof(b,pos):
     P=book(b)[1]; i=bisect.bisect_left([p[0] for p in P],pos)
     return P[min(i,len(P)-1)][1:] if P else (0,0)
 def cite(b,a,z=None):
-    n=BOOKS[b][2]; v,p=pageof(b,a)
+    n=BOOKS[b][2]
+    if BOOKS[b][3]==2: return n      # نسخة رقمية بلا أرقام صفحات
+    v,p=pageof(b,a)
     if b=='ahmad': return f"{n}، رقم {[x for x in re.finditer(r'\u00b6 ?(\d+) ?-',book(b)[0][:a])][-1].group(1)}"
     if not p:
         if b=='taazi':
@@ -126,7 +128,7 @@ def quran(sura,n,a,z):
 def tidy(s):
     s=re.sub(r'(?<=[\u0621-\u064a]) ص(?=[\s،.:\]]|$)',' ﷺ',s); s=re.sub(r'\[رضي الله عنه\]','',s)
     s=re.sub(r'[\[\]{}|*%#"”“\u00b6]','',s); s=re.sub(r'\(\s*\)','',s); s=re.sub(r'\s+([،؛؟!.:»)])',r'\1',s); s=re.sub(r'([«(])\s+',r'\1',s); s=re.sub(r'([،؛.:])(?=[\u0621-\u064a])',r'\1 ',s); s=re.sub(r'رض[ىي] الله عنهما','رضي الله عنهما',s); s=re.sub(r'رض[ىي] الله عنه(?=[\s،.ا])','رضي الله عنه',s); s=s.replace('‎','').replace('‏',''); s=re.sub(r'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ|صل[ىي] الله عليه وآله وسلم|صل[ىي] الله عليه وسلم|صل[ىي] الله عليه وآله|صل[ىي] الله عليه','ﷺ',s); s=s.replace(',','،').replace(';','؛').replace('?','؟')
-    s=re.sub(r'(?<![\u0621-\u0652])([فو])ان(?![\u0621-\u0652])',r'\1إن',s); s=re.sub(r'(?<![\u0621-\u0652])([فو]?)ا(نه|نها|نهم|نكم|نك|ني|ذا)(?![\u0621-\u0652])',lambda m:m.group(1)+'إ'+m.group(2),s); s=s.replace('الاسلام','الإسلام'); s=re.sub(r' - | – |- (?=[\u0621-\u064a])| -(?=[\u0621-\u064a])','، ',s); s=re.sub(r'،\s*،','،',s); return re.sub(r'\s+',' ',s).strip(' -،')
+    s=re.sub(r'(?<![\u0621-\u0652])([فو])ان(?![\u0621-\u0652])',r'\1إن',s); s=re.sub(r'(?<![\u0621-\u0652])([فو]?)ا(نه|نها|نهم|نكم|نك|ني|ذا)(?![\u0621-\u0652])',lambda m:m.group(1)+'إ'+m.group(2),s); s=s.replace('الاسلام','الإسلام'); s=re.sub(r'(?<![\u0621-\u0652])([فو]?)فى(?![\u0621-\u0652])',r'\1في',s); s=re.sub(r' - | – |- (?=[\u0621-\u064a])| -(?=[\u0621-\u064a])','، ',s); s=re.sub(r'،\s*،','،',s); return re.sub(r'\s+',' ',s).strip(' -،')
 def pair(s):
     """علامات التنصيص التي قُطع أحد طرفيها تُحذف"""
     o=[];op=[]
