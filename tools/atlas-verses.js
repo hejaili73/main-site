@@ -1,10 +1,10 @@
 /* =====================================================================
    أداة آيات الأطلس الإسلامي والدعاء  ·  hejaili.com
    ---------------------------------------------------------------------
-       node tools/atlas-verses.js            تنقل الآيات من المصحف إلى ملفات الأطلس وdua-data.js وrizq-data.js وakhlaq-*.js وpillars-*.js، وتعدّ مواضع الأنبياء
+       node tools/atlas-verses.js            تنقل الآيات من المصحف إلى ملفات الأطلس وdua-data.js وrizq-data.js وakhlaq-*.js وpillars-*.js وmadhahib-*.js، وتعدّ مواضع الأنبياء
        node tools/atlas-verses.js --check    تقارن وحدها، ولا تكتب
 
-   الأصل نص المصحف في saah.html (العنصر quran-data). فلا تُكتب آية باليد في ملفات atlas-*.js ولا في dua-data.js ولا في rizq-data.js ولا في akhlaq-*.js، بل يُكتب مرجعها:
+   الأصل نص المصحف في saah.html (العنصر quran-data). فلا تُكتب آية باليد في ملفات atlas-*.js ولا في dua-data.js ولا في rizq-data.js ولا في akhlaq-*.js ولا في madhahib-*.js، بل يُكتب مرجعها:
        {{11:75}}                    الآية كاملة
        {{37:104-107}}               عدة آيات
        {{2:30~إني جاعل في الأرض}}    جزء من آية: يُكتب بالإملاء المعتاد بلا تشكيل، فتجده الأداة
@@ -76,7 +76,7 @@ const total = (t) => t.split(' ').reduce((n, x) => n + x.split(':')[1].split(','
 const block = `/*<MENTIONS>*/ {\n${Object.entries(mentions).map(([id, t]) => `        ${id}: ${JSON.stringify(t)}`).join(',\n')}\n    } /*</MENTIONS>*/`;
 
 const changed = [];
-fs.readdirSync(ROOT).filter(f => /^(atlas-.*|dua-data|rizq-data|akhlaq-.*|pillars-.*)\.js$/.test(f)).forEach(f => {
+fs.readdirSync(ROOT).filter(f => /^(atlas-.*|dua-data|rizq-data|akhlaq-.*|pillars-.*|madhahib-.*)\.js$/.test(f)).forEach(f => {
     const old = fs.readFileSync(path.join(ROOT, f), 'utf8');
     const head = Math.max(0, old.indexOf('(() => {'));                    // الشرح في أول الملف يُترك كما هو
     let text = old.slice(0, head) + fill(old.slice(head), f);
