@@ -1,5 +1,5 @@
 /* فهرس البحث: السنوات. لا يُعدّل باليد. يُنشأ بالأمر:  node tools/search-index.js */
-(window.SEARCH_V = window.SEARCH_V || {}).years = "78cad80df85c";
+(window.SEARCH_V = window.SEARCH_V || {}).years = "a44d282647d9";
 window.SEARCH_YEARS = [
 [0,-1800,0,0,0,"","تأسيس مكة المكرمة"],
 [0,570,0,0,0,"","حملة أبرهة وعام الفيل، ومولد النبي ﷺ."],
