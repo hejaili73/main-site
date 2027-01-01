@@ -170,6 +170,14 @@
             display: inline-flex; align-items: center; justify-content: center;
             cursor: pointer; transition: .3s; margin-left: auto; padding: 0;
         }
+        /* أيقونة القراءة: كتاب وبجانبه قراءة اليوم */
+        #reading-btn { display: inline-flex; align-items: center; gap: 7px; height: 40px; min-width: 40px; padding: 0 6px; margin-left: -6px; border-radius: 9px; color: var(--gold-soft); text-decoration: none; transition: color .3s; }
+        #reading-btn svg { width: 21px; height: 21px; flex: none; }
+        #reading-btn span { font: 700 1rem/1 var(--arabic); color: #f1e6cf; white-space: nowrap; }
+        #reading-btn span[hidden] { display: none; }
+        #reading-btn.is-off { opacity: .55; }
+        #reading-btn:hover { color: #f6edda; }
+        #reading-btn:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: -2px; }
         #logout-btn svg { width: 18px; height: 18px; }
         #logout-btn:hover { background: var(--gold); color: var(--espresso); }
     </style>
@@ -178,6 +186,10 @@
 
     <header>
         <div class="bar">
+            <!-- مدة القراءة: يملؤها reading-time.js بقراءة اليوم -->
+            <a href="reading.html" id="reading-btn" data-reading data-reading-today aria-label="Reading" title="مدة القراءة">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span dir="rtl" lang="ar" hidden></span>
+            </a>
             <!-- Log out (icon only) -->
             <button type="button" id="logout-btn" onclick="hejailiLogout()" aria-label="Log out" title="Log out">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>

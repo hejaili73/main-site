@@ -1,8 +1,8 @@
 // الحديث دون إنترنت. الصفحة ومحرك البحث تُعرض نسختهما المحفوظة فورًا ثم تُحدَّث في الخلفية.
 // وملفات الأحاديث لا تتغير إلا بعد بناء جديد، ولكل بناء رقم في hadith-books.json يُلحق بروابطها، فلا يُغيّر هنا شيء عند إضافة كتاب.
 // وبعد تعديل hadith.html أو hadith-search.js أو الملفات المشتركة غيّر رقم النسخة، ليصل التعديل من أول فتح.
-const VERSION = 'hadith-3', DATA = 'hadith-data', FONTS = 'hadith-fonts';
-const FILES = ['hadith.html', 'hadith-search.js', 'notebook-clip.js', 'site-sync.js', 'search-button.js', 'to-top.js'], LIST = 'hadith-books.json';
+const VERSION = 'hadith-4', DATA = 'hadith-data', FONTS = 'hadith-fonts';
+const FILES = ['hadith.html', 'hadith-search.js', 'notebook-clip.js', 'site-sync.js', 'search-button.js', 'to-top.js', 'reading-time.js', 'reading-rules.js'], LIST = 'hadith-books.json';
 self.addEventListener('install', e => e.waitUntil((async () => {
   await (await caches.open(VERSION)).addAll(FILES.map(f => new Request(f, { cache: 'reload' })));
   // ملفات البحث تُحفظ من أول مرة، ونصوص العرض تحفظها الصفحة بعدها
