@@ -250,6 +250,7 @@
         /* ---------- المسألة ---------- */
         .say4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; } .say4 > section { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--c); border-radius: 18px; padding: 15px 18px 18px; --rz: var(--c); --rz-bd: color-mix(in srgb, var(--c) 34%, #fff); } .say4 h2 { font-weight: 800; font-size: 17px; color: var(--c); } .say4 .r { font-weight: 700; font-size: 19px; line-height: 1.75; color: var(--ink-strong); margin-top: 3px; } .say4 .lb { font-weight: 800; font-size: 15px; color: var(--c); margin-top: 13px; } .say4 p.e { font-size: 16.5px; line-height: 1.85; } .say4 .qt { padding-inline: 13px 0; margin-top: 5px; } .say4 .qt .txt { font-size: 19px; line-height: 1.9; }
         @media (max-width: 760px) { .say4 { grid-template-columns: 1fr; } }
+        .mz { display: inline-block; font-size: 14px !important; font-weight: 700; color: #fff !important; background: var(--c); border-radius: 11px; padding: 1px 10px; line-height: 1.7; } .mzs { display: inline-flex; flex-wrap: wrap; gap: 5px; } .regh { margin-top: 22px !important; } details.land > summary b { font-size: 17.5px; } [hidden] { display: none !important; }
         h2.bab { font-weight: 800; font-size: 22px; color: var(--ink-strong); margin: 30px 0 12px; display: flex; align-items: center; gap: 10px; } h2.bab i { color: var(--rz); font-size: 18px; }
         .mrow { display: block; padding: 15px 18px; } .mrow b { display: block; font-weight: 800; font-size: 18px; line-height: 1.6; color: var(--ink-strong); } .mrow .ln .sn { display: inline; font-size: 15px; } .mrow .ln .sn::after { content: ': '; } .mrow .ln { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 9px; } .mrow .ln span { font-size: 15px; line-height: 1.6; border-top: 4px solid var(--c); padding-top: 5px; } @media (max-width: 760px) { .mrow .ln { grid-template-columns: 1fr; gap: 4px; } .mrow .ln span { border-top: 0; border-inline-start: 4px solid var(--c); padding: 0 10px 0 0; padding-inline-start: 9px; } }
         .mark { background: #FBEFC9; }
@@ -284,6 +285,9 @@
     <script src="madhahib-imams.js"></script>
     <script src="madhahib-usul.js"></script>
     <script src="madhahib-masail.js"></script>
+    <script src="madhahib-spread.js"></script>
+    <script src="madhahib-follow.js"></script>
+    <script src="madhahib-sayings.js"></script>
     <script>
         'use strict';
         {
@@ -340,7 +344,11 @@
 
             /* ---------- الأقسام المكتوبة ---------- */
             const article = (id) => { const t = tabOf(id), l = HAS[id]; crumb([['', t.en]]); wrap(id, `${title(t.ar, M.leads && M.leads[id])}<div class="max-w-3xl mx-auto">${toc(id, l)}${l.map(s => panel(s, EXTRA[id + '/' + s.id] && EXTRA[id + '/' + s.id]())).join('')}</div>`); };
-            const EXTRA = {};
+            // كل بلد: جدول يُصفّى بالمذهب والإقليم
+            const dots = (l) => l.map(k => `<span class="mz" style="--c:${sch[k].c}">${sch[k].ar}</span>`).join('');
+            const lands = () => `<div class="flex flex-wrap gap-2 mt-4 noprint"><button class="chip" data-mz="" aria-pressed="true">الكل</button>${S4.map(s => `<button class="chip" data-mz="${s.id}" aria-pressed="false">${s.ar}</button>`).join('')}</div>${M.regions.map(g => `<div class="reg"><h3 class="regh">${esc(g.ar)}</h3>${M.countries.filter(c => c.g === g.id).map(c => `<details class="cardx land" id="c-${c.id}" data-s="${c.mz.join('')}"><summary><b>${esc(c.ar)}</b><span class="mzs">${dots(c.mz)}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="body"><p>${html(c.x)}</p>${c.law ? `<h3>القضاء والقانون</h3><p>${html(c.law)}</p>` : ''}${refs(c.ref)}</div></details>`).join('')}</div>`).join('')}<p class="source mt-3">الترتيب من الأكثر إلى الأقل.</p>`;
+            document.addEventListener('click', (e) => { const b = e.target.closest('[data-mz]'); if (!b) return; const k = b.dataset.mz; document.querySelectorAll('[data-mz]').forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('.land').forEach(d => { d.hidden = !!k && !d.dataset.s.includes(k); }); document.querySelectorAll('.reg').forEach(r => { r.hidden = !r.querySelector('.land:not([hidden])'); }); });
+            const EXTRA = { 'spread/bilad': lands, 'spread/marahil': () => M.atlas ? chips([['atlas.html#madhahib', 'شاهدها على الأطلس']]) : '' };
 
             /* ---------- الأئمة ---------- */
             const T0 = 60, T1 = 250, pos = (y) => (y - T0) / (T1 - T0) * 100;
@@ -416,7 +424,8 @@
             const index = () => INDEX ||= [
                 ...(M.masail || []).map(x => ({ h: 'masail/' + x.id, t: x.ar, k: 'مسألة', i: 'fa-scale-balanced', a: fold(x.ar + ' ' + (x.aka || []).join(' ')), b: fold(deep(x)) })),
                 ...(M.imams || []).flatMap(x => [{ h: 'imams/' + x.id, t: x.ar, k: 'إمام', i: 'fa-user-graduate', a: fold(x.ar + ' ' + x.full), b: fold(deep(x.facts)) }, ...x.b.map(s => ({ h: `imams/${x.id}/${s.id}`, t: `${x.ar}: ${s.ar}`, k: 'إمام', i: s.icon, a: fold(x.ar + ' ' + s.ar), b: fold(deep(s.b)) }))]),
-                ...['origins', 'usul', 'spread', 'follow', 'sayings', 'asbab'].flatMap(t => (M[t] || []).map(s => ({ h: `${t === 'asbab' ? 'masail' : t}/${s.id}`, t: s.ar, k: tabOf(t === 'asbab' ? 'masail' : t).ar, i: s.icon, a: fold(s.ar), b: fold(deep(s.b)) })))];
+                ...['origins', 'usul', 'spread', 'follow', 'sayings', 'asbab'].flatMap(t => (M[t] || []).map(s => ({ h: `${t === 'asbab' ? 'masail' : t}/${s.id}`, t: s.ar, k: tabOf(t === 'asbab' ? 'masail' : t).ar, i: s.icon, a: fold(s.ar), b: fold(deep(s.b)) }))),
+                ...(M.countries || []).map(c => ({ h: 'spread/' + c.id, t: 'مذهب ' + c.ar, k: 'بلد', i: 'fa-location-dot', a: fold(c.ar), b: fold(c.x + ' ' + (c.law || '')) }))];
             const search = (q) => { const w = fold(q).split(' ').filter(Boolean); if (!w.length) return null; const bare = (t) => t.replace(/^ال(?=..)/, ''); return index().map(r => { let s = 0; for (const x of w) { const y = bare(x); if (new RegExp(`(^| )(ال|وال|بال|لل|و|ب|ل)?${y}( |$)`).test(r.a)) s += 6; else if (r.a.includes(y)) s += 3; else if (r.b.includes(y)) s += 1; else return null; } return [s, r]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1]); };
             const onFind = () => { const r = search($('#find').value); $('#rest').hidden = !!r; $('#hits').hidden = !r; if (!r) return; $('#hits').innerHTML = r.length ? `<p class="source mt-5 mb-3">${count(r.length, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة')}</p><div class="grid gap-3 sm:grid-cols-2">${r.slice(0, 60).map(x => `<a class="d-card card-hover gate" href="#${x.h}"><span class="ic"><i class="fa-solid ${x.i || 'fa-bookmark'}" aria-hidden="true"></i></span><span><span class="source">${esc(x.k)}</span><b>${esc(x.t)}</b></span></a>`).join('')}</div>` : '<p class="d-card p-6 mt-5 text-lg">لا نتائج. جرّب كلمة أقصر، مثل: البسملة، أو الزكاة، أو الليث.</p>'; };
             const home = () => {
